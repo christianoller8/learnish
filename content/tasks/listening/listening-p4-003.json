@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "listening-p4-003",
+  "type": "listening.p4",
+  "pool": "practice",
+  "title": "A bookshop in the village",
+  "difficulty": 2,
+  "tags": [
+    "listening",
+    "work",
+    "culture"
+  ],
+  "instructions": "You will hear an interview. For questions 1–7, choose the best answer (A, B or C).",
+  "instructionsEs": "Escucharás una entrevista larga. Las 7 preguntas siguen el orden del audio. Lee las preguntas antes de empezar y marca la palabra clave de cada una. Las tres opciones suelen estar mencionadas en el audio: elige la que responde exactamente a lo que se pregunta.",
+  "intro": "Part 4. You will hear an interview with a man called Luca Bennett, who has opened a village bookshop. For questions 1 to 7, choose the best answer, A, B or C. You will hear the recording twice.",
+  "playCount": 2,
+  "script": [
+    {
+      "speaker": "Rachel",
+      "voice": "female",
+      "text": "Luca Bennett gave up a successful career in advertising to open a bookshop in the village where he grew up. Luca, was it a difficult decision?"
+    },
+    {
+      "speaker": "Luca",
+      "voice": "male",
+      "text": "Less difficult than you'd think, actually. I had been unhappy for a couple of years, but I never admitted it. The turning point came on an ordinary Tuesday, when I realised I'd spent the entire day designing a poster for a brand of washing powder, and I simply didn't care. I wasn't unhappy with my boss, and the company hadn't asked me to leave. I just thought, is this really how I want to spend my life? That evening I started looking at empty shops back home."
+    },
+    {
+      "speaker": "Rachel",
+      "voice": "female",
+      "text": "How did people in the village react?"
+    },
+    {
+      "speaker": "Luca",
+      "voice": "male",
+      "text": "With a mixture of delight and doubt. The older residents were thrilled, because the last shop had closed ten years earlier. The younger ones thought I was mad, since they all buy books online. And my father, who is a farmer, asked how many sheep a bookshop could feed. He came round, though, when he saw the queue on opening day."
+    },
+    {
+      "speaker": "Rachel",
+      "voice": "female",
+      "text": "You've said that the first year was hard."
+    },
+    {
+      "speaker": "Luca",
+      "voice": "male",
+      "text": "It was, but not in the way I'd expected. The money was fine, because I had saved quite a lot, and I knew about books, having worked in a bookshop as a student. What I hadn't understood was how much I would miss other people. In advertising there's always noise, and a team. In the shop, there were days when only three customers came in, and I had nobody to talk to. I got through it by starting a reading group on Thursday evenings, which is now the heart of the place."
+    },
+    {
+      "speaker": "Rachel",
+      "voice": "female",
+      "text": "Tell me about that reading group."
+    },
+    {
+      "speaker": "Luca",
+      "voice": "male",
+      "text": "It began with four people and a pot of tea. Now there are nearly thirty of us, and we have to meet in the church hall, which is quite funny. The best part is that we don't all read the same book. We spend half the evening recommending titles to one another, and then I order them. Some members tell me the group is the reason they moved to the village. One couple said that, anyway."
+    },
+    {
+      "speaker": "Rachel",
+      "voice": "female",
+      "text": "Do you sell much online?"
+    },
+    {
+      "speaker": "Luca",
+      "voice": "male",
+      "text": "I started a website because everyone told me I had to, but it takes up huge amounts of time, and I can't compete with the big companies on price. So I do something different. For a monthly fee, I choose three books for each subscriber, wrap them, and post them. I have two hundred subscribers now, and several of them say that the parcel is the best thing in their month."
+    },
+    {
+      "speaker": "Rachel",
+      "voice": "female",
+      "text": "Would you ever go back to advertising?"
+    },
+    {
+      "speaker": "Luca",
+      "voice": "male",
+      "text": "Never say never, but no. Sometimes I use what I learned there: the window displays, the posters, and the way to put a story into a few words. Those skills are useful, and I'm grateful for them. But I have never once woken up and wished I was back in the office. If you asked me about the money, I'd say I earn about a third of what I used to. I don't care."
+    },
+    {
+      "speaker": "Rachel",
+      "voice": "female",
+      "text": "What's next for the shop?"
+    },
+    {
+      "speaker": "Luca",
+      "voice": "male",
+      "text": "We're turning the room upstairs into a small café, so people can read there with a coffee. It opens in the autumn. After that, I'd like to invite more authors. We had a children's writer last month, and she was a huge success, with eighty children packed into the shop. It was the most chaotic afternoon of my life, and also the best."
+    },
+    {
+      "speaker": "Rachel",
+      "voice": "female",
+      "text": "Luca Bennett, thank you very much."
+    }
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "stem": "What made Luca decide to change his life?",
+      "options": [
+        "He lost his job in advertising.",
+        "He had a disagreement with his boss.",
+        "He lost interest in his work one day."
+      ],
+      "answer": 2,
+      "explanationEs": "No tuvo problemas con el jefe ni lo despidieron: un martes se dio cuenta de que ya no le importaba lo que hacía."
+    },
+    {
+      "n": 2,
+      "stem": "How did Luca's father react at first?",
+      "options": [
+        "He doubted that a bookshop could earn money.",
+        "He was angry that Luca had left advertising.",
+        "He refused to visit the shop."
+      ],
+      "answer": 0,
+      "explanationEs": "Preguntó cuántas ovejas podía mantener una librería: dudaba de que fuera rentable. Se convenció al ver la cola el día de la apertura."
+    },
+    {
+      "n": 3,
+      "stem": "What was the most difficult thing for Luca in the first year?",
+      "options": [
+        "Having too little money.",
+        "Feeling lonely.",
+        "Knowing too little about books."
+      ],
+      "answer": 1,
+      "explanationEs": "Tenía ahorros y conocía los libros; lo duro fue echar de menos a la gente."
+    },
+    {
+      "n": 4,
+      "stem": "How has the reading group changed since it began?",
+      "options": [
+        "It now meets on a different evening.",
+        "Everyone now reads the same book.",
+        "It has attracted many more members."
+      ],
+      "answer": 2,
+      "explanationEs": "Empezó con cuatro personas y ahora son casi treinta. Sigue reuniéndose los jueves y los miembros leen libros distintos."
+    },
+    {
+      "n": 5,
+      "stem": "What does Luca say about selling books online?",
+      "options": [
+        "He offers a personal selection by post.",
+        "His prices are lower than those of big companies.",
+        "It takes up very little of his time."
+      ],
+      "answer": 0,
+      "explanationEs": "No puede competir en precio y la web le quita mucho tiempo; lo que hace es elegir tres libros para cada suscriptor."
+    },
+    {
+      "n": 6,
+      "stem": "How does Luca feel about his earlier career?",
+      "options": [
+        "Sorry that he spent so many years in it.",
+        "Grateful for some of the skills he gained.",
+        "Envious of the salaries his old colleagues earn."
+      ],
+      "answer": 1,
+      "explanationEs": "Aprovecha lo aprendido (escaparates, carteles, contar historias). Gana un tercio, pero 'I don't care'."
+    },
+    {
+      "n": 7,
+      "stem": "What will happen in the autumn?",
+      "options": [
+        "A café will open above the shop.",
+        "More authors will visit the shop.",
+        "The shop will move to larger premises."
+      ],
+      "answer": 0,
+      "explanationEs": "El café abre en otoño; los autores vienen 'after that'. No habla de mudarse."
+    }
+  ]
+}
