@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "writing-p1-006",
+  "pool": "practice",
+  "title": "Tourism in historic towns",
+  "difficulty": 3,
+  "tags": [
+    "travel",
+    "linkers"
+  ],
+  "type": "writing.p1",
+  "genre": "essay",
+  "instructions": "Write an essay using ALL the notes and give reasons for your point of view. Write your answer in 140–190 words in an appropriate style.",
+  "instructionsEs": "Escribe un ensayo que trate las dos ideas dadas y añada una tercera idea tuya (your own idea). Justifica tu opinión y escribe entre 140 y 190 palabras.",
+  "context": "In your English class you have been talking about tourism. Now your English teacher has asked you to write an essay.",
+  "question": "Does tourism do more harm than good to historic towns?",
+  "notes": [
+    "the money visitors bring to local businesses",
+    "damage to the environment"
+  ],
+  "targetReader": "teacher",
+  "register": "neutral",
+  "wordRange": [
+    140,
+    190
+  ],
+  "modelAnswer": {
+    "text": "Historic towns attract millions of visitors every year, and tourism is often presented as an unmixed blessing. In my opinion, the picture is more complicated, and the harm can outweigh the benefit if tourism is not managed carefully.\n\nThere is no doubt that visitors bring money. Restaurants, hotels and craft shops depend on them, and many local people would lose their jobs without tourism. For small towns with few other industries, this income can be vital.\n\nNevertheless, large numbers of visitors cause damage. Ancient streets are worn down by crowds, litter spreads, and coaches fill the air with fumes. Repairing these effects can cost the town far more than it earns.\n\nA problem that receives less attention is housing. When owners discover that they can earn more by renting flats to tourists, rents rise, and local families are forced to move away. Eventually the town loses the community that made it attractive in the first place.\n\nFor these reasons, I believe tourism does more good than harm only when the number of visitors is limited.",
+    "commentaryEs": "Content: trata el dinero de los visitantes y el daño medioambiental y añade una idea propia original y bien razonada: el aumento de los alquileres expulsa a los vecinos. Communicative Achievement: la tesis es clara desde el principio y se mantiene hasta la conclusión. Organisation: párrafos bien construidos con conectores como 'There is no doubt', 'Nevertheless', 'Eventually' y 'For these reasons'; el último párrafo es breve pero cumple. Language: léxico de nivel alto ('an unmixed blessing', 'worn down', 'outweigh') y estructuras variadas (pasivas, 'only when…', 'far more than it earns').",
+    "scores": {
+      "content": 5,
+      "communicativeAchievement": 5,
+      "organisation": 4,
+      "language": 5
+    }
+  },
+  "usefulLanguage": [
+    "is often presented as…",
+    "There is no doubt that…",
+    "Nevertheless, …",
+    "A problem that receives less attention is…",
+    "the harm can outweigh the benefit",
+    "For these reasons, I believe…"
+  ],
+  "checklistEs": [
+    "Tratas las dos ideas dadas y añades una tercera idea propia, desarrollada con una razón o un ejemplo.",
+    "Empiezas con una introducción que da tu postura y cierras con una conclusión que la retoma.",
+    "Cada idea va en su propio párrafo y empieza con un conector claro.",
+    "Usas un registro neutro o formal: sin contracciones ni expresiones coloquiales.",
+    "Cuentas las palabras: entre 140 y 190.",
+    "Revisas concordancia, tiempos verbales y ortografía antes de entregar."
+  ]
+}

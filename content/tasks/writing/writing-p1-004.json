@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "writing-p1-004",
+  "pool": "practice",
+  "title": "A tax on sugary drinks",
+  "difficulty": 3,
+  "tags": [
+    "health",
+    "linkers"
+  ],
+  "type": "writing.p1",
+  "genre": "essay",
+  "instructions": "Write an essay using ALL the notes and give reasons for your point of view. Write your answer in 140–190 words in an appropriate style.",
+  "instructionsEs": "Escribe un ensayo que trate las dos ideas dadas y añada una tercera idea tuya (your own idea). Justifica tu opinión y escribe entre 140 y 190 palabras.",
+  "context": "In your English class you have been talking about health and food. Now your English teacher has asked you to write an essay.",
+  "question": "Should governments put a tax on sugary drinks?",
+  "notes": [
+    "the effect on people's health",
+    "the cost for families on low incomes"
+  ],
+  "targetReader": "teacher",
+  "register": "formal",
+  "wordRange": [
+    140,
+    190
+  ],
+  "modelAnswer": {
+    "text": "Doctors are increasingly worried about the amount of sugar in the average diet, and some governments have responded by taxing sugary drinks. I strongly believe that this is a sensible measure, although it needs to be accompanied by other action.\n\nThe main reason for supporting a tax is health. Sugary drinks contribute to obesity and tooth decay, and when prices rise, people tend to buy less of them. Over time, this could reduce the pressure on hospitals.\n\nIt is true, however, that a tax hits poorer families hardest, since they spend a larger part of their income on food and drink. For this reason, the money raised should be used to provide healthy school meals or fruit for children, so that those families benefit as well.\n\nWhat many people forget is that a tax can also change the behaviour of companies. Faced with higher costs, manufacturers often reduce the sugar in their recipes, and this benefits everybody, even those who never notice the change.\n\nAll things considered, a sugar tax is a fair and effective policy if its income is spent wisely.",
+    "commentaryEs": "Content: cubre las dos notas (salud y coste para familias con pocos ingresos) y propone una solución al problema social (usar lo recaudado en comidas escolares). La idea propia es que las empresas reducen el azúcar de sus productos (cuarto párrafo). Communicative Achievement: registro formal sostenido ('I strongly believe', 'It is true, however') y una postura clara. Organisation: lógica impecable, con una frase tema al inicio de cada párrafo. Language: estructuras variadas y precisas, como 'Faced with higher costs', 'What many people forget is that' y 'hits poorer families hardest'. Se queda en 4 en Language por pequeñas repeticiones ('tax', 'sugar').",
+    "scores": {
+      "content": 5,
+      "communicativeAchievement": 5,
+      "organisation": 5,
+      "language": 4
+    }
+  },
+  "usefulLanguage": [
+    "Doctors are increasingly worried about…",
+    "I strongly believe that this is a sensible measure.",
+    "It is true, however, that…",
+    "For this reason, the money raised should be used to…",
+    "What many people forget is that…",
+    "All things considered, …"
+  ],
+  "checklistEs": [
+    "Tratas las dos ideas dadas y añades una tercera idea propia, desarrollada con una razón o un ejemplo.",
+    "Empiezas con una introducción que da tu postura y cierras con una conclusión que la retoma.",
+    "Cada idea va en su propio párrafo y empieza con un conector claro.",
+    "Usas un registro neutro o formal: sin contracciones ni expresiones coloquiales.",
+    "Cuentas las palabras: entre 140 y 190.",
+    "Revisas concordancia, tiempos verbales y ortografía antes de entregar.",
+    "En un texto formal evita contracciones (\"it's\") y frases coloquiales."
+  ]
+}
