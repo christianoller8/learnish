@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "rue-p4-002",
+  "type": "rue.p4",
+  "pool": "practice",
+  "title": "Key word transformations: set 2",
+  "difficulty": 2,
+  "tags": [
+    "conditionals",
+    "causative",
+    "reported-speech",
+    "comparison"
+  ],
+  "instructions": "For questions 1–6, complete the second sentence so that it has a similar meaning to the first sentence, using the word given. Do not change the word given. You must use between two and five words, including the word given.",
+  "instructionsEs": "Completa la segunda frase con 2 a 5 palabras, incluida la palabra clave, que no puedes cambiar.",
+  "questions": [
+    {
+      "n": 1,
+      "sentence": "You can only get in if you have a pass.",
+      "keyword": "UNLESS",
+      "before": "You can't get in",
+      "after": "a pass.",
+      "answers": [
+        "unless you have",
+        "unless you've got"
+      ],
+      "chunks": [
+        [
+          "unless"
+        ],
+        [
+          "you have",
+          "you've got"
+        ]
+      ],
+      "explanationEs": "'Only if' equivale a 'not ... unless': no puedes entrar a menos que tengas un pase. Tras 'unless' se usa presente, no futuro."
+    },
+    {
+      "n": 2,
+      "sentence": "A mechanic repaired our car last week.",
+      "keyword": "HAD",
+      "before": "We",
+      "after": "repaired last week.",
+      "answers": [
+        "had our car"
+      ],
+      "chunks": [
+        [
+          "had"
+        ],
+        [
+          "our car"
+        ]
+      ],
+      "explanationEs": "Estructura causativa: 'have + objeto + participio' indica que alguien hace algo por nosotros: 'We had our car repaired'."
+    },
+    {
+      "n": 3,
+      "sentence": "'Why did you leave the party so early?' my sister asked me.",
+      "keyword": "WHY",
+      "before": "My sister asked me",
+      "after": "the party so early.",
+      "answers": [
+        "why I had left",
+        "why I left"
+      ],
+      "chunks": [
+        [
+          "why"
+        ],
+        [
+          "I had left",
+          "I left"
+        ]
+      ],
+      "explanationEs": "En una pregunta indirecta se elimina la inversión y se retrocede el tiempo: 'why I had left' (o 'why I left')."
+    },
+    {
+      "n": 4,
+      "sentence": "It's a pity I can't speak French.",
+      "keyword": "COULD",
+      "before": "I wish",
+      "after": "French.",
+      "answers": [
+        "I could speak"
+      ],
+      "chunks": [
+        [
+          "I could"
+        ],
+        [
+          "speak"
+        ]
+      ],
+      "explanationEs": "Para lamentar una situación presente se usa 'wish + pasado'. 'Can' pasa a 'could': 'I wish I could speak French'."
+    },
+    {
+      "n": 5,
+      "sentence": "The test was not as difficult as I had expected.",
+      "keyword": "THAN",
+      "before": "The test was",
+      "after": "I had expected.",
+      "answers": [
+        "easier than",
+        "less difficult than",
+        "much easier than"
+      ],
+      "chunks": [
+        [
+          "easier",
+          "less difficult",
+          "much easier"
+        ],
+        [
+          "than"
+        ]
+      ],
+      "explanationEs": "'Not as ... as' se puede expresar con un comparativo: 'easier than' o 'less difficult than'."
+    },
+    {
+      "n": 6,
+      "sentence": "We had to cancel the picnic because of the rain.",
+      "keyword": "CALLED",
+      "before": "The picnic",
+      "after": "because of the rain.",
+      "answers": [
+        "was called off",
+        "had to be called off"
+      ],
+      "chunks": [
+        [
+          "was",
+          "had to be"
+        ],
+        [
+          "called off"
+        ]
+      ],
+      "explanationEs": "'Call off' es el phrasal verb de 'cancel'. Se usa en pasiva porque el sujeto de la frase es 'the picnic'."
+    }
+  ]
+}

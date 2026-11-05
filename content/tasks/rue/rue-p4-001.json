@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "rue-p4-001",
+  "type": "rue.p4",
+  "pool": "practice",
+  "title": "Key word transformations: set 1",
+  "difficulty": 2,
+  "tags": [
+    "passive",
+    "wishes",
+    "reported-speech",
+    "modals-deduction"
+  ],
+  "instructions": "For questions 1–6, complete the second sentence so that it has a similar meaning to the first sentence, using the word given. Do not change the word given. You must use between two and five words, including the word given.",
+  "instructionsEs": "Completa la segunda frase con 2 a 5 palabras, incluida la palabra clave, que no puedes cambiar.",
+  "questions": [
+    {
+      "n": 1,
+      "sentence": "People say that the old bridge is dangerous.",
+      "keyword": "SAID",
+      "before": "The old bridge",
+      "after": "dangerous.",
+      "answers": [
+        "is said to be"
+      ],
+      "chunks": [
+        [
+          "is said"
+        ],
+        [
+          "to be"
+        ]
+      ],
+      "explanationEs": "Pasiva impersonal: 'People say that X is ...' se transforma en 'X is said to be ...'. Se mantiene el sujeto de la subordinada y se usa 'to be'."
+    },
+    {
+      "n": 2,
+      "sentence": "I regret not buying the tickets earlier.",
+      "keyword": "WISH",
+      "before": "I",
+      "after": "the tickets earlier.",
+      "answers": [
+        "wish I had bought",
+        "wish I'd bought"
+      ],
+      "chunks": [
+        [
+          "wish"
+        ],
+        [
+          "I had bought",
+          "I'd bought"
+        ]
+      ],
+      "explanationEs": "Para expresar arrepentimiento por el pasado se usa 'wish + past perfect': 'I wish I had bought ...'."
+    },
+    {
+      "n": 3,
+      "sentence": "'Don't touch the paintings,' the guard told the visitors.",
+      "keyword": "NOT",
+      "before": "The guard told the visitors",
+      "after": "the paintings.",
+      "answers": [
+        "not to touch"
+      ],
+      "chunks": [
+        [
+          "not"
+        ],
+        [
+          "to touch"
+        ]
+      ],
+      "explanationEs": "En estilo indirecto, una orden negativa se expresa con 'tell + persona + not to + infinitivo'."
+    },
+    {
+      "n": 4,
+      "sentence": "No other restaurant in town is as good as this one.",
+      "keyword": "BEST",
+      "before": "This is",
+      "after": "in town.",
+      "answers": [
+        "the best restaurant",
+        "by far the best restaurant",
+        "easily the best restaurant"
+      ],
+      "chunks": [
+        [
+          "the best",
+          "by far the best",
+          "easily the best"
+        ],
+        [
+          "restaurant"
+        ]
+      ],
+      "explanationEs": "Una comparación negativa ('no other ... as good as') equivale a un superlativo: 'the best restaurant in town'."
+    },
+    {
+      "n": 5,
+      "sentence": "I'm certain that Tom forgot about the meeting.",
+      "keyword": "MUST",
+      "before": "Tom",
+      "after": "about the meeting.",
+      "answers": [
+        "must have forgotten"
+      ],
+      "chunks": [
+        [
+          "must have"
+        ],
+        [
+          "forgotten"
+        ]
+      ],
+      "explanationEs": "Deducción segura sobre el pasado: 'must have + participio'. 'Forgot' pasa a 'forgotten'."
+    },
+    {
+      "n": 6,
+      "sentence": "I'm sure she will arrive on time.",
+      "keyword": "BOUND",
+      "before": "She",
+      "after": "on time.",
+      "answers": [
+        "is bound to arrive"
+      ],
+      "chunks": [
+        [
+          "is bound"
+        ],
+        [
+          "to arrive"
+        ]
+      ],
+      "explanationEs": "'Be bound to + infinitivo' expresa certeza sobre el futuro: es seguro que llegará."
+    }
+  ]
+}
