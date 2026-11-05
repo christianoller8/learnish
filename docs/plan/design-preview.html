@@ -471,6 +471,8 @@ button.sticker { border: 0; font: inherit; }
 .sticker--bronze .sticker__face { background: var(--foil-bronze); }
 .sticker--holo .sticker__face { background: var(--foil-holo); }
 .sticker--paper .sticker__face { background: #fff; color: #15172e; box-shadow: inset 0 0 0 1px #e1e3ec; }
+.sticker--ink .sticker__face { background: #07277d; color: #fff; }
+.sticker--ink .sticker__big { color: var(--color-xp); }
 .medal { position: relative; width: 58%; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: rgb(255 255 255 / .55); box-shadow: inset 0 0 0 2px rgb(21 23 46 / .18), 0 2px 6px -2px rgb(21 23 46 / .35); }
 .medal svg { width: 52%; height: 52%; stroke: #15172e; }
 .sticker--foil .sticker__face::after, .sticker--gold-level .sticker__face::after {
@@ -480,7 +482,7 @@ button.sticker { border: 0; font: inherit; }
 }
 .sticker--foil:hover .sticker__face::after, .sticker.is-sheen .sticker__face::after { animation: sheen 900ms linear; }
 @keyframes sheen { from { transform: translateX(-110%); } to { transform: translateX(110%); } }
-.sticker__word { font-family: var(--font-en); font-weight: 600; font-size: calc(var(--w) * .16); letter-spacing: -0.01em; text-align: center; padding: 0 6px; line-height: 1.05; }
+.sticker__word { font-family: var(--font-en); font-weight: 600; font-size: calc(var(--w) * .135); letter-spacing: -0.01em; text-align: center; padding: 0 6px; line-height: 1.05; }
 .sticker--sm { --w: 64px; padding: 3px; border-radius: 10px; }
 .sticker--sm .sticker__face { border-radius: 7px; }
 .sticker--sm .sticker__num { top: 4px; left: 4px; min-width: 28px; height: 18px; font-size: 11px; padding: 0 4px; }
@@ -814,7 +816,7 @@ dialog::backdrop { background: rgb(8 10 30 / .62); backdrop-filter: blur(3px); }
     <symbol id="i-book" viewBox="0 0 24 24"><path d="M2.5 5.5c2.6-1.4 6-1.4 9.5.6 3.5-2 6.9-2 9.5-.6v13.4c-2.6-1.4-6-1.4-9.5.6-3.5-2-6.9-2-9.5-.6z"/><path d="M12 6.1v13.4"/></symbol>
     <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M15.5 4.5l4 4L8.5 19.5H4.5v-4z"/><path d="M13.5 6.5l4 4"/></symbol>
     <symbol id="i-stopwatch" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 10v3.5l2.5 1.5"/><path d="M9.5 2.5h5"/><path d="M18.5 6.5 20 5"/></symbol>
-    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3 3.5V8h4.5"/><path d="M12 8v4l2.5 2"/></symbol>
+    <symbol id="i-repeat-clock" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3 3.5V8h4.5"/><path d="M12 8v4l2.5 2"/></symbol>
     <symbol id="i-cards" viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 3.5h10.5a2 2 0 0 1 2 2v12"/></symbol>
     <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3.5 20.5h17"/><path d="M6.5 16.5V12"/><path d="M11.5 16.5V6"/><path d="M16.5 16.5v-7"/></symbol>
     <symbol id="i-album" viewBox="0 0 24 24"><rect x="4.5" y="3" width="15" height="18" rx="2.5"/><circle cx="12" cy="10" r="3.2"/><path d="M8.5 16.5h7"/></symbol>
@@ -845,6 +847,8 @@ dialog::backdrop { background: rgb(8 10 30 / .62); backdrop-filter: blur(3px); }
     <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16.5v4"/></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
     <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12.2 2.2c.9 3.4-1.4 5.1-3.1 7.3C7.6 11.3 6.6 13 6.6 15.2a5.4 5.4 0 0 0 10.8 0c0-2.3-1-4.2-2.4-5.8.1 1.8-.6 3.1-1.7 3.7.5-3.1-.4-7-1.1-10.9z"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 3.5h8v5.5a4 4 0 0 1-8 0z"/><path d="M8 5.5H5.5a3 3 0 0 0 2.9 4.2M16 5.5h2.5a3 3 0 0 1-2.9 4.2"/><path d="M12 13v3.5"/><path d="M8.5 20.5h7l-1-4h-5z"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M4 11V9a3 3 0 0 1 3-3h12"/><path d="m16 3 3 3-3 3"/><path d="M20 13v2a3 3 0 0 1-3 3H5"/><path d="m8 21-3-3 3-3"/></symbol>
     <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></symbol>
     <symbol id="s-square" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="15" rx="2.5"/></symbol>
     <symbol id="s-diamond" viewBox="0 0 24 24"><path d="M12 2.8a1.6 1.6 0 0 1 1.1.5l7.6 7.6a1.6 1.6 0 0 1 0 2.2l-7.6 7.6a1.6 1.6 0 0 1-2.2 0l-7.6-7.6a1.6 1.6 0 0 1 0-2.2l7.6-7.6a1.6 1.6 0 0 1 1.1-.5z"/></symbol>
@@ -911,7 +915,7 @@ dialog::backdrop { background: rgb(8 10 30 / .62); backdrop-filter: blur(3px); }
               <a class="nav-item" href="#app-dash"><svg class="ico ico--24"><use href="#i-book"/></svg><span>Teoría</span></a>
               <a class="nav-item" href="#app-dash"><svg class="ico ico--24"><use href="#i-pencil"/></svg><span>Práctica</span></a>
               <a class="nav-item" href="#app-dash"><svg class="ico ico--24"><use href="#i-stopwatch"/></svg><span>Simulacros</span></a>
-              <a class="nav-item" href="#app-dash" style="margin-top:14px"><svg class="ico ico--24"><use href="#i-repeat"/></svg><span>Repaso</span></a>
+              <a class="nav-item" href="#app-dash" style="margin-top:14px"><svg class="ico ico--24"><use href="#i-repeat-clock"/></svg><span>Repaso</span></a>
               <a class="nav-item" href="#app-dash"><svg class="ico ico--24"><use href="#i-cards"/></svg><span>Vocabulario</span></a>
               <a class="nav-item" href="#app-dash" style="margin-top:14px"><svg class="ico ico--24"><use href="#i-chart"/></svg><span>Progreso</span></a>
               <a class="nav-item" href="#app-dash"><svg class="ico ico--24"><use href="#i-album"/></svg><span>Logros</span></a>
@@ -983,7 +987,7 @@ dialog::backdrop { background: rgb(8 10 30 / .62); backdrop-filter: blur(3px); }
                       </a>
                       <a class="task" href="#app-dash">
                         <span class="task__status" aria-hidden="true"></span>
-                        <span><span class="task__title">Repasa 12 errores</span><span class="task__sub"><svg class="ico ico--16"><use href="#i-repeat"/></svg>Repaso espaciado</span></span>
+                        <span><span class="task__title">Repasa 12 errores</span><span class="task__sub"><svg class="ico ico--16"><use href="#i-repeat-clock"/></svg>Repaso espaciado</span></span>
                         <span class="task__min">6 min</span><span class="xp-tag">+24 XP</span>
                       </a>
                       <a class="task is-done" href="#app-dash" aria-label="10 palabras nuevas, hecho">
@@ -1029,10 +1033,10 @@ dialog::backdrop { background: rgb(8 10 30 / .62); backdrop-filter: blur(3px); }
                   <section class="col-8" aria-labelledby="act-title">
                     <div class="sec-head"><h3 class="h3" id="act-title">Actividad</h3><small>XP por día, últimos 14 días</small></div>
                     <div class="chart-wrap" id="chart-wrap">
-                      <svg class="chart" id="chart" viewBox="0 0 600 196" role="img" aria-labelledby="chart-desc"><desc id="chart-desc">XP por día del 23 de octubre al 5 de noviembre. Objetivo de 40 XP cumplido 8 de los últimos 13 días.</desc></svg>
+                      <svg class="chart" id="chart" viewBox="0 0 600 196" role="img" aria-labelledby="chart-desc"><desc id="chart-desc">XP por día del 23 de octubre al 5 de noviembre. Objetivo de 50 XP cumplido 10 de los últimos 13 días.</desc></svg>
                       <div class="tooltip" id="chart-tip" role="status" aria-live="polite"></div>
                     </div>
-                    <p class="chart-note">Has cumplido el objetivo 8 de los últimos 13 días.</p>
+                    <p class="chart-note">Has cumplido el objetivo 10 de los últimos 13 días.</p>
                   </section>
 
                   <section class="col-4" aria-labelledby="weak-title">
@@ -1051,7 +1055,7 @@ dialog::backdrop { background: rgb(8 10 30 / .62); backdrop-filter: blur(3px); }
             <nav class="tabbar" aria-label="Principal (móvil)">
               <a href="#app-dash" aria-current="page"><svg class="ico ico--24"><use href="#i-home"/></svg>Inicio</a>
               <a href="#app-dash"><svg class="ico ico--24"><use href="#i-pencil"/></svg>Estudiar</a>
-              <a href="#app-dash"><svg class="ico ico--24"><use href="#i-repeat"/></svg>Repasar</a>
+              <a href="#app-dash"><svg class="ico ico--24"><use href="#i-repeat-clock"/></svg>Repasar</a>
               <a href="#app-dash"><svg class="ico ico--24"><use href="#i-chart"/></svg>Progreso</a>
               <a href="#app-dash"><svg class="ico ico--24"><use href="#i-sliders"/></svg>Más</a>
             </nav>
@@ -1072,7 +1076,7 @@ dialog::backdrop { background: rgb(8 10 30 / .62); backdrop-filter: blur(3px); }
               <a class="nav-item" href="#app-practice" title="Teoría"><svg class="ico ico--24"><use href="#i-book"/></svg><span>Teoría</span></a>
               <a class="nav-item" href="#app-practice" aria-current="page" title="Práctica" style="background:#fff;color:var(--color-shell);box-shadow:0 1px 0 rgb(0 0 0 / .1), 0 8px 16px -10px rgb(0 0 0 / .6)"><svg class="ico ico--24"><use href="#i-pencil"/></svg><span>Práctica</span></a>
               <a class="nav-item" href="#app-practice" title="Simulacros"><svg class="ico ico--24"><use href="#i-stopwatch"/></svg><span>Simulacros</span></a>
-              <a class="nav-item" href="#app-practice" title="Repaso" style="margin-top:14px"><svg class="ico ico--24"><use href="#i-repeat"/></svg><span>Repaso</span></a>
+              <a class="nav-item" href="#app-practice" title="Repaso" style="margin-top:14px"><svg class="ico ico--24"><use href="#i-repeat-clock"/></svg><span>Repaso</span></a>
               <a class="nav-item" href="#app-practice" title="Vocabulario"><svg class="ico ico--24"><use href="#i-cards"/></svg><span>Vocabulario</span></a>
               <a class="nav-item" href="#app-practice" title="Progreso" style="margin-top:14px"><svg class="ico ico--24"><use href="#i-chart"/></svg><span>Progreso</span></a>
               <a class="nav-item" href="#app-practice" title="Logros"><svg class="ico ico--24"><use href="#i-album"/></svg><span>Logros</span></a>
@@ -1094,7 +1098,7 @@ dialog::backdrop { background: rgb(8 10 30 / .62); backdrop-filter: blur(3px); }
               <div class="player-head__right">
                 <a class="xp-chip" href="#app-practice" id="xp-target" aria-label="XP total">
                   <span class="coin" aria-hidden="true"><svg><use href="#i-star"/></svg></span>
-                  <span class="xp-chip__val num"><span id="xp-total" data-value="1260">1260</span><small>XP</small></span>
+                  <span class="xp-chip__val num"><span id="xp-total" data-value="3160">3160</span><small>XP</small></span>
                 </a>
               </div>
             </header>
@@ -1131,13 +1135,12 @@ dialog::backdrop { background: rgb(8 10 30 / .62); backdrop-filter: blur(3px); }
                   <div class="results__score"><b class="num" id="res-score">7</b><span id="res-of">de 8 correctas, 88&nbsp;% de acierto</span></div>
                   <div class="results__stage" id="res-stage">
                     <div class="mini-album" role="list" aria-label="Página de Part 1 en tu álbum">
-                      <span role="listitem" class="sticker" style="--face:var(--face-reading);--on-face:var(--on-face-reading);--tilt:-1.5deg"><span class="sticker__num">035</span><span class="sticker__face"><svg class="sticker__emblem"><use href="#s-square"/></svg><span class="sticker__big num">8<small>/8</small></span></span><span class="sticker__band"></span></span>
-                      <span role="listitem" class="sticker" style="--face:var(--face-reading);--on-face:var(--on-face-reading);--tilt:1deg"><span class="sticker__num">036</span><span class="sticker__face"><svg class="sticker__emblem"><use href="#s-square"/></svg><span class="sticker__big num">6<small>/8</small></span></span><span class="sticker__band"></span></span>
-                      <span role="listitem" class="slot" id="target-slot"><span class="sticker__num">037</span></span>
-                      <span role="listitem" class="slot"><span class="sticker__num">038</span></span>
+                      <span role="listitem" class="sticker" style="--face:var(--face-reading);--on-face:var(--on-face-reading);--tilt:-1.5deg" aria-label="Cromo 1, 8 de 8"><span class="sticker__num">001</span><span class="sticker__face"><svg class="sticker__emblem"><use href="#s-square"/></svg><span class="sticker__big num">8<small>/8</small></span></span><span class="sticker__band"></span></span>
+                      <span role="listitem" class="slot" id="target-slot" aria-label="Cromo 2, por conseguir"><span class="sticker__num">002</span></span>
+                      <span role="listitem" class="slot" aria-label="Cromo 3, por conseguir"><span class="sticker__num">003</span></span>
                     </div>
                   </div>
-                  <p class="results__caption" id="res-caption">Tu cromo 037 se pega en la página de Part 1.</p>
+                  <p class="results__caption" id="res-caption">Tu cromo 002 se pega en la página de Part 1.</p>
                   <div style="display:flex;gap:8px;flex-wrap:wrap">
                     <button type="button" class="btn btn--primary">Siguiente set</button>
                     <button type="button" class="btn btn--secondary" id="restart-demo">Repetir la demo</button>
@@ -1158,7 +1161,7 @@ dialog::backdrop { background: rgb(8 10 30 / .62); backdrop-filter: blur(3px); }
           radial-gradient(circle at 20% 20%, color-mix(in srgb, var(--color-shell) 10%, transparent), transparent 40%),
           var(--color-surface-2)">
           <div style="display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center;max-width:460px">
-            <div class="sticker sticker--gold sticker--foil" style="--w:120px;--tilt:-3deg"><span class="sticker__num">13</span><span class="sticker__face" style="display:flex;flex-direction:column"><span style="font-stretch:75%;font-weight:750;font-size:13px;color:#15172e">Nivel</span><span style="font-stretch:62%;font-weight:900;font-size:64px;line-height:56px;color:#15172e">13</span></span><span class="sticker__band"><span class="sticker__title">Nivel 13</span><span class="sticker__meta">1500 XP</span></span></div>
+            <div class="sticker sticker--gold sticker--foil" style="--w:120px;--tilt:-3deg"><span class="sticker__num">08</span><span class="sticker__face" style="display:flex;flex-direction:column"><span style="font-stretch:75%;font-weight:750;font-size:13px;color:#15172e">Nivel</span><span style="font-stretch:62%;font-weight:900;font-size:64px;line-height:56px;color:#15172e">8</span></span><span class="sticker__band"><span class="sticker__title">Voz segura</span><span class="sticker__meta">3500 XP</span></span></div>
             <p style="color:var(--color-text-2);font-size:16px;line-height:24px">La subida de nivel es la celebración más grande del sistema: cromo dorado que cae en su hueco, barrido de brillo, dos ráfagas de recortes del sobre y foco en «Seguir». Se puede saltar en cualquier momento.</p>
             <button type="button" class="btn btn--primary btn--lg" id="open-levelup"><svg class="ico"><use href="#i-star"/></svg>Ver la subida de nivel</button>
           </div>
@@ -1318,10 +1321,10 @@ dialog::backdrop { background: rgb(8 10 30 / .62); backdrop-filter: blur(3px); }
       <div class="spec__stage">
         <div class="field"><label for="f-name">Tu nombre</label><input class="input" id="f-name" value="Chris" autocomplete="off"><span class="field__hint">Aparece en el saludo de Inicio.</span></div>
         <div class="field"><label for="f-date">Fecha del examen</label><input class="input is-forced-focus" id="f-date" type="date" value="2027-03-13"><span class="field__hint">Foco: anillo de 3 px y borde de foco.</span></div>
-        <div class="field"><label for="f-goal">Objetivo diario</label><input class="input" id="f-goal" value="4" aria-invalid="true" aria-describedby="f-goal-err"><span class="field__error" id="f-goal-err"><svg class="ico ico--16"><use href="#i-alert"/></svg>Elige entre 10 y 200 XP.</span></div>
+        <div class="field"><label for="f-goal">Objetivo diario</label><input class="input" id="f-goal" value="4" aria-invalid="true" aria-describedby="f-goal-err"><span class="field__error" id="f-goal-err"><svg class="ico ico--16"><use href="#i-alert"/></svg>Elige un múltiplo de 10 entre 10 y 200 XP.</span></div>
         <div class="field"><label for="f-key">Clave de la API de Claude</label><div class="input-group"><input class="input" id="f-key" value="sk-ant-••••••••••••••3F9a" readonly aria-describedby="f-key-hint"><button class="btn btn--secondary btn--sm" type="button">Cambiar</button></div><span class="field__hint" id="f-key-hint"><svg class="ico ico--16" style="display:inline;vertical-align:-3px"><use href="#i-lock"/></svg> Guardada en el servidor. Solo se muestran los últimos 4 caracteres.</span></div>
         <div class="field"><label for="f-dis">Voz de Listening</label><input class="input" id="f-dis" value="Sin voces en inglés instaladas" disabled></div>
-        <div class="spec__item"><span class="spec__label">Segmentado</span><div class="seg" role="radiogroup" aria-label="Velocidad"><button type="button" role="radio" aria-checked="false">0,75×</button><button type="button" role="radio" aria-checked="true">1×</button><button type="button" role="radio" aria-checked="false">1,25×</button></div></div>
+        <div class="spec__item"><span class="spec__label">Segmentado</span><div class="seg" role="radiogroup" aria-label="Velocidad de Listening"><button type="button" role="radio" aria-checked="false">0,85×</button><button type="button" role="radio" aria-checked="true">1×</button></div></div>
         <div class="spec__item"><span class="spec__label">Interruptor</span><button class="switch" type="button" role="switch" aria-checked="true" aria-label="Confeti" data-switch></button></div>
         <div class="spec__item" style="min-width:300px"><span class="spec__label">Pestañas</span><div class="tabs" role="tablist" data-tabs><button role="tab" aria-selected="true" type="button">Progreso</button><button role="tab" aria-selected="false" type="button">Logros</button><button role="tab" aria-selected="false" type="button">Historial</button><span class="tabs__ink" aria-hidden="true"></span></div></div>
       </div>
@@ -1381,18 +1384,19 @@ dialog::backdrop { background: rgb(8 10 30 / .62); backdrop-filter: blur(3px); }
 
     <div class="spec">
       <h3>Cromos e insignias</h3>
-      <p>El cromo es la firma del sistema. Cara del color del componente con su forma, número en disco, banda blanca con título. Las insignias usan lámina por nivel (bronce, plata, oro) y holo para hitos únicos; los puntos de la banda repiten el nivel sin depender del color.</p>
+      <p>El cromo es la firma del sistema: número en disco, cara y banda blanca con título. Tareas con la cara del color de su componente, mini-tests en papel, simulacros en tinta. Las insignias usan lámina (bronce, plata, oro, holo) y los puntos de la banda repiten el nivel sin depender del color.</p>
       <div class="spec__stage" style="gap:28px;align-items:flex-end">
-        <div class="spec__item"><span class="sticker" style="--face:var(--face-reading);--on-face:var(--on-face-reading);--tilt:-2deg" tabindex="0" aria-label="Cromo 37, Part 1, The return of the handwritten letter, 7 de 8"><span class="sticker__num">037</span><span class="sticker__face"><svg class="sticker__emblem"><use href="#s-square"/></svg><span class="sticker__big num">7<small>/8</small></span></span><span class="sticker__band"><span class="sticker__title" lang="en">The return of the handwritten letter</span><span class="sticker__meta">Part 1, 88&nbsp;%</span></span></span><span class="spec__label">Set conseguido</span></div>
-        <div class="spec__item"><span class="sticker sticker--paper" style="--tilt:1.5deg" tabindex="0" aria-label="Cromo 112, palabra reluctant"><span class="sticker__num">112</span><span class="sticker__face"><span class="sticker__word" lang="en">reluctant</span></span><span class="sticker__band"><span class="sticker__title">reacio</span><span class="sticker__meta">Vocabulario, dominada</span></span></span><span class="spec__label">Palabra dominada</span></div>
-        <div class="spec__item"><span class="sticker sticker--foil sticker--bronze" style="--tilt:-1deg" tabindex="0" id="badge-bronze" aria-label="Insignia 3, Racha de 7 días, bronce"><span class="sticker__num">03</span><span class="sticker__face"><span class="medal"><svg class="ico"><use href="#i-flame"/></svg></span></span><span class="sticker__band"><span class="sticker__title">Racha de 7 días</span><span class="sticker__meta"><span class="tier-pips" aria-hidden="true"><i></i><i class="off"></i><i class="off"></i></span>Bronce</span></span></span><span class="spec__label">Bronce</span></div>
-        <div class="spec__item"><span class="sticker sticker--foil sticker--silver" style="--tilt:2deg" tabindex="0" aria-label="Insignia 11, 100 respuestas de Use of English, plata"><span class="sticker__num">11</span><span class="sticker__face"><span class="medal"><svg class="ico ico--fill"><use href="#s-diamond"/></svg></span></span><span class="sticker__band"><span class="sticker__title">100 en Use of English</span><span class="sticker__meta"><span class="tier-pips" aria-hidden="true"><i></i><i></i><i class="off"></i></span>Plata</span></span></span><span class="spec__label">Plata</span></div>
-        <div class="spec__item"><span class="sticker sticker--foil sticker--gold" style="--tilt:-1.5deg" tabindex="0" aria-label="Insignia 20, primer simulacro completo, oro"><span class="sticker__num">20</span><span class="sticker__face"><span class="medal"><svg class="ico"><use href="#i-stopwatch"/></svg></span></span><span class="sticker__band"><span class="sticker__title">Primer simulacro</span><span class="sticker__meta"><span class="tier-pips" aria-hidden="true"><i></i><i></i><i></i></span>Oro</span></span></span><span class="spec__label">Oro</span></div>
-        <div class="spec__item"><span class="sticker sticker--foil sticker--holo" style="--tilt:1deg" tabindex="0" aria-label="Insignia 24, 160 o más en un simulacro, holo"><span class="sticker__num">24</span><span class="sticker__face"><span class="medal"><svg class="ico"><use href="#i-target"/></svg></span></span><span class="sticker__band"><span class="sticker__title">160 en un simulacro</span><span class="sticker__meta">Holo, hito único</span></span></span><span class="spec__label">Holo</span></div>
-        <div class="spec__item"><button class="slot" type="button" id="badge-slot" aria-label="Insignia 7, Racha de 30 días, por conseguir, 13 de 30"><span class="sticker__num">07</span><svg class="slot__ghost" viewBox="0 0 24 24"><use href="#i-flame"/></svg><span class="slot__name">Racha de 30 días</span><span class="slot__progress" style="--p:43%"><i></i></span><span class="slot__count">13 de 30</span></button><span class="spec__label">Por conseguir, con progreso</span></div>
+        <div class="spec__item"><span class="sticker" style="--face:var(--face-reading);--on-face:var(--on-face-reading);--tilt:-2deg" tabindex="0" aria-label="Cromo 2, Part 1, The return of the handwritten letter, 7 de 8"><span class="sticker__num">002</span><span class="sticker__face"><svg class="sticker__emblem"><use href="#s-square"/></svg><span class="sticker__big num">7<small>/8</small></span></span><span class="sticker__band"><span class="sticker__title" lang="en">The return of the handwritten letter</span><span class="sticker__meta">Part 1, 88&nbsp;%</span></span></span><span class="spec__label">Tarea (cara del componente)</span></div>
+        <div class="spec__item"><span class="sticker sticker--paper" style="--tilt:1.5deg" tabindex="0" aria-label="Cromo 81, mini-test de Conditionals, 7 de 8"><span class="sticker__num">081</span><span class="sticker__face"><span class="sticker__word" lang="en">Conditionals</span></span><span class="sticker__band"><span class="sticker__title">Mini-test de teoría</span><span class="sticker__meta">7 de 8</span></span></span><span class="spec__label">Mini-test (cara de papel)</span></div>
+        <div class="spec__item"><span class="sticker sticker--ink" style="--tilt:-1deg" tabindex="0" aria-label="Cromo 92, Simulacro 1, nota estimada 168"><span class="sticker__num">092</span><span class="sticker__face"><span class="sticker__big num">168</span></span><span class="sticker__band"><span class="sticker__title">Simulacro 1</span><span class="sticker__meta">B2, grado C</span></span></span><span class="spec__label">Simulacro (cara de tinta)</span></div>
+        <div class="spec__item"><span class="sticker sticker--foil sticker--bronze" style="--tilt:1deg" tabindex="0" id="badge-bronze" aria-label="Insignia 2, Calentando motores, bronce"><span class="sticker__num">02</span><span class="sticker__face"><span class="medal"><svg class="ico"><use href="#i-flame"/></svg></span></span><span class="sticker__band"><span class="sticker__title">Calentando motores</span><span class="sticker__meta"><span class="tier-pips" aria-hidden="true"><i></i><i class="off"></i><i class="off"></i></span>Bronce</span></span></span><span class="spec__label">Bronce</span></div>
+        <div class="spec__item"><span class="sticker sticker--foil sticker--silver" style="--tilt:2deg" tabindex="0" aria-label="Insignia 10, Transformista, plata"><span class="sticker__num">10</span><span class="sticker__face"><span class="medal"><svg class="ico"><use href="#i-repeat"/></svg></span></span><span class="sticker__band"><span class="sticker__title">Transformista</span><span class="sticker__meta"><span class="tier-pips" aria-hidden="true"><i></i><i></i><i class="off"></i></span>Plata</span></span></span><span class="spec__label">Plata</span></div>
+        <div class="spec__item"><span class="sticker sticker--foil sticker--gold" style="--tilt:-1.5deg" tabindex="0" aria-label="Insignia 21, Simulacro superado, oro"><span class="sticker__num">21</span><span class="sticker__face"><span class="medal"><svg class="ico"><use href="#i-trophy"/></svg></span></span><span class="sticker__band"><span class="sticker__title">Simulacro superado</span><span class="sticker__meta"><span class="tier-pips" aria-hidden="true"><i></i><i></i><i></i></span>Oro</span></span></span><span class="spec__label">Oro</span></div>
+        <div class="spec__item"><span class="sticker sticker--foil sticker--holo" style="--tilt:1deg" tabindex="0" aria-label="Insignia 23, Chispa C1, holo"><span class="sticker__num">23</span><span class="sticker__face"><span class="medal"><svg class="ico"><use href="#i-star"/></svg></span></span><span class="sticker__band"><span class="sticker__title">Chispa C1</span><span class="sticker__meta">Holo, 180 o más</span></span></span><span class="spec__label">Holo</span></div>
+        <div class="spec__item"><button class="slot" type="button" id="badge-slot" aria-label="Insignia 4, Imparable, por conseguir: racha de 30 días, llevas 13"><span class="sticker__num">04</span><svg class="slot__ghost" viewBox="0 0 24 24"><use href="#i-flame"/></svg><span class="slot__name">Imparable</span><span class="slot__progress" style="--p:43%"><i></i></span><span class="slot__count">13 de 30 días</span></button><span class="spec__label">Por conseguir, con progreso</span></div>
       </div>
       <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
-        <button class="btn btn--secondary" type="button" id="unlock-badge"><svg class="ico"><use href="#i-album"/></svg>Desbloquear la racha de 30 días</button>
+        <button class="btn btn--secondary" type="button" id="unlock-badge"><svg class="ico"><use href="#i-album"/></svg>Desbloquear «Imparable»</button>
         <button class="btn btn--ghost" type="button" id="reset-badge">Restablecer</button>
       </div>
     </div>
@@ -1403,11 +1407,11 @@ dialog::backdrop { background: rgb(8 10 30 / .62); backdrop-filter: blur(3px); }
       <div class="spec__stage" style="gap:28px;align-items:center">
         <div class="flash-wrap">
           <button class="flashcard" type="button" id="flashcard" aria-pressed="false" aria-label="Tarjeta: reluctant. Pulsa para ver el significado.">
-            <span class="flashcard__side flashcard__front"><span class="chip"><svg class="shape c-uoe"><use href="#s-diamond"/></svg>Adjetivo, B2</span><span class="flashcard__word" lang="en">reluctant</span><span class="flashcard__ipa" lang="en">/rɪˈlʌktənt/</span></span>
+            <span class="flashcard__side flashcard__front"><span class="chip">Adjetivo, B2</span><span class="flashcard__word" lang="en">reluctant</span><span class="flashcard__ipa" lang="en">/rɪˈlʌktənt/</span></span>
             <span class="flashcard__side flashcard__back"><span class="flashcard__meaning">reacio, poco dispuesto</span><span class="flashcard__ex" lang="en">She was reluctant to admit her mistake.</span></span>
           </button>
         </div>
-        <div class="spec__item"><span class="spec__label">Autoevaluación tras girar</span><div class="grade"><button class="btn btn--secondary" type="button">Otra vez<small>1 min</small></button><button class="btn btn--secondary" type="button">Difícil<small>8 min</small></button><button class="btn btn--secondary" type="button">Bien<small>1 día</small></button><button class="btn btn--secondary" type="button">Fácil<small>4 días</small></button></div></div>
+        <div class="spec__item"><span class="spec__label">Autoevaluación tras girar</span><div class="grade"><button class="btn btn--secondary" type="button">Otra vez<small>hoy</small></button><button class="btn btn--secondary" type="button">Difícil<small>mañana</small></button><button class="btn btn--secondary" type="button">Bien<small>3 días</small></button><button class="btn btn--secondary" type="button">Fácil<small>7 días</small></button></div></div>
       </div>
     </div>
 
@@ -1419,7 +1423,7 @@ dialog::backdrop { background: rgb(8 10 30 / .62); backdrop-filter: blur(3px); }
           <button class="btn btn--secondary" type="button" data-toast="error">Toast de error</button>
           <button class="btn btn--secondary" type="button" data-toast="badge">Toast de insignia</button>
         </div>
-        <div class="banner banner--error" role="status"><svg class="ico"><use href="#i-plug"/></svg><span><b>Sin conexión con el servidor de Learnish.</b> Tus respuestas se guardarán cuando vuelva. Reintentando en 5 s.</span><button class="btn btn--secondary btn--sm" type="button"><svg class="ico ico--16"><use href="#i-refresh"/></svg>Reintentar</button></div>
+        <div class="banner banner--error" role="status"><svg class="ico"><use href="#i-message-check"/></svg><span><b>El feedback con IA no está disponible ahora.</b> Tu redacción está guardada; vuelve a pedirlo en unos minutos.</span><button class="btn btn--secondary btn--sm" type="button"><svg class="ico ico--16"><use href="#i-refresh"/></svg>Reintentar</button></div>
         <div class="banner banner--warning" role="status"><svg class="ico"><use href="#i-headphones"/></svg><span><b>No hay voces en inglés en este navegador.</b> Instala una voz inglesa en Windows o usa Chrome para practicar Listening.</span><button class="btn btn--ghost btn--sm" type="button">Cómo hacerlo</button></div>
       </div>
     </div>
@@ -1429,7 +1433,7 @@ dialog::backdrop { background: rgb(8 10 30 / .62); backdrop-filter: blur(3px); }
       <div class="spec__stage" style="align-items:stretch">
         <div class="state-grid">
           <div style="background:var(--color-surface);border-radius:16px">
-            <div class="empty"><span class="slot" aria-hidden="true"><span class="sticker__num">001</span><svg class="slot__ghost" viewBox="0 0 24 24"><use href="#i-repeat"/></svg></span><h4>No tienes errores pendientes</h4><p>Cuando falles una pregunta, vendrá aquí para que la repases justo antes de olvidarla.</p><a class="btn btn--secondary" href="#app-practice">Ir a Práctica</a></div>
+            <div class="empty"><span class="slot" aria-hidden="true"><span class="sticker__num">001</span><svg class="slot__ghost" viewBox="0 0 24 24"><use href="#i-repeat-clock"/></svg></span><h4>No tienes errores pendientes</h4><p>Cuando falles una pregunta, vendrá aquí para que la repases justo antes de olvidarla.</p><a class="btn btn--secondary" href="#app-practice">Ir a Práctica</a></div>
           </div>
           <div style="background:var(--color-surface);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:14px" aria-busy="true" aria-label="Cargando destrezas">
             <div class="skel" style="height:22px;width:40%"></div>
@@ -1437,7 +1441,7 @@ dialog::backdrop { background: rgb(8 10 30 / .62); backdrop-filter: blur(3px); }
             <div class="skel" style="height:14px;width:85%"></div><div class="skel" style="height:14px;width:60%"></div>
           </div>
           <div style="background:var(--color-surface);border-radius:16px">
-            <div class="empty"><span class="slot" aria-hidden="true" style="--w:84px"><svg class="slot__ghost" viewBox="0 0 24 24" style="opacity:.6"><use href="#i-plug"/></svg></span><h4>No encuentro el servidor de Learnish</h4><p>Abre el lanzador de Learnish o ejecuta el comando de arranque en la carpeta del proyecto. Lo vuelvo a intentar cada 5 segundos.</p><button class="btn btn--primary" type="button"><svg class="ico ico--16"><use href="#i-refresh"/></svg>Reintentar ahora</button></div>
+            <div class="empty"><span class="slot" aria-hidden="true" style="--w:84px"><svg class="slot__ghost" viewBox="0 0 24 24" style="opacity:.6"><use href="#i-plug"/></svg></span><h4>No puedo conectar con Learnish</h4><p>¿Has cerrado la ventana negra del lanzador? Vuelve a abrir LEARNISH.bat. Lo intento de nuevo cada 3 segundos.</p><button class="btn btn--primary" type="button"><svg class="ico ico--16"><use href="#i-refresh"/></svg>Reintentar ahora</button></div>
           </div>
         </div>
       </div>
@@ -1445,7 +1449,7 @@ dialog::backdrop { background: rgb(8 10 30 / .62); backdrop-filter: blur(3px); }
 
     <div class="spec">
       <h3>Búsqueda (Ctrl K)</h3>
-      <p>Paleta de comandos sin animación de apertura: se usa muchas veces al día. Acepta números de cromo: «#37» salta al set.</p>
+      <p>Paleta de comandos sin animación de apertura: se usa muchas veces al día. Se abre con el botón, <kbd>Ctrl</kbd> <kbd>K</kbd> o <kbd>/</kbd>, y acepta números de cromo: «#052» salta a ese cromo.</p>
       <div class="spec__stage">
         <button class="btn btn--primary" type="button" data-open-palette><svg class="ico"><use href="#i-search"/></svg>Abrir la búsqueda</button>
         <span style="align-self:center;color:var(--color-text-3);font-size:14px">o pulsa <kbd>Ctrl</kbd> <kbd>K</kbd></span>
@@ -1479,15 +1483,15 @@ dialog::backdrop { background: rgb(8 10 30 / .62); backdrop-filter: blur(3px); }
     <div class="lvl__card-in">
       <button class="btn btn--ghost btn--icon lvl__close" type="button" data-close aria-label="Cerrar"><svg class="ico"><use href="#i-x"/></svg></button>
       <div class="lvl__stage">
-        <div class="lvl__slot" aria-hidden="true"><span class="sticker__num">13</span></div>
+        <div class="lvl__slot" aria-hidden="true"><span class="sticker__num">08</span></div>
         <div class="sticker sticker--gold sticker--gold-level" id="lvl-sticker">
-          <span class="sticker__num">13</span>
-          <span class="sticker__face" style="background:var(--foil-gold)"><span class="lvl__kicker">Nivel</span><span class="lvl__n">13</span></span>
-          <span class="sticker__band"><span class="sticker__title">Nivel 13</span><span class="sticker__meta">1500 XP en total</span></span>
+          <span class="sticker__num">08</span>
+          <span class="sticker__face" style="background:var(--foil-gold)"><span class="lvl__kicker">Nivel</span><span class="lvl__n">8</span></span>
+          <span class="sticker__band"><span class="sticker__title">Voz segura</span><span class="sticker__meta">3500 XP</span></span>
         </div>
       </div>
-      <h2 id="lvl-title">¡Nivel 13!</h2>
-      <p id="lvl-desc">Llevas 1500 XP desde que empezaste. El nivel 14 está a 300 XP. Esta semana: 4 sets, 32 palabras y 2 h 10 min de estudio.</p>
+      <h2 id="lvl-title">¡Nivel 8!</h2>
+      <p id="lvl-desc">Ya eres «Voz segura». Llevas 3500 XP y el nivel 9 está a 900 XP. Esta semana: 4 tareas, 32 tarjetas y 2 h 10 min de estudio.</p>
       <div class="lvl__actions">
         <button class="btn btn--primary btn--lg" type="button" data-close autofocus>Seguir</button>
         <button class="btn btn--ghost btn--lg" type="button" data-close>Ver mis logros</button>
@@ -1504,7 +1508,7 @@ dialog::backdrop { background: rgb(8 10 30 / .62); backdrop-filter: blur(3px); }
       <div class="palette__group" role="presentation">Teoría</div>
       <button class="palette__item" role="option" aria-selected="true" type="button"><span class="ico-tile"><svg class="ico ico--16"><use href="#i-book"/></svg></span><span><span class="hl">Cond</span>itionals: zero, first, second, third y mixed<small>Gramática B2, ficha y minitest</small></span><kbd>↵</kbd></button>
       <div class="palette__group" role="presentation">Práctica</div>
-      <button class="palette__item" role="option" aria-selected="false" type="button"><span class="ico-tile"><svg class="shape c-uoe"><use href="#s-diamond"/></svg></span><span>Second <span class="hl">cond</span>itional, Part 4<small>Use of English, 6 transformaciones</small></span><span class="disc">052</span></button>
+      <button class="palette__item" role="option" aria-selected="false" type="button"><span class="ico-tile"><svg class="shape c-uoe"><use href="#s-diamond"/></svg></span><span>Mixed <span class="hl">cond</span>itionals, Part 4<small>Use of English, 6 transformaciones</small></span><span class="disc">012</span></button>
       <div class="palette__group" role="presentation">Vocabulario</div>
       <button class="palette__item" role="option" aria-selected="false" type="button"><span class="ico-tile"><svg class="ico ico--16"><use href="#i-cards"/></svg></span><span lang="en" style="font-family:var(--font-en)"><span class="hl">cond</span>ition<small style="font-family:var(--font-ui)">sustantivo, «condición»</small></span><span></span></button>
       <div class="palette__group" role="presentation">Ir a</div>
@@ -1603,9 +1607,9 @@ dialog::backdrop { background: rgb(8 10 30 / .62); backdrop-filter: blur(3px); }
     const x0 = 36, R = W - 62, base = 160, top = 14, max = MAX;
     const slot = (R - x0) / 14, bw = Math.min(28, Math.max(9, slot * .62)), gap = (R - x0 - bw * 14) / 13, sparse = slot < 24;
     const y = (v) => base - (v / max) * (base - top);
-    let g = `<desc id="chart-desc">XP por día del 23 de octubre al 5 de noviembre. Objetivo de 40 XP cumplido 8 de los últimos 13 días.</desc>`;
+    let g = `<desc id="chart-desc">XP por día del 23 de octubre al 5 de noviembre. Objetivo de 50 XP cumplido 10 de los últimos 13 días.</desc>`;
     g += `<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="${cssVar('--color-surface-3')}"/><rect width="2.4" height="6" fill="${cssVar('--color-data')}"/></pattern></defs>`;
-    [0, 20, 60].forEach(v => { g += `<line class="grid" x1="${x0}" x2="${R}" y1="${y(v)}" y2="${y(v)}"/><text x="${x0 - 10}" y="${y(v) + 4}" text-anchor="end">${v}</text>`; });
+    [0, 100, 200, 300].forEach(v => { g += `<line class="grid" x1="${x0}" x2="${R}" y1="${y(v)}" y2="${y(v)}"/><text x="${x0 - 10}" y="${y(v) + 4}" text-anchor="end">${v}</text>`; });
     g += `<line class="base" x1="${x0}" x2="${R}" y1="${base}" y2="${base}"/>`;
     days.forEach(([d, , v], i) => {
       const x = x0 + i * (bw + gap); const h = Math.max(v ? 0 : 2, base - y(v));
@@ -1615,7 +1619,7 @@ dialog::backdrop { background: rgb(8 10 30 / .62); backdrop-filter: blur(3px); }
       if (!sparse || today || i % 2 === 1) g += `<text x="${x + bw / 2}" y="${base + 20}" text-anchor="middle" ${today ? 'style="fill:var(--color-text);font-weight:700"' : ''}>${d}</text>`;
       g += `<rect class="chart-hit" data-i="${i}" x="${x - gap / 2}" y="${top}" width="${bw + gap}" height="${base - top + 26}"/>`;
     });
-    g += `<line class="goal" x1="${x0}" x2="${R + 4}" y1="${y(40)}" y2="${y(40)}"/><text x="${R + 10}" y="${y(40) - 3}" style="fill:var(--color-xp-ink);font-weight:700">Objetivo</text><text x="${R + 10}" y="${y(40) + 12}" style="fill:var(--color-xp-ink);font-weight:700">40 XP</text>`;
+    g += `<line class="goal" x1="${x0}" x2="${R + 4}" y1="${y(GOAL)}" y2="${y(GOAL)}"/><text x="${R + 10}" y="${y(GOAL) - 3}" style="fill:var(--color-xp-ink);font-weight:700">Objetivo</text><text x="${R + 10}" y="${y(GOAL) + 12}" style="fill:var(--color-xp-ink);font-weight:700">${GOAL} XP</text>`;
     svg.innerHTML = g;
   }
   drawChart();
@@ -1642,9 +1646,9 @@ dialog::backdrop { background: rgb(8 10 30 / .62); backdrop-filter: blur(3px); }
   function drawScale() {
     const host = $('#scale'); if (!host || !host.clientWidth) return;
     const W = Math.max(320, Math.round(host.clientWidth)), narrow = W < 620;
-    const labW = narrow ? 112 : 156, x0 = labW + 12, x1 = W - 30, x = (v) => x0 + ((v - 130) / 60) * (x1 - x0);
+    const labW = narrow ? 112 : 156, x0 = labW + 12, x1 = W - 30, x = (v) => x0 + ((v - 122) / 68) * (x1 - x0);
     const data = cssVar('--color-data');
-    const bands = [[130, 140, narrow ? '<140' : 'Sin certificado', 0], [140, 160, 'B1', .10], [160, 173, narrow ? 'B2 C' : 'B2, grado C', .22], [173, 180, narrow ? 'B' : 'B2, B', .40], [180, 190, narrow ? 'A' : 'C1, A', .78]];
+    const bands = [[122, 140, narrow ? '<140' : 'Sin certificado', 0], [140, 160, narrow ? 'B1' : 'Nivel B1', .10], [160, 173, narrow ? 'B2 C' : 'B2, grado C', .22], [173, 180, narrow ? 'B' : 'B2, B', .40], [180, 190, narrow ? 'A' : 'C1, A', .78]];
     const comps = [['Reading', 171, 's-square', '--skill-reading'], ['Use of English', 158, 's-diamond', '--skill-uoe'], ['Writing', 166, 's-triangle', '--skill-writing'], ['Listening', 172, 's-circle', '--skill-listening'], ['Speaking', 173, 's-capsule', '--skill-speaking']];
     const bandY = 66, laneY0 = 150, lane = 30, H = laneY0 + comps.length * lane;
     let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Resultado estimado 168 en la escala Cambridge: B2, grado C. Reading 171, Use of English 158, Writing 166, Listening 172, Speaking 173.">`;
@@ -1655,7 +1659,7 @@ dialog::backdrop { background: rgb(8 10 30 / .62); backdrop-filter: blur(3px); }
       s += `<rect x="${x(a)}" y="${bandY}" width="${x(b) - x(a) - 2}" height="34" rx="6" style="fill:${fill}"/>`;
       s += `<text class="band-label" x="${(x(a) + x(b)) / 2 - 1}" y="${bandY + 22}" text-anchor="middle" style="fill:${i === 0 ? 'var(--color-text-2)' : textOn(rgb)}">${label}</text>`;
     });
-    [140, 160, 173, 180, 190].forEach(t => { s += `<text x="${x(t)}" y="${bandY + 54}" text-anchor="middle" ${t === 160 ? 'style="fill:var(--color-text);font-weight:800"' : ''}>${t}</text>`; });
+    [122, 140, 160, 173, 180, 190].forEach(t => { s += `<text x="${x(t)}" y="${bandY + 54}" text-anchor="middle" ${t === 160 ? 'style="fill:var(--color-text);font-weight:800"' : ''}>${t}</text>`; });
     s += `<line x1="${x(160)}" x2="${x(160)}" y1="${bandY - 6}" y2="${H - 6}" stroke="${cssVar('--color-text')}" stroke-width="1.5" stroke-dasharray="1 0"/>`;
     s += `<text x="${x(160) - 6}" y="${bandY - 10}" text-anchor="end" style="fill:var(--color-text);font-weight:700">Aprobado</text>`;
     comps.forEach(([n, v, sh, col], i) => {
@@ -1765,7 +1769,7 @@ dialog::backdrop { background: rgb(8 10 30 / .62); backdrop-filter: blur(3px); }
     const k = b.dataset.toast;
     if (k === 'success') toast({ kind: 'success', title: 'Redacción guardada', body: '162 palabras. Puedes seguir editándola.' });
     if (k === 'error') toast({ kind: 'error', title: 'No se ha guardado tu respuesta', body: 'El servidor no responde. La guardo en cuanto vuelva.', action: 'Reintentar' });
-    if (k === 'badge') toast({ kind: 'badge', title: 'Insignia desbloqueada', body: 'Racha de 7 días, bronce.', action: 'Ver' });
+    if (k === 'badge') toast({ kind: 'badge', title: 'Insignia desbloqueada', body: 'Semana redonda: 7 días seguidos. Plata, +50 XP.', action: 'Ver' });
   }));
 
   /* ---------- practice player (Part 1 multiple-choice cloze) ---------- */
@@ -1861,9 +1865,9 @@ dialog::backdrop { background: rgb(8 10 30 / .62); backdrop-filter: blur(3px); }
     const stage = $('#res-stage'), slot = $('#target-slot');
     const st = document.createElement('span'); st.className = 'sticker'; st.setAttribute('role', 'listitem');
     st.style.cssText = '--face:var(--face-reading);--on-face:var(--on-face-reading);--tilt:2deg;--w:76px';
-    st.setAttribute('aria-label', `Cromo 37, ${correct} de 8`);
-    st.innerHTML = `<span class="sticker__num">037</span><span class="sticker__face"><svg class="sticker__emblem"><use href="#s-square"/></svg><span class="sticker__big num">${correct}<small>/8</small></span></span><span class="sticker__band"></span>`;
-    if (reduced()) { slot.replaceWith(st); $('#res-caption').textContent = 'Cromo 037 pegado en la página de Part 1.'; return; }
+    st.setAttribute('aria-label', `Cromo 2, ${correct} de 8`);
+    st.innerHTML = `<span class="sticker__num">002</span><span class="sticker__face"><svg class="sticker__emblem"><use href="#s-square"/></svg><span class="sticker__big num">${correct}<small>/8</small></span></span><span class="sticker__band"></span>`;
+    if (reduced()) { slot.replaceWith(st); $('#res-caption').textContent = 'Cromo 002 pegado en la página de Part 1.'; return; }
     // Start big and centered over the stage, then fly into the slot (FLIP).
     slot.style.opacity = '1'; slot.after(st); st.style.visibility = 'hidden'; slot.style.position = 'absolute'; slot.style.opacity = '0';
     const s0 = stage.getBoundingClientRect(); const end = st.getBoundingClientRect();
@@ -1880,7 +1884,7 @@ dialog::backdrop { background: rgb(8 10 30 / .62); backdrop-filter: blur(3px); }
     ], { duration: 1300, fill: 'backwards' }).onfinish = () => {
       st.style.position = ''; st.style.left = ''; st.style.top = ''; slot.replaceWith(st);
       st.animate([{ transform: 'rotate(2deg) scale(1, 1)' }, { transform: 'rotate(2deg) scale(1.02, .97)' }, { transform: 'rotate(2deg) scale(1)' }], { duration: 160, easing: 'ease-out' });
-      $('#res-caption').textContent = 'Cromo 037 pegado en la página de Part 1.';
+      $('#res-caption').textContent = 'Cromo 002 pegado en la página de Part 1.';
       if (correct === 8) confetti.burst({ ...centerOf(st), count: 40, spread: 100 });
     };
     setTimeout(() => slot.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, delay: 0, fill: 'forwards' }), 1100);
@@ -1888,8 +1892,8 @@ dialog::backdrop { background: rgb(8 10 30 / .62); backdrop-filter: blur(3px); }
   $('#restart-demo').addEventListener('click', () => {
     answers = START(); cur = 2; $('#results').classList.remove('is-on'); $('#question-view').style.display = 'flex';
     const stage = $('.mini-album', $('#res-stage')); const items = $$('[role="listitem"]', stage);
-    const newSlot = document.createElement('span'); newSlot.className = 'slot'; newSlot.id = 'target-slot'; newSlot.setAttribute('role', 'listitem'); newSlot.innerHTML = '<span class="sticker__num">037</span>';
-    items[2].replaceWith(newSlot); renderGaps(); renderQuestion(false);
+    const newSlot = document.createElement('span'); newSlot.className = 'slot'; newSlot.id = 'target-slot'; newSlot.setAttribute('role', 'listitem'); newSlot.setAttribute('aria-label', 'Cromo 2, por conseguir'); newSlot.innerHTML = '<span class="sticker__num">002</span>';
+    items[1].replaceWith(newSlot); $('#res-caption').textContent = 'Tu cromo 002 se pega en la página de Part 1.'; renderGaps(); renderQuestion(false);
   });
   renderGaps(); renderQuestion(false);
 
@@ -1917,15 +1921,15 @@ dialog::backdrop { background: rgb(8 10 30 / .62); backdrop-filter: blur(3px); }
   $('#unlock-badge').addEventListener('click', () => {
     const slot = $('#badge-slot'); if (!slot) return;
     badgeHtml = slot.outerHTML;
-    const b = document.createElement('span'); b.className = 'sticker sticker--foil sticker--bronze is-sheen'; b.id = 'badge-slot-unlocked'; b.tabIndex = 0;
-    b.style.cssText = '--tilt:1deg'; b.setAttribute('aria-label', 'Insignia 7, Racha de 30 días, bronce, nueva');
-    b.innerHTML = '<span class="sticker__num">07</span><span class="sticker__face"><span class="medal"><svg class="ico"><use href="#i-flame"/></svg></span></span><span class="sticker__band"><span class="sticker__title">Racha de 30 días</span><span class="sticker__meta"><span class="tier-pips" aria-hidden="true"><i></i><i class="off"></i><i class="off"></i></span>Bronce, nueva</span></span>';
+    const b = document.createElement('span'); b.className = 'sticker sticker--foil sticker--gold is-sheen'; b.id = 'badge-slot-unlocked'; b.tabIndex = 0;
+    b.style.cssText = '--tilt:1deg'; b.setAttribute('aria-label', 'Insignia 4, Imparable, oro, nueva');
+    b.innerHTML = '<span class="sticker__num">04</span><span class="sticker__face"><span class="medal"><svg class="ico"><use href="#i-flame"/></svg></span></span><span class="sticker__band"><span class="sticker__title">Imparable</span><span class="sticker__meta"><span class="tier-pips" aria-hidden="true"><i></i><i></i><i></i></span>Oro, nueva</span></span>';
     slot.replaceWith(b);
     if (!reduced()) {
       b.animate([{ transform: 'translateY(-36px) rotate(-10deg) scale(1.12)', opacity: 0 }, { opacity: 1, offset: .5 }, { transform: 'translateY(0) rotate(0deg) scale(.98, 1.02)', offset: .82 }, { transform: 'rotate(1deg) scale(1)', opacity: 1 }], { duration: 560, easing: 'cubic-bezier(0.34, 1.32, 0.64, 1)' });
       setTimeout(() => confetti.burst({ ...centerOf(b), count: 44, spread: 90, power: 10 }), 420);
     }
-    toast({ kind: 'badge', title: 'Insignia desbloqueada', body: 'Racha de 30 días, bronce.', action: 'Ver' });
+    toast({ kind: 'badge', title: 'Insignia desbloqueada', body: 'Imparable: 30 días seguidos. Oro, +100 XP.', action: 'Ver' });
     setTimeout(() => b.classList.remove('is-sheen'), 1200);
   });
   $('#reset-badge').addEventListener('click', () => { const b = $('#badge-slot-unlocked'); if (b && badgeHtml) b.outerHTML = badgeHtml; });
@@ -1953,7 +1957,10 @@ dialog::backdrop { background: rgb(8 10 30 / .62); backdrop-filter: blur(3px); }
   const pal = $('#palette');
   const openPalette = () => { if (!pal.open) { pal.showModal(); const i = $('#palette-input'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); } };
   $$('[data-open-palette]').forEach(b => b.addEventListener('click', openPalette));
-  document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); pal.open ? pal.close() : openPalette(); } });
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); pal.open ? pal.close() : openPalette(); return; }
+    if (e.key === '/' && !e.target.closest('input, textarea, [contenteditable]') && !document.querySelector('dialog[open]')) { e.preventDefault(); openPalette(); }
+  });
   pal.addEventListener('click', (e) => { if (e.target === pal) pal.close(); });
   pal.addEventListener('keydown', (e) => {
     const items = $$('.palette__item', pal); let i = items.findIndex(x => x.getAttribute('aria-selected') === 'true');
