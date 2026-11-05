@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "id": "grammar-comparison",
+  "kind": "grammar",
+  "title": "Comparatives and superlatives",
+  "titleEs": "Comparativos y superlativos",
+  "summaryEs": "Compara con -er / more, as ... as y the + superlativo. En el B2 se evalúan además los modificadores (far, slightly), the more ... the more y las equivalencias entre estructuras.",
+  "level": "B2",
+  "tags": [
+    "comparison"
+  ],
+  "examRelevance": [
+    "rue.p2",
+    "rue.p4",
+    "rue.p3"
+  ],
+  "sections": [
+    {
+      "heading": "Forms",
+      "headingEs": "Formas",
+      "paragraphsEs": [
+        "Los adjetivos **cortos** (una sílaba, o dos acabadas en -y) añaden **-er / -est**: *taller, tallest, easier, easiest*. Los **largos** usan **more / most**: *more expensive, the most interesting*. Hay formas irregulares que debes saber de memoria."
+      ],
+      "table": {
+        "columns": [
+          "Base",
+          "Comparativo",
+          "Superlativo"
+        ],
+        "rows": [
+          [
+            "good",
+            "better",
+            "the best"
+          ],
+          [
+            "bad",
+            "worse",
+            "the worst"
+          ],
+          [
+            "far",
+            "farther / further",
+            "the farthest / furthest"
+          ],
+          [
+            "little",
+            "less",
+            "the least"
+          ],
+          [
+            "many / much",
+            "more",
+            "the most"
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "en": "This exam was easier than the last one.",
+          "es": "Este examen fue más fácil que el anterior."
+        },
+        {
+          "en": "It's by far the best restaurant in town.",
+          "es": "Es, con diferencia, el mejor restaurante de la ciudad."
+        }
+      ]
+    },
+    {
+      "heading": "As ... as, less ... than and modifiers",
+      "headingEs": "As ... as, less ... than y modificadores",
+      "paragraphsEs": [
+        "**As + adjetivo + as** compara dos cosas iguales; en negativa, **not as ... as** equivale a *less ... than* o a un comparativo opuesto. Para matizar la diferencia usa modificadores: **much, far, a lot, a bit, slightly, considerably** delante del comparativo; **by far, easily, quite** con el superlativo; **nearly, almost, just, twice, half** con *as ... as*."
+      ],
+      "bullets": [
+        "*My flat isn't as big as hers. = Her flat is bigger than mine. = My flat is smaller than hers.*",
+        "*She works twice as hard as I do.*",
+        "*It's slightly cheaper than the other one.*"
+      ],
+      "examples": [
+        {
+          "en": "The test was much easier than I had expected.",
+          "es": "El examen fue mucho más fácil de lo que esperaba."
+        }
+      ]
+    },
+    {
+      "heading": "The more ..., the more ...",
+      "headingEs": "The more ..., the more ...",
+      "paragraphsEs": [
+        "La estructura **the + comparativo ..., the + comparativo ...** expresa que dos cambios van unidos: *The more you practise, the better you get.* En español: *cuanto más ... más ...*."
+      ],
+      "examples": [
+        {
+          "en": "The older he got, the more patient he became.",
+          "es": "Cuanto mayor se hacía, más paciente se volvía."
+        }
+      ]
+    },
+    {
+      "heading": "More, fewer, less and typical errors",
+      "headingEs": "More, fewer, less y errores típicos",
+      "paragraphsEs": [
+        "Con sustantivos contables en plural usa **fewer**; con incontables, **less**: *fewer cars, less traffic*. Para comparar acciones: **like** (semejante a) vs **as** (función o modo): *She works as a nurse. She looks like her mother.*",
+        "Equivalencias típicas en Parte 4: *No other student works as hard as Maria = Maria works harder than anyone else = Maria works the hardest.*"
+      ],
+      "examples": [
+        {
+          "en": "Maria works harder than anyone else in the class.",
+          "es": "María trabaja más que nadie en la clase."
+        }
+      ]
+    }
+  ],
+  "commonMistakes": [
+    {
+      "wrong": "It is more cheaper than yours.",
+      "right": "It is cheaper than yours.",
+      "whyEs": "No se combina 'more' con un comparativo con -er."
+    },
+    {
+      "wrong": "He is the most cleverest boy.",
+      "right": "He is the cleverest boy.",
+      "whyEs": "Un adjetivo corto forma el superlativo con -est, sin 'most'."
+    },
+    {
+      "wrong": "She is taller that her brother.",
+      "right": "She is taller than her brother.",
+      "whyEs": "El segundo término del comparativo se introduce con 'than'."
+    },
+    {
+      "wrong": "It's the better film I've ever seen.",
+      "right": "It's the best film I've ever seen.",
+      "whyEs": "El superlativo de 'good' es 'the best'; 'better' es el comparativo."
+    },
+    {
+      "wrong": "There are less people than yesterday.",
+      "right": "There are fewer people than yesterday.",
+      "whyEs": "'People' es contable plural: 'fewer'."
+    }
+  ],
+  "examTipsEs": [
+    "'Not as ... as' puede transformarse en 'less ... than' o en un comparativo del adjetivo opuesto. Elige el que la clave te permite.",
+    "Si el hueco va antes de un adjetivo y detrás hay 'than', suele ser 'more'; si va antes y hay 'as', es 'as'.",
+    "Recuerda 'the + comparative, the + comparative': 'the more, the better' es una estructura habitual."
+  ],
+  "miniTestTaskId": "mt-comparison"
+}

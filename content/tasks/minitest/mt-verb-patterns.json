@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mt-verb-patterns",
+  "type": "drill",
+  "pool": "minitest",
+  "title": "Mini-test: verb patterns",
+  "difficulty": 2,
+  "tags": [
+    "verb-patterns"
+  ],
+  "instructions": "For questions 1–8, choose the correct option, complete the gap or finish the sentence, as shown in each question.",
+  "instructionsEs": "Mini-test de 8 preguntas sobre la ficha de teoría. Sigue la indicación de cada pregunta.",
+  "topicId": "grammar-verb-patterns",
+  "questions": [
+    {
+      "n": 1,
+      "format": "mcq",
+      "prompt": "I'm thinking of ___ a new job.",
+      "options": [
+        "getting",
+        "to get",
+        "get",
+        "got"
+      ],
+      "answer": 0,
+      "explanationEs": "Tras una preposición ('of') se usa gerundio."
+    },
+    {
+      "n": 2,
+      "format": "mcq",
+      "prompt": "She managed ___ the exam despite being ill.",
+      "options": [
+        "passing",
+        "pass",
+        "to pass",
+        "passed"
+      ],
+      "answer": 2,
+      "explanationEs": "'Manage' va seguido de to + infinitivo."
+    },
+    {
+      "n": 3,
+      "format": "mcq",
+      "prompt": "My parents never let me ___ out late.",
+      "options": [
+        "to stay",
+        "staying",
+        "stayed",
+        "stay"
+      ],
+      "answer": 3,
+      "explanationEs": "Tras 'let + persona' va infinitivo sin 'to'."
+    },
+    {
+      "n": 4,
+      "format": "gap",
+      "prompt": "I look forward ___ hearing from you.",
+      "answers": [
+        "to"
+      ],
+      "explanationEs": "En 'look forward to' el 'to' es una preposición, por eso va seguido de gerundio."
+    },
+    {
+      "n": 5,
+      "format": "gap",
+      "prompt": "He promised ___ to be late again.",
+      "answers": [
+        "not"
+      ],
+      "explanationEs": "'Promise + not to + infinitivo' es la forma negativa."
+    },
+    {
+      "n": 6,
+      "format": "wordform",
+      "prompt": "He denied ___ the window.",
+      "stem": "BREAK",
+      "answers": [
+        "breaking"
+      ],
+      "explanationEs": "'Deny' va seguido de gerundio: 'breaking'."
+    },
+    {
+      "n": 7,
+      "format": "kwt",
+      "sentence": "I'd like you to help me with the boxes.",
+      "keyword": "WANT",
+      "before": "I",
+      "after": "me with the boxes.",
+      "answers": [
+        "want you to help"
+      ],
+      "chunks": [
+        [
+          "want you"
+        ],
+        [
+          "to help"
+        ]
+      ],
+      "explanationEs": "'Want + persona + to + infinitivo' equivale a 'would like + persona + to + infinitivo'."
+    },
+    {
+      "n": 8,
+      "format": "kwt",
+      "sentence": "Tim said he was sorry that he had broken the vase.",
+      "keyword": "APOLOGISED",
+      "before": "Tim",
+      "after": "the vase.",
+      "answers": [
+        "apologised for breaking"
+      ],
+      "chunks": [
+        [
+          "apologised"
+        ],
+        [
+          "for breaking"
+        ]
+      ],
+      "explanationEs": "'Apologise for + gerundio' es el patrón correcto. No se usa 'to + infinitivo'."
+    }
+  ]
+}

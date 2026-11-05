@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "id": "grammar-modals-obligation",
+  "kind": "grammar",
+  "title": "Modals of obligation, permission and advice",
+  "titleEs": "Modales de obligación, permiso y consejo",
+  "summaryEs": "Must, have to, should, ought to, need y allowed to expresan obligación, ausencia de obligación, prohibición, permiso y consejo. La diferencia entre mustn't y don't have to es una de las más preguntadas.",
+  "level": "B2",
+  "tags": [
+    "modals-obligation"
+  ],
+  "examRelevance": [
+    "rue.p4",
+    "rue.p2"
+  ],
+  "sections": [
+    {
+      "heading": "Obligation, prohibition and no obligation",
+      "headingEs": "Obligación, prohibición y falta de obligación",
+      "paragraphsEs": [
+        "**Must** expresa una obligación que viene del hablante o es muy fuerte. **Have to** expresa una obligación externa (reglas, leyes, horarios). **Mustn't** expresa **prohibición**. **Don't have to** y **needn't** expresan que algo **no es necesario**, no que esté prohibido."
+      ],
+      "table": {
+        "columns": [
+          "Significado",
+          "Estructura",
+          "Ejemplo"
+        ],
+        "rows": [
+          [
+            "Obligación",
+            "must / have to",
+            "You must wear a seat belt."
+          ],
+          [
+            "Prohibición",
+            "mustn't / can't",
+            "You mustn't smoke in the hospital."
+          ],
+          [
+            "No es necesario",
+            "don't have to / needn't",
+            "You don't have to come if you're busy."
+          ],
+          [
+            "Consejo",
+            "should / ought to / had better",
+            "You should see a doctor."
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "en": "You mustn't tell anyone. It's a secret.",
+          "es": "No se lo puedes decir a nadie. Es un secreto."
+        },
+        {
+          "en": "You needn't bring your passport.",
+          "es": "No hace falta que traigas el pasaporte."
+        }
+      ]
+    },
+    {
+      "heading": "Past forms",
+      "headingEs": "Formas de pasado",
+      "paragraphsEs": [
+        "**Must** no tiene pasado: se usa **had to**. Para decir que no era necesario, **didn't have to** (y no lo hiciste, o no sabemos si lo hiciste) frente a **needn't have + participio** (lo hiciste, pero no era necesario). Para consejos sobre el pasado, **should have / ought to have + participio** indican reproche o lamento."
+      ],
+      "examples": [
+        {
+          "en": "I had to get up at five to catch the plane.",
+          "es": "Tuve que levantarme a las cinco para coger el avión."
+        },
+        {
+          "en": "You needn't have bought a gift. It's not her birthday.",
+          "es": "No hacía falta que compraras un regalo. No es su cumpleaños.",
+          "note": "Lo compró, pero no era necesario."
+        },
+        {
+          "en": "You should have told me earlier.",
+          "es": "Deberías habérmelo dicho antes."
+        }
+      ]
+    },
+    {
+      "heading": "Permission and ability",
+      "headingEs": "Permiso y capacidad",
+      "paragraphsEs": [
+        "Para pedir y dar permiso: *can, could, may* (más formal). Para hablar de reglas: **be allowed to / be permitted to**. Para decir que algo no está permitido: **not be allowed to**. Para capacidad concreta en una ocasión del pasado, **was able to / managed to** (no *could*)."
+      ],
+      "examples": [
+        {
+          "en": "Children are not allowed to enter without an adult.",
+          "es": "No se permite entrar a los niños sin un adulto."
+        },
+        {
+          "en": "She was able to finish the exam in time.",
+          "es": "Consiguió terminar el examen a tiempo."
+        }
+      ]
+    },
+    {
+      "heading": "Other useful structures",
+      "headingEs": "Otras estructuras útiles",
+      "paragraphsEs": [
+        "En las transformaciones de la Parte 4 son frecuentes:"
+      ],
+      "bullets": [
+        "**had better + infinitivo** (consejo fuerte, presente o futuro): *You had better see a doctor.*",
+        "**be supposed to** (se espera que): *You are supposed to arrive at nine.*",
+        "**be obliged to / be required to** (formal): *Visitors are required to wear a badge.*",
+        "**need to + infinitivo** (necesidad): *You need to book in advance.*",
+        "**ought to** va siempre con *to*; **should** y **must** no."
+      ]
+    }
+  ],
+  "commonMistakes": [
+    {
+      "wrong": "You mustn't come if you don't want to.",
+      "right": "You don't have to come if you don't want to.",
+      "whyEs": "'Mustn't' significa prohibido. Si solo no es necesario, se usa 'don't have to' o 'needn't'."
+    },
+    {
+      "wrong": "I must to go now.",
+      "right": "I must go now.",
+      "whyEs": "Tras un modal puro (must, should, can) no se usa 'to'."
+    },
+    {
+      "wrong": "Yesterday I must go to the bank.",
+      "right": "Yesterday I had to go to the bank.",
+      "whyEs": "'Must' no tiene pasado; se utiliza 'had to'."
+    },
+    {
+      "wrong": "You don't must wear a uniform.",
+      "right": "You don't have to wear a uniform. / You mustn't wear a uniform.",
+      "whyEs": "'Must' no forma la negativa con 'do'."
+    },
+    {
+      "wrong": "You ought help her.",
+      "right": "You ought to help her.",
+      "whyEs": "'Ought' siempre va seguido de 'to'."
+    }
+  ],
+  "examTipsEs": [
+    "Cuando veas 'it is not necessary', piensa en 'don't need to', 'needn't' o 'don't have to'.",
+    "Si el original dice 'it was a mistake / wrong of you', la respuesta suele ser 'should have + participio'.",
+    "Una respuesta con 'mustn't' no vale para 'no es necesario': cambia completamente el significado."
+  ],
+  "miniTestTaskId": "mt-modals-obligation"
+}

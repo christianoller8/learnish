@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "id": "grammar-linkers",
+  "kind": "grammar",
+  "title": "Linking words",
+  "titleEs": "Conectores",
+  "summaryEs": "Los conectores unen ideas de contraste, causa, resultado, finalidad, adición y tiempo. Cada uno exige una estructura y una puntuación concretas: después de despite va un sustantivo o -ing, después de although una oración.",
+  "level": "B2",
+  "tags": [
+    "linkers"
+  ],
+  "examRelevance": [
+    "rue.p2",
+    "rue.p4",
+    "rue.p1"
+  ],
+  "sections": [
+    {
+      "heading": "Contrast",
+      "headingEs": "Contraste",
+      "paragraphsEs": [
+        "La estructura que sigue es lo que más se evalúa. **Although / even though / though / while / whereas** van seguidos de una **oración completa**. **Despite / in spite of** van seguidos de un **sustantivo o -ing** (o *the fact that + oración*). **However, nevertheless, on the other hand** unen dos oraciones y llevan punto o punto y coma antes, y coma después."
+      ],
+      "table": {
+        "columns": [
+          "Conector",
+          "Estructura",
+          "Ejemplo"
+        ],
+        "rows": [
+          [
+            "although / though",
+            "+ oración",
+            "Although it was raining, we went out."
+          ],
+          [
+            "despite / in spite of",
+            "+ sustantivo / -ing",
+            "Despite the rain, we went out."
+          ],
+          [
+            "however / nevertheless",
+            "oración. + conector,",
+            "It was raining. However, we went out."
+          ],
+          [
+            "whereas / while",
+            "+ oración (contraste)",
+            "He is shy, whereas his sister is outgoing."
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "en": "She kept working, despite feeling exhausted.",
+          "es": "Siguió trabajando a pesar de sentirse agotada."
+        }
+      ]
+    },
+    {
+      "heading": "Reason and result",
+      "headingEs": "Causa y resultado",
+      "paragraphsEs": [
+        "**Because / as / since** + oración (causa); **because of / due to / owing to** + sustantivo. Para resultado: **so** (informal), **therefore, consequently, as a result** (formal; llevan coma). La estructura **so + adjetivo + that** y **such + (a) + sustantivo + that** expresan consecuencia."
+      ],
+      "examples": [
+        {
+          "en": "The trains were cancelled; consequently, many people were late.",
+          "es": "Los trenes se cancelaron; en consecuencia, mucha gente llegó tarde."
+        },
+        {
+          "en": "It was such a long film that I fell asleep.",
+          "es": "Era una película tan larga que me quedé dormido."
+        }
+      ]
+    },
+    {
+      "heading": "Purpose",
+      "headingEs": "Finalidad",
+      "paragraphsEs": [
+        "Para decir para qué se hace algo: **to + infinitivo**, **in order to / so as to + infinitivo** (más formal; negativa con *not*), y **so that + oración** (con can / could / will / would). **For** + sustantivo o -ing se usa con la función de un objeto, no con el propósito de una persona: *This knife is for cutting bread.*"
+      ],
+      "examples": [
+        {
+          "en": "She took a map so that she wouldn't get lost.",
+          "es": "Cogió un mapa para no perderse."
+        },
+        {
+          "en": "He left early in order to avoid the traffic.",
+          "es": "Se fue temprano para evitar el tráfico."
+        }
+      ]
+    },
+    {
+      "heading": "Addition, sequence and time",
+      "headingEs": "Adición, secuencia y tiempo",
+      "paragraphsEs": [
+        "Para añadir información: **moreover, furthermore, in addition, besides, as well as** (+ sustantivo / -ing). Para secuenciar: **firstly, then, after that, finally**. Para el tiempo: **as soon as, until, by the time, whenever, while, meanwhile**. Tras *until / as soon as / by the time* se usa presente si el contexto es futuro."
+      ],
+      "examples": [
+        {
+          "en": "I'll wait here until you come back.",
+          "es": "Esperaré aquí hasta que vuelvas."
+        }
+      ]
+    }
+  ],
+  "commonMistakes": [
+    {
+      "wrong": "Despite of the rain, we went out.",
+      "right": "Despite the rain, we went out. / In spite of the rain, we went out.",
+      "whyEs": "'Despite' no lleva 'of'; 'in spite of' sí."
+    },
+    {
+      "wrong": "Although it was raining, but we went out.",
+      "right": "Although it was raining, we went out.",
+      "whyEs": "No se combinan 'although' y 'but' en la misma oración."
+    },
+    {
+      "wrong": "I went to the shop for buy bread.",
+      "right": "I went to the shop to buy bread.",
+      "whyEs": "La finalidad se expresa con 'to + infinitivo'; 'for' no se usa con un verbo."
+    },
+    {
+      "wrong": "He was ill. Therefore he stayed at home.",
+      "right": "He was ill. Therefore, he stayed at home.",
+      "whyEs": "Los conectores formales de resultado llevan una coma después."
+    },
+    {
+      "wrong": "Because of he was late, we started without him.",
+      "right": "Because he was late, we started without him. / Because of his lateness, ...",
+      "whyEs": "'Because of' va con sustantivo; 'because' con oración."
+    }
+  ],
+  "examTipsEs": [
+    "Mira la palabra que sigue al hueco: si es un sustantivo o -ing, piensa en 'despite' o 'because of'; si es sujeto + verbo, 'although' o 'because'.",
+    "En la Parte 2 los conectores más frecuentes son: although, despite, however, whereas, unless, whether, so that, as.",
+    "En la Parte 4 'in spite of / despite', 'in order to' y 'so that' son transformaciones habituales."
+  ],
+  "miniTestTaskId": "mt-linkers"
+}

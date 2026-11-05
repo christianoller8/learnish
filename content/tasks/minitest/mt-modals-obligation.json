@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mt-modals-obligation",
+  "type": "drill",
+  "pool": "minitest",
+  "title": "Mini-test: modals of obligation",
+  "difficulty": 2,
+  "tags": [
+    "modals-obligation"
+  ],
+  "instructions": "For questions 1–8, choose the correct option, complete the gap or finish the sentence, as shown in each question.",
+  "instructionsEs": "Mini-test de 8 preguntas sobre la ficha de teoría. Sigue la indicación de cada pregunta.",
+  "topicId": "grammar-modals-obligation",
+  "questions": [
+    {
+      "n": 1,
+      "format": "mcq",
+      "prompt": "You ___ wear a seat belt. It's the law.",
+      "options": [
+        "should",
+        "must",
+        "needn't",
+        "ought"
+      ],
+      "answer": 1,
+      "explanationEs": "Obligación legal: 'must' (o 'have to'). 'Ought' necesita 'to' y 'needn't' significa que no es necesario."
+    },
+    {
+      "n": 2,
+      "format": "mcq",
+      "prompt": "You ___ bring your passport. We'll be staying in the UK.",
+      "options": [
+        "mustn't",
+        "don't have to",
+        "shouldn't",
+        "can't"
+      ],
+      "answer": 1,
+      "explanationEs": "No es necesario porque se queda en el país: 'don't have to'. 'Mustn't' sería una prohibición."
+    },
+    {
+      "n": 3,
+      "format": "mcq",
+      "prompt": "Yesterday I ___ get up at five to catch the plane.",
+      "options": [
+        "must",
+        "have to",
+        "should",
+        "had to"
+      ],
+      "answer": 3,
+      "explanationEs": "'Must' no tiene pasado. Para obligación en pasado se usa 'had to'."
+    },
+    {
+      "n": 4,
+      "format": "gap",
+      "prompt": "You ___ to have told me earlier; now it is too late.",
+      "answers": [
+        "ought"
+      ],
+      "explanationEs": "'Ought to have + participio' expresa reproche sobre el pasado. Aquí falta 'ought'."
+    },
+    {
+      "n": 5,
+      "format": "gap",
+      "prompt": "Children aren't ___ to enter the building without an adult.",
+      "answers": [
+        "allowed",
+        "permitted"
+      ],
+      "explanationEs": "'Be allowed to' expresa lo que las reglas permiten. En negativa, prohibición."
+    },
+    {
+      "n": 6,
+      "format": "wordform",
+      "prompt": "A visa is not ___ for stays of less than 90 days.",
+      "stem": "NECESSITY",
+      "answers": [
+        "necessary"
+      ],
+      "explanationEs": "Hace falta un adjetivo: NECESSITY → 'necessary'. 'Not necessary' = 'no es obligatorio'."
+    },
+    {
+      "n": 7,
+      "format": "kwt",
+      "sentence": "I advise you to see a doctor.",
+      "keyword": "BETTER",
+      "before": "You",
+      "after": "see a doctor.",
+      "answers": [
+        "had better"
+      ],
+      "chunks": [
+        [
+          "had"
+        ],
+        [
+          "better"
+        ]
+      ],
+      "explanationEs": "'Had better + infinitivo sin to' es un consejo fuerte."
+    },
+    {
+      "n": 8,
+      "format": "kwt",
+      "sentence": "It was wrong of me to shout at her.",
+      "keyword": "HAVE",
+      "before": "I",
+      "after": "shouted at her.",
+      "answers": [
+        "shouldn't have",
+        "ought not to have"
+      ],
+      "chunks": [
+        [
+          "shouldn't",
+          "ought not to"
+        ],
+        [
+          "have"
+        ]
+      ],
+      "explanationEs": "Autocrítica sobre el pasado: 'shouldn't have + participio'."
+    }
+  ]
+}

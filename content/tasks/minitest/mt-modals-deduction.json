@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mt-modals-deduction",
+  "type": "drill",
+  "pool": "minitest",
+  "title": "Mini-test: modals of deduction",
+  "difficulty": 2,
+  "tags": [
+    "modals-deduction"
+  ],
+  "instructions": "For questions 1–8, choose the correct option, complete the gap or finish the sentence, as shown in each question.",
+  "instructionsEs": "Mini-test de 8 preguntas sobre la ficha de teoría. Sigue la indicación de cada pregunta.",
+  "topicId": "grammar-modals-deduction",
+  "questions": [
+    {
+      "n": 1,
+      "format": "mcq",
+      "prompt": "The lights are on, so they ___ be at home.",
+      "options": [
+        "can't",
+        "mustn't",
+        "must",
+        "have to"
+      ],
+      "answer": 2,
+      "explanationEs": "Las luces encendidas son una pista de que están: certeza positiva, 'must be'."
+    },
+    {
+      "n": 2,
+      "format": "mcq",
+      "prompt": "That ___ be Tom's coat. He's much bigger than this.",
+      "options": [
+        "can't",
+        "must",
+        "might",
+        "should"
+      ],
+      "answer": 0,
+      "explanationEs": "Tom es mucho más grande, así que es imposible que el abrigo sea suyo: 'can't be'."
+    },
+    {
+      "n": 3,
+      "format": "mcq",
+      "prompt": "I'm not sure, but she ___ have missed the bus.",
+      "options": [
+        "must",
+        "can't",
+        "will",
+        "might"
+      ],
+      "answer": 3,
+      "explanationEs": "'But I'm not sure' indica posibilidad, no certeza: 'might have + participio'."
+    },
+    {
+      "n": 4,
+      "format": "gap",
+      "prompt": "You've been working all day. You ___ be exhausted.",
+      "answers": [
+        "must"
+      ],
+      "explanationEs": "Deducción casi segura a partir de una evidencia: 'must be'."
+    },
+    {
+      "n": 5,
+      "format": "gap",
+      "prompt": "He ___ have taken my umbrella: he wasn't even here yesterday.",
+      "answers": [
+        "can't",
+        "couldn't"
+      ],
+      "explanationEs": "Es imposible que lo cogiera porque no estaba: 'can't / couldn't have + participio'."
+    },
+    {
+      "n": 6,
+      "format": "wordform",
+      "prompt": "She must have ___ the message by mistake.",
+      "stem": "DELETE",
+      "answers": [
+        "deleted"
+      ],
+      "explanationEs": "'Must have' va con participio. El participio de 'delete' es 'deleted'."
+    },
+    {
+      "n": 7,
+      "format": "kwt",
+      "sentence": "I'm sure Jack was very disappointed with the result.",
+      "keyword": "MUST",
+      "before": "Jack",
+      "after": "very disappointed with the result.",
+      "answers": [
+        "must have been"
+      ],
+      "chunks": [
+        [
+          "must have"
+        ],
+        [
+          "been"
+        ]
+      ],
+      "explanationEs": "Certeza sobre el pasado: 'must have + participio'. El participio de 'be' es 'been'."
+    },
+    {
+      "n": 8,
+      "format": "kwt",
+      "sentence": "Perhaps the keys are in your coat.",
+      "keyword": "MIGHT",
+      "before": "The keys",
+      "after": "in your coat.",
+      "answers": [
+        "might be",
+        "might well be"
+      ],
+      "chunks": [
+        [
+          "might"
+        ],
+        [
+          "be"
+        ]
+      ],
+      "explanationEs": "'Perhaps' equivale a 'might': 'The keys might be in your coat'."
+    }
+  ]
+}

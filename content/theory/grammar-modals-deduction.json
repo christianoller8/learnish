@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "id": "grammar-modals-deduction",
+  "kind": "grammar",
+  "title": "Modals of deduction",
+  "titleEs": "Modales de deducción",
+  "summaryEs": "Must, can't, might, may y could te permiten deducir cuánta certeza tienes sobre algo en el presente o en el pasado. La forma cambia: presente con infinitivo, pasado con have + participio.",
+  "level": "B2",
+  "tags": [
+    "modals-deduction"
+  ],
+  "examRelevance": [
+    "rue.p4",
+    "rue.p2",
+    "rue.p5"
+  ],
+  "sections": [
+    {
+      "heading": "Degrees of certainty",
+      "headingEs": "Grados de certeza",
+      "paragraphsEs": [
+        "Usas estos modales cuando no sabes algo con seguridad, pero tienes pistas. La escala va de la certeza total (*must*) a la imposibilidad (*can't*), pasando por la posibilidad (*might, may, could*)."
+      ],
+      "table": {
+        "columns": [
+          "Certeza",
+          "Presente",
+          "Pasado"
+        ],
+        "rows": [
+          [
+            "Casi seguro (sí)",
+            "He must be at home.",
+            "He must have left early."
+          ],
+          [
+            "Posible",
+            "She might / may / could be ill.",
+            "She might / may / could have missed the bus."
+          ],
+          [
+            "Casi seguro (no)",
+            "That can't be Tom's coat.",
+            "They can't have arrived yet."
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "en": "The lights are on, so they must be at home.",
+          "es": "Las luces están encendidas, así que deben de estar en casa."
+        }
+      ]
+    },
+    {
+      "heading": "Present and past forms",
+      "headingEs": "Formas de presente y de pasado",
+      "paragraphsEs": [
+        "Para el **presente** usas *modal + infinitivo sin to*. Para una acción en curso, *modal + be + -ing*: *He must be working.* Para el **pasado** usas *modal + have + participio*: *She can't have forgotten.* Para una acción en curso en el pasado, *modal + have been + -ing*: *They must have been waiting for hours.*"
+      ],
+      "examples": [
+        {
+          "en": "I'm sure Maria didn't take your umbrella. → Maria can't have taken your umbrella.",
+          "es": "Estoy segura de que María no cogió tu paraguas."
+        }
+      ]
+    },
+    {
+      "heading": "Can't, couldn't and mustn't",
+      "headingEs": "Can't, couldn't y mustn't",
+      "paragraphsEs": [
+        "Para deducir que algo es imposible se usa **can't** o **couldn't**, no *mustn't*. *Mustn't* expresa prohibición, no deducción: *You mustn't touch that* (está prohibido). Para deducir que algo es posible, *can* casi nunca se usa en afirmativas: usa *may, might* o *could*."
+      ],
+      "examples": [
+        {
+          "en": "That can't be true. Nobody could have known.",
+          "es": "Eso no puede ser verdad. Nadie podría haberlo sabido."
+        }
+      ]
+    },
+    {
+      "heading": "Other ways to express certainty",
+      "headingEs": "Otras formas de expresar certeza",
+      "paragraphsEs": [
+        "Para sumar variedad en la Parte 4 también se usan estas estructuras:"
+      ],
+      "bullets": [
+        "**be bound to / be certain to + infinitivo**: *She is bound to pass.*",
+        "**be likely / unlikely to**: *He is unlikely to come.*",
+        "**There is a chance / possibility that...**: *There's a chance that he forgot.*",
+        "**Perhaps / possibly + oración** = might: *Perhaps the keys are in your coat. → The keys might be in your coat.*"
+      ],
+      "examples": [
+        {
+          "en": "She is bound to be late, as usual.",
+          "es": "Seguro que llega tarde, como siempre."
+        }
+      ]
+    }
+  ],
+  "commonMistakes": [
+    {
+      "wrong": "He must to be at home.",
+      "right": "He must be at home.",
+      "whyEs": "Los modales van seguidos del infinitivo sin 'to'."
+    },
+    {
+      "wrong": "It mustn't be true.",
+      "right": "It can't be true.",
+      "whyEs": "'Mustn't' es prohibición; para una deducción negativa se usa 'can't' o 'couldn't'."
+    },
+    {
+      "wrong": "She can be at home. I am not sure.",
+      "right": "She might be at home. I am not sure.",
+      "whyEs": "Para expresar posibilidad se usa 'might / may / could', no 'can'."
+    },
+    {
+      "wrong": "They must be arrived by now.",
+      "right": "They must have arrived by now.",
+      "whyEs": "Para el pasado se usa 'must have + participio'."
+    },
+    {
+      "wrong": "He might to arrive late.",
+      "right": "He might arrive late.",
+      "whyEs": "Después de 'might' no se pone 'to'."
+    }
+  ],
+  "examTipsEs": [
+    "Si en la primera frase aparece 'I'm sure', piensa en 'must (have)' o en 'can't (have)'.",
+    "Si aparece 'perhaps' o 'it's possible', piensa en 'might / may / could'.",
+    "Recuerda: 'must have + participio' = seguro que ocurrió. 'Can't have + participio' = seguro que no ocurrió."
+  ],
+  "miniTestTaskId": "mt-modals-deduction"
+}

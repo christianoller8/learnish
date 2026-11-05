@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mt-linkers",
+  "type": "drill",
+  "pool": "minitest",
+  "title": "Mini-test: linking words",
+  "difficulty": 2,
+  "tags": [
+    "linkers"
+  ],
+  "instructions": "For questions 1–8, choose the correct option, complete the gap or finish the sentence, as shown in each question.",
+  "instructionsEs": "Mini-test de 8 preguntas sobre la ficha de teoría. Sigue la indicación de cada pregunta.",
+  "topicId": "grammar-linkers",
+  "questions": [
+    {
+      "n": 1,
+      "format": "mcq",
+      "prompt": "___ the heavy rain, the match went ahead.",
+      "options": [
+        "Although",
+        "Despite",
+        "However",
+        "Because"
+      ],
+      "answer": 1,
+      "explanationEs": "Delante hay un sustantivo ('the heavy rain'): 'despite' + sustantivo. 'Although' pediría una oración."
+    },
+    {
+      "n": 2,
+      "format": "mcq",
+      "prompt": "She took a map ___ she wouldn't get lost.",
+      "options": [
+        "in order",
+        "so that",
+        "so as",
+        "because of"
+      ],
+      "answer": 1,
+      "explanationEs": "'So that' + oración con 'would' expresa finalidad. 'In order' y 'so as' necesitan 'to' + infinitivo."
+    },
+    {
+      "n": 3,
+      "format": "mcq",
+      "prompt": "He's very rich. ___, he never gives anything to charity.",
+      "options": [
+        "Therefore",
+        "Moreover",
+        "Besides",
+        "However"
+      ],
+      "answer": 3,
+      "explanationEs": "La segunda frase contradice la primera: contraste, 'however'."
+    },
+    {
+      "n": 4,
+      "format": "gap",
+      "prompt": "___ she was exhausted, she kept working.",
+      "answers": [
+        "although",
+        "though"
+      ],
+      "explanationEs": "'Although / though' + oración: contraste entre estar agotada y seguir trabajando."
+    },
+    {
+      "n": 5,
+      "format": "gap",
+      "prompt": "I'll wait here ___ you come back.",
+      "answers": [
+        "until",
+        "till"
+      ],
+      "explanationEs": "'Until' = hasta que. Tras él se usa presente, no futuro."
+    },
+    {
+      "n": 6,
+      "format": "wordform",
+      "prompt": "Prices rose; ___, fewer people bought tickets.",
+      "stem": "CONSEQUENT",
+      "answers": [
+        "consequently"
+      ],
+      "explanationEs": "Conector de resultado formal. Adverbio: consequent + -ly."
+    },
+    {
+      "n": 7,
+      "format": "kwt",
+      "sentence": "Although the film was long, we enjoyed it.",
+      "keyword": "SPITE",
+      "before": "We enjoyed the film",
+      "after": "its length.",
+      "answers": [
+        "in spite of"
+      ],
+      "chunks": [
+        [
+          "in spite"
+        ],
+        [
+          "of"
+        ]
+      ],
+      "explanationEs": "'Although + oración' equivale a 'in spite of + sustantivo'. Cuidado: 'in spite' lleva 'of'."
+    },
+    {
+      "n": 8,
+      "format": "kwt",
+      "sentence": "I bought a guidebook because I wanted to learn about the city.",
+      "keyword": "ORDER",
+      "before": "I bought a guidebook",
+      "after": "about the city.",
+      "answers": [
+        "in order to learn"
+      ],
+      "chunks": [
+        [
+          "in order"
+        ],
+        [
+          "to learn"
+        ]
+      ],
+      "explanationEs": "'Because I wanted to' se transforma en 'in order to + infinitivo' (finalidad)."
+    }
+  ]
+}
