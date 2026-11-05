@@ -46,16 +46,12 @@
       "after": "a tie.",
       "answers": [
         "don't need to wear",
-        "do not need to wear",
-        "needn't wear",
-        "need not wear"
+        "needn't wear"
       ],
       "chunks": [
         [
           "don't need to",
-          "do not need to",
-          "needn't",
-          "need not"
+          "needn't"
         ],
         [
           "wear"
@@ -117,15 +113,12 @@
       "after": "for all of us to fit in.",
       "answers": [
         "wasn't big enough",
-        "was not big enough",
         "wasn't large enough",
-        "was not large enough",
         "wasn't spacious enough"
       ],
       "chunks": [
         [
-          "wasn't",
-          "was not"
+          "wasn't"
         ],
         [
           "big enough",

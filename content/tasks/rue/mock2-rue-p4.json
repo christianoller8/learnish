@@ -23,13 +23,11 @@
       "after": "my expectations.",
       "answers": [
         "didn't live up to",
-        "did not live up to",
         "failed to live up to"
       ],
       "chunks": [
         [
           "didn't",
-          "did not",
           "failed to"
         ],
         [
@@ -111,13 +109,11 @@
       "after": "your umbrella.",
       "answers": [
         "can't have taken",
-        "cannot have taken",
         "couldn't have taken"
       ],
       "chunks": [
         [
           "can't have",
-          "cannot have",
           "couldn't have"
         ],
         [
