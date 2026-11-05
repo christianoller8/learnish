@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "rue-p5-001",
+  "type": "rue.p5",
+  "pool": "practice",
+  "title": "Counting puffins on Skerra",
+  "difficulty": 2,
+  "tags": [
+    "nature",
+    "work"
+  ],
+  "instructions": "You are going to read a magazine article about a summer spent on a remote island. For questions 1–6, choose the answer (A, B, C or D) which you think fits best according to the text.",
+  "instructionsEs": "Lee el texto y elige la opción (A–D) que mejor responde a cada pregunta según lo que dice el texto.",
+  "textType": "article",
+  "text": [
+    "Every June, while most of my friends were booking beach holidays, I packed a rucksack, a sleeping bag and three weeks' worth of tinned food and boarded a fishing boat bound for Skerra, an island so remote that it appears on very few maps. I was twenty-four, I had just finished a master's degree in marine biology, and I had been taken on as a volunteer for a puffin-counting project. I told everyone I was going for the science. In truth, I was running away from a job I disliked and an email inbox that never stopped growing.",
+    "The first surprise was how little there was to do for the first two days. The team leader, a quiet man called Alasdair who had counted puffins on Skerra for nearly thirty years, refused to let us touch a single notebook until we had simply sat on the cliff and watched. 'You can't count what you haven't learned to see,' he said, and went off to make tea. I assumed this was a joke. It was not. By the end of the second day, my eyes had started to notice things that had been invisible on my arrival: the way the birds returning from the sea carried beaks full of sand eels, and the way they landed clumsily, almost apologetically, near burrows hidden under the grass.",
+    "Counting itself turned out to be less scientific than I had imagined. We did not count the birds, which wander constantly, but the burrows, and we had to check each one by pushing a long, thin camera into the darkness. Some were empty, some were occupied by a puffin and some, to the great annoyance of the researchers, by rabbits. The work was repetitive, damp and surprisingly hard on the knees. I had expected to feel like a scientist; mostly I felt like a plumber.",
+    "What I had not expected was the silence. There was no signal on the island, so my phone, which had never been more than an arm's length from me, became an expensive torch. For the first week I kept reaching for it, the way your tongue keeps returning to the place where a tooth has been removed. Then, somewhere around the tenth day, I realised that I had not thought about it for an entire afternoon. In its place came a kind of attention I had forgotten I possessed. I could follow a single bird from the water to its burrow without wanting to be anywhere else.",
+    "The results of our work were not encouraging. Alasdair's records showed that the colony had shrunk by almost a fifth since he began, probably because the fish that the chicks depend on were moving to colder water as the sea warmed. He told us this without drama, over a dinner of rice and tinned peaches. I remember being angry on the birds' behalf and wondering how he had managed to stay calm for thirty years. 'Somebody has to write the numbers down,' he said. 'If we don't, nobody can argue about them later.' It was the most hopeful thing I heard all summer, though it took me months to understand why.",
+    "I have not become a scientist. I work in an office again, though a different one, and my inbox is as full as ever. But I now spend every June on the island, and I have learned to look at my own life the way Alasdair taught us to look at the cliffs: slowly, and without hurrying to conclusions. Last year, a newcomer asked me what the point of counting was if the numbers kept falling. I handed her a notebook and told her to sit down and watch first."
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "stem": "What does the writer suggest about her reason for going to Skerra?",
+      "options": [
+        "She hoped to impress her friends with an unusual holiday.",
+        "She wanted to get away from an unsatisfying way of life.",
+        "She needed practical experience to qualify as a biologist.",
+        "She was looking for a cheaper alternative to a beach holiday."
+      ],
+      "answer": 1,
+      "evidence": "I was running away from a job I disliked and an email inbox that never stopped growing.",
+      "explanationEs": "La autora dice que 'se escapaba' de un trabajo que no le gustaba y de un correo interminable. Dice que va 'por la ciencia', pero reconoce que no es toda la verdad; las demás razones no aparecen."
+    },
+    {
+      "n": 2,
+      "stem": "Why did Alasdair ask the volunteers to sit and watch before they counted?",
+      "options": [
+        "He was checking whether they were serious about the work.",
+        "He wanted them to recover from the journey.",
+        "He thought the notebooks might spoil their concentration.",
+        "He believed that good observation had to come before measurement."
+      ],
+      "answer": 3,
+      "evidence": "You can't count what you haven't learned to see",
+      "explanationEs": "'No puedes contar lo que no has aprendido a ver' expresa justo que observar va antes de medir. El texto no habla de descanso, de los cuadernos como distracción ni de ninguna prueba."
+    },
+    {
+      "n": 3,
+      "stem": "What does the writer say about the counting work in the third paragraph?",
+      "options": [
+        "It was less exciting than she had pictured.",
+        "It was made difficult by the movement of the birds.",
+        "It was mostly done by cameras without human help.",
+        "It required more scientific training than the volunteers had."
+      ],
+      "answer": 0,
+      "evidence": "I had expected to feel like a scientist; mostly I felt like a plumber.",
+      "explanationEs": "Esperaba sentirse científica y se sentía 'como una fontanera': el trabajo era menos emocionante de lo imaginado. Las aves se mueven, pero por eso cuentan madrigueras, no es lo que lo hace difícil."
+    },
+    {
+      "n": 4,
+      "stem": "What does the writer say about being without a phone signal?",
+      "options": [
+        "It made her anxious for the whole time she was on the island.",
+        "It was a relief from the very first day.",
+        "It gradually changed the way she was able to concentrate.",
+        "It made her worry about the work waiting for her at home."
+      ],
+      "answer": 2,
+      "evidence": "In its place came a kind of attention I had forgotten I possessed.",
+      "explanationEs": "Al principio echaba de menos el móvil, pero hacia el día diez dejó de pensar en él y ganó capacidad de atención: cambio gradual. Decir que fue ansiedad constante o alivio inmediato ignora ese proceso, y la preocupación por el trabajo no se menciona."
+    },
+    {
+      "n": 5,
+      "stem": "What does the writer imply about Alasdair's attitude to the shrinking colony?",
+      "options": [
+        "He was angry but tried to hide his feelings from the team.",
+        "He had lost hope that the birds could be saved.",
+        "He accepted the situation but still believed recording it was worthwhile.",
+        "He blamed the volunteers for not working hard enough."
+      ],
+      "answer": 2,
+      "evidence": "'Somebody has to write the numbers down,' he said.",
+      "explanationEs": "Alasdair habla sin dramatismo, pero insiste en que alguien debe registrar los datos: acepta la situación sin rendirse. La que estaba enfadada era la autora, no él."
+    },
+    {
+      "n": 6,
+      "stem": "What is the writer's purpose in the last paragraph?",
+      "options": [
+        "To show that Alasdair's way of looking at things has stayed with her.",
+        "To advise readers to spend their holidays on remote islands.",
+        "To explain why she decided to change her career.",
+        "To argue that the puffin counts should be made public."
+      ],
+      "answer": 0,
+      "evidence": "I have learned to look at my own life the way Alasdair taught us to look at the cliffs",
+      "explanationEs": "Dice que mira su vida como Alasdair les enseñó a mirar los acantilados y repite su método con la recién llegada: su influencia perdura. No cambia de carrera ni da consejos de viaje."
+    }
+  ]
+}
