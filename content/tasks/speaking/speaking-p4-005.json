@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "speaking-p4-005",
+  "type": "speaking.p4",
+  "pool": "practice",
+  "title": "Rubbish and recycling",
+  "difficulty": 2,
+  "tags": [
+    "speaking",
+    "environment",
+    "shopping"
+  ],
+  "instructions": "The examiner asks you and your partner some questions related to the topic in Part 3. Give your own opinion and react to your partner.",
+  "instructionsEs": "Parte 4 (discusión, unos 4 minutos): el examinador os hace preguntas más generales sobre el tema anterior. Da tu opinión con razones y ejemplos, y reacciona a lo que dice tu compañero (\"I agree up to a point, but...\"). Si no estás de acuerdo, dilo con educación.",
+  "relatedTaskId": "speaking-p3-005",
+  "questions": [
+    "Do you think people throw away too much these days? Why?",
+    "Should companies be forced to use less packaging?",
+    "How popular is buying second-hand things where you live?",
+    "Should recycling be compulsory for everyone?",
+    "What can young people do to change the habits of older people?"
+  ]
+}

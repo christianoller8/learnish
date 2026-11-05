@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "speaking-p4-006",
+  "type": "speaking.p4",
+  "pool": "practice",
+  "title": "Healthy living",
+  "difficulty": 2,
+  "tags": [
+    "speaking",
+    "health"
+  ],
+  "instructions": "The examiner asks you and your partner some questions related to the topic in Part 3. Give your own opinion and react to your partner.",
+  "instructionsEs": "Parte 4 (discusión, unos 4 minutos): el examinador os hace preguntas más generales sobre el tema anterior. Da tu opinión con razones y ejemplos, y reacciona a lo que dice tu compañero (\"I agree up to a point, but...\"). Si no estás de acuerdo, dilo con educación.",
+  "relatedTaskId": "speaking-p3-006",
+  "questions": [
+    "Why do some people find it hard to keep a healthy lifestyle?",
+    "Should schools offer more sport, even if it means less time for other subjects?",
+    "Is it more important to eat well or to do exercise?",
+    "Do you think people sleep enough nowadays?",
+    "How can advertising affect the way people eat?"
+  ]
+}

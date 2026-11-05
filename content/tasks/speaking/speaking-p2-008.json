@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "speaking-p2-008",
+  "type": "speaking.p2",
+  "pool": "practice",
+  "title": "Relaxing after a busy week",
+  "difficulty": 2,
+  "tags": [
+    "speaking",
+    "leisure",
+    "technology"
+  ],
+  "instructions": "You will each be given two scenes to compare. Talk on your own for about one minute, then listen to your partner and answer a short question.",
+  "instructionsEs": "Parte 2 (turno largo): hablas 1 minuto comparando las dos escenas y respondiendo a la pregunta de la tarjeta; no basta con describir. Tu compañero responde después a otra pregunta en unos 30 segundos. Compara, especula con \"might\" y \"perhaps\", y no te quedes callado si no sabes una palabra: explícala con otras.",
+  "examinerPrompt": "Here are two scenes showing people relaxing in different ways.",
+  "scenes": [
+    {
+      "caption": "Friends in a café",
+      "description": "Three teenagers sit around a small table in a busy café, each looking at a phone. There are cups of hot chocolate and a half-eaten plate of cake between them. One boy shows the others a video, and they all laugh. Rain is falling outside, and the windows are misted up with the warmth inside.",
+      "keywords": [
+        "cafe",
+        "friends",
+        "teenagers",
+        "phone",
+        "rain"
+      ]
+    },
+    {
+      "caption": "Reading in a garden",
+      "description": "An elderly man is sitting alone in a deckchair in a quiet, sunny garden, with a thick book on his knee. A small dog sleeps on the grass beside him, and a blackbird is singing in the apple tree. There is a cup of tea on a little table, and the man seems to be completely absorbed in the story.",
+      "keywords": [
+        "garden",
+        "reading",
+        "elderly",
+        "alone",
+        "dog"
+      ]
+    }
+  ],
+  "question": "Compare the two scenes, and say how relaxing each activity might be.",
+  "followUp": "Which of these would you choose to do after a busy week?",
+  "usefulLanguage": [
+    "Both scenes show people who...",
+    "In the first scene..., whereas in the second...",
+    "The main difference is that...",
+    "One thing they have in common is...",
+    "They might be feeling... because...",
+    "I would imagine that...",
+    "It seems more relaxing to me because..."
+  ]
+}

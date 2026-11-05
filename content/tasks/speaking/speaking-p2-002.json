@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "speaking-p2-002",
+  "type": "speaking.p2",
+  "pool": "practice",
+  "title": "Travelling to work",
+  "difficulty": 2,
+  "tags": [
+    "speaking",
+    "work",
+    "environment"
+  ],
+  "instructions": "You will each be given two scenes to compare. Talk on your own for about one minute, then listen to your partner and answer a short question.",
+  "instructionsEs": "Parte 2 (turno largo): hablas 1 minuto comparando las dos escenas y respondiendo a la pregunta de la tarjeta; no basta con describir. Tu compañero responde después a otra pregunta en unos 30 segundos. Compara, especula con \"might\" y \"perhaps\", y no te quedes callado si no sabes una palabra: explícala con otras.",
+  "examinerPrompt": "Here are two scenes showing people travelling to work in different ways.",
+  "scenes": [
+    {
+      "caption": "A crowded bus",
+      "description": "It is eight o'clock on a wet winter morning, and a bus is packed with commuters. Most people are standing, holding a rail with one hand and a phone with the other. The windows are steamed up, and a man in a suit is looking tired as he checks the time.",
+      "keywords": [
+        "bus",
+        "crowd",
+        "phone",
+        "rain",
+        "working"
+      ]
+    },
+    {
+      "caption": "A cycle path",
+      "description": "A woman in a bright jacket rides her bicycle along a quiet path through a park on a fresh spring morning. Her bag is strapped to the back, and she is smiling. Trees line the path, and in the distance there are a few other cyclists and some people out jogging.",
+      "keywords": [
+        "bicycle",
+        "park",
+        "sun",
+        "running"
+      ]
+    }
+  ],
+  "question": "Compare the two scenes, and say what the advantages and disadvantages of travelling to work in each way might be.",
+  "followUp": "Which way of getting to work would you choose?",
+  "usefulLanguage": [
+    "Both scenes show people who...",
+    "In the first scene..., whereas in the second...",
+    "The main difference is that...",
+    "One thing they have in common is...",
+    "The main advantage of... is...",
+    "On the other hand, it could be...",
+    "It would depend on..."
+  ]
+}

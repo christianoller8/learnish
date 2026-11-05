@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "speaking-p3-004",
+  "type": "speaking.p3",
+  "pool": "practice",
+  "title": "Helping new students make friends",
+  "difficulty": 2,
+  "tags": [
+    "speaking",
+    "education",
+    "relationships"
+  ],
+  "instructions": "Talk with your partner about the ideas on the card for about two minutes. Then decide together which one you would choose.",
+  "instructionsEs": "Parte 3 (tarea colaborativa): comenta con tu compañero las cinco ideas durante unos 2 minutos, sin acaparar la conversación. Pregúntale su opinión, reacciona a lo que dice y, al final, tomad una decisión conjunta (1 minuto). No hace falta comentar las cinco ideas por orden.",
+  "examinerPrompt": "Now I'd like you to talk about something together for about two minutes. A language school wants to help its new students make friends quickly. Here are some ideas, and a question for you to discuss.",
+  "centralQuestion": "How might each of these activities help new students to make friends?",
+  "prompts": [
+    "a welcome party in the first week",
+    "weekend trips to places of interest",
+    "working with a different partner in every class",
+    "a noticeboard for hobby groups",
+    "a \"buddy\" who is already a student at the school"
+  ],
+  "decisionQuestion": "Now decide which activity would be the most useful.",
+  "partnerLines": [
+    "A party is fun, but shy students might not enjoy it, do you agree?",
+    "I like the buddy idea. What would be the best way to organise it?",
+    "Which one would help students who stay for only two weeks?"
+  ],
+  "usefulLanguage": [
+    "What do you think about this idea?",
+    "I see your point, but...",
+    "That could work because...",
+    "Shall we move on to the next one?",
+    "So, which one shall we choose?",
+    "I think we agree that..."
+  ]
+}

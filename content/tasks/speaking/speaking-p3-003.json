@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "speaking-p3-003",
+  "type": "speaking.p3",
+  "pool": "practice",
+  "title": "Saving energy at home",
+  "difficulty": 2,
+  "tags": [
+    "speaking",
+    "environment",
+    "money"
+  ],
+  "instructions": "Talk with your partner about the ideas on the card for about two minutes. Then decide together which one you would choose.",
+  "instructionsEs": "Parte 3 (tarea colaborativa): comenta con tu compañero las cinco ideas durante unos 2 minutos, sin acaparar la conversación. Pregúntale su opinión, reacciona a lo que dice y, al final, tomad una decisión conjunta (1 minuto). No hace falta comentar las cinco ideas por orden.",
+  "examinerPrompt": "Now I'd like you to talk about something together for about two minutes. A community group wants local families to use less energy at home. Here are some ideas, and a question for you to discuss.",
+  "centralQuestion": "How could each of these ideas help families to save energy?",
+  "prompts": [
+    "a free lesson on cheaper heating",
+    "a competition between neighbouring streets",
+    "lower prices for energy-saving light bulbs",
+    "a phone app that shows how much energy you use",
+    "visits from an expert who checks each home"
+  ],
+  "decisionQuestion": "Now decide which idea would be the most effective.",
+  "partnerLines": [
+    "A competition sounds fun, but would people keep it up for long?",
+    "Do you think families would really let an expert into their homes?",
+    "I'd say that the app is a good idea for young people."
+  ],
+  "usefulLanguage": [
+    "What do you think about this idea?",
+    "I see your point, but...",
+    "That could work because...",
+    "Shall we move on to the next one?",
+    "So, which one shall we choose?",
+    "I think we agree that..."
+  ]
+}
