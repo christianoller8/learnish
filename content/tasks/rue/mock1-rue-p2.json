@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mock1-rue-p2",
+  "type": "rue.p2",
+  "pool": "mock",
+  "title": "Teenagers and sleep",
+  "difficulty": 2,
+  "tags": [
+    "linkers",
+    "relative-clauses",
+    "health"
+  ],
+  "instructions": "For questions 1–8, read the text below and think of the word which best fits each gap. Use only one word in each gap.",
+  "instructionsEs": "Lee el texto y escribe una sola palabra en cada hueco.",
+  "text": [
+    "Parents of teenagers often complain that their children never seem {{1}} get out of bed before midday at weekends, yet stay awake until the early hours. Scientists now believe that this is not laziness. During adolescence the body's internal clock shifts, {{2}} that teenagers feel sleepy later in the evening than either children or adults.",
+    "Unfortunately, school timetables take no account {{3}} this change. In most countries, lessons begin early in the morning, which means that many teenagers are tired {{4}} the first class even starts. A number of studies have shown that students who get {{5}} sleep than they need find it harder to concentrate and are more likely to make mistakes.",
+    "Some schools have experimented with starting the day an hour or two later. The results have been encouraging: attendance went up, and students reported feeling happier and healthier. Not everyone is convinced, {{6}}. Critics argue that later starts would disturb family routines and make it difficult for parents to get to work. Even so, {{7}} the evidence continues to support the idea, more schools will soon follow. In the meantime, doctors recommend switching off screens an hour before bed, because screens give off a kind of light {{8}} can delay the release of the hormone that makes us sleepy."
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "answers": [
+        "to"
+      ],
+      "tags": [
+        "verb-patterns"
+      ],
+      "explanationEs": "'Seem to + infinitivo' es la estructura correcta. Aquí: 'never seem to get out of bed'."
+    },
+    {
+      "n": 2,
+      "answers": [
+        "so"
+      ],
+      "tags": [
+        "linkers"
+      ],
+      "explanationEs": "'So that' expresa resultado o finalidad: el reloj interno se desplaza y por eso los adolescentes tienen sueño más tarde."
+    },
+    {
+      "n": 3,
+      "answers": [
+        "of"
+      ],
+      "tags": [
+        "prepositions"
+      ],
+      "explanationEs": "'Take account of something' significa tener algo en cuenta. La preposición fija es 'of'."
+    },
+    {
+      "n": 4,
+      "answers": [
+        "before"
+      ],
+      "tags": [
+        "linkers"
+      ],
+      "explanationEs": "Se indica que están cansados antes de que empiece la clase: 'before' es el conector temporal correcto."
+    },
+    {
+      "n": 5,
+      "answers": [
+        "less"
+      ],
+      "tags": [
+        "comparison"
+      ],
+      "explanationEs": "Dormir menos de lo necesario provoca problemas de concentración. 'Less' va con sustantivos incontables como 'sleep'; 'fewer' no sirve."
+    },
+    {
+      "n": 6,
+      "answers": [
+        "however",
+        "though"
+      ],
+      "tags": [
+        "linkers"
+      ],
+      "explanationEs": "Al final de la frase, tras una coma, 'however' o 'though' indican contraste con lo anterior."
+    },
+    {
+      "n": 7,
+      "answers": [
+        "if",
+        "provided",
+        "providing",
+        "assuming"
+      ],
+      "tags": [
+        "conditionals"
+      ],
+      "explanationEs": "Se plantea una condición para el futuro: 'if' (o 'provided / providing / assuming') + presente simple, y 'will' en la otra parte."
+    },
+    {
+      "n": 8,
+      "answers": [
+        "that",
+        "which"
+      ],
+      "tags": [
+        "relative-clauses"
+      ],
+      "explanationEs": "Es un relativo especificativo que se refiere a 'light' (una cosa), por lo que sirve 'that' o 'which'."
+    }
+  ]
+}

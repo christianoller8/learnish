@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mock2-rue-p2",
+  "type": "rue.p2",
+  "pool": "mock",
+  "title": "The podcast boom",
+  "difficulty": 2,
+  "tags": [
+    "linkers",
+    "prepositions",
+    "media"
+  ],
+  "instructions": "For questions 1–8, read the text below and think of the word which best fits each gap. Use only one word in each gap.",
+  "instructionsEs": "Lee el texto y escribe una sola palabra en cada hueco.",
+  "text": [
+    "Few people could have guessed {{1}} the start that radio-style programmes available to download would become so popular. Podcasts first appeared in the early 2000s, but it was only when smartphones became common {{2}} they started to reach large audiences. Today there are millions of titles, covering everything from history to cooking to true crime.",
+    "One reason for their success is convenience. Listeners can play an episode {{3}} any time they like, whether they are on a bus, in the kitchen or out for a run. Another is that podcasts are often more personal than traditional broadcasts. The presenters usually speak as {{4}} they were chatting to a friend, and many listeners say they feel they know them well.",
+    "Making a podcast has also become easier. Anybody with a microphone and a computer can record an episode, and there is no need to ask {{5}} permission from a television or radio company. Of course, the quality varies enormously, {{6}} might be expected. Some shows are carefully edited and well researched, {{7}} others are little more than rambling conversations. Nevertheless, the best of them have won loyal followers who would not dream of missing an episode, no matter how busy {{8}} life becomes."
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "answers": [
+        "at",
+        "from"
+      ],
+      "tags": [
+        "prepositions"
+      ],
+      "explanationEs": "'At the start' y 'from the start' son expresiones habituales: 'desde el principio'. Aquí se acepta cualquiera de las dos."
+    },
+    {
+      "n": 2,
+      "answers": [
+        "that"
+      ],
+      "tags": [
+        "linkers"
+      ],
+      "explanationEs": "La estructura 'it was only when ... that ...' es una oración de relieve (cleft sentence). El segundo elemento es 'that'."
+    },
+    {
+      "n": 3,
+      "answers": [
+        "at"
+      ],
+      "tags": [
+        "prepositions"
+      ],
+      "explanationEs": "'At any time' significa en cualquier momento. Con 'time' en este sentido se usa 'at'."
+    },
+    {
+      "n": 4,
+      "answers": [
+        "if",
+        "though"
+      ],
+      "tags": [
+        "linkers"
+      ],
+      "explanationEs": "'As if' y 'as though' comparan con una situación imaginada: 'hablan como si estuvieran charlando con un amigo'."
+    },
+    {
+      "n": 5,
+      "answers": [
+        "for"
+      ],
+      "tags": [
+        "prepositions"
+      ],
+      "explanationEs": "'Ask for permission' es la estructura: pedir permiso. El verbo 'ask' necesita 'for' delante de lo que se pide."
+    },
+    {
+      "n": 6,
+      "answers": [
+        "as"
+      ],
+      "tags": [
+        "relative-clauses"
+      ],
+      "explanationEs": "'As might be expected' es una expresión fija para decir 'como cabría esperar'. Aquí 'as' funciona como relativo."
+    },
+    {
+      "n": 7,
+      "answers": [
+        "while",
+        "whereas",
+        "whilst",
+        "but"
+      ],
+      "tags": [
+        "linkers"
+      ],
+      "explanationEs": "Se contraponen programas bien cuidados y otros poco trabajados: 'while' y 'whereas' expresan ese contraste."
+    },
+    {
+      "n": 8,
+      "answers": [
+        "their"
+      ],
+      "tags": [
+        "pronouns"
+      ],
+      "explanationEs": "El antecedente es 'loyal followers' (plural), por lo que el posesivo es 'their'."
+    }
+  ]
+}

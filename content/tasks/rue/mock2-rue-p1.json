@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mock2-rue-p1",
+  "type": "rue.p1",
+  "pool": "mock",
+  "title": "Railways reborn",
+  "difficulty": 3,
+  "tags": [
+    "idioms",
+    "collocations",
+    "travel"
+  ],
+  "instructions": "For questions 1–8, read the text below and decide which answer (A, B, C or D) best fits each gap.",
+  "instructionsEs": "Lee el texto y elige la opción (A–D) que mejor encaja en cada hueco.",
+  "text": [
+    "Across Europe, hundreds of kilometres of disused railway line are being given a new {{1}} of life. Where steam trains once carried coal and passengers, walkers, cyclists and horse riders now {{2}} the countryside at their own pace. Local people often campaigned for years to save these routes, {{3}} than see them sold off to developers.",
+    "The results can be impressive. A former line in the Alps now takes cyclists through tunnels and over high bridges, and the local economy has received a welcome {{4}} from the growing number of visitors who stop for lunch or a bed for the night. According to one study, every euro spent on such trails brings several more into the area.",
+    "Not everyone is delighted, however. Some farmers whose land borders the old tracks complain of litter and noise, and the cost of maintaining bridges can be a heavy {{5}}. There is also a risk that popular trails become overcrowded, which would {{6}} the peace that attracted people in the first place. Still, most supporters believe the benefits {{7}} the drawbacks. 'A railway is a ribbon connecting communities,' says one campaigner. 'Even without trains, it still {{8}} the same purpose.'"
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "options": [
+        "rent",
+        "hire",
+        "lease",
+        "loan"
+      ],
+      "answer": 2,
+      "tags": [
+        "idioms"
+      ],
+      "explanationEs": "'A new lease of life' es una expresión fija: una segunda juventud, una nueva vida. 'Rent', 'hire' y 'loan' no forman la expresión."
+    },
+    {
+      "n": 2,
+      "options": [
+        "research",
+        "examine",
+        "inspect",
+        "explore"
+      ],
+      "answer": 3,
+      "tags": [
+        "collocations"
+      ],
+      "explanationEs": "'Explore the countryside' es lo natural cuando se recorre un lugar por placer. 'Research', 'examine' e 'inspect' implican estudio o control, no paseo."
+    },
+    {
+      "n": 3,
+      "options": [
+        "more",
+        "rather",
+        "better",
+        "other"
+      ],
+      "answer": 1,
+      "tags": [
+        "linkers"
+      ],
+      "explanationEs": "'Rather than + infinitivo sin to' significa 'en lugar de'. 'More than', 'better than' y 'other than' cambian el sentido o no encajan con 'see them sold'."
+    },
+    {
+      "n": 4,
+      "options": [
+        "boost",
+        "bump",
+        "bounce",
+        "build"
+      ],
+      "answer": 0,
+      "tags": [
+        "collocations"
+      ],
+      "explanationEs": "'A welcome boost' es una colocación habitual: un impulso bienvenido. 'Bump' es un golpe o bulto, 'bounce' un rebote y 'build' no es un sustantivo en este contexto."
+    },
+    {
+      "n": 5,
+      "options": [
+        "weight",
+        "load",
+        "pressure",
+        "burden"
+      ],
+      "answer": 3,
+      "tags": [
+        "collocations"
+      ],
+      "explanationEs": "'A heavy burden' es la colocación para una carga económica o moral. 'Weight' y 'load' suenan a peso físico, y 'pressure' no lleva 'a heavy' en este uso."
+    },
+    {
+      "n": 6,
+      "options": [
+        "spoil",
+        "waste",
+        "lose",
+        "miss"
+      ],
+      "answer": 0,
+      "tags": [
+        "collocations"
+      ],
+      "explanationEs": "'Spoil the peace' significa estropear la tranquilidad. 'Waste', 'lose' y 'miss' no tienen ese sentido con 'peace'."
+    },
+    {
+      "n": 7,
+      "options": [
+        "overcome",
+        "overtake",
+        "outweigh",
+        "outdo"
+      ],
+      "answer": 2,
+      "tags": [
+        "collocations"
+      ],
+      "explanationEs": "'The benefits outweigh the drawbacks' es la expresión estándar: las ventajas pesan más que los inconvenientes. Los otros verbos significan superar, adelantar o ser mejor que alguien."
+    },
+    {
+      "n": 8,
+      "options": [
+        "works",
+        "serves",
+        "acts",
+        "plays"
+      ],
+      "answer": 1,
+      "tags": [
+        "collocations"
+      ],
+      "explanationEs": "'Serve a purpose' es la colocación: cumplir una función. 'Work', 'act' y 'play' no se combinan con 'purpose'."
+    }
+  ]
+}
