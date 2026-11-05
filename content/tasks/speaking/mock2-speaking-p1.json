@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mock2-speaking-p1",
+  "type": "speaking.p1",
+  "pool": "mock",
+  "title": "Mock 2 Speaking Part 1",
+  "difficulty": 2,
+  "tags": [
+    "speaking",
+    "family",
+    "technology"
+  ],
+  "instructions": "The examiner asks each candidate some questions about themselves. Answer clearly and give reasons and examples.",
+  "instructionsEs": "Parte 1 (unos 2 minutos en el examen): el examinador te hace preguntas personales. Responde con 2 o 3 frases, da un motivo y un ejemplo; evita contestar solo \"yes\" o \"no\". Habla de forma natural, sin recitar respuestas aprendidas.",
+  "topic": "Family, friends and technology",
+  "examinerIntro": "Good morning. My name is Ms Clarke, and this is my colleague, who will just be listening. First, I'd like to ask you some questions about yourself.",
+  "questions": [
+    "Tell me about your family.",
+    "Who do you spend most of your free time with?",
+    "How do you keep in touch with friends who live far away?",
+    "What was the last thing you bought online?",
+    "Do you think children spend too much time on screens? Why?",
+    "Which piece of technology could you not live without?"
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mock2-listening-p3",
+  "type": "listening.p3",
+  "pool": "mock",
+  "title": "Mock 2 Listening Part 3: Volunteering",
+  "difficulty": 2,
+  "tags": [
+    "listening",
+    "community",
+    "work"
+  ],
+  "instructions": "You will hear five short extracts in which people are talking about a volunteering experience they have had. For questions 1–5, choose from the list (A–H) what each speaker says. Use the letters only once. There are three extra letters which you do not need to use.",
+  "instructionsEs": "Escucharás 5 hablantes sobre un mismo tema y tienes 8 opciones (A–H); sobran 3. Cada letra se usa una sola vez. Lee las 8 opciones antes de empezar y marca palabras clave. En cada audio se mencionan ideas de otras opciones, pero solo una expresa lo que el hablante dice de verdad.",
+  "intro": "Part 3. You will hear five short extracts in which people are talking about a volunteering experience they have had. For questions 1 to 5, choose from the list, A to H, what each speaker says. Use the letters only once. There are three extra letters which you do not need to use. You will hear the recording twice.",
+  "playCount": 2,
+  "theme": "a volunteering experience they have had",
+  "options": [
+    "I learned how much a team can achieve together.",
+    "It made me decide to change my career plans.",
+    "I met people from very different backgrounds.",
+    "The work was more tiring than I had expected.",
+    "I was disappointed by how badly it was organised.",
+    "I felt I was making a real difference.",
+    "I became more confident about speaking in public.",
+    "It brought me closer to a member of my family."
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "speakerLabel": "Speaker 1",
+      "script": [
+        {
+          "speaker": "Speaker One",
+          "voice": "male",
+          "text": "I spent a fortnight on a conservation project, building paths in a national park. I had imagined a pleasant walk in beautiful scenery with a bit of light digging, but we were carrying heavy stones from seven in the morning until five. By the third day, my hands were covered in blisters, and I could hardly lift my arms to wash my hair. The organisers were friendly and well prepared, so I have no complaints about that. And yes, I'm proud of the path, but I'm not sure that one path changes very much. What I remember most is how exhausted I was every evening."
+        }
+      ],
+      "answer": 3,
+      "explanationEs": "Esperaba algo ligero y acabó agotado, con ampollas (D). Los organizadores estaban bien preparados (E no) y duda de que su camino cambie mucho (F no)."
+    },
+    {
+      "n": 2,
+      "speakerLabel": "Speaker 2",
+      "script": [
+        {
+          "speaker": "Speaker Two",
+          "voice": "female",
+          "text": "I volunteered at a hospital for six months before university, pushing patients in wheelchairs and delivering newspapers. I had planned to study law, like my parents wanted, but I spent so much time talking to the nurses that by the end I knew what I really wanted to do. I applied for nursing instead, and my parents were surprised but supportive. The patients were mostly older people from my own town, so nothing about it was new in that respect. What stays with me is that one decision, and how clear it felt."
+        }
+      ],
+      "answer": 1,
+      "explanationEs": "Cambió de derecho a enfermería tras su experiencia (B). Los pacientes eran de su propia ciudad, así que no conoció gente de entornos muy distintos (C no)."
+    },
+    {
+      "n": 3,
+      "speakerLabel": "Speaker 3",
+      "script": [
+        {
+          "speaker": "Speaker Three",
+          "voice": "male",
+          "text": "My brother and I are very different. He's older than me and lives in another city, and for years we only spoke at Christmas. Then he suggested we work together on a charity weekend, painting a community centre. Honestly, I was reluctant. But after two days on ladders, laughing about his terrible taste in colours, we were talking as we hadn't done since we were boys. We now do a project every summer. The painting itself was easy work, and I can't say the job taught us anything about working as a group."
+        }
+      ],
+      "answer": 7,
+      "explanationEs": "Pintar el centro les acercó como hermanos (H). El trabajo era fácil (D no) y no aprendieron nada sobre trabajar en equipo (A no)."
+    },
+    {
+      "n": 4,
+      "speakerLabel": "Speaker 4",
+      "script": [
+        {
+          "speaker": "Speaker Four",
+          "voice": "female",
+          "text": "I signed up to help at a music festival, and I was excited. But on the first day, nobody seemed to know who was in charge. I was told to collect tickets, then sent to the kitchen, then told to go home early, all in the space of four hours. The other volunteers were great, and we got along very well, which was the only good thing. The work wasn't physically that hard. I just kept thinking that if they had planned it a little better, everyone would have had more fun, and the festival would have run more smoothly."
+        }
+      ],
+      "answer": 4,
+      "explanationEs": "Nadie sabía quién mandaba y le cambiaban de tarea (E). El trabajo no era duro físicamente (D no)."
+    },
+    {
+      "n": 5,
+      "speakerLabel": "Speaker 5",
+      "script": [
+        {
+          "speaker": "Speaker Five",
+          "voice": "male",
+          "text": "I helped a charity that supports young people to find jobs, and my role was to give short talks in schools. At first I was terrified. My voice shook, and I read from my notes without looking up. But by the tenth talk, I could stand in front of a whole hall and speak without notes. I even enjoyed it. I wouldn't say I changed anybody's life, because it's hard to know whether the students were really listening. But when I went for a job interview a year later, I wasn't nervous at all, and I know the reason why."
+        }
+      ],
+      "answer": 6,
+      "explanationEs": "Perdió el miedo a hablar en público (G). No cree haber cambiado la vida de nadie (F no)."
+    }
+  ]
+}

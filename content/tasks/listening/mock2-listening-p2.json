@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mock2-listening-p2",
+  "type": "listening.p2",
+  "pool": "mock",
+  "title": "Mock 2 Listening Part 2: Saving the old cinema",
+  "difficulty": 2,
+  "tags": [
+    "listening",
+    "culture",
+    "community"
+  ],
+  "instructions": "You will hear a person giving a talk. For questions 1–10, complete the sentences with a word or short phrase.",
+  "instructionsEs": "Escucharás una charla. Completa cada frase con una palabra o una expresión corta (1 a 3 palabras). Lo que escribas aparece literalmente en el audio, así que no cambies la forma de la palabra. Lee las frases antes de oír el audio y fíjate en qué tipo de palabra falta.",
+  "intro": "Part 2. You will hear a man called Daniel Reyes talking about a project to restore a cinema. For questions 1 to 10, complete the sentences with a word or short phrase. You will hear the recording twice.",
+  "playCount": 2,
+  "script": [
+    {
+      "speaker": "Daniel Reyes",
+      "voice": "male",
+      "text": "Good evening, everybody. My name is Daniel Reyes, and I'm going to tell you about the Regal Cinema in our town and how a group of volunteers brought it back to life. It's a lovely old building in the High Street, and many of you will have walked past it hundreds of times. Few people know that it was built as a theatre in the eighteen-nineties, and became a cinema only when the first films arrived."
+    },
+    {
+      "speaker": "Daniel Reyes",
+      "voice": "male",
+      "text": "The cinema closed fifteen years ago after a fire in the projection room. Nobody was hurt, but the damage was serious, and the owners decided that it wasn't worth repairing. For years, the building stood empty, with boards over the windows and pigeons living in the roof. I used to pass it every day on my way to work, and it made me quite sad."
+    },
+    {
+      "speaker": "Daniel Reyes",
+      "voice": "male",
+      "text": "The idea of restoring it came from a letter to the local newspaper. A woman who had seen her first film there as a child wrote that it would be a crime to let the building fall down. Dozens of people replied, and within a month we had a committee of twelve and our first meeting in the library. Today we have over sixty volunteers, ranging from teenagers to people in their eighties."
+    },
+    {
+      "speaker": "Daniel Reyes",
+      "voice": "male",
+      "text": "When we first got inside, we were surprised by what we found. Under layers of dirty carpet, there were beautiful original tiles in green and gold, which had been hidden for decades. We spent a whole weekend cleaning them with toothbrushes. In the roof space, we also discovered an old projector, which we thought had been thrown away years ago. It's now on display in the entrance hall."
+    },
+    {
+      "speaker": "Daniel Reyes",
+      "voice": "male",
+      "text": "Money was our biggest problem. The roof needed completely replacing, and the quote was far more than we could imagine. We organised a quiz night, a sponsored walk and even a cake sale. The quiz night was the most successful, raising more than the other two put together. In the end, a local building company gave us the materials at cost price, which saved us a fortune."
+    },
+    {
+      "speaker": "Daniel Reyes",
+      "voice": "male",
+      "text": "The seats were another challenge. The old ones were beyond repair, so we needed new ones. A furniture factory in the north of England had a large number of seats left over from another cinema, covered in red velvet, and they sold them to us for next to nothing. They're comfortable, and they look wonderful."
+    },
+    {
+      "speaker": "Daniel Reyes",
+      "voice": "male",
+      "text": "We reopened last spring. The first film we showed was a silent comedy from the nineteen-twenties, with a pianist playing the music live. Every seat was taken, and we had to turn people away. Some members of the audience, who were in their nineties, remembered watching films in the same room when they were children."
+    },
+    {
+      "speaker": "Daniel Reyes",
+      "voice": "male",
+      "text": "Now we show films four nights a week, and on Sunday afternoons we have a special programme for families. We sell homemade popcorn, which is a lot better than the kind you buy in packets, and it has become one of our best-selling snacks."
+    },
+    {
+      "speaker": "Daniel Reyes",
+      "voice": "male",
+      "text": "Looking forward, we have big plans. We want to start a film club for local schoolchildren, where they can watch classic films and learn how movies are made. We have also been asked if we would like to hold concerts in the cinema, but for now, films come first. If you'd like to join us, we are always looking for volunteers, and you don't need any special skills. Thank you very much."
+    }
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "before": "The Regal Cinema was originally built as a",
+      "after": "in the eighteen-nineties.",
+      "answers": [
+        "theatre"
+      ],
+      "explanationEs": "'It was built as a theatre in the eighteen-nineties', y solo más tarde pasó a ser cine."
+    },
+    {
+      "n": 2,
+      "before": "The cinema closed after a",
+      "after": "in the projection room.",
+      "answers": [
+        "fire"
+      ],
+      "explanationEs": "'The cinema closed fifteen years ago after a fire in the projection room'."
+    },
+    {
+      "n": 3,
+      "before": "The restoration project began with a",
+      "after": "to the local newspaper.",
+      "answers": [
+        "letter"
+      ],
+      "explanationEs": "'The idea of restoring it came from a letter to the local newspaper'."
+    },
+    {
+      "n": 4,
+      "before": "Under the old carpet, the volunteers found original",
+      "after": "in green and gold.",
+      "answers": [
+        "tiles"
+      ],
+      "explanationEs": "'Under layers of dirty carpet, there were beautiful original tiles in green and gold'."
+    },
+    {
+      "n": 5,
+      "before": "In the roof space, the volunteers discovered an old",
+      "after": ".",
+      "answers": [
+        "projector"
+      ],
+      "explanationEs": "'In the roof space, we also discovered an old projector'."
+    },
+    {
+      "n": 6,
+      "before": "The most successful fundraising event was a",
+      "after": ".",
+      "answers": [
+        "quiz night"
+      ],
+      "explanationEs": "Organizaron una noche de preguntas, una marcha benéfica y una venta de pasteles: 'the quiz night was the most successful'."
+    },
+    {
+      "n": 7,
+      "before": "The new seats are covered in red",
+      "after": ".",
+      "answers": [
+        "velvet"
+      ],
+      "explanationEs": "'Covered in red velvet'."
+    },
+    {
+      "n": 8,
+      "before": "The first film shown after the reopening was a",
+      "after": "comedy.",
+      "answers": [
+        "silent"
+      ],
+      "explanationEs": "'The first film we showed was a silent comedy from the nineteen-twenties'."
+    },
+    {
+      "n": 9,
+      "before": "One of the cinema's best-selling snacks is homemade",
+      "after": ".",
+      "answers": [
+        "popcorn"
+      ],
+      "explanationEs": "'We sell homemade popcorn... one of our best-selling snacks'."
+    },
+    {
+      "n": 10,
+      "before": "The volunteers hope to start a",
+      "after": "for local schoolchildren.",
+      "answers": [
+        "film club"
+      ],
+      "explanationEs": "'We want to start a film club for local schoolchildren'. Los conciertos son solo una propuesta que han recibido, y 'films come first'."
+    }
+  ]
+}
