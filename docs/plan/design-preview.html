@@ -1,0 +1,1971 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learnish v2: sistema visual</title>
+<meta name="description" content="Vista previa del sistema visual de Learnish v2: tokens, componentes y tres pantallas clave.">
+<!-- Preview only. The app self-hosts these faces with @fontsource-variable/archivo and @fontsource-variable/literata. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Literata:ital,opsz,wght@0,7..72,300..700;1,7..72,300..700&display=swap">
+<style>
+/* =========================================================
+   1. TOKENS
+   ========================================================= */
+:root {
+  color-scheme: light;
+  --font-ui: "Archivo Variable", "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-en: "Literata Variable", "Literata", Georgia, "Times New Roman", serif;
+  --font-code: ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
+
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-2: #f4f5fa;
+  --color-surface-3: #ebecf4;
+  --color-line: #e1e3ec;
+  --color-line-strong: #c5c8d6;
+  --color-slot: #818599;
+  --color-text: #15172e;
+  --color-text-2: #484b63;
+  --color-text-3: #676a80;
+  --color-text-disabled: #9a9dae;
+
+  --color-shell: #07277d;
+  --color-shell-hover: #0e318f;
+  --color-shell-press: #051f67;
+  --color-on-shell: #ffffff;
+  --color-on-shell-2: #c4c8e6;
+  --color-action: #07277d;
+  --color-action-hover: #0e318f;
+  --color-action-press: #051f67;
+  --color-on-action: #ffffff;
+  --color-focus: #3764f3;
+  --color-focus-on-shell: #fac131;
+  --color-selection: #d9e5fe;
+  --color-data: #07277d;
+
+  --color-xp: #f2b100;
+  --color-xp-strong: #c2840f;
+  --color-xp-ink: #7e4f04;
+  --color-xp-tint: #fef3d5;
+
+  --color-success: #137738;
+  --color-success-strong: #20a04e;
+  --color-success-bg: #e6fae9;
+  --color-success-line: #9fd3a9;
+  --color-error: #af2b25;
+  --color-error-strong: #d9372b;
+  --color-error-bg: #feeeec;
+  --color-error-line: #f2a89d;
+  --color-warning: #895706;
+  --color-warning-strong: #f2a618;
+  --color-warning-bg: #fef4e0;
+  --color-success-solid: #137738; --color-on-success-solid: #ffffff;
+  --color-error-solid: #d9372b;   --color-on-error-solid: #ffffff;
+
+  /* Sticker faces are printed objects: identical in both themes, each with its own ink (all >= 4.5:1). */
+  --face-reading: #5b3fd1;   --on-face-reading: #ffffff;
+  --face-uoe: #0f9d8a;       --on-face-uoe: #15172e;
+  --face-writing: #d96a00;   --on-face-writing: #15172e;
+  --face-listening: #1e90d8; --on-face-listening: #15172e;
+  --face-speaking: #c2255c;  --on-face-speaking: #ffffff;
+
+  --skill-reading: #5b3fd1;   --skill-reading-tint: #eeeffe;
+  --skill-uoe: #0f9d8a;       --skill-uoe-tint: #d9f8f1;
+  --skill-writing: #d96a00;   --skill-writing-tint: #ffece1;
+  --skill-listening: #1e90d8; --skill-listening-tint: #e5f2fd;
+  --skill-speaking: #c2255c;  --skill-speaking-tint: #fdebee;
+
+  --sticker-paper: #ffffff;
+  --sticker-ink: #15172e;
+  --foil-gold: linear-gradient(115deg, #f8dc7f 0%, #e5ab12 24%, #fff1bd 42%, #d79a0c 60%, #f3cf5f 80%, #c4860a 100%);
+  --foil-silver: linear-gradient(115deg, #eef0f6 0%, #b4b9c8 24%, #ffffff 42%, #9fa5b6 60%, #e0e3ec 80%, #9097aa 100%);
+  --foil-bronze: linear-gradient(115deg, #f0bf97 0%, #c4763f 24%, #f9d8bd 42%, #ad6236 60%, #e6ab7e 80%, #98512d 100%);
+  --foil-holo: linear-gradient(115deg, #ffd0ea 0%, #bcd5ff 22%, #c6fbe6 44%, #fff1a8 64%, #e2c6ff 84%, #ffd0ea 100%);
+
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px; --space-6: 24px;
+  --space-7: 32px; --space-8: 40px; --space-9: 48px; --space-10: 64px; --space-11: 80px; --space-12: 96px;
+
+  --radius-xs: 4px; --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-xl: 24px;
+  --radius-sticker: 14px; --radius-full: 999px;
+
+  --shadow-sticker: 0 1px 1px rgb(21 23 46 / .06), 0 6px 14px -8px rgb(21 23 46 / .30);
+  --shadow-raise: 0 2px 4px rgb(21 23 46 / .06), 0 18px 32px -16px rgb(21 23 46 / .34);
+  --shadow-pop: 0 4px 12px -4px rgb(21 23 46 / .12), 0 24px 48px -20px rgb(21 23 46 / .32);
+  --shadow-modal: 0 40px 100px -32px rgb(8 12 40 / .55), 0 2px 8px rgb(8 12 40 / .10);
+
+  --dur-press: 120ms; --dur-fast: 160ms; --dur-base: 220ms; --dur-slow: 320ms;
+  --dur-flip: 400ms; --dur-snap: 550ms; --dur-fill: 700ms;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-snap: cubic-bezier(0.34, 1.32, 0.64, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-bg: #0e1019; --color-surface: #141622; --color-surface-2: #1c1e2d; --color-surface-3: #26293a;
+    --color-line: #2a2c3d; --color-line-strong: #43465b; --color-slot: #6d7083;
+    --color-text: #eef0f7; --color-text-2: #c1c3d1; --color-text-3: #9a9daf; --color-text-disabled: #656878;
+    --color-shell: #091a59; --color-shell-hover: #0f246e; --color-shell-press: #061348;
+    --color-on-shell: #ffffff; --color-on-shell-2: #b9bedf;
+    --color-action: #3762ea; --color-action-hover: #2f59df; --color-action-press: #2a52d8; --color-on-action: #ffffff;
+    --color-focus: #84a8fe; --color-focus-on-shell: #fac131; --color-selection: #223566; --color-data: #5a87fd;
+    --color-success-solid: #17843f; --color-error-solid: #cc3529;
+    --color-xp: #fac131; --color-xp-strong: #dfa11a; --color-xp-ink: #f4cc64; --color-xp-tint: #3c2b02;
+    --color-success: #67d283; --color-success-strong: #3bb360; --color-success-bg: #122d19; --color-success-line: #2b6339;
+    --color-error: #fa897b; --color-error-strong: #ec5545; --color-error-bg: #3f1915; --color-error-line: #8e3f36;
+    --color-warning: #f7c15f; --color-warning-strong: #efa831; --color-warning-bg: #362607;
+    --skill-reading: #8068ec; --skill-reading-tint: #2a284f;
+    --skill-uoe: #0f9d8a; --skill-uoe-tint: #07362f;
+    --skill-writing: #d96a00; --skill-writing-tint: #482206;
+    --skill-listening: #2a98de; --skill-listening-tint: #09314c;
+    --skill-speaking: #e8578a; --skill-speaking-tint: #4a1d28;
+    --sticker-paper: #e9eaf2;
+    --shadow-sticker: 0 1px 1px rgb(0 0 0 / .45), 0 8px 18px -8px rgb(0 0 0 / .75);
+    --shadow-raise: 0 2px 4px rgb(0 0 0 / .4), 0 20px 36px -16px rgb(0 0 0 / .8);
+    --shadow-pop: 0 0 0 1px rgb(255 255 255 / .06), 0 24px 48px -16px rgb(0 0 0 / .8);
+    --shadow-modal: 0 0 0 1px rgb(255 255 255 / .07), 0 40px 100px -24px rgb(0 0 0 / .9);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #0e1019; --color-surface: #141622; --color-surface-2: #1c1e2d; --color-surface-3: #26293a;
+  --color-line: #2a2c3d; --color-line-strong: #43465b; --color-slot: #6d7083;
+  --color-text: #eef0f7; --color-text-2: #c1c3d1; --color-text-3: #9a9daf; --color-text-disabled: #656878;
+  --color-shell: #091a59; --color-shell-hover: #0f246e; --color-shell-press: #061348;
+  --color-on-shell: #ffffff; --color-on-shell-2: #b9bedf;
+  --color-action: #3762ea; --color-action-hover: #2f59df; --color-action-press: #2a52d8; --color-on-action: #ffffff;
+  --color-focus: #84a8fe; --color-focus-on-shell: #fac131; --color-selection: #223566; --color-data: #5a87fd;
+  --color-success-solid: #17843f; --color-error-solid: #cc3529;
+  --color-xp: #fac131; --color-xp-strong: #dfa11a; --color-xp-ink: #f4cc64; --color-xp-tint: #3c2b02;
+  --color-success: #67d283; --color-success-strong: #3bb360; --color-success-bg: #122d19; --color-success-line: #2b6339;
+  --color-error: #fa897b; --color-error-strong: #ec5545; --color-error-bg: #3f1915; --color-error-line: #8e3f36;
+  --color-warning: #f7c15f; --color-warning-strong: #efa831; --color-warning-bg: #362607;
+  --skill-reading: #8068ec; --skill-reading-tint: #2a284f;
+  --skill-uoe: #0f9d8a; --skill-uoe-tint: #07362f;
+  --skill-writing: #d96a00; --skill-writing-tint: #482206;
+  --skill-listening: #2a98de; --skill-listening-tint: #09314c;
+  --skill-speaking: #e8578a; --skill-speaking-tint: #4a1d28;
+  --sticker-paper: #e9eaf2;
+  --shadow-sticker: 0 1px 1px rgb(0 0 0 / .45), 0 8px 18px -8px rgb(0 0 0 / .75);
+  --shadow-raise: 0 2px 4px rgb(0 0 0 / .4), 0 20px 36px -16px rgb(0 0 0 / .8);
+  --shadow-pop: 0 0 0 1px rgb(255 255 255 / .06), 0 24px 48px -16px rgb(0 0 0 / .8);
+  --shadow-modal: 0 0 0 1px rgb(255 255 255 / .07), 0 40px 100px -24px rgb(0 0 0 / .9);
+}
+
+/* =========================================================
+   2. BASE
+   ========================================================= */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--color-bg); color: var(--color-text);
+  font-family: var(--font-ui); font-size: 15px; line-height: 22px; font-weight: 400;
+  font-stretch: 100%; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  caret-color: var(--color-focus);
+}
+::selection { background: var(--color-selection); color: var(--color-text); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+h1, h2, h3, h4, p, figure, ul, ol { margin: 0; }
+ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
+img, svg { display: block; }
+.ico { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.ico--16 { width: 16px; height: 16px; }
+.ico--24 { width: 24px; height: 24px; }
+.ico--fill { fill: currentColor; stroke: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.num { font-variant-numeric: tabular-nums; }
+* { scrollbar-width: thin; scrollbar-color: var(--color-line-strong) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--color-line-strong); border-radius: 999px; border: 3px solid var(--color-bg); }
+kbd {
+  display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px;
+  border-radius: 6px; background: var(--color-surface); border: 1px solid var(--color-line-strong);
+  box-shadow: 0 1px 0 var(--color-line-strong); font: 600 12px/1 var(--font-ui); color: var(--color-text-2);
+}
+[lang="en"] { font-family: var(--font-en); }
+
+/* =========================================================
+   3. PREVIEW CHROME (not part of the app)
+   ========================================================= */
+.pv-head {
+  position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: var(--space-6);
+  padding: 12px clamp(16px, 3vw, 40px); background: color-mix(in srgb, var(--color-bg) 88%, transparent);
+  backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--color-line);
+}
+.pv-head { flex-wrap: wrap; row-gap: 10px; }
+.pv-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.pv-brand b { font-stretch: 75%; font-weight: 800; font-size: 20px; letter-spacing: -0.02em; }
+.pv-brand span { color: var(--color-text-3); font-size: 13px; }
+.pv-nav { display: flex; gap: 4px; margin-left: auto; flex-wrap: wrap; }
+.pv-nav a { text-decoration: none; padding: 6px 10px; border-radius: 8px; font-weight: 600; font-size: 14px; color: var(--color-text-2); }
+.pv-nav a:hover { background: var(--color-surface-2); color: var(--color-text); }
+.pv-controls { display: flex; gap: 12px; align-items: center; }
+.pv-wrap { max-width: 1440px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 40px) 120px; }
+.pv-intro { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--space-8); padding: 56px 0 40px; align-items: end; }
+.pv-intro h1 { font-stretch: 70%; font-weight: 850; font-size: clamp(44px, 6vw, 84px); line-height: .92; letter-spacing: -0.025em; text-wrap: balance; }
+.pv-intro p { font-size: 18px; line-height: 28px; color: var(--color-text-2); max-width: 56ch; }
+.pv-intro p + p { margin-top: 12px; font-size: 14px; line-height: 20px; color: var(--color-text-3); }
+.pv-section { padding-top: 72px; scroll-margin-top: 72px; }
+.pv-section > h2 { font-stretch: 75%; font-weight: 800; font-size: 34px; line-height: 38px; letter-spacing: -0.015em; }
+.pv-section > p.pv-lead { margin-top: 8px; color: var(--color-text-2); max-width: 70ch; font-size: 16px; line-height: 24px; }
+.frame { margin-top: var(--space-7); }
+.frame__box { border-radius: 20px; overflow: clip; background: var(--color-bg); box-shadow: 0 0 0 1px var(--color-line), 0 18px 36px -24px rgb(21 23 46 / .35); }
+.frame figcaption { display: flex; gap: 16px; justify-content: space-between; align-items: baseline; margin-top: 14px; color: var(--color-text-3); font-size: 14px; }
+.frame figcaption strong { color: var(--color-text); font-weight: 700; }
+.spec { margin-top: var(--space-9); }
+.spec > h3 { font-size: 21px; line-height: 26px; font-weight: 700; letter-spacing: -0.005em; }
+.spec > p { margin-top: 6px; color: var(--color-text-2); max-width: 72ch; }
+.spec__stage { margin-top: var(--space-5); padding: var(--space-7); border-radius: var(--radius-xl); background: var(--color-surface-2); display: flex; flex-wrap: wrap; gap: var(--space-6); align-items: flex-start; }
+.spec__item { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.spec__label { font-size: 12px; line-height: 16px; font-weight: 600; color: var(--color-text-3); letter-spacing: .01em; }
+.grid-auto { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--min, 180px), 1fr)); gap: var(--space-5); width: 100%; }
+
+/* =========================================================
+   4. CONTROLS (shared app components)
+   ========================================================= */
+.btn {
+  --h: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: var(--h); padding: 0 16px; border-radius: var(--radius-md); border: 1px solid transparent;
+  font-weight: 650; font-size: 15px; line-height: 1; white-space: nowrap; text-decoration: none;
+  transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, color var(--dur-fast) ease, transform var(--dur-press) var(--ease-out), box-shadow var(--dur-fast) ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:active:not(:disabled) { transform: scale(.97); }
+.btn--sm { --h: 32px; padding: 0 12px; font-size: 14px; border-radius: 10px; }
+.btn--lg { --h: 48px; padding: 0 22px; font-size: 16px; }
+.btn--primary { background: var(--color-action); color: var(--color-on-action); box-shadow: 0 1px 0 rgb(255 255 255 / .08) inset, 0 6px 14px -8px rgb(7 39 125 / .55); }
+.btn--primary:hover { background: var(--color-action-hover); }
+.btn--primary:active { background: var(--color-action-press); }
+.btn--secondary { background: var(--color-surface); color: var(--color-text); border-color: var(--color-line-strong); }
+.btn--secondary:hover { border-color: var(--color-text-3); background: var(--color-surface-2); }
+.btn--ghost { background: transparent; color: var(--color-text); }
+.btn--ghost:hover { background: var(--color-surface-2); }
+.btn--danger { background: var(--color-error-solid); color: var(--color-on-error-solid); }
+.btn--danger:hover { filter: brightness(.94); }
+.btn:disabled, .btn[aria-disabled="true"] { background: var(--color-surface-3); color: var(--color-text-disabled); border-color: transparent; box-shadow: none; cursor: not-allowed; }
+.btn--icon { width: var(--h); padding: 0; }
+.btn .spinner { width: 16px; height: 16px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.btn.is-forced-hover.btn--primary { background: var(--color-action-hover); }
+.btn.is-forced-hover.btn--secondary { border-color: var(--color-text-3); background: var(--color-surface-2); }
+.btn.is-forced-focus { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.link-btn { background: none; border: 0; padding: 0; font-weight: 600; color: var(--color-text); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.link-btn:hover { text-decoration-thickness: 2px; }
+
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 240px; }
+.field label, .field .field__label { font-size: 13px; font-weight: 600; color: var(--color-text-2); }
+.field__hint { font-size: 13px; color: var(--color-text-3); }
+.field__error { font-size: 13px; color: var(--color-error); display: flex; gap: 6px; align-items: center; }
+.input {
+  height: 44px; padding: 0 14px; border-radius: var(--radius-md); background: var(--color-surface);
+  border: 1px solid var(--color-line-strong); font-size: 16px; color: var(--color-text); width: 100%;
+  transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+}
+.input::placeholder { color: var(--color-text-3); }
+.input:hover { border-color: var(--color-text-3); }
+.input:focus-visible, .input.is-forced-focus { outline: none; border-color: var(--color-focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-focus) 28%, transparent); }
+.input[aria-invalid="true"] { border-color: var(--color-error-strong); }
+.input:disabled { background: var(--color-surface-2); color: var(--color-text-disabled); border-color: var(--color-line); }
+.input-group { position: relative; display: flex; align-items: center; }
+.input-group .input { padding-right: 104px; }
+.input-group .btn { position: absolute; right: 6px; }
+
+.seg { display: inline-flex; padding: 3px; gap: 2px; border-radius: 11px; background: var(--color-surface-3); }
+.seg button { border: 0; background: transparent; height: 30px; padding: 0 12px; border-radius: 8px; font-weight: 600; font-size: 13px; color: var(--color-text-2); display: inline-flex; gap: 6px; align-items: center; justify-content: center; transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, box-shadow var(--dur-fast) ease; }
+.seg button[aria-pressed="true"], .seg button[aria-checked="true"] { background: var(--color-surface); color: var(--color-text); box-shadow: 0 1px 2px rgb(21 23 46 / .12), 0 0 0 1px var(--color-line); }
+.seg button:hover:not([aria-pressed="true"]):not([aria-checked="true"]) { color: var(--color-text); }
+
+.switch { position: relative; width: 40px; height: 24px; border-radius: 999px; background: var(--color-line-strong); border: 0; padding: 0; transition: background-color var(--dur-fast) ease; }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / .25); transition: transform var(--dur-base) var(--ease-out); }
+.switch[aria-checked="true"] { background: var(--color-action); }
+.switch[aria-checked="true"]::after { transform: translateX(16px); }
+
+.tabs { display: flex; gap: 24px; border-bottom: 1px solid var(--color-line); position: relative; }
+.tabs button { border: 0; background: none; padding: 10px 0 12px; font-weight: 650; color: var(--color-text-3); position: relative; }
+.tabs button[aria-selected="true"] { color: var(--color-text); }
+.tabs__ink { position: absolute; bottom: -1px; height: 2px; background: var(--color-action); border-radius: 2px; transition: transform var(--dur-base) var(--ease-out), width var(--dur-base) var(--ease-out); left: 0; }
+
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--color-text-2); background: var(--color-surface-2); border: 1px solid var(--color-line); white-space: nowrap; }
+.chip .shape { width: 10px; height: 10px; }
+.pill { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: .01em; }
+.pill--new { background: var(--color-xp); color: #15172e; }
+.pill--done { background: var(--color-success-bg); color: var(--color-success); }
+.pill--progress { background: var(--color-warning-bg); color: var(--color-warning); }
+.pill--locked { background: var(--color-surface-3); color: var(--color-text-2); }
+.pill--focus { background: transparent; color: var(--color-text); box-shadow: inset 0 0 0 1.5px var(--color-text); }
+.xp-tag { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; border-radius: 999px; background: var(--color-xp-tint); color: var(--color-xp-ink); font-weight: 750; font-size: 13px; font-variant-numeric: tabular-nums; }
+
+.shape { width: 12px; height: 12px; flex: none; fill: currentColor; }
+.c-reading { color: var(--skill-reading); } .c-uoe { color: var(--skill-uoe); } .c-writing { color: var(--skill-writing); }
+.c-listening { color: var(--skill-listening); } .c-speaking { color: var(--skill-speaking); }
+
+.progress { --p: .5; position: relative; height: 8px; border-radius: 999px; background: var(--color-surface-3); overflow: hidden; }
+.progress > i { position: absolute; inset: 0; border-radius: inherit; background: var(--bar, var(--color-action)); transform-origin: left center; transform: scaleX(var(--p)); transition: transform var(--dur-fill) var(--ease-out); }
+.progress--xp > i { background: linear-gradient(90deg, #e9a500, var(--color-xp)); box-shadow: inset 0 -1px 0 rgb(0 0 0 / .12); }
+
+.disc { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 999px; background: var(--color-text); color: var(--color-bg); font-stretch: 75%; font-weight: 800; font-size: 12px; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+
+/* =========================================================
+   5. APP SHELL
+   ========================================================= */
+.app { container: app / inline-size; display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 640px; background: var(--color-bg); position: relative; }
+.app--focus { grid-template-columns: 76px minmax(0, 1fr); }
+.rail { background: var(--color-shell); color: var(--color-on-shell); padding: 18px 12px; display: flex; flex-direction: column; gap: 4px; position: relative; }
+.rail :focus-visible { outline-color: var(--color-focus-on-shell); }
+.wordmark { display: flex; align-items: center; gap: 10px; padding: 4px 8px 22px; text-decoration: none; color: inherit; }
+.wordmark b { font-stretch: 75%; font-weight: 800; font-size: 23px; letter-spacing: -0.025em; line-height: 1; }
+.mark { width: 30px; height: 30px; border-radius: 9px; background: var(--foil-gold); border: 2px solid #fff; display: grid; place-items: center; transform: rotate(-6deg); box-shadow: 0 2px 6px -2px rgb(0 0 0 / .45); flex: none; }
+.mark span { font-stretch: 62%; font-weight: 900; font-size: 13px; color: #15172e; letter-spacing: -0.01em; transform: rotate(6deg); }
+.rail__group { display: flex; flex-direction: column; gap: 2px; position: relative; }
+.rail__group + .rail__group { margin-top: 14px; }
+.rail__bottom { margin-top: auto; padding-top: 14px; border-top: 1px solid rgb(255 255 255 / .12); }
+.nav-item { position: relative; z-index: 1; display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 12px; border-radius: 10px; color: var(--color-on-shell-2); text-decoration: none; font-weight: 600; font-size: 15px; border: 0; background: none; width: 100%; text-align: left; transition: color var(--dur-fast) ease, background-color var(--dur-fast) ease; }
+.nav-item:hover { color: var(--color-on-shell); background: rgb(255 255 255 / .08); }
+.nav-item[aria-current="page"] { color: var(--color-shell); background: transparent; }
+.nav-item[aria-current="page"]:hover { background: transparent; }
+.rail__indicator { position: absolute; left: 0; right: 0; top: 0; height: 40px; border-radius: 10px; background: #fff; box-shadow: 0 1px 0 rgb(0 0 0 / .1), 0 8px 16px -10px rgb(0 0 0 / .6); transition: transform 300ms var(--ease-out); pointer-events: none; z-index: 0; }
+.app--focus .rail { padding: 18px 12px; align-items: center; }
+.app--focus .wordmark { padding: 4px 0 22px; }
+.app--focus .wordmark b, .app--focus .nav-item span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.app--focus .nav-item { width: 44px; justify-content: center; padding: 0; }
+.app--focus .rail__group, .app--focus .rail__bottom { align-items: center; }
+
+.app-main { display: flex; flex-direction: column; min-width: 0; }
+.topbar { display: flex; align-items: center; gap: 12px; height: 64px; padding: 0 32px; }
+.search-trigger { display: flex; align-items: center; gap: 10px; width: min(340px, 100%); height: 40px; padding: 0 8px 0 12px; border-radius: 12px; background: var(--color-surface-2); border: 1px solid var(--color-line); color: var(--color-text-3); font-size: 15px; text-align: left; }
+.search-trigger:hover { border-color: var(--color-line-strong); color: var(--color-text-2); }
+.search-trigger span { flex: 1; }
+.topbar__right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.streak-chip { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px 0 10px; border-radius: 999px; border: 1px solid var(--color-line); background: var(--color-surface); font-weight: 750; font-stretch: 75%; font-size: 17px; font-variant-numeric: tabular-nums; }
+.streak-chip small { font-stretch: 100%; font-weight: 600; font-size: 13px; color: var(--color-text-3); }
+.flame { width: 20px; height: 20px; color: #f08a12; fill: currentColor; transform-origin: 50% 90%; }
+.xp-chip { display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 6px 0 8px; border-radius: 999px; border: 1px solid var(--color-line); background: var(--color-surface); text-decoration: none; transform-origin: center; }
+.xp-chip__val { font-stretch: 75%; font-weight: 800; font-size: 17px; font-variant-numeric: tabular-nums; }
+.xp-chip__val small { font-stretch: 100%; font-size: 12px; font-weight: 700; color: var(--color-text-3); margin-left: 2px; }
+.xp-chip .progress { width: 56px; height: 6px; }
+.coin { width: 22px; height: 22px; border-radius: 50%; background: var(--foil-gold); box-shadow: inset 0 0 0 1.5px var(--color-xp-strong), 0 1px 2px rgb(0 0 0 / .2); display: grid; place-items: center; flex: none; }
+.coin svg { width: 12px; height: 12px; fill: #7e4f04; }
+.avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--color-shell); color: var(--color-on-shell); display: grid; place-items: center; font-stretch: 75%; font-weight: 800; font-size: 15px; border: 0; }
+.topbar__mark { display: none; }
+.page { padding: 12px 32px 48px; }
+.page__inner { max-width: 1120px; margin: 0 auto; }
+.tabbar { display: none; }
+
+/* =========================================================
+   6. DASHBOARD
+   ========================================================= */
+.dash-head { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--space-8); align-items: start; padding: 20px 0 8px; }
+.dash-title { font-stretch: 75%; font-weight: 800; font-size: 64px; line-height: 60px; letter-spacing: -0.025em; text-wrap: balance; }
+.dash-lead { margin-top: 18px; font-size: 21px; line-height: 30px; color: var(--color-text-2); max-width: 34ch; font-weight: 450; }
+.dash-meta { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; font-size: 14px; color: var(--color-text-3); }
+.dash-actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
+.well { background: var(--color-surface-2); border-radius: var(--radius-lg); padding: 20px; }
+.goal__top { display: flex; justify-content: space-between; align-items: baseline; }
+.h4 { font-size: 17px; line-height: 22px; font-weight: 700; }
+.goal__value { margin-top: 10px; display: flex; align-items: baseline; gap: 6px; }
+.goal__value b { font-stretch: 62%; font-weight: 900; font-size: 52px; line-height: 44px; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.goal__value span { font-weight: 650; color: var(--color-text-2); font-size: 16px; }
+.goal .progress { margin-top: 14px; height: 10px; }
+.goal__hint { margin-top: 10px; font-size: 14px; color: var(--color-text-2); }
+.goal__sep { height: 1px; background: var(--color-line); margin: 18px 0 16px; }
+.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 12px; }
+.week__day { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; font-weight: 650; color: var(--color-text-3); }
+.week__dot { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; border: 1.5px dashed var(--color-slot); color: transparent; }
+.week__day.is-done .week__dot { border: 0; background: var(--color-text); color: var(--color-bg); }
+.week__day.is-today .week__dot { box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-xp); }
+.week__day.is-today { color: var(--color-text); }
+.streak-line { display: flex; gap: 8px; align-items: center; }
+
+.dash-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-8) var(--space-7); margin-top: var(--space-9); }
+.col-8 { grid-column: span 8; } .col-4 { grid-column: span 4; } .col-12 { grid-column: span 12; }
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--color-line); }
+.h3 { font-size: 21px; line-height: 26px; font-weight: 700; letter-spacing: -0.005em; }
+.sec-head small { font-size: 14px; color: var(--color-text-3); font-weight: 500; }
+
+.tasks { display: flex; flex-direction: column; }
+.task { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto auto; align-items: center; gap: 14px; min-height: 64px; padding: 10px 10px 10px 4px; border-bottom: 1px solid var(--color-line); text-decoration: none; color: inherit; border-radius: 0; transition: background-color var(--dur-fast) ease; }
+.task:hover { background: var(--color-surface-2); }
+.task__status { width: 24px; height: 24px; border-radius: 50%; border: 1.5px dashed var(--color-slot); display: grid; place-items: center; }
+.task.is-done .task__status { border: 0; background: var(--color-success-solid); color: var(--color-on-success-solid); }
+.task__title { font-weight: 650; font-size: 16px; line-height: 22px; }
+.task__sub { display: flex; align-items: center; gap: 6px; margin-top: 2px; font-size: 13px; color: var(--color-text-3); }
+.task__min { font-size: 14px; color: var(--color-text-2); font-variant-numeric: tabular-nums; text-align: right; min-width: 48px; }
+.task.is-done .task__title { color: var(--color-text-3); text-decoration: line-through; text-decoration-thickness: 1px; text-decoration-color: var(--color-text-3); }
+.task.is-done .xp-tag { background: var(--color-surface-3); color: var(--color-text-3); }
+
+.album-top { display: flex; align-items: baseline; justify-content: space-between; margin-top: 14px; }
+.album-top b { font-stretch: 62%; font-weight: 900; font-size: 40px; line-height: 36px; font-variant-numeric: tabular-nums; }
+.album-top span { color: var(--color-text-2); font-size: 14px; }
+.album-mini { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 10px; margin-top: 16px; }
+
+.rings { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-5); margin-top: var(--space-5); }
+.ring-card { display: flex; flex-direction: column; gap: 12px; padding: 4px 0; }
+.ring { position: relative; width: 96px; height: 96px; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring__track { fill: none; stroke: var(--color-surface-3); stroke-width: 9; }
+.ring__value { fill: none; stroke: currentColor; stroke-width: 9; stroke-linecap: round; transition: stroke-dashoffset 800ms var(--ease-out); }
+.ring__label { position: absolute; inset: 0; display: block; text-align: center; line-height: 96px; font-stretch: 62%; font-weight: 900; font-size: 28px; color: var(--color-text); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.ring__label small { font-size: 15px; font-weight: 800; margin-left: 1px; }
+.ring-card__name { display: flex; align-items: center; gap: 7px; font-weight: 700; font-size: 15px; line-height: 20px; }
+.ring-card__meta { font-size: 13px; color: var(--color-text-3); margin-top: -8px; }
+
+.chart-wrap { margin-top: var(--space-5); position: relative; }
+.chart { display: block; max-width: 100%; overflow: visible; }
+.chart text { font-family: var(--font-ui); font-size: 12px; fill: var(--color-text-3); font-weight: 600; }
+.chart .grid { stroke: var(--color-line); stroke-width: 1; }
+.chart .base { stroke: var(--color-line-strong); stroke-width: 1; }
+.chart .goal { stroke: var(--color-xp-strong); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.chart .bar { fill: var(--color-data); transition: opacity var(--dur-fast) ease; }
+.chart .bar.is-zero { fill: var(--color-line-strong); }
+.chart-hit { fill: transparent; cursor: default; }
+.chart-wrap:hover .bar { opacity: .45; }
+.chart-wrap .bar.is-active { opacity: 1; }
+.tooltip { position: absolute; z-index: 5; pointer-events: none; padding: 10px 12px; border-radius: 10px; background: var(--color-text); color: var(--color-bg); font-size: 13px; line-height: 18px; box-shadow: var(--shadow-pop); opacity: 0; transform: translate(-50%, calc(-100% - 10px)) scale(.97); transition: opacity 125ms ease-out, transform 125ms ease-out; white-space: nowrap; }
+.tooltip.is-on { opacity: 1; transform: translate(-50%, calc(-100% - 12px)) scale(1); }
+.tooltip b { display: block; font-weight: 700; }
+.chart-note { margin-top: 10px; font-size: 14px; color: var(--color-text-2); }
+
+.weak { margin-top: var(--space-5); border-radius: var(--radius-lg); background: var(--skill-uoe-tint); padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+.weak__name { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+.weak__value { font-stretch: 62%; font-weight: 900; font-size: 52px; line-height: 46px; font-variant-numeric: tabular-nums; }
+.weak p { color: var(--color-text); font-size: 15px; }
+.weak .btn { align-self: flex-start; margin-top: 4px; }
+
+/* =========================================================
+   7. STICKERS (cromos), SLOTS, FOILS
+   ========================================================= */
+.sticker {
+  --face: var(--skill-reading); --w: 132px;
+  position: relative; width: var(--w); aspect-ratio: 3 / 4; flex: none;
+  border-radius: var(--radius-sticker); background: var(--sticker-paper); padding: 4px;
+  box-shadow: var(--shadow-sticker); transform: rotate(var(--tilt, 0deg));
+  transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
+  color: var(--sticker-ink); display: flex; flex-direction: column; text-align: left;
+}
+button.sticker { border: 0; font: inherit; }
+@media (hover: hover) and (pointer: fine) {
+  .sticker:hover { transform: rotate(var(--tilt, 0deg)) translateY(-3px); box-shadow: var(--shadow-raise); }
+}
+.sticker__face { position: relative; flex: 1 1 72%; border-radius: 10px; background: var(--face); overflow: hidden; display: grid; place-items: center; color: var(--on-face, #fff); }
+.sticker__emblem { position: absolute; right: -18%; bottom: -14%; width: 78%; height: auto; fill: currentColor; opacity: .14; }
+.sticker__big { position: relative; font-stretch: 62%; font-weight: 900; font-size: calc(var(--w) * .30); line-height: 1; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.sticker__big small { font-size: .62em; font-weight: 800; }
+.sticker__num { position: absolute; top: 7px; left: 7px; z-index: 2; min-width: 26px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--sticker-paper); color: var(--sticker-ink); font-stretch: 75%; font-weight: 800; font-size: 11px; display: grid; place-items: center; font-variant-numeric: tabular-nums; letter-spacing: .03em; }
+.sticker__band { flex: 0 0 28%; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 4px 6px 2px; min-height: 0; }
+.sticker__title { font-weight: 700; font-size: 12px; line-height: 14px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; color: #15172e; }
+.sticker__title[lang="en"] { font-family: var(--font-en); font-weight: 600; }
+.sticker__meta { font-size: 11px; line-height: 13px; color: #555870; font-weight: 600; display: flex; gap: 4px; align-items: center; }
+.sticker__meta .tier-pips { display: inline-flex; gap: 2px; }
+.sticker__meta .tier-pips i { width: 5px; height: 5px; border-radius: 50%; background: #15172e; }
+.sticker__meta .tier-pips i.off { background: #c5c8d6; }
+.sticker--foil .sticker__face { color: #15172e; }
+.sticker--gold .sticker__face { background: var(--foil-gold); }
+.sticker--silver .sticker__face { background: var(--foil-silver); }
+.sticker--bronze .sticker__face { background: var(--foil-bronze); }
+.sticker--holo .sticker__face { background: var(--foil-holo); }
+.sticker--paper .sticker__face { background: #fff; color: #15172e; box-shadow: inset 0 0 0 1px #e1e3ec; }
+.medal { position: relative; width: 58%; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: rgb(255 255 255 / .55); box-shadow: inset 0 0 0 2px rgb(21 23 46 / .18), 0 2px 6px -2px rgb(21 23 46 / .35); }
+.medal svg { width: 52%; height: 52%; stroke: #15172e; }
+.sticker--foil .sticker__face::after, .sticker--gold-level .sticker__face::after {
+  content: ""; position: absolute; inset: -20%; pointer-events: none;
+  background: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / .85) 50%, transparent 62%);
+  transform: translateX(-110%);
+}
+.sticker--foil:hover .sticker__face::after, .sticker.is-sheen .sticker__face::after { animation: sheen 900ms linear; }
+@keyframes sheen { from { transform: translateX(-110%); } to { transform: translateX(110%); } }
+.sticker__word { font-family: var(--font-en); font-weight: 600; font-size: calc(var(--w) * .16); letter-spacing: -0.01em; text-align: center; padding: 0 6px; line-height: 1.05; }
+.sticker--sm { --w: 64px; padding: 3px; border-radius: 10px; }
+.sticker--sm .sticker__face { border-radius: 7px; }
+.sticker--sm .sticker__num { top: 4px; left: 4px; min-width: 28px; height: 18px; font-size: 11px; padding: 0 4px; }
+.sticker--sm .sticker__band { display: none; }
+.sticker--sm .shape-center { width: 38%; height: 38%; fill: currentColor; margin-top: 10px; }
+
+.slot { --w: 132px; position: relative; width: var(--w); aspect-ratio: 3 / 4; flex: none; border-radius: var(--radius-sticker); border: 1.5px dashed var(--color-slot); background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: var(--color-text-3); padding: 10px; text-align: center; transition: opacity var(--dur-fast) ease, border-color var(--dur-fast) ease; }
+button.slot { font: inherit; }
+.slot .sticker__num { background: transparent; color: var(--color-text-2); box-shadow: inset 0 0 0 1.5px var(--color-slot); }
+.slot__ghost { width: 42%; height: auto; opacity: .35; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.slot__name { font-size: 12px; line-height: 15px; font-weight: 650; color: var(--color-text-2); }
+.slot__progress { width: 80%; height: 4px; border-radius: 999px; background: var(--color-surface-3); overflow: hidden; }
+.slot__progress i { display: block; height: 100%; width: var(--p, 40%); background: var(--color-text-2); border-radius: inherit; }
+.slot__count { font-size: 11px; font-weight: 700; color: var(--color-text-3); font-variant-numeric: tabular-nums; }
+.slot--sm { --w: 64px; border-radius: 10px; padding: 4px; }
+.slot--sm .sticker__num { top: 4px; left: 4px; min-width: 28px; height: 18px; font-size: 11px; padding: 0 4px; }
+.slot:focus-visible, .sticker:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+
+/* =========================================================
+   8. PRACTICE PLAYER
+   ========================================================= */
+.player-head { display: flex; align-items: center; gap: 16px; min-height: 64px; padding: 10px 24px; border-bottom: 1px solid var(--color-line); flex-wrap: wrap; }
+.player-head__title { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.crumbs { font-size: 13px; color: var(--color-text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.player-head__title b { font-size: 17px; line-height: 22px; font-weight: 700; }
+.navigator { display: flex; gap: 6px; margin-left: auto; flex-wrap: wrap; }
+.nav-chip { position: relative; width: 34px; height: 34px; border-radius: 10px; border: 1.5px solid var(--color-line-strong); background: var(--color-surface); font-stretch: 75%; font-weight: 800; font-size: 14px; color: var(--color-text-2); font-variant-numeric: tabular-nums; display: grid; place-items: center; transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, color var(--dur-fast) ease, transform var(--dur-press) var(--ease-out); }
+.nav-chip:active { transform: scale(.95); }
+.nav-chip.is-answered { background: var(--color-text); border-color: var(--color-text); color: var(--color-bg); }
+.nav-chip.is-correct { background: var(--color-success-bg); border-color: var(--color-success-line); color: var(--color-success); }
+.nav-chip.is-incorrect { background: var(--color-error-bg); border-color: var(--color-error-line); color: var(--color-error); }
+.nav-chip[aria-current="step"] { border-color: var(--color-focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-focus) 25%, transparent); color: var(--color-text); }
+.nav-chip.is-flagged::after { content: ""; position: absolute; top: -4px; right: -4px; width: 10px; height: 10px; border-radius: 3px 3px 3px 0; background: var(--color-warning-strong); box-shadow: 0 0 0 2px var(--color-bg); }
+.player-head__right { display: flex; align-items: center; gap: 10px; }
+.timer-chip { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 999px; background: var(--color-surface-2); font-stretch: 75%; font-weight: 800; font-size: 16px; font-variant-numeric: tabular-nums; color: var(--color-text-2); }
+.timer-chip.is-warning { background: var(--color-warning-bg); color: var(--color-warning); }
+.timer-chip.is-critical { background: var(--color-error-bg); color: var(--color-error); }
+.timer-chip.is-paused { background: transparent; box-shadow: inset 0 0 0 1.5px var(--color-line-strong); color: var(--color-text-3); }
+
+.player { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 0; min-height: 560px; }
+.reading { padding: 32px 40px 40px; border-right: 1px solid var(--color-line); }
+.reading__rubric { font-family: var(--font-en); font-style: italic; font-size: 15px; line-height: 22px; color: var(--color-text-2); max-width: 60ch; }
+.reading__title { margin-top: 18px; font-family: var(--font-en); font-weight: 600; font-size: 30px; line-height: 36px; letter-spacing: -0.01em; text-wrap: balance; }
+.reading__text { margin-top: 16px; font-family: var(--font-en); font-size: 18px; line-height: 34px; max-width: 64ch; color: var(--color-text); hanging-punctuation: first; }
+.gap {
+  display: inline-flex; align-items: baseline; gap: 6px; padding: 1px 8px 1px 3px; margin: 0 1px; border-radius: 8px;
+  border: 0; background: var(--color-surface-2); box-shadow: inset 0 -2px 0 var(--color-line-strong);
+  font-family: var(--font-en); font-size: 18px; line-height: 28px; color: var(--color-text);
+  transition: background-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+}
+.gap__n { display: inline-grid; place-items: center; min-width: 20px; height: 20px; border-radius: 6px; background: var(--color-surface); box-shadow: inset 0 0 0 1px var(--color-line-strong); font-family: var(--font-ui); font-stretch: 75%; font-weight: 800; font-size: 12px; color: var(--color-text-2); transform: translateY(-1px); }
+.gap__w { min-width: 5.5ch; text-align: center; }
+.gap__w:empty::before { content: "\00a0"; }
+.gap.is-current { background: color-mix(in srgb, var(--color-focus) 12%, var(--color-surface)); box-shadow: inset 0 0 0 2px var(--color-focus); }
+.gap.is-correct { background: var(--color-success-bg); box-shadow: inset 0 -2px 0 var(--color-success-strong); }
+.gap.is-correct .gap__w { color: var(--color-success); font-weight: 600; }
+.gap.is-incorrect { background: var(--color-error-bg); box-shadow: inset 0 -2px 0 var(--color-error-strong); }
+.gap.is-incorrect s { color: var(--color-error); text-decoration-thickness: 1.5px; }
+.gap.is-incorrect .gap__fix { color: var(--color-success); font-weight: 600; }
+
+.qpanel { padding: 28px 32px 32px; display: flex; flex-direction: column; gap: 18px; background: var(--color-surface); }
+.qpanel__top { display: flex; justify-content: space-between; align-items: center; }
+.qpanel__ctx { font-family: var(--font-en); font-size: 17px; line-height: 27px; color: var(--color-text-2); padding: 14px 16px; border-radius: 12px; background: var(--color-surface-2); }
+.qpanel__ctx mark { background: none; color: var(--color-text); font-weight: 600; box-shadow: inset 0 -2px 0 var(--color-focus); padding: 0 2px; }
+.options { display: flex; flex-direction: column; gap: 8px; }
+.option {
+  position: relative; display: grid; grid-template-columns: 30px minmax(0, 1fr) 22px; align-items: center; gap: 12px;
+  min-height: 52px; padding: 8px 14px 8px 10px; border-radius: 12px; border: 1.5px solid var(--color-line-strong);
+  background: var(--color-surface); text-align: left; color: var(--color-text);
+  transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, color var(--dur-fast) ease, box-shadow var(--dur-fast) ease, transform var(--dur-press) var(--ease-out), opacity var(--dur-fast) ease;
+}
+@media (hover: hover) and (pointer: fine) { .option:hover:not([aria-disabled="true"]) { border-color: var(--color-text-3); background: var(--color-surface-2); } }
+.option:active:not([aria-disabled="true"]) { transform: scale(.985); }
+.option__key { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: var(--color-surface-2); box-shadow: inset 0 0 0 1px var(--color-line-strong); font-stretch: 75%; font-weight: 800; font-size: 14px; color: var(--color-text-2); }
+.option__text { font-family: var(--font-en); font-size: 18px; line-height: 24px; }
+.option__icon { width: 22px; height: 22px; opacity: 0; }
+.option__icon path { stroke-dasharray: 24; stroke-dashoffset: 24; }
+.option[aria-disabled="true"] { cursor: default; }
+.option.is-dim { opacity: .55; }
+.option.is-correct { border-color: var(--color-success-strong); background: var(--color-success-bg); }
+.option.is-correct .option__key { background: var(--color-success-solid); color: var(--color-on-success-solid); box-shadow: none; }
+.option.is-correct .option__icon { opacity: 1; color: var(--color-success); }
+.option.is-correct .option__icon path { stroke-dashoffset: 0; transition: stroke-dashoffset 240ms var(--ease-out) 60ms; }
+.option.is-incorrect { border-color: var(--color-error-strong); background: var(--color-error-bg); }
+.option.is-incorrect .option__key { background: var(--color-error-solid); color: var(--color-on-error-solid); box-shadow: none; }
+.option.is-incorrect .option__icon { opacity: 1; color: var(--color-error); }
+.option.is-incorrect .option__icon path { stroke-dashoffset: 0; }
+.option.is-glow { animation: glow 560ms var(--ease-out) 1; }
+@keyframes glow { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-success-strong) 45%, transparent); } 100% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--color-success-strong) 0%, transparent); } }
+.option.is-shake { animation: shake 360ms var(--ease-in-out) 1; }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 15% { transform: translateX(-7px); } 30% { transform: translateX(6px); } 45% { transform: translateX(-4px); } 60% { transform: translateX(3px); } 75% { transform: translateX(-1px); } }
+.feedback { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--dur-base) var(--ease-out); }
+.feedback > div { overflow: hidden; }
+.feedback.is-open { grid-template-rows: 1fr; }
+.feedback__card { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; padding: 14px 16px; border-radius: 12px; }
+.feedback[data-state="correct"] .feedback__card { background: var(--color-success-bg); }
+.feedback[data-state="incorrect"] .feedback__card { background: var(--color-error-bg); }
+.feedback__title { font-weight: 700; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.feedback[data-state="correct"] .feedback__title { color: var(--color-success); }
+.feedback[data-state="incorrect"] .feedback__title { color: var(--color-error); }
+.feedback__why { margin-top: 4px; color: var(--color-text-2); font-size: 15px; line-height: 22px; }
+.feedback__why em { font-family: var(--font-en); font-style: italic; color: var(--color-text); }
+.qpanel__foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.key-hint { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--color-text-3); }
+.results { display: none; flex-direction: column; gap: 18px; }
+.results.is-on { display: flex; }
+.results__score { display: flex; align-items: baseline; gap: 10px; }
+.results__score b { font-stretch: 62%; font-weight: 900; font-size: 72px; line-height: 64px; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.results__score span { color: var(--color-text-2); font-size: 16px; }
+.results__stage { display: flex; gap: 18px; align-items: center; justify-content: center; padding: 22px 12px; border-radius: 16px; background: var(--color-surface-2); min-height: 240px; position: relative; }
+.mini-album { display: flex; gap: 10px; align-items: flex-end; }
+.mini-album .slot, .mini-album .sticker { --w: 76px; }
+.mini-album .sticker .sticker__band { display: none; }
+.mini-album .sticker__big { font-size: 30px; }
+.results__caption { font-size: 14px; color: var(--color-text-2); text-align: center; }
+
+.xp-fly { position: fixed; z-index: 90; left: 0; top: 0; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px 0 6px; border-radius: 999px; background: var(--color-xp); color: #15172e; font-stretch: 75%; font-weight: 850; font-size: 15px; box-shadow: 0 8px 18px -8px rgb(21 23 46 / .45); pointer-events: none; will-change: transform, opacity; white-space: nowrap; }
+.xp-fly .coin { width: 20px; height: 20px; }
+
+/* =========================================================
+   9. MODAL, PALETTE, TOASTS, CONFETTI
+   ========================================================= */
+dialog { border: 0; padding: 0; background: transparent; color: var(--color-text); max-width: none; max-height: none; }
+dialog::backdrop { background: rgb(8 10 30 / .62); backdrop-filter: blur(3px); }
+.lvl { width: min(440px, calc(100vw - 32px)); border-radius: var(--radius-xl); background: var(--color-surface); box-shadow: var(--shadow-modal); padding: 28px 28px 24px; text-align: center; position: relative; }
+.lvl__close { position: absolute; top: 12px; right: 12px; }
+.lvl__stage { position: relative; width: 196px; height: 246px; margin: 4px auto 0; display: grid; place-items: center; }
+.lvl__slot { position: absolute; inset: 0; border: 2px dashed var(--color-slot); border-radius: 18px; }
+.lvl__slot .sticker__num { top: 10px; left: 10px; background: transparent; color: var(--color-text-2); box-shadow: inset 0 0 0 1.5px var(--color-slot); }
+.lvl .sticker { --w: 176px; --tilt: -3deg; padding: 5px; border-radius: 16px; }
+.lvl .sticker__face { border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; color: #15172e; }
+.lvl__kicker { font-stretch: 75%; font-weight: 750; font-size: 16px; letter-spacing: .01em; position: relative; }
+.lvl__n { font-stretch: 62%; font-weight: 900; font-size: 104px; line-height: 92px; letter-spacing: -0.02em; position: relative; font-variant-numeric: tabular-nums; }
+.lvl h2 { margin-top: 18px; font-stretch: 75%; font-weight: 800; font-size: 38px; line-height: 40px; letter-spacing: -0.02em; }
+.lvl p { margin-top: 10px; color: var(--color-text-2); font-size: 16px; line-height: 24px; text-wrap: pretty; }
+.lvl__actions { margin-top: 24px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.lvl.is-playing .lvl__card-in { animation: lvl-card 420ms var(--ease-out) both; }
+.lvl.is-playing .sticker { animation: lvl-drop 620ms var(--ease-snap) 260ms both; }
+.lvl.is-playing .lvl__slot { animation: lvl-slot 900ms ease both; }
+.lvl.is-playing .sticker__face::after { animation: sheen 760ms linear 820ms both; }
+.lvl.is-playing h2 { animation: lvl-rise 360ms var(--ease-out) 640ms both; }
+.lvl.is-playing p { animation: lvl-rise 360ms var(--ease-out) 720ms both; }
+.lvl.is-playing .lvl__actions { animation: lvl-rise 360ms var(--ease-out) 820ms both; }
+@keyframes lvl-card { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: scale(1); } }
+@keyframes lvl-drop { 0% { opacity: 0; transform: translateY(-64px) rotate(-12deg) scale(1.16); } 60% { opacity: 1; } 82% { transform: translateY(0) rotate(-2deg) scale(.98, 1.02); } 100% { opacity: 1; transform: translateY(0) rotate(-3deg) scale(1); } }
+@keyframes lvl-slot { 0%, 55% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes lvl-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.lvl:not(.is-playing) .lvl__slot { opacity: 0; }
+
+.palette { width: min(640px, calc(100vw - 32px)); margin-top: 12vh; border-radius: 16px; background: var(--color-surface); box-shadow: var(--shadow-modal); overflow: hidden; }
+.palette__input { display: flex; align-items: center; gap: 12px; padding: 0 16px; height: 56px; border-bottom: 1px solid var(--color-line); }
+.palette__input input { flex: 1; border: 0; background: transparent; font-size: 18px; outline: none; color: var(--color-text); }
+.palette__input input::placeholder { color: var(--color-text-3); }
+.palette__list { max-height: 380px; overflow: auto; padding: 8px; }
+.palette__group { padding: 10px 10px 6px; font-size: 12px; font-weight: 700; color: var(--color-text-3); }
+.palette__item { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; min-height: 48px; padding: 6px 10px; border-radius: 10px; border: 0; background: transparent; text-align: left; color: var(--color-text); }
+.palette__item small { display: block; font-size: 13px; color: var(--color-text-3); }
+.palette__item[aria-selected="true"] { background: var(--color-surface-2); box-shadow: inset 0 0 0 1px var(--color-line); }
+.palette__item .hl { background: var(--color-xp-tint); color: inherit; border-radius: 3px; }
+.palette__foot { display: flex; gap: 16px; padding: 10px 16px; border-top: 1px solid var(--color-line); font-size: 13px; color: var(--color-text-3); flex-wrap: wrap; }
+.palette__foot span { display: inline-flex; gap: 6px; align-items: center; }
+.ico-tile { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: var(--color-surface-2); color: var(--color-text-2); }
+
+.toaster { position: fixed; z-index: 85; right: 20px; bottom: 20px; display: flex; flex-direction: column; gap: 10px; align-items: flex-end; pointer-events: none; }
+.toast { pointer-events: auto; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; width: min(380px, calc(100vw - 40px)); padding: 12px 12px 12px 14px; border-radius: 14px; background: var(--color-surface); box-shadow: var(--shadow-pop), 0 0 0 1px var(--color-line); transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out); }
+.toast[data-entering] { opacity: 0; transform: translateY(12px) scale(.98); }
+.toast[data-leaving] { opacity: 0; transform: translateY(6px); transition-duration: var(--dur-fast); }
+.toast b { display: block; font-weight: 700; }
+.toast span { font-size: 14px; color: var(--color-text-2); }
+.toast__icon { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; }
+.toast--success .toast__icon { background: var(--color-success-bg); color: var(--color-success); }
+.toast--error .toast__icon { background: var(--color-error-bg); color: var(--color-error); }
+.toast--badge .toast__icon { background: var(--foil-bronze); color: #15172e; }
+
+#confetti { position: fixed; inset: 0; z-index: 80; pointer-events: none; width: 100vw; height: 100vh; }
+
+/* =========================================================
+   10. TOKENS & COMPONENT SHOWCASE
+   ========================================================= */
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; width: 100%; }
+.swatch { display: flex; flex-direction: column; gap: 8px; }
+.swatch__chip { height: 64px; border-radius: 12px; box-shadow: inset 0 0 0 1px rgb(21 23 46 / .08); display: flex; align-items: flex-end; padding: 8px; }
+.swatch__chip .shape { width: 16px; height: 16px; fill: rgb(255 255 255 / .9); }
+.swatch b { font-size: 13px; font-weight: 700; }
+.swatch span { font-size: 12px; color: var(--color-text-3); font-variant-numeric: tabular-nums; line-height: 16px; }
+.type-row { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--color-line); align-items: baseline; width: 100%; }
+.type-row:last-child { border-bottom: 0; }
+.type-row .spec__label { line-height: 18px; }
+.scale-row { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+.space-box { background: var(--color-shell); border-radius: 3px; }
+.radius-box { width: 88px; height: 64px; background: var(--color-surface); border: 1px solid var(--color-line-strong); }
+.shadow-box { width: 140px; height: 96px; border-radius: 14px; background: var(--color-surface); display: grid; place-items: center; font-size: 13px; color: var(--color-text-3); font-weight: 600; }
+.ease-row { display: grid; grid-template-columns: 270px minmax(0, 1fr) auto; gap: 16px; align-items: center; width: 100%; padding: 10px 0; border-bottom: 1px solid var(--color-line); }
+.ease-row code { white-space: nowrap; }
+.ease-row:last-child { border-bottom: 0; }
+.ease-track { position: relative; height: 32px; border-radius: 999px; background: var(--color-surface); box-shadow: inset 0 0 0 1px var(--color-line); }
+.ease-dot { position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 8px; background: var(--color-shell); }
+.ease-row code { font-family: var(--font-code); font-size: 12px; color: var(--color-text-3); }
+.flash-wrap { perspective: 1200px; width: 320px; height: 216px; }
+.flashcard { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform var(--dur-flip) var(--ease-in-out); border: 0; padding: 0; background: none; border-radius: 18px; text-align: center; }
+.flashcard.is-flipped { transform: rotateY(180deg); }
+.flashcard__side { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 18px; background: var(--color-surface); box-shadow: var(--shadow-raise), 0 0 0 1px var(--color-line); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; padding: 20px; }
+.flashcard__back { transform: rotateY(180deg); }
+.flashcard__word { font-family: var(--font-en); font-weight: 600; font-size: 44px; line-height: 48px; letter-spacing: -0.01em; }
+.flashcard__ipa { font-family: var(--font-en); font-size: 17px; color: var(--color-text-3); }
+.flashcard__meaning { font-weight: 700; font-size: 22px; line-height: 28px; }
+.flashcard__ex { font-family: var(--font-en); font-style: italic; font-size: 17px; line-height: 25px; color: var(--color-text-2); max-width: 30ch; }
+.grade { display: flex; gap: 8px; flex-wrap: wrap; }
+.grade .btn { flex-direction: column; height: 56px; gap: 3px; min-width: 84px; }
+.grade .btn small { font-size: 12px; font-weight: 600; color: var(--color-text-3); }
+.banner { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 12px; width: 100%; }
+.banner--error { background: var(--color-error-bg); color: var(--color-text); }
+.banner--error > svg { color: var(--color-error); }
+.banner--warning { background: var(--color-warning-bg); }
+.banner--warning > svg { color: var(--color-warning); }
+.empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; padding: 28px; max-width: 380px; margin: 0 auto; }
+.empty .slot { --w: 84px; }
+.empty h4 { font-size: 17px; font-weight: 700; }
+.empty p { color: var(--color-text-2); font-size: 15px; }
+.skel { background: var(--color-surface-3); border-radius: 8px; position: relative; overflow: hidden; flex: none; }
+.skel::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-surface) 70%, transparent), transparent); animation: shimmer 1.4s linear infinite; }
+@keyframes shimmer { to { transform: translateX(100%); } }
+.scale { width: 100%; }
+.scale svg { display: block; max-width: 100%; overflow: visible; }
+.scale text { font-family: var(--font-ui); font-size: 12px; font-weight: 600; fill: var(--color-text-3); }
+.scale .band-label { font-weight: 700; fill: var(--color-text); font-size: 12.5px; }
+.scale .overall-label { font-stretch: 62%; font-weight: 900; font-size: 30px; fill: var(--color-text); }
+.wc { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px; border-radius: 999px; font-size: 14px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.wc--under { background: var(--color-warning-bg); color: var(--color-warning); }
+.wc--ok { background: var(--color-success-bg); color: var(--color-success); }
+.wc--over { background: var(--color-error-bg); color: var(--color-error); }
+.rubric { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--color-line); width: 100%; }
+.rubric b { font-weight: 700; }
+.rubric p { grid-column: 1; font-size: 14px; color: var(--color-text-3); }
+.rubric .seg { grid-row: 1 / span 2; grid-column: 2; }
+.rubric .seg button { width: 34px; padding: 0; font-stretch: 75%; font-weight: 800; font-size: 14px; }
+.state-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; width: 100%; }
+
+/* =========================================================
+   11. RESPONSIVE (container queries on each app frame)
+   ========================================================= */
+@container app (max-width: 1080px) {
+  .rail { padding: 18px 12px; align-items: center; }
+  .wordmark { padding: 4px 0 22px; }
+  .wordmark b, .nav-item span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .nav-item { width: 44px; justify-content: center; padding: 0; }
+  .rail__indicator { left: 50%; right: auto; width: 44px; margin-left: -22px; }
+  .rail__group, .rail__bottom { align-items: center; }
+}
+@container app (max-width: 1080px) {
+  .dash-head { grid-template-columns: minmax(0, 1fr); }
+  .rings { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .col-8, .col-4 { grid-column: span 12; }
+}
+@container app (max-width: 760px) {
+  .rail { display: none; }
+  .topbar { padding: 0 16px; }
+  .topbar__mark { display: grid; }
+  .search-trigger span, .search-trigger kbd { display: none; }
+  .search-trigger { width: 40px; padding: 0; justify-content: center; }
+  .xp-chip .progress, .streak-chip small { display: none; }
+  .page { padding: 4px 16px 96px; }
+  .dash-title { font-size: 44px; line-height: 44px; }
+  .dash-lead { font-size: 18px; line-height: 26px; }
+  .rings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dash-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
+  .col-8, .col-4, .col-12 { grid-column: auto; }
+  .album-mini { gap: 10px 8px; }
+  .task { grid-template-columns: 28px minmax(0, 1fr) auto; }
+  .task__min { display: none; }
+  .tabbar { display: grid; grid-template-columns: repeat(5, 1fr); position: sticky; bottom: 0; height: 64px; background: var(--color-surface); border-top: 1px solid var(--color-line); z-index: 4; }
+  .tabbar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11.5px; font-weight: 650; color: var(--color-text-3); text-decoration: none; min-height: 44px; }
+  .tabbar a[aria-current="page"] { color: var(--color-shell); }
+  :root[data-theme="dark"] .tabbar a[aria-current="page"] { color: var(--color-text); }
+  .player { grid-template-columns: minmax(0, 1fr); }
+  .reading { border-right: 0; border-bottom: 1px solid var(--color-line); padding: 24px 18px; }
+  .qpanel { padding: 22px 18px; }
+  .player-head { padding: 10px 16px; }
+  .navigator { order: 3; width: 100%; margin-left: 0; }
+}
+@media (max-width: 900px) {
+  .pv-intro { grid-template-columns: 1fr; }
+  .pv-nav { display: none; }
+  .type-row { grid-template-columns: 1fr; gap: 6px; }
+  .ease-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .app--focus { grid-template-columns: minmax(0, 1fr); }
+  .pv-controls .seg button span, .pv-brand span { display: none; }
+  .pv-controls { margin-left: auto; }
+}
+@media (max-width: 520px) {
+  .pv-controls { width: 100%; justify-content: space-between; margin-left: 0; }
+}
+
+/* =========================================================
+   12. REDUCED MOTION (html.rm is set from prefers-reduced-motion or the preview toggle)
+   ========================================================= */
+.rm *, .rm *::before, .rm *::after { scroll-behavior: auto !important; }
+.rm .option.is-shake, .rm .option.is-glow { animation: none; }
+.rm .flashcard { transition: none; }
+.rm .flashcard.is-flipped { transform: none; }
+.rm .flashcard .flashcard__side { transition: opacity 150ms ease; }
+.rm .flashcard .flashcard__back { transform: none; opacity: 0; }
+.rm .flashcard.is-flipped .flashcard__front { opacity: 0; }
+.rm .flashcard.is-flipped .flashcard__back { opacity: 1; }
+.rm .skel::after { animation: none; }
+.rm .lvl.is-playing .sticker, .rm .lvl.is-playing h2, .rm .lvl.is-playing p, .rm .lvl.is-playing .lvl__actions { animation: none; }
+.rm .lvl.is-playing .lvl__card-in { animation: fade-in 200ms ease both; }
+.rm .lvl.is-playing .lvl__slot { animation: none; opacity: 0; }
+.rm .lvl.is-playing .sticker__face::after, .rm .sticker.is-sheen .sticker__face::after, .rm .sticker--foil:hover .sticker__face::after { animation: none; }
+.rm .sticker:hover { transform: rotate(var(--tilt, 0deg)); }
+.rm .ring__value, .rm .progress > i { transition: none; }
+.rm .rail__indicator, .rm .tabs__ink { transition: none; }
+.rm .toast { transition: opacity var(--dur-fast) ease; }
+.rm .toast[data-entering], .rm .toast[data-leaving] { transform: none; }
+.rm .btn:active:not(:disabled), .rm .option:active, .rm .nav-chip:active { transform: none; }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.lvl.is-done *, .lvl.is-done { animation: none !important; }
+.lvl.is-done .lvl__slot { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<!-- Icon sprite: 24x24 grid, 1.75 stroke, round caps. Shapes (filled) encode the five scoring components. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v10.5a1 1 0 0 0 1 1H10v-6h4v6h3.5a1 1 0 0 0 1-1V9"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M2.5 5.5c2.6-1.4 6-1.4 9.5.6 3.5-2 6.9-2 9.5-.6v13.4c-2.6-1.4-6-1.4-9.5.6-3.5-2-6.9-2-9.5-.6z"/><path d="M12 6.1v13.4"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M15.5 4.5l4 4L8.5 19.5H4.5v-4z"/><path d="M13.5 6.5l4 4"/></symbol>
+    <symbol id="i-stopwatch" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 10v3.5l2.5 1.5"/><path d="M9.5 2.5h5"/><path d="M18.5 6.5 20 5"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3 3.5V8h4.5"/><path d="M12 8v4l2.5 2"/></symbol>
+    <symbol id="i-cards" viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 3.5h10.5a2 2 0 0 1 2 2v12"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3.5 20.5h17"/><path d="M6.5 16.5V12"/><path d="M11.5 16.5V6"/><path d="M16.5 16.5v-7"/></symbol>
+    <symbol id="i-album" viewBox="0 0 24 24"><rect x="4.5" y="3" width="15" height="18" rx="2.5"/><circle cx="12" cy="10" r="3.2"/><path d="M8.5 16.5h7"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6.2L4.9 18a1.9 1.9 0 0 0 1.6 2.9h11a1.9 1.9 0 0 0 1.6-2.9L14 9.2V3"/><path d="M7.4 15h9.2"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6.5h9M17 6.5h3M4 12h3M11 12h9M4 17.5h11M19 17.5h1"/><circle cx="15" cy="6.5" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17.5" r="2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+    <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></symbol>
+    <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5.5 21V4"/><path d="M5.5 4.5h11l-2.2 4 2.2 4h-11"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7.5 4.8v14.4a.8.8 0 0 0 1.2.7l11.4-7.2a.8.8 0 0 0 0-1.4L8.7 4.1a.8.8 0 0 0-1.2.7z"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></symbol>
+    <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 15.5V12a8 8 0 0 1 16 0v3.5"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.6"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.6"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15.5" r="4"/><path d="M10.8 12.7 20 3.5M16.5 7l2.5 2.5M14 9.5l2 2"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 2.5V7M15 2.5V7"/><path d="M6.5 7h11v3.5a5.5 5.5 0 0 1-11 0z"/><path d="M12 16v5.5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-14.3 4.9"/><path d="M4 12a8 8 0 0 1 14.3-4.9"/><path d="M18.5 3v4.5H14"/><path d="M5.5 21v-4.5H10"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><path d="M12 7.6v.1"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 4.2 2.6 17.8A2 2 0 0 0 4.3 20.8h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"/><path d="M12 9.5V13.5M12 17v.1"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9.5 18h5M10.5 21h3"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.2 1.1 2V16h5v-.2c0-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/></symbol>
+    <symbol id="i-message-check" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 0 1-12.4 7.6L3.5 21l1.4-4.6A8.5 8.5 0 1 1 20.5 12z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.8"/><path d="M12 2.8v2M12 19.2v2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M2.8 12h2M19.2 12h2M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 1 1 9.5 4.5a6.5 6.5 0 0 0 10 10z"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16.5v4"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12.2 2.2c.9 3.4-1.4 5.1-3.1 7.3C7.6 11.3 6.6 13 6.6 15.2a5.4 5.4 0 0 0 10.8 0c0-2.3-1-4.2-2.4-5.8.1 1.8-.6 3.1-1.7 3.7.5-3.1-.4-7-1.1-10.9z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></symbol>
+    <symbol id="s-square" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="15" rx="2.5"/></symbol>
+    <symbol id="s-diamond" viewBox="0 0 24 24"><path d="M12 2.8a1.6 1.6 0 0 1 1.1.5l7.6 7.6a1.6 1.6 0 0 1 0 2.2l-7.6 7.6a1.6 1.6 0 0 1-2.2 0l-7.6-7.6a1.6 1.6 0 0 1 0-2.2l7.6-7.6a1.6 1.6 0 0 1 1.1-.5z"/></symbol>
+    <symbol id="s-triangle" viewBox="0 0 24 24"><path d="M10.6 4.3a1.6 1.6 0 0 1 2.8 0l8 14.1a1.6 1.6 0 0 1-1.4 2.4H4a1.6 1.6 0 0 1-1.4-2.4z"/></symbol>
+    <symbol id="s-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/></symbol>
+    <symbol id="s-capsule" viewBox="0 0 24 24"><rect x="2" y="7.2" width="20" height="9.6" rx="4.8"/></symbol>
+  </defs>
+</svg>
+
+<header class="pv-head">
+  <a class="pv-brand" href="#top" aria-label="Learnish v2, ir arriba">
+    <span class="mark" aria-hidden="true"><span>B2</span></span>
+    <b>learnish</b><span>Sistema visual v2</span>
+  </a>
+  <nav class="pv-nav" aria-label="Secciones de la vista previa">
+    <a href="#pantallas">Pantallas</a>
+    <a href="#color">Color</a>
+    <a href="#tipografia">Tipografía</a>
+    <a href="#forma">Espacio y forma</a>
+    <a href="#movimiento">Movimiento</a>
+    <a href="#componentes">Componentes</a>
+  </nav>
+  <div class="pv-controls">
+    <div class="seg" role="group" aria-label="Tema">
+      <button type="button" data-theme-set="system" aria-pressed="true" title="Según el sistema"><svg class="ico ico--16"><use href="#i-monitor"/></svg><span>Sistema</span></button>
+      <button type="button" data-theme-set="light" aria-pressed="false" title="Claro"><svg class="ico ico--16"><use href="#i-sun"/></svg><span>Claro</span></button>
+      <button type="button" data-theme-set="dark" aria-pressed="false" title="Oscuro"><svg class="ico ico--16"><use href="#i-moon"/></svg><span>Oscuro</span></button>
+    </div>
+    <div class="seg" role="group" aria-label="Movimiento">
+      <button type="button" data-motion-set="system" aria-pressed="true">Auto</button>
+      <button type="button" data-motion-set="reduce" aria-pressed="false" title="Movimiento reducido">Reducido</button>
+    </div>
+  </div>
+</header>
+
+<div class="pv-wrap" id="top">
+
+  <section class="pv-intro" aria-labelledby="intro-title">
+    <div>
+      <h1 id="intro-title">El álbum del B2 First.</h1>
+    </div>
+    <div>
+      <p>Cada parte del examen es una página del álbum y cada set de ejercicios, palabra dominada o logro es un cromo numerado. La interfaz es tinta sobre papel: el color aparece cuando te lo ganas.</p>
+      <p>Vista previa estática con datos de ejemplo. Prueba el tema oscuro y el movimiento reducido arriba; responde en la pantalla de práctica y lanza la subida de nivel.</p>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       SCREENS
+       ===================================================== -->
+  <section class="pv-section" id="pantallas" aria-labelledby="pantallas-title">
+    <h2 id="pantallas-title">Pantallas clave</h2>
+    <p class="pv-lead">Inicio, una pregunta de práctica con corrección y la celebración de subida de nivel. Estrecha la ventana para ver el raíl compacto y, por debajo de 760 px, la barra inferior de móvil.</p>
+
+    <!-- Screen 1: Dashboard -->
+    <figure class="frame" aria-labelledby="cap-dash">
+      <div class="frame__box">
+        <div class="app" id="app-dash">
+          <nav class="rail" aria-label="Principal (Inicio)">
+            <a class="wordmark" href="#app-dash"><span class="mark" aria-hidden="true"><span>B2</span></span><b>learnish</b></a>
+            <div class="rail__group" data-indicator-group>
+              <span class="rail__indicator" aria-hidden="true"></span>
+              <a class="nav-item" href="#app-dash" aria-current="page"><svg class="ico ico--24"><use href="#i-home"/></svg><span>Inicio</span></a>
+              <a class="nav-item" href="#app-dash"><svg class="ico ico--24"><use href="#i-book"/></svg><span>Teoría</span></a>
+              <a class="nav-item" href="#app-dash"><svg class="ico ico--24"><use href="#i-pencil"/></svg><span>Práctica</span></a>
+              <a class="nav-item" href="#app-dash"><svg class="ico ico--24"><use href="#i-stopwatch"/></svg><span>Simulacros</span></a>
+              <a class="nav-item" href="#app-dash" style="margin-top:14px"><svg class="ico ico--24"><use href="#i-repeat"/></svg><span>Repaso</span></a>
+              <a class="nav-item" href="#app-dash"><svg class="ico ico--24"><use href="#i-cards"/></svg><span>Vocabulario</span></a>
+              <a class="nav-item" href="#app-dash" style="margin-top:14px"><svg class="ico ico--24"><use href="#i-chart"/></svg><span>Progreso</span></a>
+              <a class="nav-item" href="#app-dash"><svg class="ico ico--24"><use href="#i-album"/></svg><span>Logros</span></a>
+            </div>
+            <div class="rail__group rail__bottom">
+              <a class="nav-item" href="#app-dash"><svg class="ico ico--24"><use href="#i-flask"/></svg><span>Pruebas</span></a>
+              <a class="nav-item" href="#app-dash"><svg class="ico ico--24"><use href="#i-sliders"/></svg><span>Ajustes</span></a>
+            </div>
+          </nav>
+
+          <div class="app-main">
+            <header class="topbar">
+              <span class="mark topbar__mark" aria-hidden="true"><span>B2</span></span>
+              <button type="button" class="search-trigger" data-open-palette aria-keyshortcuts="Control+K">
+                <svg class="ico"><use href="#i-search"/></svg><span>Buscar en Learnish</span><kbd>Ctrl K</kbd>
+              </button>
+              <div class="topbar__right">
+                <span class="streak-chip" title="Racha de 13 días"><svg class="flame"><use href="#i-flame"/></svg>13 <small>días</small></span>
+                <a class="xp-chip" href="#app-dash" aria-label="Nivel 7, Oído fino, 3120 XP. Faltan 380 XP para el nivel 8.">
+                  <span class="coin" aria-hidden="true"><svg><use href="#i-star"/></svg></span>
+                  <span class="xp-chip__val num">3120<small>XP</small></span>
+                  <span class="progress progress--xp" style="--p:.525" aria-hidden="true"><i></i></span>
+                  <span class="disc" aria-hidden="true">7</span>
+                </a>
+                <button type="button" class="avatar" aria-label="Tu perfil">C</button>
+              </div>
+            </header>
+
+            <div class="page" role="region" aria-label="Inicio">
+              <div class="page__inner">
+                <div class="dash-head">
+                  <div>
+                    <h2 class="dash-title">Faltan 128 días.</h2>
+                    <p class="dash-lead">Hoy toca reforzar Use of English. Tu plan dura 25 minutos.</p>
+                    <p class="dash-meta"><span>Jueves, 5 de noviembre. Examen el sábado 13 de marzo de 2027.</span><button type="button" class="link-btn">Cambiar fecha</button></p>
+                    <div class="dash-actions">
+                      <a class="btn btn--primary btn--lg" href="#app-practice"><svg class="ico"><use href="#i-play"/></svg>Empezar el plan de hoy</a>
+                      <a class="btn btn--secondary btn--lg" href="#app-dash">Repasar 12 errores</a>
+                    </div>
+                  </div>
+                  <aside class="well goal" aria-label="Objetivo de hoy y racha">
+                    <div class="goal__top"><h3 class="h4">Objetivo de hoy</h3><span class="xp-tag">+15 XP para cumplirlo</span></div>
+                    <div class="goal__value"><b class="num">35</b><span>de 50 XP</span></div>
+                    <div class="progress progress--xp" style="--p:.7" role="progressbar" aria-valuemin="0" aria-valuemax="50" aria-valuenow="35" aria-label="Objetivo diario"><i></i></div>
+                    <p class="goal__hint">Un set de Open cloze te basta para cumplirlo.</p>
+                    <div class="goal__sep" aria-hidden="true"></div>
+                    <div class="streak-line"><svg class="flame" aria-hidden="true"><use href="#i-flame"/></svg><b>Racha de 13 días</b></div>
+                    <div class="week" role="list" aria-label="Esta semana">
+                      <div class="week__day is-done" role="listitem"><span class="week__dot"><svg class="ico ico--16"><use href="#i-check"/></svg></span>L</div>
+                      <div class="week__day is-done" role="listitem"><span class="week__dot"><svg class="ico ico--16"><use href="#i-check"/></svg></span>M</div>
+                      <div class="week__day is-done" role="listitem"><span class="week__dot"><svg class="ico ico--16"><use href="#i-check"/></svg></span>X</div>
+                      <div class="week__day is-done is-today" role="listitem" aria-current="date"><span class="week__dot"><svg class="ico ico--16"><use href="#i-check"/></svg></span>J</div>
+                      <div class="week__day" role="listitem"><span class="week__dot"></span>V</div>
+                      <div class="week__day" role="listitem"><span class="week__dot"></span>S</div>
+                      <div class="week__day" role="listitem"><span class="week__dot"></span>D</div>
+                    </div>
+                    <p class="goal__hint">Vuelve mañana para llegar a 14.</p>
+                  </aside>
+                </div>
+
+                <div class="dash-grid">
+                  <section class="col-8" aria-labelledby="plan-title">
+                    <div class="sec-head"><h3 class="h3" id="plan-title">Plan de hoy</h3><small>4 tareas, 25 min</small></div>
+                    <div class="tasks">
+                      <a class="task" href="#app-practice">
+                        <span class="task__status" aria-hidden="true"></span>
+                        <span><span class="task__title">Open cloze: The night shift</span><span class="task__sub"><svg class="shape c-uoe"><use href="#s-diamond"/></svg>Use of English, Part 2</span></span>
+                        <span class="task__min">8 min</span><span class="xp-tag">+40 XP</span>
+                      </a>
+                      <a class="task" href="#app-dash">
+                        <span class="task__status" aria-hidden="true"></span>
+                        <span><span class="task__title">Repasa 12 errores</span><span class="task__sub"><svg class="ico ico--16"><use href="#i-repeat"/></svg>Repaso espaciado</span></span>
+                        <span class="task__min">6 min</span><span class="xp-tag">+24 XP</span>
+                      </a>
+                      <a class="task is-done" href="#app-dash" aria-label="10 palabras nuevas, hecho">
+                        <span class="task__status" aria-hidden="true"><svg class="ico ico--16"><use href="#i-check"/></svg></span>
+                        <span><span class="task__title">10 palabras nuevas</span><span class="task__sub"><svg class="ico ico--16"><use href="#i-cards"/></svg>Vocabulario</span></span>
+                        <span class="task__min">5 min</span><span class="xp-tag">+20 XP</span>
+                      </a>
+                      <a class="task" href="#app-dash">
+                        <span class="task__status" aria-hidden="true"></span>
+                        <span><span class="task__title">Compara dos fotos</span><span class="task__sub"><svg class="shape c-speaking"><use href="#s-capsule"/></svg>Speaking, Part 2</span></span>
+                        <span class="task__min">6 min</span><span class="xp-tag">+30 XP</span>
+                      </a>
+                    </div>
+                  </section>
+
+                  <section class="col-4" aria-labelledby="album-title">
+                    <div class="sec-head"><h3 class="h3" id="album-title">Tu álbum</h3><button type="button" class="link-btn">Abrir</button></div>
+                    <div class="album-top"><b class="num">31</b><span>de 93 cromos</span></div>
+                    <div class="progress" style="--p:.333; margin-top:10px" role="progressbar" aria-valuemin="0" aria-valuemax="93" aria-valuenow="31" aria-label="Cromos conseguidos"><i></i></div>
+                    <div class="album-mini" role="list" aria-label="Últimos cromos y los dos siguientes del plan">
+                      <span role="listitem" class="sticker sticker--sm" style="--face:var(--face-uoe);--on-face:var(--on-face-uoe);--tilt:-2deg" aria-label="Cromo 4, Use of English, Part 2"><span class="sticker__num">004</span><span class="sticker__face"><svg class="shape-center"><use href="#s-diamond"/></svg></span></span>
+                      <span role="listitem" class="sticker sticker--sm" style="--face:var(--face-reading);--on-face:var(--on-face-reading);--tilt:1.5deg" aria-label="Cromo 14, Reading, Part 5"><span class="sticker__num">014</span><span class="sticker__face"><svg class="shape-center"><use href="#s-square"/></svg></span></span>
+                      <span role="listitem" class="sticker sticker--sm" style="--face:var(--face-listening);--on-face:var(--on-face-listening);--tilt:-1deg" aria-label="Cromo 22, Listening, Part 1"><span class="sticker__num">022</span><span class="sticker__face"><svg class="shape-center"><use href="#s-circle"/></svg></span></span>
+                      <span role="listitem" class="sticker sticker--sm" style="--face:var(--face-writing);--on-face:var(--on-face-writing);--tilt:2deg" aria-label="Cromo 34, Writing, Part 1"><span class="sticker__num">034</span><span class="sticker__face"><svg class="shape-center"><use href="#s-triangle"/></svg></span></span>
+                      <span role="listitem" class="sticker sticker--sm" style="--face:var(--face-reading);--on-face:var(--on-face-reading);--tilt:-1.5deg" aria-label="Cromo 1, Reading, Part 1"><span class="sticker__num">001</span><span class="sticker__face"><svg class="shape-center"><use href="#s-square"/></svg></span></span>
+                      <span role="listitem" class="sticker sticker--sm" style="--face:var(--face-speaking);--on-face:var(--on-face-speaking);--tilt:1deg" aria-label="Cromo 58, Speaking, Part 2"><span class="sticker__num">058</span><span class="sticker__face"><svg class="shape-center"><use href="#s-capsule"/></svg></span></span>
+                      <span role="listitem" class="slot slot--sm" aria-label="Cromo 5, por conseguir: está en el plan de hoy"><span class="sticker__num">005</span></span>
+                      <span role="listitem" class="slot slot--sm" aria-label="Cromo 59, por conseguir: está en el plan de hoy"><span class="sticker__num">059</span></span>
+                    </div>
+                  </section>
+
+                  <section class="col-12" aria-labelledby="skills-title">
+                    <div class="sec-head"><h3 class="h3" id="skills-title">Destrezas</h3><small>Acierto en el primer intento, últimos 30 días</small></div>
+                    <div class="rings">
+                      <div class="ring-card c-reading"><div class="ring" role="img" aria-label="Reading: 72 por ciento"><svg viewBox="0 0 100 100"><circle class="ring__track" cx="50" cy="50" r="41"/><circle class="ring__value" cx="50" cy="50" r="41" data-ring="72"/></svg><span class="ring__label">72<small>%</small></span></div><div class="ring-card__name" style="color:var(--color-text)"><svg class="shape c-reading"><use href="#s-square"/></svg>Reading</div><div class="ring-card__meta">186 respuestas</div></div>
+                      <div class="ring-card c-uoe"><div class="ring" role="img" aria-label="Use of English: 52 por ciento"><svg viewBox="0 0 100 100"><circle class="ring__track" cx="50" cy="50" r="41"/><circle class="ring__value" cx="50" cy="50" r="41" data-ring="52"/></svg><span class="ring__label">52<small>%</small></span></div><div class="ring-card__name" style="color:var(--color-text)"><svg class="shape c-uoe"><use href="#s-diamond"/></svg>Use of English</div><div class="ring-card__meta">112 respuestas. <span class="pill pill--focus">Prioridad</span></div></div>
+                      <div class="ring-card c-writing"><div class="ring" role="img" aria-label="Writing: 62 por ciento"><svg viewBox="0 0 100 100"><circle class="ring__track" cx="50" cy="50" r="41"/><circle class="ring__value" cx="50" cy="50" r="41" data-ring="62"/></svg><span class="ring__label">62<small>%</small></span></div><div class="ring-card__name" style="color:var(--color-text)"><svg class="shape c-writing"><use href="#s-triangle"/></svg>Writing</div><div class="ring-card__meta">Autoevaluación 12,4 de 20</div></div>
+                      <div class="ring-card c-listening"><div class="ring" role="img" aria-label="Listening: 66 por ciento"><svg viewBox="0 0 100 100"><circle class="ring__track" cx="50" cy="50" r="41"/><circle class="ring__value" cx="50" cy="50" r="41" data-ring="66"/></svg><span class="ring__label">66<small>%</small></span></div><div class="ring-card__name" style="color:var(--color-text)"><svg class="shape c-listening"><use href="#s-circle"/></svg>Listening</div><div class="ring-card__meta">96 respuestas</div></div>
+                      <div class="ring-card c-speaking"><div class="ring" role="img" aria-label="Speaking: 58 por ciento"><svg viewBox="0 0 100 100"><circle class="ring__track" cx="50" cy="50" r="41"/><circle class="ring__value" cx="50" cy="50" r="41" data-ring="58"/></svg><span class="ring__label">58<small>%</small></span></div><div class="ring-card__name" style="color:var(--color-text)"><svg class="shape c-speaking"><use href="#s-capsule"/></svg>Speaking</div><div class="ring-card__meta">Autoevaluación 35 de 60</div></div>
+                    </div>
+                  </section>
+
+                  <section class="col-8" aria-labelledby="act-title">
+                    <div class="sec-head"><h3 class="h3" id="act-title">Actividad</h3><small>XP por día, últimos 14 días</small></div>
+                    <div class="chart-wrap" id="chart-wrap">
+                      <svg class="chart" id="chart" viewBox="0 0 600 196" role="img" aria-labelledby="chart-desc"><desc id="chart-desc">XP por día del 23 de octubre al 5 de noviembre. Objetivo de 40 XP cumplido 8 de los últimos 13 días.</desc></svg>
+                      <div class="tooltip" id="chart-tip" role="status" aria-live="polite"></div>
+                    </div>
+                    <p class="chart-note">Has cumplido el objetivo 8 de los últimos 13 días.</p>
+                  </section>
+
+                  <section class="col-4" aria-labelledby="weak-title">
+                    <div class="sec-head"><h3 class="h3" id="weak-title">Dónde reforzar</h3></div>
+                    <div class="weak">
+                      <div class="weak__name"><svg class="shape c-uoe"><use href="#s-diamond"/></svg>Use of English</div>
+                      <div class="weak__value num">52&nbsp;%</div>
+                      <p>Las transformaciones (Part 4) bajan tu media: 38&nbsp;% en los últimos 20 ítems.</p>
+                      <a class="btn btn--secondary" href="#app-dash">Practicar Part 4</a>
+                    </div>
+                  </section>
+                </div>
+              </div>
+            </div>
+
+            <nav class="tabbar" aria-label="Principal (móvil)">
+              <a href="#app-dash" aria-current="page"><svg class="ico ico--24"><use href="#i-home"/></svg>Inicio</a>
+              <a href="#app-dash"><svg class="ico ico--24"><use href="#i-pencil"/></svg>Estudiar</a>
+              <a href="#app-dash"><svg class="ico ico--24"><use href="#i-repeat"/></svg>Repasar</a>
+              <a href="#app-dash"><svg class="ico ico--24"><use href="#i-chart"/></svg>Progreso</a>
+              <a href="#app-dash"><svg class="ico ico--24"><use href="#i-sliders"/></svg>Más</a>
+            </nav>
+          </div>
+        </div>
+      </div>
+      <figcaption id="cap-dash"><span><strong>Inicio.</strong> Cuenta atrás en titular, objetivo y racha a la derecha, plan con minutos alineados, álbum, cinco destrezas y actividad.</span><span>Clic en el raíl para ver el indicador</span></figcaption>
+    </figure>
+
+    <!-- Screen 2: Practice -->
+    <figure class="frame" aria-labelledby="cap-practice">
+      <div class="frame__box">
+        <div class="app app--focus" id="app-practice">
+          <nav class="rail" aria-label="Principal (Práctica)">
+            <a class="wordmark" href="#app-practice"><span class="mark" aria-hidden="true"><span>B2</span></span><b>learnish</b></a>
+            <div class="rail__group">
+              <a class="nav-item" href="#app-dash" title="Inicio"><svg class="ico ico--24"><use href="#i-home"/></svg><span>Inicio</span></a>
+              <a class="nav-item" href="#app-practice" title="Teoría"><svg class="ico ico--24"><use href="#i-book"/></svg><span>Teoría</span></a>
+              <a class="nav-item" href="#app-practice" aria-current="page" title="Práctica" style="background:#fff;color:var(--color-shell);box-shadow:0 1px 0 rgb(0 0 0 / .1), 0 8px 16px -10px rgb(0 0 0 / .6)"><svg class="ico ico--24"><use href="#i-pencil"/></svg><span>Práctica</span></a>
+              <a class="nav-item" href="#app-practice" title="Simulacros"><svg class="ico ico--24"><use href="#i-stopwatch"/></svg><span>Simulacros</span></a>
+              <a class="nav-item" href="#app-practice" title="Repaso" style="margin-top:14px"><svg class="ico ico--24"><use href="#i-repeat"/></svg><span>Repaso</span></a>
+              <a class="nav-item" href="#app-practice" title="Vocabulario"><svg class="ico ico--24"><use href="#i-cards"/></svg><span>Vocabulario</span></a>
+              <a class="nav-item" href="#app-practice" title="Progreso" style="margin-top:14px"><svg class="ico ico--24"><use href="#i-chart"/></svg><span>Progreso</span></a>
+              <a class="nav-item" href="#app-practice" title="Logros"><svg class="ico ico--24"><use href="#i-album"/></svg><span>Logros</span></a>
+            </div>
+            <div class="rail__group rail__bottom">
+              <a class="nav-item" href="#app-practice" title="Pruebas"><svg class="ico ico--24"><use href="#i-flask"/></svg><span>Pruebas</span></a>
+              <a class="nav-item" href="#app-practice" title="Ajustes"><svg class="ico ico--24"><use href="#i-sliders"/></svg><span>Ajustes</span></a>
+            </div>
+          </nav>
+
+          <div class="app-main">
+            <header class="player-head">
+              <a class="btn btn--ghost btn--icon" href="#app-dash" aria-label="Salir de la práctica"><svg class="ico"><use href="#i-x"/></svg></a>
+              <div class="player-head__title">
+                <span class="crumbs">Práctica / Reading and Use of English / Part 1</span>
+                <b>Multiple-choice cloze</b>
+              </div>
+              <div class="navigator" role="group" aria-label="Huecos" id="navigator"></div>
+              <div class="player-head__right">
+                <a class="xp-chip" href="#app-practice" id="xp-target" aria-label="XP total">
+                  <span class="coin" aria-hidden="true"><svg><use href="#i-star"/></svg></span>
+                  <span class="xp-chip__val num"><span id="xp-total" data-value="1260">1260</span><small>XP</small></span>
+                </a>
+              </div>
+            </header>
+
+            <div class="player">
+              <article class="reading" aria-labelledby="text-title">
+                <p class="reading__rubric" lang="en">For questions 1–8, read the text below and decide which answer (A, B, C or D) best fits each gap.</p>
+                <h3 class="reading__title" id="text-title" lang="en">The return of the handwritten letter</h3>
+                <p class="reading__text" lang="en" id="cloze">
+                  In an age of instant messages, it might seem strange that handwritten letters are <span data-gap-slot="1"></span> a comeback. Yet a growing number of young people say that putting pen to paper <span data-gap-slot="2"></span> them a chance to slow down. Unlike a text, a letter cannot be sent in the <span data-gap-slot="3"></span> of the moment; there is always time to think twice. Some writers even say that the physical act of writing helps them <span data-gap-slot="4"></span> up their minds about what really matters. Of course, letters take days to arrive, but for most fans that is the <span data-gap-slot="5"></span> point: waiting makes the reply feel more valuable. A few cafés have even <span data-gap-slot="6"></span> up letter-writing clubs, where strangers meet to write to each other. Whether the trend will <span data-gap-slot="7"></span> on remains to be seen, but it has clearly <span data-gap-slot="8"></span> a chord with people who feel overwhelmed by their phones.
+                </p>
+              </article>
+
+              <section class="qpanel" aria-labelledby="q-title">
+                <div id="question-view" style="display:flex;flex-direction:column;gap:18px">
+                  <div class="qpanel__top">
+                    <h3 class="h4" id="q-title">Hueco 3 de 8</h3>
+                    <span class="chip" title="La Parte 1 puntúa en Reading"><svg class="shape c-reading"><use href="#s-square"/></svg>Reading</span>
+                  </div>
+                  <p class="qpanel__ctx" lang="en" id="q-ctx"></p>
+                  <div class="options" role="radiogroup" aria-labelledby="q-title" id="options"></div>
+                  <div class="feedback" id="feedback" aria-live="polite"><div><div class="feedback__card" id="feedback-card"></div></div></div>
+                  <div class="qpanel__foot">
+                    <span class="key-hint"><kbd>1</kbd>–<kbd>4</kbd> o <kbd>A</kbd>–<kbd>D</kbd> para responder</span>
+                    <div style="display:flex;gap:8px">
+                      <button type="button" class="btn btn--secondary" id="prev-gap"><svg class="ico ico--16"><use href="#i-chev-l"/></svg>Anterior</button>
+                      <button type="button" class="btn btn--primary" id="next-gap">Siguiente hueco<svg class="ico ico--16"><use href="#i-chev-r"/></svg></button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="results" id="results" aria-live="polite">
+                  <h3 class="h4">Set completado</h3>
+                  <div class="results__score"><b class="num" id="res-score">7</b><span id="res-of">de 8 correctas, 88&nbsp;% de acierto</span></div>
+                  <div class="results__stage" id="res-stage">
+                    <div class="mini-album" role="list" aria-label="Página de Part 1 en tu álbum">
+                      <span role="listitem" class="sticker" style="--face:var(--face-reading);--on-face:var(--on-face-reading);--tilt:-1.5deg"><span class="sticker__num">035</span><span class="sticker__face"><svg class="sticker__emblem"><use href="#s-square"/></svg><span class="sticker__big num">8<small>/8</small></span></span><span class="sticker__band"></span></span>
+                      <span role="listitem" class="sticker" style="--face:var(--face-reading);--on-face:var(--on-face-reading);--tilt:1deg"><span class="sticker__num">036</span><span class="sticker__face"><svg class="sticker__emblem"><use href="#s-square"/></svg><span class="sticker__big num">6<small>/8</small></span></span><span class="sticker__band"></span></span>
+                      <span role="listitem" class="slot" id="target-slot"><span class="sticker__num">037</span></span>
+                      <span role="listitem" class="slot"><span class="sticker__num">038</span></span>
+                    </div>
+                  </div>
+                  <p class="results__caption" id="res-caption">Tu cromo 037 se pega en la página de Part 1.</p>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap">
+                    <button type="button" class="btn btn--primary">Siguiente set</button>
+                    <button type="button" class="btn btn--secondary" id="restart-demo">Repetir la demo</button>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption id="cap-practice"><span><strong>Práctica, Part 1.</strong> Texto continuo con 8 huecos en línea, navegador de huecos y panel de opciones. Acierta para ver el brillo y el XP volando; falla para ver la sacudida.</span><span>Teclado: 1–4, A–D, ← →</span></figcaption>
+    </figure>
+
+    <!-- Screen 3: Level up -->
+    <figure class="frame" aria-labelledby="cap-lvl">
+      <div class="frame__box">
+        <div style="position:relative;min-height:420px;display:grid;place-items:center;padding:48px 24px;background:
+          radial-gradient(circle at 20% 20%, color-mix(in srgb, var(--color-shell) 10%, transparent), transparent 40%),
+          var(--color-surface-2)">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center;max-width:460px">
+            <div class="sticker sticker--gold sticker--foil" style="--w:120px;--tilt:-3deg"><span class="sticker__num">13</span><span class="sticker__face" style="display:flex;flex-direction:column"><span style="font-stretch:75%;font-weight:750;font-size:13px;color:#15172e">Nivel</span><span style="font-stretch:62%;font-weight:900;font-size:64px;line-height:56px;color:#15172e">13</span></span><span class="sticker__band"><span class="sticker__title">Nivel 13</span><span class="sticker__meta">1500 XP</span></span></div>
+            <p style="color:var(--color-text-2);font-size:16px;line-height:24px">La subida de nivel es la celebración más grande del sistema: cromo dorado que cae en su hueco, barrido de brillo, dos ráfagas de recortes del sobre y foco en «Seguir». Se puede saltar en cualquier momento.</p>
+            <button type="button" class="btn btn--primary btn--lg" id="open-levelup"><svg class="ico"><use href="#i-star"/></svg>Ver la subida de nivel</button>
+          </div>
+        </div>
+      </div>
+      <figcaption id="cap-lvl"><span><strong>Subida de nivel.</strong> Coreografía de 1,6 s, saltable con Esc, Intro o un clic. Con movimiento reducido: aparece la composición final, sin confeti.</span><span>Prueba también el modo Reducido</span></figcaption>
+    </figure>
+  </section>
+
+  <!-- =====================================================
+       TOKENS
+       ===================================================== -->
+  <section class="pv-section" id="color" aria-labelledby="color-title">
+    <h2 id="color-title">Color</h2>
+    <p class="pv-lead">Tinta sobre papel. El azul tinta viste el raíl y las acciones; los cinco componentes del examen, el oro del XP y los estados son el único color de la página. Cambia el tema para ver los valores oscuros.</p>
+
+    <div class="spec">
+      <h3>Base y raíl</h3>
+      <div class="spec__stage">
+        <div class="swatches" data-swatches='[
+          ["--color-shell","Shell (raíl, acción)","#07277D / #091A59"],
+          ["--color-action","Acción primaria","#07277D / #3762EA"],
+          ["--color-focus","Foco","#3764F3 / #84A8FE"],
+          ["--color-bg","Página","#FFFFFF / #0E1019"],
+          ["--color-surface-2","Superficie 2","#F4F5FA / #1C1E2D"],
+          ["--color-surface-3","Superficie 3","#EBECF4 / #26293A"],
+          ["--color-line","Línea","#E1E3EC / #2A2C3D"],
+          ["--color-slot","Hueco vacío","#818599 / #6D7083"],
+          ["--color-text","Texto","#15172E / #EEF0F7"],
+          ["--color-text-2","Texto 2","#484B63 / #C1C3D1"],
+          ["--color-text-3","Texto 3","#676A80 / #9A9DAF"]]'></div>
+      </div>
+    </div>
+
+    <div class="spec">
+      <h3>Los cinco componentes</h3>
+      <p>Orden oficial y fijo. Validados para daltonismo en pares adyacentes (ΔE ≥ 12 en claro y oscuro) y siempre acompañados de su forma y su nombre.</p>
+      <div class="spec__stage">
+        <div class="swatches" data-swatches='[
+          ["--skill-reading","Reading","#5B3FD1 / #8068EC","s-square"],
+          ["--skill-uoe","Use of English","#0F9D8A / #0F9D8A","s-diamond"],
+          ["--skill-writing","Writing","#D96A00 / #D96A00","s-triangle"],
+          ["--skill-listening","Listening","#1E90D8 / #2A98DE","s-circle"],
+          ["--skill-speaking","Speaking","#C2255C / #E8578A","s-capsule"]]'></div>
+      </div>
+    </div>
+
+    <div class="spec">
+      <h3>XP, estados y láminas</h3>
+      <div class="spec__stage">
+        <div class="swatches" data-swatches='[
+          ["--color-xp","XP","#F2B100 / #FAC131"],
+          ["--color-xp-ink","Texto XP","#7E4F04 / #F4CC64"],
+          ["--color-success","Correcto","#137738 / #67D283"],
+          ["--color-error","Incorrecto","#AF2B25 / #FA897B"],
+          ["--color-warning","Aviso","#895706 / #F7C15F"],
+          ["--foil-bronze","Lámina bronce","gradiente"],
+          ["--foil-silver","Lámina plata","gradiente"],
+          ["--foil-gold","Lámina oro","gradiente"],
+          ["--foil-holo","Lámina holo","gradiente"]]'></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pv-section" id="tipografia" aria-labelledby="type-title">
+    <h2 id="type-title">Tipografía</h2>
+    <p class="pv-lead">Dos idiomas, dos voces. Archivo (ancho variable) habla en español: interfaz, titulares y números. Literata pone el inglés del examen: textos, preguntas, opciones y ejemplos.</p>
+    <div class="spec">
+      <div class="spec__stage" style="flex-direction:column;gap:0">
+        <div class="type-row"><span class="spec__label">mega<br>Archivo 62 %, 900, 128/112</span><span class="num" style="font-stretch:62%;font-weight:900;font-size:clamp(64px,10vw,128px);line-height:.88;letter-spacing:-0.02em">13</span></div>
+        <div class="type-row"><span class="spec__label">display<br>Archivo 62 %, 900, 72/68</span><span class="num" style="font-stretch:62%;font-weight:900;font-size:72px;line-height:68px;letter-spacing:-0.015em">168 <span style="font-size:28px;font-weight:800">B2</span></span></div>
+        <div class="type-row"><span class="spec__label">h1<br>Archivo 75 %, 800, 64/60</span><span style="font-stretch:75%;font-weight:800;font-size:clamp(40px,5vw,64px);line-height:.94;letter-spacing:-0.025em">Faltan 128 días.</span></div>
+        <div class="type-row"><span class="spec__label">h2<br>Archivo 75 %, 800, 34/38</span><span style="font-stretch:75%;font-weight:800;font-size:34px;line-height:38px;letter-spacing:-0.015em">Simulacros</span></div>
+        <div class="type-row"><span class="spec__label">h3<br>Archivo 100 %, 700, 21/26</span><span style="font-weight:700;font-size:21px;line-height:26px">Plan de hoy</span></div>
+        <div class="type-row"><span class="spec__label">body<br>Archivo 100 %, 400, 15/22</span><span style="font-size:15px;line-height:22px;max-width:62ch">Responde en el primer intento: es el que cuenta para tus estadísticas. Puedes repetir el set cuando quieras y sumarás práctica, no puntos.</span></div>
+        <div class="type-row"><span class="spec__label">small, caption<br>13/18, 12/16</span><span><span style="font-size:13px;line-height:18px;color:var(--color-text-2)">186 respuestas</span><br><span style="font-size:12px;line-height:16px;font-weight:600;color:var(--color-text-3)">Acierto en el primer intento, últimos 30 días</span></span></div>
+        <div class="type-row"><span class="spec__label">en-title<br>Literata 600, 30/36</span><span lang="en" style="font-weight:600;font-size:30px;line-height:36px;letter-spacing:-0.01em">The return of the handwritten letter</span></div>
+        <div class="type-row"><span class="spec__label">en-body<br>Literata 400, 18/32</span><span lang="en" style="font-size:18px;line-height:32px;max-width:64ch">Unlike a text, a letter cannot be sent in the heat of the moment; there is always time to think twice.</span></div>
+        <div class="type-row"><span class="spec__label">en-example<br>Literata italic, 19/30</span><span lang="en" style="font-style:italic;font-size:19px;line-height:30px">If I had known, I <b style="font-style:normal;font-weight:600">would have called</b> you.</span></div>
+        <div class="type-row"><span class="spec__label">en-word<br>Literata 600, 44/48</span><span lang="en" style="font-weight:600;font-size:44px;line-height:48px;letter-spacing:-0.01em">reluctant</span></div>
+        <div class="type-row"><span class="spec__label">key word (contenido)<br>Literata 600, mayúsculas del examen</span><span lang="en" style="font-weight:600;font-size:18px;letter-spacing:.04em">NEED</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pv-section" id="forma" aria-labelledby="forma-title">
+    <h2 id="forma-title">Espacio y forma</h2>
+    <p class="pv-lead">Escala de 4 px. El radio sigue la jerarquía: más pequeño cuanto más pequeño el objeto. Las sombras tienen desplazamiento y desenfoque: solo los objetos que se despegan del papel (cromos, menús, diálogos) las llevan.</p>
+    <div class="spec">
+      <h3>Espaciado</h3>
+      <div class="spec__stage">
+        <div class="scale-row" id="space-scale"></div>
+      </div>
+    </div>
+    <div class="spec">
+      <h3>Radios</h3>
+      <div class="spec__stage">
+        <div class="spec__item"><div class="radius-box" style="border-radius:4px"></div><span class="spec__label">xs 4, discos de hueco</span></div>
+        <div class="spec__item"><div class="radius-box" style="border-radius:8px"></div><span class="spec__label">sm 8, huecos y teclas</span></div>
+        <div class="spec__item"><div class="radius-box" style="border-radius:12px"></div><span class="spec__label">md 12, botones y campos</span></div>
+        <div class="spec__item"><div class="radius-box" style="border-radius:14px"></div><span class="spec__label">sticker 14, cromos</span></div>
+        <div class="spec__item"><div class="radius-box" style="border-radius:16px"></div><span class="spec__label">lg 16, paneles</span></div>
+        <div class="spec__item"><div class="radius-box" style="border-radius:24px"></div><span class="spec__label">xl 24, diálogos</span></div>
+        <div class="spec__item"><div class="radius-box" style="border-radius:999px;width:120px"></div><span class="spec__label">full, chips</span></div>
+      </div>
+    </div>
+    <div class="spec">
+      <h3>Profundidad</h3>
+      <div class="spec__stage">
+        <div class="spec__item"><div class="shadow-box" style="box-shadow:inset 0 0 0 1px var(--color-line)">0, plano</div><span class="spec__label">Papel: separa con línea o espacio</span></div>
+        <div class="spec__item"><div class="shadow-box" style="box-shadow:var(--shadow-sticker)">sticker</div><span class="spec__label">Cromos pegados</span></div>
+        <div class="spec__item"><div class="shadow-box" style="box-shadow:var(--shadow-raise)">raise</div><span class="spec__label">Cromo en hover o arrastre</span></div>
+        <div class="spec__item"><div class="shadow-box" style="box-shadow:var(--shadow-pop)">pop</div><span class="spec__label">Menús, paleta, toasts</span></div>
+        <div class="spec__item"><div class="shadow-box" style="box-shadow:var(--shadow-modal)">modal</div><span class="spec__label">Diálogos</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pv-section" id="movimiento" aria-labelledby="mov-title">
+    <h2 id="mov-title">Movimiento</h2>
+    <p class="pv-lead">El movimiento confirma, no decora. Rápido al entrar, más rápido al salir. Las acciones de teclado son instantáneas. Pulsa cada fila para ver la curva.</p>
+    <div class="spec">
+      <div class="spec__stage" style="flex-direction:column;gap:0">
+        <div class="ease-row"><span><b>ease-out</b><br><code>cubic-bezier(0.23, 1, 0.32, 1)</code></span><div class="ease-track"><span class="ease-dot" data-ease="cubic-bezier(0.23, 1, 0.32, 1)" data-dur="320"></span></div><button class="btn btn--secondary btn--sm" type="button" data-play-ease>Reproducir</button></div>
+        <div class="ease-row"><span><b>ease-in-out</b><br><code>cubic-bezier(0.77, 0, 0.175, 1)</code></span><div class="ease-track"><span class="ease-dot" data-ease="cubic-bezier(0.77, 0, 0.175, 1)" data-dur="400"></span></div><button class="btn btn--secondary btn--sm" type="button" data-play-ease>Reproducir</button></div>
+        <div class="ease-row"><span><b>snap</b> (cromo al hueco)<br><code>cubic-bezier(0.34, 1.32, 0.64, 1)</code></span><div class="ease-track"><span class="ease-dot" data-ease="cubic-bezier(0.34, 1.32, 0.64, 1)" data-dur="550"></span></div><button class="btn btn--secondary btn--sm" type="button" data-play-ease>Reproducir</button></div>
+        <div class="ease-row"><span><b>drawer</b> (hojas en móvil)<br><code>cubic-bezier(0.32, 0.72, 0, 1)</code></span><div class="ease-track"><span class="ease-dot" data-ease="cubic-bezier(0.32, 0.72, 0, 1)" data-dur="320"></span></div><button class="btn btn--secondary btn--sm" type="button" data-play-ease>Reproducir</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       COMPONENTS
+       ===================================================== -->
+  <section class="pv-section" id="componentes" aria-labelledby="comp-title">
+    <h2 id="comp-title">Componentes</h2>
+    <p class="pv-lead">Los mismos componentes en todas las pantallas. Cada uno con sus estados: reposo, hover, foco, activo, desactivado, carga y error.</p>
+
+    <div class="spec">
+      <h3>Botones</h3>
+      <div class="spec__stage">
+        <div class="spec__item"><button class="btn btn--primary" type="button">Empezar</button><span class="spec__label">Primario</span></div>
+        <div class="spec__item"><button class="btn btn--primary is-forced-hover" type="button">Empezar</button><span class="spec__label">Hover</span></div>
+        <div class="spec__item"><button class="btn btn--primary is-forced-focus" type="button">Empezar</button><span class="spec__label">Foco</span></div>
+        <div class="spec__item"><button class="btn btn--primary" type="button" aria-busy="true"><span class="spinner" aria-hidden="true"></span>Guardando</button><span class="spec__label">Cargando</span></div>
+        <div class="spec__item"><button class="btn btn--primary" type="button" disabled>Comprobar</button><span class="spec__label">Desactivado</span></div>
+        <div class="spec__item"><button class="btn btn--secondary" type="button">Reintentar</button><span class="spec__label">Secundario</span></div>
+        <div class="spec__item"><button class="btn btn--ghost" type="button">Saltar</button><span class="spec__label">Fantasma</span></div>
+        <div class="spec__item"><button class="btn btn--danger" type="button">Salir del simulacro</button><span class="spec__label">Peligro (solo en confirmaciones)</span></div>
+        <div class="spec__item"><button class="btn btn--secondary btn--icon" type="button" aria-label="Marcar pregunta"><svg class="ico"><use href="#i-flag"/></svg></button><span class="spec__label">Icono</span></div>
+        <div class="spec__item"><div style="display:flex;gap:8px;align-items:center"><button class="btn btn--primary btn--sm" type="button">sm 32</button><button class="btn btn--primary" type="button">md 40</button><button class="btn btn--primary btn--lg" type="button">lg 48</button></div><span class="spec__label">Tamaños</span></div>
+      </div>
+    </div>
+
+    <div class="spec">
+      <h3>Campos</h3>
+      <div class="spec__stage">
+        <div class="field"><label for="f-name">Tu nombre</label><input class="input" id="f-name" value="Chris" autocomplete="off"><span class="field__hint">Aparece en el saludo de Inicio.</span></div>
+        <div class="field"><label for="f-date">Fecha del examen</label><input class="input is-forced-focus" id="f-date" type="date" value="2027-03-13"><span class="field__hint">Foco: anillo de 3 px y borde de foco.</span></div>
+        <div class="field"><label for="f-goal">Objetivo diario</label><input class="input" id="f-goal" value="4" aria-invalid="true" aria-describedby="f-goal-err"><span class="field__error" id="f-goal-err"><svg class="ico ico--16"><use href="#i-alert"/></svg>Elige entre 10 y 200 XP.</span></div>
+        <div class="field"><label for="f-key">Clave de la API de Claude</label><div class="input-group"><input class="input" id="f-key" value="sk-ant-••••••••••••••3F9a" readonly aria-describedby="f-key-hint"><button class="btn btn--secondary btn--sm" type="button">Cambiar</button></div><span class="field__hint" id="f-key-hint"><svg class="ico ico--16" style="display:inline;vertical-align:-3px"><use href="#i-lock"/></svg> Guardada en el servidor. Solo se muestran los últimos 4 caracteres.</span></div>
+        <div class="field"><label for="f-dis">Voz de Listening</label><input class="input" id="f-dis" value="Sin voces en inglés instaladas" disabled></div>
+        <div class="spec__item"><span class="spec__label">Segmentado</span><div class="seg" role="radiogroup" aria-label="Velocidad"><button type="button" role="radio" aria-checked="false">0,75×</button><button type="button" role="radio" aria-checked="true">1×</button><button type="button" role="radio" aria-checked="false">1,25×</button></div></div>
+        <div class="spec__item"><span class="spec__label">Interruptor</span><button class="switch" type="button" role="switch" aria-checked="true" aria-label="Confeti" data-switch></button></div>
+        <div class="spec__item" style="min-width:300px"><span class="spec__label">Pestañas</span><div class="tabs" role="tablist" data-tabs><button role="tab" aria-selected="true" type="button">Progreso</button><button role="tab" aria-selected="false" type="button">Logros</button><button role="tab" aria-selected="false" type="button">Historial</button><span class="tabs__ink" aria-hidden="true"></span></div></div>
+      </div>
+    </div>
+
+    <div class="spec">
+      <h3>Respuestas y huecos</h3>
+      <p>Opciones con letra, huecos en línea dentro del texto en inglés y la transformación de la Parte 4 con su palabra clave intacta.</p>
+      <div class="spec__stage">
+        <div class="state-grid">
+          <div class="spec__item"><span class="spec__label">Reposo</span><div class="option" style="width:100%"><span class="option__key">B</span><span class="option__text" lang="en">warmth</span><span></span></div></div>
+          <div class="spec__item"><span class="spec__label">Correcta (brillo una vez)</span><div class="option is-correct" style="width:100%"><span class="option__key">A</span><span class="option__text" lang="en">heat</span><svg class="option__icon ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div>
+          <div class="spec__item"><span class="spec__label">Incorrecta (sacudida)</span><div class="option is-incorrect" style="width:100%"><span class="option__key">C</span><span class="option__text" lang="en">fire</span><svg class="option__icon ico" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></div></div>
+          <div class="spec__item"><span class="spec__label">Atenuada tras responder</span><div class="option is-dim" style="width:100%" aria-disabled="true"><span class="option__key">D</span><span class="option__text" lang="en">temperature</span><span></span></div></div>
+        </div>
+        <div class="state-grid" style="margin-top:8px">
+          <div class="spec__item"><span class="spec__label">Hueco vacío / actual</span><p lang="en" style="font-size:18px;line-height:34px">sent in the <span class="gap"><span class="gap__n">3</span><span class="gap__w"></span></span> or <span class="gap is-current"><span class="gap__n">4</span><span class="gap__w"></span></span></p></div>
+          <div class="spec__item"><span class="spec__label">Hueco correcto</span><p lang="en" style="font-size:18px;line-height:34px">in the <span class="gap is-correct"><span class="gap__n">3</span><span class="gap__w">heat</span></span> of the moment</p></div>
+          <div class="spec__item"><span class="spec__label">Hueco incorrecto con corrección</span><p lang="en" style="font-size:18px;line-height:34px">in the <span class="gap is-incorrect"><span class="gap__n">3</span><span class="gap__w"><s>fire</s> <span class="gap__fix">heat</span></span></span> of the moment</p></div>
+          <div class="spec__item"><span class="spec__label">Part 3: palabra raíz al final de línea</span><p lang="en" style="font-size:18px;line-height:34px">The results were completely <span class="gap is-current"><span class="gap__n">21</span><span class="gap__w">unexpect</span></span>. <b style="font-weight:600;letter-spacing:.04em;float:right">EXPECT</b></p></div>
+        </div>
+        <div style="width:100%;margin-top:8px;padding:20px;border-radius:16px;background:var(--color-surface)">
+          <span class="spec__label">Part 4: key word transformation</span>
+          <p lang="en" style="margin-top:10px;font-size:18px;line-height:28px">It’s not necessary for you to finish the report today.</p>
+          <p lang="en" style="margin-top:8px;font-weight:600;font-size:18px;letter-spacing:.04em">NEED</p>
+          <p lang="en" style="margin-top:8px;font-size:18px;line-height:40px">You <span class="gap is-current" style="min-width:16ch"><span class="gap__n">25</span><span class="gap__w" style="min-width:14ch;text-align:left">don’t need to</span></span> finish the report today.</p>
+          <div style="display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap"><span class="wc wc--ok"><svg class="ico ico--16"><use href="#i-check"/></svg>3 palabras, incluye NEED</span><span style="font-size:13px;color:var(--color-text-3)">Entre 2 y 5 palabras, sin cambiar la palabra clave.</span><button class="link-btn" type="button" style="font-size:14px">Marcar mi respuesta como válida</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="spec">
+      <h3>Navegación del ejercicio y tiempo</h3>
+      <div class="spec__stage">
+        <div class="spec__item"><span class="spec__label">Navegador: sin responder, respondida, actual, marcada, correcta, incorrecta</span><div class="navigator" style="margin:0"><span class="nav-chip">1</span><span class="nav-chip is-answered">2</span><span class="nav-chip" aria-current="step">3</span><span class="nav-chip is-flagged">4</span><span class="nav-chip is-correct">5</span><span class="nav-chip is-incorrect">6</span></div></div>
+        <div class="spec__item"><span class="spec__label">Temporizador: normal, aviso (5 min), crítico (1 min), en pausa</span><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="timer-chip num"><svg class="ico ico--16"><use href="#i-clock"/></svg>62:41</span><span class="timer-chip is-warning num"><svg class="ico ico--16"><use href="#i-clock"/></svg>04:59</span><span class="timer-chip is-critical num"><svg class="ico ico--16"><use href="#i-clock"/></svg>00:48</span><span class="timer-chip is-paused num"><svg class="ico ico--16"><use href="#i-clock"/></svg>31:10</span></div></div>
+      </div>
+    </div>
+
+    <div class="spec">
+      <h3>Etiquetas</h3>
+      <div class="spec__stage">
+        <div class="spec__item"><span class="spec__label">Componentes: forma + nombre, nunca solo color</span><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip"><svg class="shape c-reading"><use href="#s-square"/></svg>Reading</span><span class="chip"><svg class="shape c-uoe"><use href="#s-diamond"/></svg>Use of English</span><span class="chip"><svg class="shape c-writing"><use href="#s-triangle"/></svg>Writing</span><span class="chip"><svg class="shape c-listening"><use href="#s-circle"/></svg>Listening</span><span class="chip"><svg class="shape c-speaking"><use href="#s-capsule"/></svg>Speaking</span></div></div>
+        <div class="spec__item"><span class="spec__label">Estado</span><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill pill--new">Nuevo</span><span class="pill pill--progress">En curso</span><span class="pill pill--done"><svg class="ico ico--16"><use href="#i-check"/></svg>Completado</span><span class="pill pill--locked"><svg class="ico ico--16"><use href="#i-lock"/></svg>Por conseguir</span><span class="pill pill--focus">Prioridad</span></div></div>
+        <div class="spec__item"><span class="spec__label">XP</span><div style="display:flex;gap:8px"><span class="xp-tag">+40 XP</span><span class="xp-tag">+10 XP</span></div></div>
+      </div>
+    </div>
+
+    <div class="spec">
+      <h3>Progreso</h3>
+      <div class="spec__stage">
+        <div class="spec__item" style="min-width:300px"><span class="spec__label">Barra de XP con niveles</span><div style="display:flex;align-items:center;gap:10px;width:300px"><span class="disc">12</span><div class="progress progress--xp" style="--p:.35;flex:1;height:10px" role="progressbar" aria-valuemin="1100" aria-valuemax="1500" aria-valuenow="1240" aria-label="XP del nivel 12"><i></i></div><span class="disc" style="background:transparent;color:var(--color-text-2);box-shadow:inset 0 0 0 1.5px var(--color-slot)">13</span></div><span style="font-size:13px;color:var(--color-text-3)" class="num">1240 de 1500 XP</span></div>
+        <div class="spec__item" style="min-width:260px"><span class="spec__label">Barra lineal (color del componente)</span><div class="progress" style="--p:.66;--bar:var(--skill-listening);width:260px" role="progressbar" aria-valuenow="66" aria-valuemin="0" aria-valuemax="100" aria-label="Listening"><i></i></div><div class="progress" style="--p:.52;--bar:var(--skill-uoe);width:260px;margin-top:8px" role="progressbar" aria-valuenow="52" aria-valuemin="0" aria-valuemax="100" aria-label="Use of English"><i></i></div></div>
+        <div class="spec__item"><span class="spec__label">Anillo con datos / sin datos</span><div style="display:flex;gap:16px"><div class="ring c-writing" role="img" aria-label="Writing 62 por ciento"><svg viewBox="0 0 100 100"><circle class="ring__track" cx="50" cy="50" r="41"/><circle class="ring__value" cx="50" cy="50" r="41" data-ring="62"/></svg><span class="ring__label">62<small>%</small></span></div><div class="ring" role="img" aria-label="Speaking sin datos"><svg viewBox="0 0 100 100"><circle class="ring__track" cx="50" cy="50" r="41" style="stroke-dasharray:4 6;stroke-width:3;stroke:var(--color-slot)"/></svg><span class="ring__label" style="font-size:20px;color:var(--color-text-3)">—</span></div></div></div>
+      </div>
+    </div>
+
+    <div class="spec">
+      <h3>Cromos e insignias</h3>
+      <p>El cromo es la firma del sistema. Cara del color del componente con su forma, número en disco, banda blanca con título. Las insignias usan lámina por nivel (bronce, plata, oro) y holo para hitos únicos; los puntos de la banda repiten el nivel sin depender del color.</p>
+      <div class="spec__stage" style="gap:28px;align-items:flex-end">
+        <div class="spec__item"><span class="sticker" style="--face:var(--face-reading);--on-face:var(--on-face-reading);--tilt:-2deg" tabindex="0" aria-label="Cromo 37, Part 1, The return of the handwritten letter, 7 de 8"><span class="sticker__num">037</span><span class="sticker__face"><svg class="sticker__emblem"><use href="#s-square"/></svg><span class="sticker__big num">7<small>/8</small></span></span><span class="sticker__band"><span class="sticker__title" lang="en">The return of the handwritten letter</span><span class="sticker__meta">Part 1, 88&nbsp;%</span></span></span><span class="spec__label">Set conseguido</span></div>
+        <div class="spec__item"><span class="sticker sticker--paper" style="--tilt:1.5deg" tabindex="0" aria-label="Cromo 112, palabra reluctant"><span class="sticker__num">112</span><span class="sticker__face"><span class="sticker__word" lang="en">reluctant</span></span><span class="sticker__band"><span class="sticker__title">reacio</span><span class="sticker__meta">Vocabulario, dominada</span></span></span><span class="spec__label">Palabra dominada</span></div>
+        <div class="spec__item"><span class="sticker sticker--foil sticker--bronze" style="--tilt:-1deg" tabindex="0" id="badge-bronze" aria-label="Insignia 3, Racha de 7 días, bronce"><span class="sticker__num">03</span><span class="sticker__face"><span class="medal"><svg class="ico"><use href="#i-flame"/></svg></span></span><span class="sticker__band"><span class="sticker__title">Racha de 7 días</span><span class="sticker__meta"><span class="tier-pips" aria-hidden="true"><i></i><i class="off"></i><i class="off"></i></span>Bronce</span></span></span><span class="spec__label">Bronce</span></div>
+        <div class="spec__item"><span class="sticker sticker--foil sticker--silver" style="--tilt:2deg" tabindex="0" aria-label="Insignia 11, 100 respuestas de Use of English, plata"><span class="sticker__num">11</span><span class="sticker__face"><span class="medal"><svg class="ico ico--fill"><use href="#s-diamond"/></svg></span></span><span class="sticker__band"><span class="sticker__title">100 en Use of English</span><span class="sticker__meta"><span class="tier-pips" aria-hidden="true"><i></i><i></i><i class="off"></i></span>Plata</span></span></span><span class="spec__label">Plata</span></div>
+        <div class="spec__item"><span class="sticker sticker--foil sticker--gold" style="--tilt:-1.5deg" tabindex="0" aria-label="Insignia 20, primer simulacro completo, oro"><span class="sticker__num">20</span><span class="sticker__face"><span class="medal"><svg class="ico"><use href="#i-stopwatch"/></svg></span></span><span class="sticker__band"><span class="sticker__title">Primer simulacro</span><span class="sticker__meta"><span class="tier-pips" aria-hidden="true"><i></i><i></i><i></i></span>Oro</span></span></span><span class="spec__label">Oro</span></div>
+        <div class="spec__item"><span class="sticker sticker--foil sticker--holo" style="--tilt:1deg" tabindex="0" aria-label="Insignia 24, 160 o más en un simulacro, holo"><span class="sticker__num">24</span><span class="sticker__face"><span class="medal"><svg class="ico"><use href="#i-target"/></svg></span></span><span class="sticker__band"><span class="sticker__title">160 en un simulacro</span><span class="sticker__meta">Holo, hito único</span></span></span><span class="spec__label">Holo</span></div>
+        <div class="spec__item"><button class="slot" type="button" id="badge-slot" aria-label="Insignia 7, Racha de 30 días, por conseguir, 13 de 30"><span class="sticker__num">07</span><svg class="slot__ghost" viewBox="0 0 24 24"><use href="#i-flame"/></svg><span class="slot__name">Racha de 30 días</span><span class="slot__progress" style="--p:43%"><i></i></span><span class="slot__count">13 de 30</span></button><span class="spec__label">Por conseguir, con progreso</span></div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+        <button class="btn btn--secondary" type="button" id="unlock-badge"><svg class="ico"><use href="#i-album"/></svg>Desbloquear la racha de 30 días</button>
+        <button class="btn btn--ghost" type="button" id="reset-badge">Restablecer</button>
+      </div>
+    </div>
+
+    <div class="spec">
+      <h3>Tarjetas de vocabulario</h3>
+      <p>Giro 3D de 400 ms al pulsar o con Espacio. Con movimiento reducido, fundido de 150 ms. Las cuatro notas siguen el repaso espaciado.</p>
+      <div class="spec__stage" style="gap:28px;align-items:center">
+        <div class="flash-wrap">
+          <button class="flashcard" type="button" id="flashcard" aria-pressed="false" aria-label="Tarjeta: reluctant. Pulsa para ver el significado.">
+            <span class="flashcard__side flashcard__front"><span class="chip"><svg class="shape c-uoe"><use href="#s-diamond"/></svg>Adjetivo, B2</span><span class="flashcard__word" lang="en">reluctant</span><span class="flashcard__ipa" lang="en">/rɪˈlʌktənt/</span></span>
+            <span class="flashcard__side flashcard__back"><span class="flashcard__meaning">reacio, poco dispuesto</span><span class="flashcard__ex" lang="en">She was reluctant to admit her mistake.</span></span>
+          </button>
+        </div>
+        <div class="spec__item"><span class="spec__label">Autoevaluación tras girar</span><div class="grade"><button class="btn btn--secondary" type="button">Otra vez<small>1 min</small></button><button class="btn btn--secondary" type="button">Difícil<small>8 min</small></button><button class="btn btn--secondary" type="button">Bien<small>1 día</small></button><button class="btn btn--secondary" type="button">Fácil<small>4 días</small></button></div></div>
+      </div>
+    </div>
+
+    <div class="spec">
+      <h3>Avisos</h3>
+      <div class="spec__stage">
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn--secondary" type="button" data-toast="success">Toast de guardado</button>
+          <button class="btn btn--secondary" type="button" data-toast="error">Toast de error</button>
+          <button class="btn btn--secondary" type="button" data-toast="badge">Toast de insignia</button>
+        </div>
+        <div class="banner banner--error" role="status"><svg class="ico"><use href="#i-plug"/></svg><span><b>Sin conexión con el servidor de Learnish.</b> Tus respuestas se guardarán cuando vuelva. Reintentando en 5 s.</span><button class="btn btn--secondary btn--sm" type="button"><svg class="ico ico--16"><use href="#i-refresh"/></svg>Reintentar</button></div>
+        <div class="banner banner--warning" role="status"><svg class="ico"><use href="#i-headphones"/></svg><span><b>No hay voces en inglés en este navegador.</b> Instala una voz inglesa en Windows o usa Chrome para practicar Listening.</span><button class="btn btn--ghost btn--sm" type="button">Cómo hacerlo</button></div>
+      </div>
+    </div>
+
+    <div class="spec">
+      <h3>Vacío, carga y servidor caído</h3>
+      <div class="spec__stage" style="align-items:stretch">
+        <div class="state-grid">
+          <div style="background:var(--color-surface);border-radius:16px">
+            <div class="empty"><span class="slot" aria-hidden="true"><span class="sticker__num">001</span><svg class="slot__ghost" viewBox="0 0 24 24"><use href="#i-repeat"/></svg></span><h4>No tienes errores pendientes</h4><p>Cuando falles una pregunta, vendrá aquí para que la repases justo antes de olvidarla.</p><a class="btn btn--secondary" href="#app-practice">Ir a Práctica</a></div>
+          </div>
+          <div style="background:var(--color-surface);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:14px" aria-busy="true" aria-label="Cargando destrezas">
+            <div class="skel" style="height:22px;width:40%"></div>
+            <div style="display:flex;gap:16px"><div class="skel" style="width:88px;height:88px;border-radius:50%"></div><div class="skel" style="width:88px;height:88px;border-radius:50%"></div><div class="skel" style="width:88px;height:88px;border-radius:50%"></div></div>
+            <div class="skel" style="height:14px;width:85%"></div><div class="skel" style="height:14px;width:60%"></div>
+          </div>
+          <div style="background:var(--color-surface);border-radius:16px">
+            <div class="empty"><span class="slot" aria-hidden="true" style="--w:84px"><svg class="slot__ghost" viewBox="0 0 24 24" style="opacity:.6"><use href="#i-plug"/></svg></span><h4>No encuentro el servidor de Learnish</h4><p>Abre el lanzador de Learnish o ejecuta el comando de arranque en la carpeta del proyecto. Lo vuelvo a intentar cada 5 segundos.</p><button class="btn btn--primary" type="button"><svg class="ico ico--16"><use href="#i-refresh"/></svg>Reintentar ahora</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="spec">
+      <h3>Búsqueda (Ctrl K)</h3>
+      <p>Paleta de comandos sin animación de apertura: se usa muchas veces al día. Acepta números de cromo: «#37» salta al set.</p>
+      <div class="spec__stage">
+        <button class="btn btn--primary" type="button" data-open-palette><svg class="ico"><use href="#i-search"/></svg>Abrir la búsqueda</button>
+        <span style="align-self:center;color:var(--color-text-3);font-size:14px">o pulsa <kbd>Ctrl</kbd> <kbd>K</kbd></span>
+      </div>
+    </div>
+
+    <div class="spec">
+      <h3>Escala Cambridge</h3>
+      <p>Resultado estimado de un simulacro: la media de los cinco componentes, sus bandas y la línea de aprobado en 160. Siempre etiquetado como estimación.</p>
+      <div class="spec__stage">
+        <div class="scale" id="scale"></div>
+      </div>
+    </div>
+
+    <div class="spec">
+      <h3>Writing: contador y rúbrica</h3>
+      <div class="spec__stage" style="flex-direction:column;gap:12px">
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><span class="wc wc--under num">96 palabras, faltan 44</span><span class="wc wc--ok num"><svg class="ico ico--16"><use href="#i-check"/></svg>162 palabras, dentro del rango</span><span class="wc wc--over num">204 palabras, sobran 14</span></div>
+        <div style="width:100%;max-width:640px">
+          <div class="rubric"><b>Content</b><div class="seg" role="radiogroup" aria-label="Content, de 0 a 5"><button type="button" role="radio" aria-checked="false">0</button><button type="button" role="radio" aria-checked="false">1</button><button type="button" role="radio" aria-checked="false">2</button><button type="button" role="radio" aria-checked="true">3</button><button type="button" role="radio" aria-checked="false">4</button><button type="button" role="radio" aria-checked="false">5</button></div><p>¿Cubres las dos notas y añades tu propia idea?</p></div>
+          <div class="rubric"><b>Communicative Achievement</b><div class="seg" role="radiogroup" aria-label="Communicative Achievement, de 0 a 5"><button type="button" role="radio" aria-checked="false">0</button><button type="button" role="radio" aria-checked="false">1</button><button type="button" role="radio" aria-checked="false">2</button><button type="button" role="radio" aria-checked="false">3</button><button type="button" role="radio" aria-checked="true">4</button><button type="button" role="radio" aria-checked="false">5</button></div><p>¿El registro y el formato encajan con un ensayo para tu profesor?</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Level-up dialog -->
+<dialog id="levelup" aria-labelledby="lvl-title" aria-describedby="lvl-desc">
+  <div class="lvl" id="lvl-card">
+    <div class="lvl__card-in">
+      <button class="btn btn--ghost btn--icon lvl__close" type="button" data-close aria-label="Cerrar"><svg class="ico"><use href="#i-x"/></svg></button>
+      <div class="lvl__stage">
+        <div class="lvl__slot" aria-hidden="true"><span class="sticker__num">13</span></div>
+        <div class="sticker sticker--gold sticker--gold-level" id="lvl-sticker">
+          <span class="sticker__num">13</span>
+          <span class="sticker__face" style="background:var(--foil-gold)"><span class="lvl__kicker">Nivel</span><span class="lvl__n">13</span></span>
+          <span class="sticker__band"><span class="sticker__title">Nivel 13</span><span class="sticker__meta">1500 XP en total</span></span>
+        </div>
+      </div>
+      <h2 id="lvl-title">¡Nivel 13!</h2>
+      <p id="lvl-desc">Llevas 1500 XP desde que empezaste. El nivel 14 está a 300 XP. Esta semana: 4 sets, 32 palabras y 2 h 10 min de estudio.</p>
+      <div class="lvl__actions">
+        <button class="btn btn--primary btn--lg" type="button" data-close autofocus>Seguir</button>
+        <button class="btn btn--ghost btn--lg" type="button" data-close>Ver mis logros</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- Command palette -->
+<dialog id="palette" aria-label="Buscar en Learnish">
+  <div class="palette" role="combobox" aria-expanded="true" aria-haspopup="listbox" aria-owns="palette-list">
+    <div class="palette__input"><svg class="ico"><use href="#i-search"/></svg><input id="palette-input" value="cond" aria-controls="palette-list" aria-autocomplete="list" aria-label="Buscar" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+    <div class="palette__list" id="palette-list" role="listbox">
+      <div class="palette__group" role="presentation">Teoría</div>
+      <button class="palette__item" role="option" aria-selected="true" type="button"><span class="ico-tile"><svg class="ico ico--16"><use href="#i-book"/></svg></span><span><span class="hl">Cond</span>itionals: zero, first, second, third y mixed<small>Gramática B2, ficha y minitest</small></span><kbd>↵</kbd></button>
+      <div class="palette__group" role="presentation">Práctica</div>
+      <button class="palette__item" role="option" aria-selected="false" type="button"><span class="ico-tile"><svg class="shape c-uoe"><use href="#s-diamond"/></svg></span><span>Second <span class="hl">cond</span>itional, Part 4<small>Use of English, 6 transformaciones</small></span><span class="disc">052</span></button>
+      <div class="palette__group" role="presentation">Vocabulario</div>
+      <button class="palette__item" role="option" aria-selected="false" type="button"><span class="ico-tile"><svg class="ico ico--16"><use href="#i-cards"/></svg></span><span lang="en" style="font-family:var(--font-en)"><span class="hl">cond</span>ition<small style="font-family:var(--font-ui)">sustantivo, «condición»</small></span><span></span></button>
+      <div class="palette__group" role="presentation">Ir a</div>
+      <button class="palette__item" role="option" aria-selected="false" type="button"><span class="ico-tile"><svg class="ico ico--16"><use href="#i-sliders"/></svg></span><span>Ajustes, <span class="hl">cond</span>iciones del feedback con IA<small>Consentimiento y clave de la API</small></span><span></span></button>
+    </div>
+    <div class="palette__foot"><span><kbd>↑</kbd><kbd>↓</kbd> moverte</span><span><kbd>↵</kbd> abrir</span><span><kbd>#</kbd> número de cromo</span><span><kbd>Esc</kbd> cerrar</span></div>
+  </div>
+</dialog>
+
+<div class="toaster" id="toaster" aria-live="polite" aria-relevant="additions"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const root = document.documentElement;
+  const fmt = (n) => new Intl.NumberFormat('es-ES').format(n);
+  const mq = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced = () => root.dataset.motion === 'reduce' || (root.dataset.motion !== 'full' && mq.matches);
+  const syncMotion = () => root.classList.toggle('rm', reduced());
+  mq.addEventListener('change', syncMotion); syncMotion();
+  const cssVar = (name) => getComputedStyle(root).getPropertyValue(name).trim();
+
+  /* ---------- preview controls ---------- */
+  const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+  function setTheme(v) {
+    if (v === 'system') delete root.dataset.theme; else root.dataset.theme = v;
+    $$('[data-theme-set]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeSet === v)));
+    store.set('lx-theme', v); drawChart(); drawScale();
+  }
+  function setMotion(v) {
+    if (v === 'system') delete root.dataset.motion; else root.dataset.motion = v;
+    $$('[data-motion-set]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.motionSet === v)));
+    store.set('lx-motion', v); syncMotion();
+  }
+  $$('[data-theme-set]').forEach(b => b.addEventListener('click', () => setTheme(b.dataset.themeSet)));
+  $$('[data-motion-set]').forEach(b => b.addEventListener('click', () => setMotion(b.dataset.motionSet)));
+
+  /* ---------- swatches & space scale ---------- */
+  $$('[data-swatches]').forEach(el => {
+    JSON.parse(el.dataset.swatches).forEach(([v, name, hex, shape]) => {
+      const d = document.createElement('div'); d.className = 'swatch';
+      const isFoil = v.startsWith('--foil');
+      d.innerHTML = `<div class="swatch__chip" style="background:var(${v})">${shape ? `<svg class="shape"><use href="#${shape}"/></svg>` : ''}</div><b>${name}</b><span>${v}<br>${hex}</span>`;
+      if (isFoil) d.querySelector('.swatch__chip').style.boxShadow = 'inset 0 0 0 1px rgb(21 23 46 / .12)';
+      el.appendChild(d);
+    });
+  });
+  [4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96].forEach((px, i) => {
+    const d = document.createElement('div'); d.className = 'spec__item'; d.style.alignItems = 'center';
+    d.innerHTML = `<div class="space-box" style="width:${px}px;height:${px}px"></div><span class="spec__label">${i + 1}<br>${px}</span>`;
+    $('#space-scale').appendChild(d);
+  });
+
+  /* ---------- rail indicator (moves like a sticker being re-stuck) ---------- */
+  $$('[data-indicator-group]').forEach(group => {
+    const ind = $('.rail__indicator', group);
+    const place = (item) => { ind.style.transform = `translateY(${item.offsetTop}px)`; };
+    const current = () => $('[aria-current="page"]', group);
+    requestAnimationFrame(() => { ind.style.transition = 'none'; place(current()); requestAnimationFrame(() => (ind.style.transition = '')); });
+    $$('.nav-item', group).forEach(a => a.addEventListener('click', (e) => {
+      e.preventDefault(); current()?.removeAttribute('aria-current'); a.setAttribute('aria-current', 'page');
+      if (e.detail === 0 || reduced()) ind.style.transition = 'none';
+      place(a); requestAnimationFrame(() => (ind.style.transition = ''));
+    }));
+    new ResizeObserver(() => current() && place(current())).observe(group);
+  });
+
+  /* ---------- rings (fill once when visible) ---------- */
+  const C = 2 * Math.PI * 41;
+  const io = new IntersectionObserver((entries) => entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    const c = en.target; const pct = +c.dataset.ring;
+    c.style.strokeDashoffset = String(C * (1 - pct / 100)); io.unobserve(c);
+  }), { threshold: .4 });
+  $$('[data-ring]').forEach(c => {
+    c.style.strokeDasharray = String(C);
+    c.style.strokeDashoffset = reduced() ? String(C * (1 - c.dataset.ring / 100)) : String(C);
+    io.observe(c);
+  });
+
+  /* ---------- activity chart ---------- */
+  const GOAL = 50, MAX = 350;
+  const days = [
+    ['V', '23 oct', 0, null, 0], ['S', '24 oct', 210, 74, 30], ['D', '25 oct', 265, 78, 38], ['L', '26 oct', 180, 70, 26], ['M', '27 oct', 45, 69, 7],
+    ['X', '28 oct', 310, 81, 44], ['J', '29 oct', 240, 72, 34], ['V', '30 oct', 30, 77, 5], ['S', '31 oct', 255, 75, 36], ['D', '1 nov', 290, 83, 41],
+    ['L', '2 nov', 160, 68, 23], ['M', '3 nov', 275, 79, 39], ['X', '4 nov', 230, 75, 33], ['Hoy', '5 nov', 35, 80, 6]
+  ];
+  function drawChart() {
+    const svg = $('#chart'), host = $('#chart-wrap'); if (!svg || !host.clientWidth) return;
+    // Drawn at real pixel size so axis text stays 12px at every width.
+    const W = Math.max(300, Math.round(host.clientWidth)), H = 196;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('width', W); svg.setAttribute('height', H);
+    const x0 = 36, R = W - 62, base = 160, top = 14, max = MAX;
+    const slot = (R - x0) / 14, bw = Math.min(28, Math.max(9, slot * .62)), gap = (R - x0 - bw * 14) / 13, sparse = slot < 24;
+    const y = (v) => base - (v / max) * (base - top);
+    let g = `<desc id="chart-desc">XP por día del 23 de octubre al 5 de noviembre. Objetivo de 40 XP cumplido 8 de los últimos 13 días.</desc>`;
+    g += `<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="${cssVar('--color-surface-3')}"/><rect width="2.4" height="6" fill="${cssVar('--color-data')}"/></pattern></defs>`;
+    [0, 20, 60].forEach(v => { g += `<line class="grid" x1="${x0}" x2="${R}" y1="${y(v)}" y2="${y(v)}"/><text x="${x0 - 10}" y="${y(v) + 4}" text-anchor="end">${v}</text>`; });
+    g += `<line class="base" x1="${x0}" x2="${R}" y1="${base}" y2="${base}"/>`;
+    days.forEach(([d, , v], i) => {
+      const x = x0 + i * (bw + gap); const h = Math.max(v ? 0 : 2, base - y(v));
+      const r = Math.min(4, h); const yt = base - h; const today = i === days.length - 1;
+      const path = v ? `M${x},${base} V${yt + r} Q${x},${yt} ${x + r},${yt} H${x + bw - r} Q${x + bw},${yt} ${x + bw},${yt + r} V${base} Z` : `M${x},${base - 2} h${bw} v2 h-${bw} Z`;
+      g += `<path class="bar${v ? '' : ' is-zero'}" data-i="${i}" d="${path}" ${today ? 'fill="url(#hatch)" style="fill:url(#hatch)"' : ''}/>`;
+      if (!sparse || today || i % 2 === 1) g += `<text x="${x + bw / 2}" y="${base + 20}" text-anchor="middle" ${today ? 'style="fill:var(--color-text);font-weight:700"' : ''}>${d}</text>`;
+      g += `<rect class="chart-hit" data-i="${i}" x="${x - gap / 2}" y="${top}" width="${bw + gap}" height="${base - top + 26}"/>`;
+    });
+    g += `<line class="goal" x1="${x0}" x2="${R + 4}" y1="${y(40)}" y2="${y(40)}"/><text x="${R + 10}" y="${y(40) - 3}" style="fill:var(--color-xp-ink);font-weight:700">Objetivo</text><text x="${R + 10}" y="${y(40) + 12}" style="fill:var(--color-xp-ink);font-weight:700">40 XP</text>`;
+    svg.innerHTML = g;
+  }
+  drawChart();
+  const tip = $('#chart-tip'), wrap = $('#chart-wrap');
+  wrap.addEventListener('pointermove', (e) => {
+    const hit = e.target.closest('.chart-hit'); $$('.bar', wrap).forEach(b => b.classList.remove('is-active'));
+    if (!hit) { tip.classList.remove('is-on'); return; }
+    const i = +hit.dataset.i; const [, label, xp, acc, min] = days[i];
+    $(`.bar[data-i="${i}"]`, wrap).classList.add('is-active');
+    tip.innerHTML = `<b>${i === days.length - 1 ? 'Hoy, ' : ''}${label}</b>${xp ? `${xp} XP, ${acc}&nbsp;% de acierto, ${min} min` : 'Sin actividad'}`;
+    const r = hit.getBoundingClientRect(), w = wrap.getBoundingClientRect();
+    tip.style.left = `${r.left - w.left + r.width / 2}px`; tip.style.top = `${r.top - w.top + 18}px`; tip.classList.add('is-on');
+  });
+  wrap.addEventListener('pointerleave', () => { tip.classList.remove('is-on'); $$('.bar', wrap).forEach(b => b.classList.remove('is-active')); });
+
+  /* ---------- Cambridge scale ---------- */
+  const hex2rgb = (h) => { h = h.replace('#', ''); if (h.length === 3) h = [...h].map(c => c + c).join(''); const n = parseInt(h, 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+  const mixRGB = (a, b, t) => { const A = hex2rgb(a), B = hex2rgb(b); return A.map((v, i) => Math.round(v * t + B[i] * (1 - t))); };
+  const lum = (rgb) => rgb.map(c => { c /= 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }).reduce((s, c, i) => s + c * [0.2126, 0.7152, 0.0722][i], 0);
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+  const textOn = (rgb) => ratio(rgb, [21, 23, 46]) >= ratio(rgb, [255, 255, 255]) ? '#15172e' : '#ffffff';
+
+  // Estimated Cambridge English Scale: overall marker over the grade bands, then one dot-plot lane per component.
+  function drawScale() {
+    const host = $('#scale'); if (!host || !host.clientWidth) return;
+    const W = Math.max(320, Math.round(host.clientWidth)), narrow = W < 620;
+    const labW = narrow ? 112 : 156, x0 = labW + 12, x1 = W - 30, x = (v) => x0 + ((v - 130) / 60) * (x1 - x0);
+    const data = cssVar('--color-data');
+    const bands = [[130, 140, narrow ? '<140' : 'Sin certificado', 0], [140, 160, 'B1', .10], [160, 173, narrow ? 'B2 C' : 'B2, grado C', .22], [173, 180, narrow ? 'B' : 'B2, B', .40], [180, 190, narrow ? 'A' : 'C1, A', .78]];
+    const comps = [['Reading', 171, 's-square', '--skill-reading'], ['Use of English', 158, 's-diamond', '--skill-uoe'], ['Writing', 166, 's-triangle', '--skill-writing'], ['Listening', 172, 's-circle', '--skill-listening'], ['Speaking', 173, 's-capsule', '--skill-speaking']];
+    const bandY = 66, laneY0 = 150, lane = 30, H = laneY0 + comps.length * lane;
+    let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Resultado estimado 168 en la escala Cambridge: B2, grado C. Reading 171, Use of English 158, Writing 166, Listening 172, Speaking 173.">`;
+    s += `<defs><pattern id="nocert" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="${cssVar('--color-surface')}"/><rect width="1.5" height="6" fill="${cssVar('--color-line-strong')}"/></pattern></defs>`;
+    bands.forEach(([a, b, label, t], i) => {
+      const rgb = i === 0 ? hex2rgb(cssVar('--color-surface')) : mixRGB(data, cssVar('--color-surface'), t);
+      const fill = i === 0 ? 'url(#nocert)' : `rgb(${rgb.join(',')})`;
+      s += `<rect x="${x(a)}" y="${bandY}" width="${x(b) - x(a) - 2}" height="34" rx="6" style="fill:${fill}"/>`;
+      s += `<text class="band-label" x="${(x(a) + x(b)) / 2 - 1}" y="${bandY + 22}" text-anchor="middle" style="fill:${i === 0 ? 'var(--color-text-2)' : textOn(rgb)}">${label}</text>`;
+    });
+    [140, 160, 173, 180, 190].forEach(t => { s += `<text x="${x(t)}" y="${bandY + 54}" text-anchor="middle" ${t === 160 ? 'style="fill:var(--color-text);font-weight:800"' : ''}>${t}</text>`; });
+    s += `<line x1="${x(160)}" x2="${x(160)}" y1="${bandY - 6}" y2="${H - 6}" stroke="${cssVar('--color-text')}" stroke-width="1.5" stroke-dasharray="1 0"/>`;
+    s += `<text x="${x(160) - 6}" y="${bandY - 10}" text-anchor="end" style="fill:var(--color-text);font-weight:700">Aprobado</text>`;
+    comps.forEach(([n, v, sh, col], i) => {
+      const yy = laneY0 + i * lane;
+      s += `<use href="#${sh}" x="0" y="${yy - 8}" width="14" height="14" style="fill:var(${col})"/><text x="20" y="${yy + 4}" style="fill:var(--color-text-2);font-weight:650">${n}</text>`;
+      s += `<line x1="${x0}" x2="${x1}" y1="${yy}" y2="${yy}" stroke="${cssVar('--color-line')}" stroke-width="1"/>`;
+      s += `<use href="#${sh}" x="${x(v) - 9}" y="${yy - 9}" width="18" height="18" style="fill:var(${col});stroke:${cssVar('--color-surface-2')};stroke-width:2.5;paint-order:stroke"/>`;
+      s += `<text x="${x(v) + 13}" y="${yy + 4}" style="fill:var(--color-text);font-weight:750">${v}</text>`;
+    });
+    const ox = x(168);
+    s += `<path d="M${ox},${bandY - 2} l-7,-12 h14 z" fill="${cssVar('--color-text')}"/>`;
+    s += `<text class="overall-label" x="${ox}" y="${bandY - 20}" text-anchor="middle">168</text><text x="${ox + 30}" y="${bandY - 24}" style="fill:var(--color-text-2);font-weight:650">${narrow ? 'B2, C' : 'estimado, B2 grado C'}</text>`;
+    s += `</svg>`; host.innerHTML = s;
+  }
+  drawScale();
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { drawChart(); drawScale(); });
+  let rz = 0; new ResizeObserver(() => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { drawChart(); drawScale(); }); }).observe(document.body);
+
+  /* ---------- count-up ---------- */
+  function countTo(el, to) {
+    const from = +el.dataset.value || 0; el.dataset.value = to;
+    if (reduced()) { el.textContent = fmt(to); return; }
+    const d = Math.min(900, Math.max(400, 400 + Math.abs(to - from) * 8)); const t0 = performance.now();
+    const ease = (t) => 1 - Math.pow(1 - t, 4);
+    const step = (now) => { const t = Math.min(1, (now - t0) / d); el.textContent = fmt(Math.round(from + (to - from) * ease(t))); if (t < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+
+  /* ---------- XP fly-up ---------- */
+  function flyXP(fromEl, toEl, amount, done) {
+    const a = fromEl.getBoundingClientRect(), b = toEl.getBoundingClientRect();
+    const chip = document.createElement('div'); chip.className = 'xp-fly'; chip.setAttribute('aria-hidden', 'true');
+    chip.innerHTML = `<span class="coin"><svg><use href="#i-star"/></svg></span>+${amount} XP`;
+    document.body.appendChild(chip);
+    const cw = chip.offsetWidth, ch = chip.offsetHeight;
+    const x0 = a.left + a.width / 2 - cw / 2, y0 = a.top + a.height / 2 - ch / 2;
+    chip.style.transform = `translate(${x0}px, ${y0}px)`;
+    if (reduced()) {
+      chip.animate([{ opacity: 0 }, { opacity: 1, offset: .25 }, { opacity: 1, offset: .75 }, { opacity: 0 }], { duration: 900 }).onfinish = () => { chip.remove(); done && done(); };
+      return;
+    }
+    const x1 = b.left + b.width / 2 - cw / 2, y1 = b.top + b.height / 2 - ch / 2;
+    const mx = x0 + (x1 - x0) * .35, my = Math.min(y0, y1) - 70;
+    chip.animate([
+      { transform: `translate(${x0}px, ${y0 + 8}px) scale(.85)`, opacity: 0 },
+      { transform: `translate(${x0}px, ${y0 - 14}px) scale(1.06)`, opacity: 1, offset: .16 },
+      { transform: `translate(${mx}px, ${my}px) scale(.95)`, opacity: 1, offset: .55 },
+      { transform: `translate(${x1}px, ${y1}px) scale(.55)`, opacity: .85 }
+    ], { duration: 760, easing: 'cubic-bezier(.45, 0, .2, 1)', fill: 'forwards' }).onfinish = () => {
+      chip.remove();
+      toEl.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.08)' }, { transform: 'scale(1)' }], { duration: 260, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+      done && done();
+    };
+  }
+
+  /* ---------- confetti: torn-packet scraps (foil strips, mini stickers, paper dots) ---------- */
+  const confetti = (() => {
+    const canvas = $('#confetti'), ctx = canvas.getContext('2d'); let parts = [], raf = 0, dpr = 1, last = 0;
+    const resize = () => { dpr = Math.min(2, devicePixelRatio || 1); canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr; };
+    addEventListener('resize', resize); resize();
+    const rr = (x, y, w, h, r) => { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h); };
+    function burst({ x, y, count = 60, spread = 70, angle = -90, power = 12 }) {
+      if (reduced() || document.hidden) return;
+      const colors = ['--skill-reading', '--skill-uoe', '--skill-writing', '--skill-listening', '--skill-speaking'].map(cssVar);
+      const foils = [['#fbe7a1', '#c4860a'], ['#ffffff', '#9097aa'], ['#f9d8bd', '#98512d']];
+      const n = Math.round(count * (innerWidth < 480 ? .6 : 1) * ((navigator.hardwareConcurrency || 8) <= 4 ? .7 : 1));
+      for (let i = 0; i < n; i++) {
+        const r = Math.random(); const kind = r < .45 ? 'foil' : r < .78 ? 'sticker' : 'dot';
+        const a = (angle + (Math.random() - .5) * spread) * Math.PI / 180, v = power * (.5 + Math.random() * .65);
+        parts.push({ kind, x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, rot: Math.random() * 6.28, vr: (Math.random() - .5) * .28, ph: Math.random() * 6.28, vph: .1 + Math.random() * .14, life: 0, ttl: 170 + Math.random() * 80, color: colors[i % 5], foil: foils[i % 3], s: .8 + Math.random() * .5 });
+      }
+      if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+    }
+    function tick(now) {
+      const k = Math.min(2, (now - last) / 16.67); last = now;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, innerWidth, innerHeight);
+      parts = parts.filter(p => p.life < p.ttl && p.y < innerHeight + 40);
+      for (const p of parts) {
+        p.life += k; p.vx *= Math.pow(.985, k); p.vy = p.vy * Math.pow(.985, k) + .3 * k;
+        p.x += (p.vx + Math.sin(p.ph) * .7) * k; p.y += p.vy * k; p.rot += p.vr * k; p.ph += p.vph * k;
+        ctx.globalAlpha = Math.max(0, Math.min(1, (p.ttl - p.life) / 30));
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.scale(p.s, p.s); const f = Math.cos(p.ph);
+        if (p.kind === 'foil') { ctx.scale(1, f); const g = ctx.createLinearGradient(-3, -7, 3, 7); g.addColorStop(0, p.foil[0]); g.addColorStop(1, p.foil[1]); ctx.fillStyle = g; ctx.fillRect(-2.6, -7, 5.2, 14); }
+        else if (p.kind === 'sticker') { ctx.scale(f, 1); rr(-5, -5, 10, 10, 2.6); ctx.fillStyle = '#fff'; ctx.fill(); rr(-3.4, -3.4, 6.8, 6.8, 1.6); ctx.fillStyle = p.color; ctx.fill(); }
+        else { ctx.beginPath(); ctx.arc(0, 0, 2.6, 0, 6.283); ctx.fillStyle = p.color; ctx.fill(); }
+        ctx.restore();
+      }
+      ctx.globalAlpha = 1;
+      if (parts.length) raf = requestAnimationFrame(tick); else { raf = 0; ctx.clearRect(0, 0, innerWidth, innerHeight); }
+    }
+    return { burst, clear() { parts = []; } };
+  })();
+  const centerOf = (el) => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
+
+  /* ---------- toasts ---------- */
+  const toaster = $('#toaster');
+  function toast({ kind = 'success', title, body, action }) {
+    const t = document.createElement('div'); t.className = `toast toast--${kind}`; t.setAttribute('data-entering', '');
+    const icon = kind === 'success' ? 'i-check' : kind === 'error' ? 'i-alert' : 'i-album';
+    t.innerHTML = `<span class="toast__icon"><svg class="ico"><use href="#${icon}"/></svg></span><span><b>${title}</b><span>${body}</span></span>${action ? `<button class="btn btn--secondary btn--sm" type="button">${action}</button>` : '<span></span>'}`;
+    toaster.appendChild(t); requestAnimationFrame(() => requestAnimationFrame(() => t.removeAttribute('data-entering')));
+    let timer = setTimeout(close, 4200);
+    t.addEventListener('pointerenter', () => clearTimeout(timer)); t.addEventListener('pointerleave', () => (timer = setTimeout(close, 2000)));
+    function close() { t.setAttribute('data-leaving', ''); setTimeout(() => t.remove(), 200); }
+  }
+  $$('[data-toast]').forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.toast;
+    if (k === 'success') toast({ kind: 'success', title: 'Redacción guardada', body: '162 palabras. Puedes seguir editándola.' });
+    if (k === 'error') toast({ kind: 'error', title: 'No se ha guardado tu respuesta', body: 'El servidor no responde. La guardo en cuanto vuelva.', action: 'Reintentar' });
+    if (k === 'badge') toast({ kind: 'badge', title: 'Insignia desbloqueada', body: 'Racha de 7 días, bronce.', action: 'Ver' });
+  }));
+
+  /* ---------- practice player (Part 1 multiple-choice cloze) ---------- */
+  const GAPS = [
+    { opts: ['doing', 'making', 'having', 'taking'], a: 1, ctx: 'handwritten letters are ___ a comeback.', why: '<em>Make a comeback</em> es la colocación fija para «volver a estar de moda».' },
+    { opts: ['makes', 'does', 'gives', 'takes'], a: 2, ctx: 'putting pen to paper ___ them a chance to slow down.', why: 'Se dice <em>give someone a chance</em>: dar a alguien la oportunidad.' },
+    { opts: ['heat', 'warmth', 'fire', 'temperature'], a: 0, ctx: 'a letter cannot be sent in the ___ of the moment;', why: '<em>In the heat of the moment</em> es una expresión fija: actuar llevado por la emoción, sin pensar.' },
+    { opts: ['take', 'set', 'put', 'make'], a: 3, ctx: 'helps them ___ up their minds about what really matters.', why: '<em>Make up your mind</em> significa decidirte. Con take, set o put no existe ese phrasal verb.' },
+    { opts: ['full', 'whole', 'total', 'complete'], a: 1, ctx: 'for most fans that is the ___ point:', why: '<em>The whole point</em> significa «justo lo importante». Las otras opciones no forman esa expresión.' },
+    { opts: ['put', 'made', 'set', 'brought'], a: 2, ctx: 'A few cafés have even ___ up letter-writing clubs,', why: '<em>Set up</em> es crear o fundar algo, como un club o una empresa.' },
+    { opts: ['take', 'hold', 'catch', 'get'], a: 2, ctx: 'Whether the trend will ___ on remains to be seen,', why: '<em>Catch on</em> significa ponerse de moda.' },
+    { opts: ['beaten', 'struck', 'knocked', 'played'], a: 1, ctx: 'it has clearly ___ a chord with people', why: '<em>Strike a chord</em> es conectar emocionalmente con alguien.' }
+  ];
+  const START = () => [1, 2, null, null, null, null, null, null];
+  let answers = START(); let cur = 2;
+  const L = ['A', 'B', 'C', 'D'];
+  const navEl = $('#navigator'), optEl = $('#options'), fb = $('#feedback'), fbCard = $('#feedback-card');
+  const xpTotal = $('#xp-total'), xpTarget = $('#xp-target');
+
+  function renderGaps() {
+    $$('[data-gap-slot]').forEach(slot => {
+      const i = +slot.dataset.gapSlot - 1, g = GAPS[i], ans = answers[i];
+      let cls = 'gap', inner = '';
+      if (ans === null) { inner = ''; if (i === cur) cls += ' is-current'; }
+      else if (ans === g.a) { cls += ' is-correct'; inner = g.opts[ans]; }
+      else { cls += ' is-incorrect'; inner = `<s>${g.opts[ans]}</s> <span class="gap__fix">${g.opts[g.a]}</span>`; }
+      if (i === cur && ans !== null) cls += ' is-current';
+      const label = ans === null ? `Hueco ${i + 1}, sin responder` : `Hueco ${i + 1}, ${ans === g.a ? 'correcto' : 'incorrecto'}: ${g.opts[g.a]}`;
+      slot.innerHTML = `<button type="button" class="${cls}" data-go="${i}" aria-label="${label}"><span class="gap__n">${i + 1}</span><span class="gap__w">${inner}</span></button>`;
+    });
+    navEl.innerHTML = GAPS.map((g, i) => {
+      const ans = answers[i]; let cls = 'nav-chip';
+      if (ans !== null) cls += ans === g.a ? ' is-correct' : ' is-incorrect';
+      return `<button type="button" class="${cls}" data-go="${i}" ${i === cur ? 'aria-current="step"' : ''} aria-label="Hueco ${i + 1}${ans === null ? ', sin responder' : ans === g.a ? ', correcto' : ', incorrecto'}">${i + 1}</button>`;
+    }).join('');
+  }
+  function renderQuestion(animateFeedback) {
+    const g = GAPS[cur], ans = answers[cur];
+    $('#q-title').textContent = `Hueco ${cur + 1} de 8`;
+    $('#q-ctx').innerHTML = g.ctx.replace('___', `<mark>(${cur + 1}) ${ans === null ? '______' : g.opts[g.a]}</mark>`);
+    optEl.innerHTML = g.opts.map((o, i) => {
+      let cls = 'option'; const done = ans !== null;
+      if (done) { if (i === g.a) cls += ' is-correct'; else if (i === ans) cls += ' is-incorrect'; else cls += ' is-dim'; }
+      const icon = done && (i === g.a || i === ans) ? `<svg class="option__icon ico" viewBox="0 0 24 24"><path d="${i === g.a ? 'M5 12.5l4.5 4.5L19 7.5' : 'M6.5 6.5l11 11M17.5 6.5l-11 11'}"/></svg>` : '<span></span>';
+      return `<button type="button" class="${cls}" role="radio" aria-checked="${ans === i}" ${done ? 'aria-disabled="true"' : ''} data-opt="${i}"><span class="option__key">${L[i]}</span><span class="option__text" lang="en">${o}</span>${icon}</button>`;
+    }).join('');
+    if (ans === null) { fb.classList.remove('is-open'); fb.removeAttribute('data-state'); }
+    else {
+      const ok = ans === g.a; fb.dataset.state = ok ? 'correct' : 'incorrect';
+      fbCard.innerHTML = `<svg class="ico" style="color:var(--color-${ok ? 'success' : 'error'})"><use href="#${ok ? 'i-check' : 'i-x'}"/></svg><div><div class="feedback__title"><span>${ok ? 'Correcto.' : `No es esa. La respuesta correcta es ${L[g.a]}, <span lang="en" style="font-family:var(--font-en)">${g.opts[g.a]}</span>.`}</span>${ok ? '<span class="xp-tag" id="fb-xp">+10 XP</span>' : ''}</div><p class="feedback__why">${g.why}</p></div>`;
+      if (animateFeedback) requestAnimationFrame(() => fb.classList.add('is-open')); else fb.classList.add('is-open');
+    }
+    $('#prev-gap').disabled = cur === 0;
+    const allDone = answers.every(a => a !== null);
+    $('#next-gap').innerHTML = allDone ? 'Ver resultados<svg class="ico ico--16"><use href="#i-chev-r"/></svg>' : 'Siguiente hueco<svg class="ico ico--16"><use href="#i-chev-r"/></svg>';
+  }
+  function choose(i) {
+    if (answers[cur] !== null) return;
+    answers[cur] = i; const g = GAPS[cur]; const ok = i === g.a;
+    renderGaps(); renderQuestion(true);
+    const chosen = $(`[data-opt="${i}"]`, optEl), right = $(`[data-opt="${g.a}"]`, optEl);
+    if (ok) {
+      if (!reduced()) chosen.classList.add('is-glow');
+      const from = $('#fb-xp') || chosen;
+      setTimeout(() => flyXP(from, xpTarget, 10, () => countTo(xpTotal, (+xpTotal.dataset.value) + 10)), reduced() ? 0 : 180);
+    } else {
+      if (!reduced()) chosen.classList.add('is-shake');
+      right.classList.remove('is-correct'); setTimeout(() => right.classList.add('is-correct'), reduced() ? 0 : 180);
+    }
+  }
+  function go(i) { cur = Math.max(0, Math.min(7, i)); renderGaps(); renderQuestion(false); }
+  function next() {
+    if (answers.every(a => a !== null)) return showResults();
+    const nxt = answers.findIndex((a, i) => a === null && i > cur); go(nxt === -1 ? answers.findIndex(a => a === null) : nxt);
+  }
+  optEl.addEventListener('click', (e) => { const b = e.target.closest('[data-opt]'); if (b) choose(+b.dataset.opt); });
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b && b.closest('#app-practice')) go(+b.dataset.go); });
+  $('#next-gap').addEventListener('click', next);
+  $('#prev-gap').addEventListener('click', () => go(cur - 1));
+  $('#app-practice').addEventListener('keydown', (e) => {
+    if (e.target.matches('input, textarea')) return;
+    const k = e.key.toUpperCase(); const idx = ['1', '2', '3', '4'].indexOf(k) > -1 ? +k - 1 : L.indexOf(k);
+    if (idx > -1 && $('#question-view').style.display !== 'none') { e.preventDefault(); choose(idx); }
+    else if (e.key === 'ArrowRight' || e.key === 'Enter' && e.target.tagName !== 'BUTTON') { e.preventDefault(); next(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+  });
+  $('#app-practice').tabIndex = -1;
+
+  function showResults() {
+    const correct = answers.filter((a, i) => a === GAPS[i].a).length;
+    $('#question-view').style.display = 'none'; const res = $('#results'); res.classList.add('is-on');
+    $('#res-score').textContent = correct; $('#res-of').innerHTML = `de 8 correctas, ${Math.round(correct / 8 * 100)}&nbsp;% de acierto`;
+    const stage = $('#res-stage'), slot = $('#target-slot');
+    const st = document.createElement('span'); st.className = 'sticker'; st.setAttribute('role', 'listitem');
+    st.style.cssText = '--face:var(--face-reading);--on-face:var(--on-face-reading);--tilt:2deg;--w:76px';
+    st.setAttribute('aria-label', `Cromo 37, ${correct} de 8`);
+    st.innerHTML = `<span class="sticker__num">037</span><span class="sticker__face"><svg class="sticker__emblem"><use href="#s-square"/></svg><span class="sticker__big num">${correct}<small>/8</small></span></span><span class="sticker__band"></span>`;
+    if (reduced()) { slot.replaceWith(st); $('#res-caption').textContent = 'Cromo 037 pegado en la página de Part 1.'; return; }
+    // Start big and centered over the stage, then fly into the slot (FLIP).
+    slot.style.opacity = '1'; slot.after(st); st.style.visibility = 'hidden'; slot.style.position = 'absolute'; slot.style.opacity = '0';
+    const s0 = stage.getBoundingClientRect(); const end = st.getBoundingClientRect();
+    slot.style.position = ''; slot.style.opacity = '1'; st.style.position = 'absolute'; st.style.left = `${end.left - s0.left}px`; st.style.top = `${end.top - s0.top}px`;
+    const target = slot.getBoundingClientRect();
+    st.style.left = `${target.left - s0.left}px`; st.style.top = `${target.top - s0.top}px`; st.style.visibility = 'visible';
+    const dx = s0.left + s0.width / 2 - (target.left + target.width / 2), dy = s0.top + s0.height / 2 - (target.top + target.height / 2);
+    // Easing is set per segment: an overshoot curve on the whole timeline would squash the hold.
+    st.animate([
+      { transform: `translate(${dx}px, ${dy - 12}px) scale(1.75) rotate(-9deg)`, opacity: 0, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' },
+      { transform: `translate(${dx}px, ${dy}px) scale(1.9) rotate(-6deg)`, opacity: 1, offset: .22, easing: 'linear' },
+      { transform: `translate(${dx}px, ${dy}px) scale(1.9) rotate(-6deg)`, opacity: 1, offset: .5, easing: 'cubic-bezier(0.34, 1.32, 0.64, 1)' },
+      { transform: 'translate(0, 0) scale(1) rotate(2deg)', opacity: 1 }
+    ], { duration: 1300, fill: 'backwards' }).onfinish = () => {
+      st.style.position = ''; st.style.left = ''; st.style.top = ''; slot.replaceWith(st);
+      st.animate([{ transform: 'rotate(2deg) scale(1, 1)' }, { transform: 'rotate(2deg) scale(1.02, .97)' }, { transform: 'rotate(2deg) scale(1)' }], { duration: 160, easing: 'ease-out' });
+      $('#res-caption').textContent = 'Cromo 037 pegado en la página de Part 1.';
+      if (correct === 8) confetti.burst({ ...centerOf(st), count: 40, spread: 100 });
+    };
+    setTimeout(() => slot.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, delay: 0, fill: 'forwards' }), 1100);
+  }
+  $('#restart-demo').addEventListener('click', () => {
+    answers = START(); cur = 2; $('#results').classList.remove('is-on'); $('#question-view').style.display = 'flex';
+    const stage = $('.mini-album', $('#res-stage')); const items = $$('[role="listitem"]', stage);
+    const newSlot = document.createElement('span'); newSlot.className = 'slot'; newSlot.id = 'target-slot'; newSlot.setAttribute('role', 'listitem'); newSlot.innerHTML = '<span class="sticker__num">037</span>';
+    items[2].replaceWith(newSlot); renderGaps(); renderQuestion(false);
+  });
+  renderGaps(); renderQuestion(false);
+
+  /* ---------- level-up ---------- */
+  const dlg = $('#levelup'), card = $('#lvl-card'); let lvlTimers = [];
+  // A modal <dialog> sits in the top layer, above any z-index: the confetti canvas moves inside it while open.
+  const confettiCanvas = $('#confetti');
+  function openLevelUp() {
+    card.classList.remove('is-done', 'is-playing'); void card.offsetWidth; card.classList.add('is-playing');
+    dlg.showModal(); dlg.appendChild(confettiCanvas);
+    if (reduced()) return;
+    const sticker = $('#lvl-sticker');
+    lvlTimers.push(setTimeout(() => confetti.burst({ ...centerOf(sticker), count: 64, spread: 80, power: 13 }), 740));
+    lvlTimers.push(setTimeout(() => { const r = card.getBoundingClientRect(); confetti.burst({ x: r.left - 10, y: r.top + 120, count: 30, angle: -60, spread: 50, power: 14 }); confetti.burst({ x: r.right + 10, y: r.top + 120, count: 30, angle: -120, spread: 50, power: 14 }); }, 920));
+  }
+  function skipLevelUp() { lvlTimers.forEach(clearTimeout); lvlTimers = []; card.classList.add('is-done'); }
+  $('#open-levelup').addEventListener('click', openLevelUp);
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) { skipLevelUp(); dlg.close(); } else if (!e.target.closest('[data-close]')) skipLevelUp(); });
+  dlg.addEventListener('keydown', (e) => { if (e.key !== 'Tab' && !card.classList.contains('is-done')) skipLevelUp(); });
+  $$('[data-close]', dlg).forEach(b => b.addEventListener('click', () => { skipLevelUp(); dlg.close(); }));
+  dlg.addEventListener('close', () => { lvlTimers.forEach(clearTimeout); lvlTimers = []; confetti.clear(); document.body.appendChild(confettiCanvas); });
+
+  /* ---------- badge unlock demo ---------- */
+  let badgeHtml = null;
+  $('#unlock-badge').addEventListener('click', () => {
+    const slot = $('#badge-slot'); if (!slot) return;
+    badgeHtml = slot.outerHTML;
+    const b = document.createElement('span'); b.className = 'sticker sticker--foil sticker--bronze is-sheen'; b.id = 'badge-slot-unlocked'; b.tabIndex = 0;
+    b.style.cssText = '--tilt:1deg'; b.setAttribute('aria-label', 'Insignia 7, Racha de 30 días, bronce, nueva');
+    b.innerHTML = '<span class="sticker__num">07</span><span class="sticker__face"><span class="medal"><svg class="ico"><use href="#i-flame"/></svg></span></span><span class="sticker__band"><span class="sticker__title">Racha de 30 días</span><span class="sticker__meta"><span class="tier-pips" aria-hidden="true"><i></i><i class="off"></i><i class="off"></i></span>Bronce, nueva</span></span>';
+    slot.replaceWith(b);
+    if (!reduced()) {
+      b.animate([{ transform: 'translateY(-36px) rotate(-10deg) scale(1.12)', opacity: 0 }, { opacity: 1, offset: .5 }, { transform: 'translateY(0) rotate(0deg) scale(.98, 1.02)', offset: .82 }, { transform: 'rotate(1deg) scale(1)', opacity: 1 }], { duration: 560, easing: 'cubic-bezier(0.34, 1.32, 0.64, 1)' });
+      setTimeout(() => confetti.burst({ ...centerOf(b), count: 44, spread: 90, power: 10 }), 420);
+    }
+    toast({ kind: 'badge', title: 'Insignia desbloqueada', body: 'Racha de 30 días, bronce.', action: 'Ver' });
+    setTimeout(() => b.classList.remove('is-sheen'), 1200);
+  });
+  $('#reset-badge').addEventListener('click', () => { const b = $('#badge-slot-unlocked'); if (b && badgeHtml) b.outerHTML = badgeHtml; });
+
+  /* ---------- flashcard ---------- */
+  const fc = $('#flashcard');
+  fc.addEventListener('click', () => { const on = fc.classList.toggle('is-flipped'); fc.setAttribute('aria-pressed', String(on)); fc.setAttribute('aria-label', on ? 'Significado: reacio, poco dispuesto. Pulsa para volver.' : 'Tarjeta: reluctant. Pulsa para ver el significado.'); });
+
+  /* ---------- small controls ---------- */
+  $$('[data-switch]').forEach(s => s.addEventListener('click', () => s.setAttribute('aria-checked', String(s.getAttribute('aria-checked') !== 'true'))));
+  $$('.seg[role="radiogroup"]').forEach(g => g.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; $$('button', g).forEach(x => x.setAttribute('aria-checked', String(x === b))); }));
+  $$('[data-tabs]').forEach(t => {
+    const ink = $('.tabs__ink', t); const place = (b) => { ink.style.width = `${b.offsetWidth}px`; ink.style.transform = `translateX(${b.offsetLeft}px)`; };
+    requestAnimationFrame(() => place($('[aria-selected="true"]', t)));
+    $$('[role="tab"]', t).forEach(b => b.addEventListener('click', () => { $$('[role="tab"]', t).forEach(x => x.setAttribute('aria-selected', String(x === b))); place(b); }));
+  });
+  $$('[data-play-ease]').forEach(btn => btn.addEventListener('click', () => {
+    const dot = $('.ease-dot', btn.closest('.ease-row')); const track = dot.parentElement;
+    const dist = track.clientWidth - dot.offsetWidth - 8;
+    if (reduced()) { dot.animate([{ opacity: 1 }, { opacity: .3 }, { opacity: 1 }], { duration: 300 }); return; }
+    dot.animate([{ transform: 'translateX(0)' }, { transform: `translateX(${dist}px)` }], { duration: +dot.dataset.dur, easing: dot.dataset.ease, fill: 'forwards' }).onfinish = () => setTimeout(() => dot.animate([{ transform: `translateX(${dist}px)` }, { transform: 'translateX(0)' }], { duration: 200, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'forwards' }), 500);
+  }));
+
+  /* ---------- command palette: no open/close animation on purpose ---------- */
+  const pal = $('#palette');
+  const openPalette = () => { if (!pal.open) { pal.showModal(); const i = $('#palette-input'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); } };
+  $$('[data-open-palette]').forEach(b => b.addEventListener('click', openPalette));
+  document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); pal.open ? pal.close() : openPalette(); } });
+  pal.addEventListener('click', (e) => { if (e.target === pal) pal.close(); });
+  pal.addEventListener('keydown', (e) => {
+    const items = $$('.palette__item', pal); let i = items.findIndex(x => x.getAttribute('aria-selected') === 'true');
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); i = (i + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length; items.forEach((x, j) => x.setAttribute('aria-selected', String(j === i))); items[i].scrollIntoView({ block: 'nearest' }); }
+    if (e.key === 'Enter') { e.preventDefault(); pal.close(); }
+  });
+
+  /* ---------- restore preview prefs ---------- */
+  const qp = new URLSearchParams(location.search);
+  setTheme(qp.get('theme') || store.get('lx-theme') || 'system');
+  setMotion(qp.get('motion') || store.get('lx-motion') || 'system');
+})();
+</script>
+</body>
+</html>
