@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "id": "guide-speaking",
+  "kind": "guide",
+  "title": "Speaking paper guide",
+  "titleEs": "Guía del Speaking",
+  "summaryEs": "Las cuatro partes del Speaking (unos 14 minutos), los criterios con los que te evalúan y el lenguaje útil para comparar, especular y negociar.",
+  "level": "B2",
+  "tags": ["speaking", "exam-guide"],
+  "examRelevance": ["speaking.p1", "speaking.p2", "speaking.p3", "speaking.p4"],
+  "sections": [
+    {
+      "heading": "The paper at a glance",
+      "headingEs": "El paper de un vistazo",
+      "paragraphsEs": [
+        "El Speaking dura unos **14 minutos** y se hace **en pareja** (o en trío, y entonces dura algo más) con dos examinadores: uno hace las preguntas (el interlocutor) y otro, que no habla, te evalúa. Es siempre presencial y cara a cara, incluso si el resto del examen es digital. Supone el **20 %** de la nota final y se puntúa sobre 60."
+      ],
+      "table": {
+        "columns": ["Parte", "Qué haces", "Tiempo orientativo", "Idea clave"],
+        "rows": [
+          ["1", "Entrevista: preguntas personales del examinador", "2 minutos", "Respuestas naturales con razones y ejemplos"],
+          ["2", "Turno largo: comparas dos fotos y respondes a una pregunta", "1 minuto cada uno, más 30 segundos de respuesta del compañero", "Comparar y especular, no solo describir"],
+          ["3", "Tarea colaborativa: habláis de cinco ideas y tomáis una decisión", "2 minutos de conversación y 1 de decisión", "Interactuar y negociar con tu compañero"],
+          ["4", "Discusión: preguntas más generales sobre el tema anterior", "4 minutos", "Dar y justificar opiniones, reaccionar a las del otro"]
+        ]
+      }
+    },
+    {
+      "heading": "How you are assessed",
+      "headingEs": "Cómo te evalúan",
+      "paragraphsEs": [
+        "El evaluador puntúa de 0 a 5 cuatro criterios, y el interlocutor añade una nota global. La puntuación bruta es **2 × (suma de los cuatro criterios) + 4 × Global Achievement = 60**. En LEARNISH te autoevalúas con estos mismos criterios."
+      ],
+      "table": {
+        "columns": ["Criterio", "Qué se valora", "Cómo mejorarlo"],
+        "rows": [
+          ["Grammar and Vocabulary", "Variedad y corrección de estructuras y de vocabulario", "Usa estructuras que dominas y añade alguna más compleja; evita repetir siempre las mismas palabras"],
+          ["Discourse Management", "Hablar con coherencia, con la extensión adecuada y bien organizado", "Conecta ideas con *because*, *although*, *so*; no te quedes en frases sueltas"],
+          ["Pronunciation", "Sonidos, acento de la frase, entonación y ritmo", "Habla con claridad y a un ritmo cómodo; da énfasis a las palabras importantes"],
+          ["Interactive Communication", "Reaccionar, preguntar, pedir opinión y mantener la conversación", "Haz preguntas a tu compañero, responde a lo que dice y no acapares el turno"],
+          ["Global Achievement", "Impresión general del examinador", "Es el resultado de todo lo anterior: sé claro, amable y natural"]
+        ]
+      }
+    },
+    {
+      "heading": "Part 1: the interview",
+      "headingEs": "Parte 1: la entrevista",
+      "paragraphsEs": [
+        "Te preguntan por tu vida, tus gustos, tus planes y tus experiencias. No es un examen de conocimientos: se trata de **demostrar que puedes hablar con naturalidad**."
+      ],
+      "bullets": [
+        "Responde con **dos o tres frases**, nunca con un simple *yes* o *no*: da una razón y un ejemplo.",
+        "No recites respuestas memorizadas; los examinadores lo notan y cambian la pregunta.",
+        "Si no entiendes una pregunta, pide que te la repitan: *Sorry, could you say that again, please?*",
+        "Si te falta una palabra, explícala con otras (*a thing you use to...*). Es una destreza que se valora."
+      ]
+    },
+    {
+      "heading": "Part 2: the long turn",
+      "headingEs": "Parte 2: el turno largo",
+      "paragraphsEs": [
+        "En el examen real te dan dos fotografías y una pregunta. Tienes **un minuto** para hablar sin interrupciones. **Comparar** y **especular** pesa mucho más que describir. En LEARNISH no hay fotos: hay dos escenas descritas con palabras, que debes tratar igual."
+      ],
+      "bullets": [
+        "Empieza comparando enseguida; la descripción debe ser mínima.",
+        "Responde a la pregunta de la tarjeta (por qué, cómo se sienten, qué ventajas tienen...). Es lo que más se pasa por alto.",
+        "Especula con *might*, *could*, *perhaps*, *I would imagine*, *it looks as if*.",
+        "No te detengas para buscar palabras. Si no sabes cómo se dice, parafrasea y sigue.",
+        "Mientras habla tu compañero, escucha: después tendrás que responder a una pregunta breve en unos 30 segundos."
+      ],
+      "examples": [
+        {
+          "en": "Both scenes show people who are learning, but in the first one they are in a classroom, whereas in the second they are outdoors.",
+          "es": "Las dos escenas muestran personas que aprenden, pero en la primera están en un aula y en la segunda al aire libre.",
+          "note": "Compara en la primera frase."
+        },
+        {
+          "en": "The children in the park might be enjoying the lesson more, because they can move around and touch things.",
+          "es": "Los niños del parque quizá disfruten más de la clase, porque pueden moverse y tocar cosas.",
+          "note": "Especula con *might* y da un motivo con *because*."
+        }
+      ]
+    },
+    {
+      "heading": "Part 3: the collaborative task",
+      "headingEs": "Parte 3: la tarea colaborativa",
+      "paragraphsEs": [
+        "Os dan una pregunta central y cinco ideas. Primero charláis entre vosotros unos dos minutos y después decidís juntos qué idea elegir. Aquí lo que se evalúa es la **interacción**: no es un monólogo ni un debate."
+      ],
+      "bullets": [
+        "Antes de empezar, lee la pregunta central con atención. No hace falta tratar las cinco ideas ni en orden.",
+        "Pide opinión a tu compañero (*What do you think?*) y reacciona a lo que dice (*I see what you mean, but...*).",
+        "Da razones y ejemplos; no repitas simplemente lo que has leído en la tarjeta.",
+        "Al decidir, negocia: *So, shall we go for this one?* No hay una respuesta correcta; lo importante es el proceso.",
+        "Si tu compañero habla poco, anímale a participar; si hablas tú demasiado, cede el turno."
+      ],
+      "examples": [
+        {
+          "en": "I think a book club in a café could work, because teenagers like meeting friends. What do you think?",
+          "es": "Creo que un club de lectura en una cafetería podría funcionar, porque a los adolescentes les gusta quedar con amigos. ¿Tú qué piensas?",
+          "note": "Idea, razón y pregunta al compañero en una sola intervención."
+        },
+        {
+          "en": "That's a good point, but I'm not sure everybody would come. Shall we think about the cost first?",
+          "es": "Es un buen argumento, pero no sé si vendría todo el mundo. ¿Pensamos primero en el coste?",
+          "note": "Desacuerdo educado y propuesta."
+        }
+      ]
+    },
+    {
+      "heading": "Part 4: the discussion",
+      "headingEs": "Parte 4: la discusión",
+      "paragraphsEs": [
+        "El interlocutor os hace preguntas generales relacionadas con el tema de la Parte 3. Aquí se espera **más profundidad**: opiniones razonadas, comparaciones con la sociedad y ejemplos personales."
+      ],
+      "bullets": [
+        "Responde con tu opinión y justifícala: *In my opinion... because...*",
+        "Matiza: *It depends on...*, *up to a point*, *in some cases*.",
+        "Reacciona a tu compañero: *I see what you mean*, *I'd say the opposite*.",
+        "Pon ejemplos de tu vida o de tu país; hacen que tu respuesta sea natural y concreta.",
+        "Si no tienes opinión, elige un lado y defiéndelo: no se evalúa lo que piensas, sino cómo lo expresas."
+      ]
+    },
+    {
+      "heading": "Useful language",
+      "headingEs": "Lenguaje útil",
+      "paragraphsEs": [
+        "Estas expresiones sirven en varias partes del examen. Aprende unas cuantas de cada grupo y úsalas con naturalidad, sin recitarlas."
+      ],
+      "table": {
+        "columns": ["Función", "Expresiones"],
+        "rows": [
+          ["Comparar", "Both pictures show...; In contrast...; Whereas...; The main difference is that...; They are similar because..."],
+          ["Especular", "He might be...; She could be feeling...; I would imagine that...; It looks as if...; Perhaps they..."],
+          ["Dar opinión", "In my opinion...; As far as I'm concerned...; I'd say that...; What I think is..."],
+          ["Estar de acuerdo / en desacuerdo", "I couldn't agree more; That's true, but...; I see your point, however...; I'm afraid I disagree."],
+          ["Negociar y decidir", "Shall we go for this one?; How about...?; Let's choose...; We seem to agree on..."],
+          ["Ganar tiempo", "That's an interesting question; Let me think...; Well, it depends; To be honest..."],
+          ["Pedir ayuda", "Sorry, could you repeat that, please?; What I mean is...; It's a kind of..."]
+        ]
+      }
+    },
+    {
+      "heading": "How to practise with LEARNISH",
+      "headingEs": "Cómo practicar con LEARNISH",
+      "paragraphsEs": [
+        "La app te propone cada parte con sus cuentas atrás: unos **20 segundos** por pregunta en la Parte 1, **60 + 30 segundos** en la Parte 2, **15 s de lectura, 120 s de conversación y 60 s de decisión** en la Parte 3 y unos **40 segundos** por pregunta en la Parte 4. Son tiempos orientativos."
+      ],
+      "bullets": [
+        "**Graba** tu respuesta y escúchala después. Fíjate en pausas, muletillas y pronunciación.",
+        "Autoevalúate con los cuatro criterios y el Global Achievement. Sé honesto: tu nota solo sirve si es realista.",
+        "En la Parte 3, la app puede intercalar frases de un compañero simulado. Contesta como lo harías con una persona real.",
+        "Practica con un amigo o con un profesor siempre que puedas: la interacción es el criterio que más cuesta entrenar a solas.",
+        "Si no tienes micrófono o no das permiso, puedes hacer la parte en voz alta y autoevaluarte sin grabar."
+      ]
+    }
+  ],
+  "commonMistakes": [
+    {
+      "wrong": "I am agree with you.",
+      "right": "I agree with you.",
+      "whyEs": "'Agree' es un verbo, no un adjetivo: no lleva 'to be'. Es un error típico por influencia del español ('estoy de acuerdo')."
+    },
+    {
+      "wrong": "It depends of the weather.",
+      "right": "It depends on the weather.",
+      "whyEs": "'Depend' va con la preposición 'on'. En español se dice 'depende de', pero en inglés no se usa 'of'."
+    },
+    {
+      "wrong": "In the picture I can see a woman. She wears a blue jacket. She is on a bicycle.",
+      "right": "Both scenes show people travelling to work, but the woman on the bicycle looks much more relaxed than the commuters on the bus.",
+      "whyEs": "En la Parte 2 no se pide describir, sino comparar y especular. Una lista de descripciones sueltas no demuestra Discourse Management."
+    },
+    {
+      "wrong": "Yes, I like it. (and then silence)",
+      "right": "Yes, I really like it, because it helps me relax after a long day at work.",
+      "whyEs": "Las respuestas de una sola palabra o frase no dejan margen para evaluar tu gramática ni tu vocabulario. Añade siempre una razón."
+    }
+  ],
+  "examTipsEs": [
+    "Habla siempre más de lo mínimo: da razones y ejemplos en cada respuesta.",
+    "Parte 2: compara y responde a la pregunta de la tarjeta; no te limites a describir.",
+    "Parte 3: pide la opinión de tu compañero, reacciona a ella y negocia una decisión.",
+    "Parte 4: justifica tus opiniones y matiza con *it depends* o *up to a point*.",
+    "Si no sabes una palabra, explícala con otras. Es mejor que quedarte callado.",
+    "Un acento español no baja la nota: lo que cuenta es que te entiendan con facilidad."
+  ],
+  "miniTestTaskId": null
+}
