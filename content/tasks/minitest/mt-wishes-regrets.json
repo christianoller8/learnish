@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mt-wishes-regrets",
+  "type": "drill",
+  "pool": "minitest",
+  "title": "Mini-test: wishes and regrets",
+  "difficulty": 2,
+  "tags": [
+    "wishes"
+  ],
+  "instructions": "For questions 1–8, choose the correct option, complete the gap or finish the sentence, as shown in each question.",
+  "instructionsEs": "Mini-test de 8 preguntas sobre la ficha de teoría. Sigue la indicación de cada pregunta.",
+  "topicId": "grammar-wishes-regrets",
+  "questions": [
+    {
+      "n": 1,
+      "format": "mcq",
+      "prompt": "I wish I ___ more free time.",
+      "options": [
+        "have",
+        "would have",
+        "had",
+        "will have"
+      ],
+      "answer": 2,
+      "explanationEs": "Para un deseo sobre el presente se usa 'wish + past simple'."
+    },
+    {
+      "n": 2,
+      "format": "mcq",
+      "prompt": "I wish I ___ that email. It was a mistake.",
+      "options": [
+        "hadn't sent",
+        "didn't send",
+        "wouldn't send",
+        "haven't sent"
+      ],
+      "answer": 0,
+      "explanationEs": "Arrepentimiento del pasado: 'wish + past perfect'. Aquí en negativa: 'hadn't sent'."
+    },
+    {
+      "n": 3,
+      "format": "mcq",
+      "prompt": "I wish you ___ leaving your dirty plates in the sink.",
+      "options": [
+        "stop",
+        "would have stopped",
+        "had stopped",
+        "would stop"
+      ],
+      "answer": 3,
+      "explanationEs": "Para quejarse de un hábito ajeno y pedir que cambie se usa 'wish + would'."
+    },
+    {
+      "n": 4,
+      "format": "gap",
+      "prompt": "It's time you ___ to bed.",
+      "answers": [
+        "went"
+      ],
+      "explanationEs": "Tras 'It's time + sujeto' va past simple, aunque se hable del presente."
+    },
+    {
+      "n": 5,
+      "format": "gap",
+      "prompt": "If only I ___ listened to her advice!",
+      "answers": [
+        "had"
+      ],
+      "explanationEs": "'If only' + past perfect expresa arrepentimiento por algo que no hiciste."
+    },
+    {
+      "n": 6,
+      "format": "wordform",
+      "prompt": "I'd rather you ___ me the truth.",
+      "stem": "TELL",
+      "answers": [
+        "told"
+      ],
+      "explanationEs": "'Would rather + otro sujeto' pide past simple: 'told'."
+    },
+    {
+      "n": 7,
+      "format": "kwt",
+      "sentence": "I'm sorry I didn't call her.",
+      "keyword": "ONLY",
+      "before": "If",
+      "after": "called her.",
+      "answers": [
+        "only I had"
+      ],
+      "chunks": [
+        [
+          "only"
+        ],
+        [
+          "I had"
+        ]
+      ],
+      "explanationEs": "'If only + past perfect' equivale a 'I'm sorry that I didn't...': arrepentimiento por el pasado."
+    },
+    {
+      "n": 8,
+      "format": "kwt",
+      "sentence": "It would be better if you didn't smoke in here.",
+      "keyword": "RATHER",
+      "before": "I'd",
+      "after": "smoke in here.",
+      "answers": [
+        "rather you didn't"
+      ],
+      "chunks": [
+        [
+          "rather"
+        ],
+        [
+          "you didn't"
+        ]
+      ],
+      "explanationEs": "Con 'would rather' y un sujeto distinto, el verbo va en past simple: 'rather you didn't smoke'."
+    }
+  ]
+}

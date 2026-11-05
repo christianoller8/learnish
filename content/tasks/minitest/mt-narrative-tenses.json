@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mt-narrative-tenses",
+  "type": "drill",
+  "pool": "minitest",
+  "title": "Mini-test: narrative tenses",
+  "difficulty": 2,
+  "tags": [
+    "narrative-tenses"
+  ],
+  "instructions": "For questions 1–8, choose the correct option, complete the gap or finish the sentence, as shown in each question.",
+  "instructionsEs": "Mini-test de 8 preguntas sobre la ficha de teoría. Sigue la indicación de cada pregunta.",
+  "topicId": "grammar-narrative-tenses",
+  "questions": [
+    {
+      "n": 1,
+      "format": "mcq",
+      "prompt": "By the time we got to the station, the train ___.",
+      "options": [
+        "left",
+        "had left",
+        "was leaving",
+        "has left"
+      ],
+      "answer": 1,
+      "explanationEs": "'By the time' + past simple pide past perfect en la otra parte: el tren salió antes de llegar."
+    },
+    {
+      "n": 2,
+      "format": "mcq",
+      "prompt": "I ___ along the beach when I found a wallet.",
+      "options": [
+        "walked",
+        "was walking",
+        "had walked",
+        "have walked"
+      ],
+      "answer": 1,
+      "explanationEs": "Acción larga en curso interrumpida por otra puntual (found): past continuous."
+    },
+    {
+      "n": 3,
+      "format": "mcq",
+      "prompt": "She was exhausted because she ___ all night.",
+      "options": [
+        "studied",
+        "has been studying",
+        "was studied",
+        "had been studying"
+      ],
+      "answer": 3,
+      "explanationEs": "Se explica la causa de un estado pasado con una actividad prolongada anterior: past perfect continuous."
+    },
+    {
+      "n": 4,
+      "format": "gap",
+      "prompt": "By the time the police arrived, the thieves ___ already escaped.",
+      "answers": [
+        "had"
+      ],
+      "explanationEs": "'Already' y 'by the time' señalan una acción anterior: past perfect (had + participio)."
+    },
+    {
+      "n": 5,
+      "format": "gap",
+      "prompt": "I was reading in bed ___ I heard a strange noise.",
+      "answers": [
+        "when"
+      ],
+      "explanationEs": "'When' introduce la acción corta que interrumpe a la larga. 'While' no se usa con una acción puntual."
+    },
+    {
+      "n": 6,
+      "format": "wordform",
+      "prompt": "The children were ___ in the sea when it started to rain.",
+      "stem": "SWIM",
+      "answers": [
+        "swimming"
+      ],
+      "explanationEs": "Past continuous: was/were + -ing. 'Swim' duplica la m: swimming."
+    },
+    {
+      "n": 7,
+      "format": "kwt",
+      "sentence": "We were late: the film began before we got to the cinema.",
+      "keyword": "ALREADY",
+      "before": "The film",
+      "after": "when we got to the cinema.",
+      "answers": [
+        "had already started",
+        "had already begun"
+      ],
+      "chunks": [
+        [
+          "had already"
+        ],
+        [
+          "started",
+          "begun"
+        ]
+      ],
+      "explanationEs": "Hecho anterior a otro pasado: past perfect, con 'already' entre 'had' y el participio."
+    },
+    {
+      "n": 8,
+      "format": "kwt",
+      "sentence": "I was cooking dinner when the phone rang.",
+      "keyword": "WHILE",
+      "before": "The phone rang",
+      "after": "dinner.",
+      "answers": [
+        "while I was cooking",
+        "while I was making"
+      ],
+      "chunks": [
+        [
+          "while"
+        ],
+        [
+          "I was cooking",
+          "I was making"
+        ]
+      ],
+      "explanationEs": "'While' introduce la acción larga en past continuous; la corta (rang) va en past simple."
+    }
+  ]
+}

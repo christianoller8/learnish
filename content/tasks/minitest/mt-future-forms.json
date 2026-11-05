@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mt-future-forms",
+  "type": "drill",
+  "pool": "minitest",
+  "title": "Mini-test: future forms",
+  "difficulty": 2,
+  "tags": [
+    "future-forms"
+  ],
+  "instructions": "For questions 1–8, choose the correct option, complete the gap or finish the sentence, as shown in each question.",
+  "instructionsEs": "Mini-test de 8 preguntas sobre la ficha de teoría. Sigue la indicación de cada pregunta.",
+  "topicId": "grammar-future-forms",
+  "questions": [
+    {
+      "n": 1,
+      "format": "mcq",
+      "prompt": "Look at those clouds! It ___ rain.",
+      "options": [
+        "is going to",
+        "will",
+        "is raining",
+        "rains"
+      ],
+      "answer": 0,
+      "explanationEs": "Hay evidencia visible (las nubes): la predicción se expresa con 'be going to'."
+    },
+    {
+      "n": 2,
+      "format": "mcq",
+      "prompt": "I can't meet you tonight. I ___ dinner with my boss.",
+      "options": [
+        "have",
+        "will have",
+        "am having",
+        "have had"
+      ],
+      "answer": 2,
+      "explanationEs": "Es un acuerdo ya organizado: presente continuo con valor de futuro."
+    },
+    {
+      "n": 3,
+      "format": "mcq",
+      "prompt": "I'll phone you as soon as I ___ the hotel.",
+      "options": [
+        "will reach",
+        "am reaching",
+        "shall reach",
+        "reach"
+      ],
+      "answer": 3,
+      "explanationEs": "Tras 'as soon as' no se usa will: se utiliza el presente simple."
+    },
+    {
+      "n": 4,
+      "format": "gap",
+      "prompt": "The train ___ at 9.15 tomorrow morning.",
+      "answers": [
+        "leaves",
+        "departs"
+      ],
+      "explanationEs": "Un horario de transporte se expresa con presente simple: 'leaves'."
+    },
+    {
+      "n": 5,
+      "format": "gap",
+      "prompt": "By the time you get home, I ___ have finished the report.",
+      "answers": [
+        "will",
+        "shall"
+      ],
+      "explanationEs": "Future perfect: will + have + participio. Indica que algo estará terminado antes de un momento futuro."
+    },
+    {
+      "n": 6,
+      "format": "wordform",
+      "prompt": "This time tomorrow we'll be ___ over the Atlantic.",
+      "stem": "FLY",
+      "answers": [
+        "flying"
+      ],
+      "explanationEs": "Future continuous: will be + -ing. Describe una acción en curso en un momento futuro."
+    },
+    {
+      "n": 7,
+      "format": "kwt",
+      "sentence": "I plan to start a course next month.",
+      "keyword": "GOING",
+      "before": "I",
+      "after": "a course next month.",
+      "answers": [
+        "am going to start"
+      ],
+      "chunks": [
+        [
+          "am going"
+        ],
+        [
+          "to start"
+        ]
+      ],
+      "explanationEs": "'Plan to' equivale a 'be going to': un plan ya decidido."
+    },
+    {
+      "n": 8,
+      "format": "kwt",
+      "sentence": "The film will start in a moment.",
+      "keyword": "ABOUT",
+      "before": "The film",
+      "after": "start.",
+      "answers": [
+        "is about to"
+      ],
+      "chunks": [
+        [
+          "is about"
+        ],
+        [
+          "to"
+        ]
+      ],
+      "explanationEs": "'Be about to + infinitivo' significa estar a punto de hacer algo."
+    }
+  ]
+}

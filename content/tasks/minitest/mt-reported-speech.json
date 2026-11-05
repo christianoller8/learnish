@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mt-reported-speech",
+  "type": "drill",
+  "pool": "minitest",
+  "title": "Mini-test: reported speech",
+  "difficulty": 2,
+  "tags": [
+    "reported-speech"
+  ],
+  "instructions": "For questions 1–8, choose the correct option, complete the gap or finish the sentence, as shown in each question.",
+  "instructionsEs": "Mini-test de 8 preguntas sobre la ficha de teoría. Sigue la indicación de cada pregunta.",
+  "topicId": "grammar-reported-speech",
+  "questions": [
+    {
+      "n": 1,
+      "format": "mcq",
+      "prompt": "She said she ___ to Paris the following week.",
+      "options": [
+        "was going",
+        "goes",
+        "will go",
+        "has gone"
+      ],
+      "answer": 0,
+      "explanationEs": "El verbo introductorio está en pasado, así que 'is going' retrocede a 'was going'."
+    },
+    {
+      "n": 2,
+      "format": "mcq",
+      "prompt": "He asked me ___ I had finished the report.",
+      "options": [
+        "that",
+        "what",
+        "if",
+        "how"
+      ],
+      "answer": 2,
+      "explanationEs": "Las preguntas de sí o no se transforman con 'if' o 'whether'."
+    },
+    {
+      "n": 3,
+      "format": "mcq",
+      "prompt": "The doctor advised me ___ more water.",
+      "options": [
+        "drink",
+        "drinking",
+        "that drink",
+        "to drink"
+      ],
+      "answer": 3,
+      "explanationEs": "'Advise + persona + to + infinitivo' es el patrón correcto."
+    },
+    {
+      "n": 4,
+      "format": "gap",
+      "prompt": "She ___ me that the meeting was cancelled.",
+      "answers": [
+        "told"
+      ],
+      "explanationEs": "'Tell' lleva persona como objeto. 'Say' no admite 'me' directamente."
+    },
+    {
+      "n": 5,
+      "format": "gap",
+      "prompt": "He asked her where she ___ living.",
+      "answers": [
+        "was"
+      ],
+      "explanationEs": "Pregunta indirecta con retroceso: 'are you living' pasa a 'she was living'."
+    },
+    {
+      "n": 6,
+      "format": "wordform",
+      "prompt": "The manager ___ the staff not to use their phones.",
+      "stem": "WARN",
+      "answers": [
+        "warned"
+      ],
+      "explanationEs": "'Warn + persona + not to + infinitivo'. Verbo en pasado simple: 'warned'."
+    },
+    {
+      "n": 7,
+      "format": "kwt",
+      "sentence": "'I'll help you tomorrow,' Mark said to me.",
+      "keyword": "PROMISED",
+      "before": "Mark",
+      "after": "me the next day.",
+      "answers": [
+        "promised to help",
+        "promised he would help",
+        "promised that he would help"
+      ],
+      "chunks": [
+        [
+          "promised"
+        ],
+        [
+          "to help",
+          "he would help",
+          "that he would help"
+        ]
+      ],
+      "explanationEs": "'Promise' admite 'to + infinitivo' o 'that + would'. El 'tomorrow' se convierte en 'the next day'."
+    },
+    {
+      "n": 8,
+      "format": "kwt",
+      "sentence": "'Do you like spicy food?' he asked me.",
+      "keyword": "WHETHER",
+      "before": "He asked me",
+      "after": "spicy food.",
+      "answers": [
+        "whether I liked",
+        "whether I like"
+      ],
+      "chunks": [
+        [
+          "whether"
+        ],
+        [
+          "I liked",
+          "I like"
+        ]
+      ],
+      "explanationEs": "En una pregunta de sí o no se usa 'if / whether' y se elimina la inversión."
+    }
+  ]
+}

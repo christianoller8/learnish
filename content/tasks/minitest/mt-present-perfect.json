@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mt-present-perfect",
+  "type": "drill",
+  "pool": "minitest",
+  "title": "Mini-test: present perfect",
+  "difficulty": 2,
+  "tags": [
+    "present-perfect",
+    "narrative-tenses"
+  ],
+  "instructions": "For questions 1–8, choose the correct option, complete the gap or finish the sentence, as shown in each question.",
+  "instructionsEs": "Mini-test de 8 preguntas sobre la ficha de teoría. Sigue la indicación de cada pregunta.",
+  "topicId": "grammar-present-perfect",
+  "questions": [
+    {
+      "n": 1,
+      "format": "mcq",
+      "prompt": "She ___ here since 2015.",
+      "options": [
+        "works",
+        "worked",
+        "has worked",
+        "is working"
+      ],
+      "answer": 2,
+      "explanationEs": "'Since 2015' marca el inicio de una situación que continúa: present perfect. Los otros tiempos no admiten 'since' con ese sentido."
+    },
+    {
+      "n": 2,
+      "format": "mcq",
+      "prompt": "We ___ to the cinema last Saturday.",
+      "options": [
+        "went",
+        "have gone",
+        "have been",
+        "go"
+      ],
+      "answer": 0,
+      "explanationEs": "'Last Saturday' es un momento terminado y nombrado, así que hace falta past simple."
+    },
+    {
+      "n": 3,
+      "format": "mcq",
+      "prompt": "How long ___ Maria?",
+      "options": [
+        "do you know",
+        "did you know",
+        "are you knowing",
+        "have you known"
+      ],
+      "answer": 3,
+      "explanationEs": "Se pregunta por la duración hasta ahora de un estado ('know'): present perfect simple. 'Know' no se usa en continuous."
+    },
+    {
+      "n": 4,
+      "format": "gap",
+      "prompt": "I've been waiting for you ___ an hour.",
+      "answers": [
+        "for"
+      ],
+      "explanationEs": "'For' va con la duración (an hour); 'since' exigiría un punto de partida como 'six o'clock'."
+    },
+    {
+      "n": 5,
+      "format": "gap",
+      "prompt": "She has lived in Madrid ___ she was a child.",
+      "answers": [
+        "since"
+      ],
+      "explanationEs": "'Since' + oración en pasado indica el punto de partida de una situación que continúa."
+    },
+    {
+      "n": 6,
+      "format": "wordform",
+      "prompt": "Have you ever ___ a horse?",
+      "stem": "RIDE",
+      "answers": [
+        "ridden"
+      ],
+      "explanationEs": "Present perfect con 'ever': hace falta el participio irregular de 'ride', que es 'ridden'."
+    },
+    {
+      "n": 7,
+      "format": "kwt",
+      "sentence": "I haven't seen Tom for a month.",
+      "keyword": "LAST",
+      "before": "The",
+      "after": "Tom was a month ago.",
+      "answers": [
+        "last time I saw"
+      ],
+      "chunks": [
+        [
+          "last time"
+        ],
+        [
+          "I saw"
+        ]
+      ],
+      "explanationEs": "Transformación clásica: 'haven't seen ... for' equivale a 'The last time I saw ... was ... ago'."
+    },
+    {
+      "n": 8,
+      "format": "kwt",
+      "sentence": "This is the first time she has flown on a plane.",
+      "keyword": "NEVER",
+      "before": "She",
+      "after": "on a plane before.",
+      "answers": [
+        "has never flown"
+      ],
+      "chunks": [
+        [
+          "has never"
+        ],
+        [
+          "flown"
+        ]
+      ],
+      "explanationEs": "'It's the first time + present perfect' equivale a 'never + present perfect + before'."
+    }
+  ]
+}

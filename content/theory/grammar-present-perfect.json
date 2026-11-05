@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "id": "grammar-present-perfect",
+  "kind": "grammar",
+  "title": "Present perfect (simple and continuous)",
+  "titleEs": "Present perfect (simple y continuo)",
+  "summaryEs": "El present perfect une el pasado con el presente: lo que ha pasado y todavía importa, o lo que empezó antes y sigue ahora. Es una de las estructuras que más se evalúa en Use of English.",
+  "level": "B2",
+  "tags": [
+    "present-perfect",
+    "narrative-tenses"
+  ],
+  "examRelevance": [
+    "rue.p2",
+    "rue.p4",
+    "drill"
+  ],
+  "sections": [
+    {
+      "heading": "Form and main meaning",
+      "headingEs": "Forma y significado principal",
+      "paragraphsEs": [
+        "El **present perfect simple** se forma con *have / has + participio pasado*. No dice **cuándo** ocurrió algo, sino que lo que pasó tiene relación con el momento actual: un resultado visible, una experiencia de vida o una situación que continúa.",
+        "El **present perfect continuous** se forma con *have / has been + -ing*. Pone el foco en la **duración** o en una actividad reciente cuyos efectos se notan ahora."
+      ],
+      "table": {
+        "columns": [
+          "Uso",
+          "Ejemplo",
+          "Palabras típicas"
+        ],
+        "rows": [
+          [
+            "Resultado presente",
+            "I have lost my keys.",
+            "just, already, yet"
+          ],
+          [
+            "Experiencia de vida",
+            "She has visited Japan twice.",
+            "ever, never, before, twice"
+          ],
+          [
+            "Situación que continúa",
+            "We have lived here for ten years.",
+            "for, since, how long"
+          ],
+          [
+            "Periodo sin terminar",
+            "I have read three books this month.",
+            "this week, today, so far"
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "en": "I have just finished my report.",
+          "es": "Acabo de terminar mi informe.",
+          "note": "'Just' va entre el auxiliar y el participio."
+        },
+        {
+          "en": "How long have you known Maria?",
+          "es": "¿Cuánto hace que conoces a María?",
+          "note": "'Know' es un verbo de estado: no se usa en continuous."
+        }
+      ]
+    },
+    {
+      "heading": "Present perfect or past simple?",
+      "headingEs": "¿Present perfect o past simple?",
+      "paragraphsEs": [
+        "Usa **past simple** cuando el momento está terminado y lo nombras o lo das por sabido (*yesterday, last week, in 2019, when I was a child, ago*). Usa **present perfect** cuando el tiempo no está especificado o aún no ha acabado (*today, this year, ever, so far*).",
+        "Con **for** (duración: *for two years*) y **since** (punto de partida: *since 2021*) se usa present perfect si la situación continúa. Con *ago* o con una fecha cerrada, nunca."
+      ],
+      "bullets": [
+        "**Yet** va en negativas y preguntas, al final de la frase: *I haven't finished yet.*",
+        "**Already** va en afirmativas, normalmente delante del participio: *She has already left.*",
+        "**Still** con present perfect va en negativas, antes del auxiliar: *I still haven't answered.*"
+      ],
+      "examples": [
+        {
+          "en": "I saw him yesterday.",
+          "es": "Lo vi ayer.",
+          "note": "Tiempo terminado: past simple."
+        },
+        {
+          "en": "I've seen him twice this week.",
+          "es": "Lo he visto dos veces esta semana.",
+          "note": "La semana aún no ha terminado."
+        }
+      ]
+    },
+    {
+      "heading": "Present perfect continuous",
+      "headingEs": "Present perfect continuous",
+      "paragraphsEs": [
+        "Úsalo para destacar cuánto tiempo lleva ocurriendo algo (*I've been waiting for an hour*) o para explicar una consecuencia visible (*Your eyes are red. Have you been crying?*).",
+        "**Simple o continuous.** Con una cantidad o un resultado completo, prefiere el simple: *I've written three emails.* Con la duración o la acción sin terminar, el continuous: *I've been writing emails all morning.* Los verbos de estado (*know, like, belong, own*) no se usan en continuous."
+      ],
+      "examples": [
+        {
+          "en": "She has been learning the piano since January.",
+          "es": "Lleva aprendiendo piano desde enero."
+        },
+        {
+          "en": "I've been painting the kitchen, so I'm covered in paint.",
+          "es": "He estado pintando la cocina, por eso estoy lleno de pintura."
+        }
+      ]
+    },
+    {
+      "heading": "Typical Key Word Transformations",
+      "headingEs": "Transformaciones típicas en la Parte 4",
+      "paragraphsEs": [
+        "En la Parte 4 se repiten tres patrones con el present perfect. Apréndelos como bloques:"
+      ],
+      "bullets": [
+        "**The last time + past simple = haven't + participio + for/since.** *The last time I saw her was in May. → I haven't seen her since May.*",
+        "**It's the first time + present perfect = never + present perfect before.** *It's the first time he has flown. → He has never flown before.*",
+        "**When did you start? = How long have you...?** *I started working here in 2020. → I have worked here since 2020.*"
+      ],
+      "examples": [
+        {
+          "en": "It is ten years since they moved. → They have lived here for ten years.",
+          "es": "Hace diez años que se mudaron.",
+          "note": "Cuidado con el cambio de 'since' a 'for'."
+        }
+      ]
+    }
+  ],
+  "commonMistakes": [
+    {
+      "wrong": "I am living here since 2019.",
+      "right": "I have been living here since 2019. / I have lived here since 2019.",
+      "whyEs": "Con 'since' o 'for' y una situación que continúa hace falta present perfect, no presente."
+    },
+    {
+      "wrong": "I have seen him yesterday.",
+      "right": "I saw him yesterday.",
+      "whyEs": "'Yesterday' es un tiempo terminado y nombrado: se exige past simple."
+    },
+    {
+      "wrong": "She has worked here since five years.",
+      "right": "She has worked here for five years.",
+      "whyEs": "'For' se usa con periodos de tiempo; 'since' con un punto de partida (since 2018, since Monday)."
+    },
+    {
+      "wrong": "How long do you know Tom?",
+      "right": "How long have you known Tom?",
+      "whyEs": "La duración hasta ahora de un verbo de estado pide present perfect simple."
+    },
+    {
+      "wrong": "I've been knowing her for ages.",
+      "right": "I've known her for ages.",
+      "whyEs": "'Know' es verbo de estado y no admite la forma continua."
+    }
+  ],
+  "examTipsEs": [
+    "Si ves 'for', 'since', 'so far', 'yet', 'already', 'ever' o 'never' en la frase, piensa primero en present perfect.",
+    "Si ves 'ago', 'yesterday', 'last year' o una fecha concreta, usa past simple. Nunca present perfect.",
+    "En la Parte 4 cuenta bien: 'haven't' son dos palabras. Una respuesta como 'haven't seen her since' tiene 5."
+  ],
+  "miniTestTaskId": "mt-present-perfect"
+}

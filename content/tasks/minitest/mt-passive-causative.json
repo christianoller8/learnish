@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mt-passive-causative",
+  "type": "drill",
+  "pool": "minitest",
+  "title": "Mini-test: passive and causative",
+  "difficulty": 2,
+  "tags": [
+    "passive",
+    "causative"
+  ],
+  "instructions": "For questions 1–8, choose the correct option, complete the gap or finish the sentence, as shown in each question.",
+  "instructionsEs": "Mini-test de 8 preguntas sobre la ficha de teoría. Sigue la indicación de cada pregunta.",
+  "topicId": "grammar-passive-causative",
+  "questions": [
+    {
+      "n": 1,
+      "format": "mcq",
+      "prompt": "The new bridge ___ next year.",
+      "options": [
+        "will complete",
+        "will be completed",
+        "is completing",
+        "completes"
+      ],
+      "answer": 1,
+      "explanationEs": "El puente no se completa solo: es el receptor de la acción. Pasiva de futuro: will be + participio."
+    },
+    {
+      "n": 2,
+      "format": "mcq",
+      "prompt": "I ___ my teeth checked every six months.",
+      "options": [
+        "make",
+        "have",
+        "do",
+        "am"
+      ],
+      "answer": 1,
+      "explanationEs": "Causativa: have + objeto + participio. Alguien más revisa mis dientes."
+    },
+    {
+      "n": 3,
+      "format": "mcq",
+      "prompt": "This room ___ at the moment, so please wait outside.",
+      "options": [
+        "is cleaned",
+        "is cleaning",
+        "has cleaned",
+        "is being cleaned"
+      ],
+      "answer": 3,
+      "explanationEs": "Acción en curso y pasiva: is being + participio."
+    },
+    {
+      "n": 4,
+      "format": "gap",
+      "prompt": "The thief is believed ___ have left the country.",
+      "answers": [
+        "to"
+      ],
+      "explanationEs": "Pasiva impersonal: sujeto + is believed + to + have + participio."
+    },
+    {
+      "n": 5,
+      "format": "gap",
+      "prompt": "She ___ her car stolen last night.",
+      "answers": [
+        "had",
+        "got"
+      ],
+      "explanationEs": "Con 'have / get + objeto + participio' se expresa algo desagradable que te ocurre."
+    },
+    {
+      "n": 6,
+      "format": "wordform",
+      "prompt": "Several windows were ___ in the storm.",
+      "stem": "BREAK",
+      "answers": [
+        "broken"
+      ],
+      "explanationEs": "Pasiva en pasado: were + participio. El participio de 'break' es 'broken'."
+    },
+    {
+      "n": 7,
+      "format": "kwt",
+      "sentence": "They are building a new stadium in the city.",
+      "keyword": "BEING",
+      "before": "A new stadium",
+      "after": "in the city.",
+      "answers": [
+        "is being built"
+      ],
+      "chunks": [
+        [
+          "is being"
+        ],
+        [
+          "built"
+        ]
+      ],
+      "explanationEs": "Pasiva de presente continuo: is being + participio."
+    },
+    {
+      "n": 8,
+      "format": "kwt",
+      "sentence": "I'm going to ask a mechanic to repair my car.",
+      "keyword": "HAVE",
+      "before": "I'm going to",
+      "after": "repaired.",
+      "answers": [
+        "have my car"
+      ],
+      "chunks": [
+        [
+          "have"
+        ],
+        [
+          "my car"
+        ]
+      ],
+      "explanationEs": "Causativa: have + objeto + participio. Alguien hace el servicio por ti."
+    }
+  ]
+}

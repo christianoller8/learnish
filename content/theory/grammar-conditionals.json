@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "id": "grammar-conditionals",
+  "kind": "grammar",
+  "title": "Conditionals",
+  "titleEs": "Condicionales",
+  "summaryEs": "Las oraciones condicionales combinan una condición (if) con su resultado. En el B2 debes dominar los cuatro tipos, los condicionales mixtos y las alternativas a if (unless, provided, as long as, in case).",
+  "level": "B2",
+  "tags": [
+    "conditionals"
+  ],
+  "examRelevance": [
+    "rue.p2",
+    "rue.p4",
+    "rue.p1"
+  ],
+  "sections": [
+    {
+      "heading": "The four main types",
+      "headingEs": "Los cuatro tipos principales",
+      "paragraphsEs": [
+        "Cada tipo combina un tiempo en la cláusula **if** con otro en la cláusula principal. La clave es saber si la situación es real o imaginaria y si se refiere al presente, al futuro o al pasado."
+      ],
+      "table": {
+        "columns": [
+          "Tipo",
+          "If + ...",
+          "Resultado",
+          "Ejemplo"
+        ],
+        "rows": [
+          [
+            "Zero (hechos)",
+            "presente simple",
+            "presente simple",
+            "If you heat ice, it melts."
+          ],
+          [
+            "First (posible)",
+            "presente simple",
+            "will + infinitivo",
+            "If it rains, we'll stay in."
+          ],
+          [
+            "Second (improbable)",
+            "past simple",
+            "would + infinitivo",
+            "If I won the lottery, I would travel."
+          ],
+          [
+            "Third (imposible, pasado)",
+            "past perfect",
+            "would have + participio",
+            "If she had studied, she would have passed."
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "en": "If I were you, I would apologise.",
+          "es": "Yo, en tu lugar, me disculparía.",
+          "note": "En registro formal se prefiere 'were' para todas las personas."
+        }
+      ]
+    },
+    {
+      "heading": "Mixed conditionals",
+      "headingEs": "Condicionales mixtos",
+      "paragraphsEs": [
+        "Combinan dos épocas distintas. El más común une una condición pasada con un resultado presente: **if + past perfect, would + infinitivo**. También existe el inverso: una condición presente y general con un resultado pasado: **if + past simple, would have + participio**."
+      ],
+      "examples": [
+        {
+          "en": "If I had taken the job, I would be living in Paris now.",
+          "es": "Si hubiera aceptado el trabajo, ahora viviría en París."
+        },
+        {
+          "en": "If she weren't so shy, she would have spoken to him at the party.",
+          "es": "Si no fuera tan tímida, le habría hablado en la fiesta."
+        }
+      ]
+    },
+    {
+      "heading": "Alternatives to if",
+      "headingEs": "Alternativas a if",
+      "paragraphsEs": [
+        "En el examen se evalúan mucho los conectores condicionales. Recuerda que van con **presente** cuando se habla del futuro."
+      ],
+      "bullets": [
+        "**Unless** = if ... not: *We'll have a picnic unless it rains.*",
+        "**As long as / provided (that) / providing (that)**: con la condición de que. *You can borrow it as long as you return it.*",
+        "**In case** = por si acaso (precaución): *Take an umbrella in case it rains.* No es lo mismo que *if*.",
+        "**Otherwise** = si no, en caso contrario: *Hurry up. Otherwise we'll miss the train.*",
+        "**But for + sustantivo** = sin: *But for your help, I would have failed.*"
+      ],
+      "examples": [
+        {
+          "en": "You can come in as long as you take your shoes off.",
+          "es": "Puedes entrar siempre que te quites los zapatos."
+        }
+      ]
+    },
+    {
+      "heading": "Inverted conditionals",
+      "headingEs": "Condicionales invertidos",
+      "paragraphsEs": [
+        "En un registro más formal se omite *if* y se invierte el sujeto con el auxiliar: **Were I..., Had I..., Should you...**. Suenan avanzados y aparecen en las transformaciones."
+      ],
+      "examples": [
+        {
+          "en": "Had I known, I would have helped.",
+          "es": "De haberlo sabido, habría ayudado.",
+          "note": "Equivale a 'If I had known'."
+        },
+        {
+          "en": "Should you need anything, call me.",
+          "es": "Si necesitas algo, llámame.",
+          "note": "'Should' enfatiza una posibilidad remota."
+        }
+      ]
+    }
+  ],
+  "commonMistakes": [
+    {
+      "wrong": "If I will see him, I will tell him.",
+      "right": "If I see him, I will tell him.",
+      "whyEs": "Tras 'if' no va will: se usa el presente simple."
+    },
+    {
+      "wrong": "If I would have known, I would have helped.",
+      "right": "If I had known, I would have helped.",
+      "whyEs": "Detrás de 'if' no se usa would. En el tercer condicional va past perfect."
+    },
+    {
+      "wrong": "I won't go unless it doesn't stop raining.",
+      "right": "I won't go unless it stops raining.",
+      "whyEs": "'Unless' ya significa 'if ... not'; no se le añade otra negación."
+    },
+    {
+      "wrong": "Take an umbrella in case it will rain.",
+      "right": "Take an umbrella in case it rains.",
+      "whyEs": "Tras 'in case' se usa presente, no will."
+    },
+    {
+      "wrong": "If I would be rich, I would buy a boat.",
+      "right": "If I were rich, I would buy a boat.",
+      "whyEs": "En la cláusula con 'if' del segundo condicional se usa past simple (were)."
+    }
+  ],
+  "examTipsEs": [
+    "Identifica el tipo antes de escribir: mira el tiempo del otro lado de la frase y decide si la situación es real o imaginaria.",
+    "'Unless' no suma un 'not'. Si quieres usar 'not', cambia por 'if'.",
+    "Memoriza 'if only' y 'wish' junto a los condicionales: comparten tiempos (past simple para el presente, past perfect para el pasado)."
+  ],
+  "miniTestTaskId": "mt-conditionals"
+}
