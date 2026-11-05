@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "rue-p6-002",
+  "pool": "practice",
+  "title": "A late start on the cello",
+  "difficulty": 2,
+  "tags": [
+    "education",
+    "relationships"
+  ],
+  "instructions": "You are going to read a magazine article about a man who learnt to play an instrument late in life. Six sentences have been removed from the text. Choose from the sentences A–G the one which fits each gap (1–6). There is one extra sentence which you do not need to use.",
+  "instructionsEs": "Seis frases se han quitado del texto. Elige de entre las frases A–G la que encaja en cada hueco (1–6). Sobra una frase.",
+  "type": "rue.p6",
+  "text": [
+    "At the age of sixty, Graham Hollis, a retired surveyor, did something that startled everybody who knew him: he bought a cello. He had never played an instrument. He could not read music, and he had once been politely asked to stop singing at his own daughter's school concert. {{1}}",
+    "It had come from a cello, in the soundtrack of a film he had watched on a night flight home, and for months afterwards he found himself humming the melody in the shower, in the car and, on one embarrassing occasion, in the middle of a business meeting. Eventually his daughter lost patience. 'Dad, either learn to play it or stop,' she told him. {{2}}",
+    "Within a fortnight he had found a teacher: Mina Petrova, a professional cellist in her thirties who gave lessons in her sitting room, which smelled of coffee and rosin and contained a piano, three music stands and a very old cat that slept through every lesson. She was honest with him from the start. 'I told him that the first year would be unpleasant,' she remembers. {{3}} Graham, to her surprise, turned up for every lesson, on time and with his homework done.",
+    "The early weeks were, by his own account, humbling. His fingers would not go where he sent them, and the bow produced a noise like a gate swinging in the wind. {{4}} Even so, his neighbours were remarkably patient, and one of them even left a note in his letterbox thanking him for 'the cheerful effort'. His wife, Joan, was less diplomatic: she bought a pair of earplugs and left them on his music stand without a word.",
+    "Progress, when it came, was not dramatic. {{5}} 'You played that whole passage without stopping,' she told him one afternoon in the spring, 'and you didn't even look at your hands.' Graham says he went home and sat in the car for ten minutes, not quite believing it. For the first time, he adds, he understood why people practise for years: the good moments are rare, but they make up for all the bad ones.",
+    "A year after his first lesson, Graham played in public for the first time, at a small concert for Mina's students. He had chosen a simple piece by Bach, and he had practised it every evening for three months. {{6}} In the event, he made only two mistakes, which he is convinced nobody noticed except himself and his daughter, who sat in the front row and cried.",
+    "He is now sixty-four and plays in a community orchestra, where he sits at the back and counts the bars very carefully. He still cannot read music quickly, and he says he never will. Last winter he was asked to play a short solo at the orchestra's Christmas concert, and he said no, then yes, then no again. 'That's the lesson,' he says. 'You don't have to be good at something to be glad that you're doing it.'"
+  ],
+  "sentences": [
+    "There was no single moment when the noise turned into music, and Graham says he would not have noticed the change if Mina had not pointed it out.",
+    "The instrument itself had cost him more than his first car.",
+    "He took the advice rather more seriously than she had intended.",
+    "Practising in the house was out of the question, so he took to the garage and kept the door firmly closed.",
+    "He did, however, have a very clear memory of one particular sound.",
+    "Most adult beginners give up within six months, because they know exactly how bad they sound.",
+    "On the afternoon itself he was so nervous that he could hardly hold the bow."
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "answer": 4,
+      "explanationEs": "El párrafo siguiente empieza con 'It had come from a cello', y ese 'It' solo puede referirse al 'sound' (el sonido) de esta frase. La frase sobrante hablaría de un instrumento y dejaría ese 'It' sin sentido."
+    },
+    {
+      "n": 2,
+      "answer": 2,
+      "explanationEs": "'The advice' retoma lo que la hija acaba de decir ('either learn to play it or stop'), y 'rather more seriously than she had intended' enlaza con el 'Within a fortnight he had found a teacher' siguiente."
+    },
+    {
+      "n": 3,
+      "answer": 5,
+      "explanationEs": "Contrasta con 'Graham, to her surprise, turned up for every lesson': la sorpresa de Mina solo se entiende si antes se dice que la mayoría de los adultos abandona pronto."
+    },
+    {
+      "n": 4,
+      "answer": 3,
+      "explanationEs": "'Even so' (aun así) en la frase siguiente exige que antes se mencione algo que debería haber evitado que los vecinos lo oyeran: practicar en el garaje con la puerta cerrada."
+    },
+    {
+      "n": 5,
+      "answer": 0,
+      "explanationEs": "'Pointed it out' conecta con la cita siguiente, en la que Mina le señala que ha tocado un pasaje entero sin parar. La frase también continúa la idea de 'progress was not dramatic'."
+    },
+    {
+      "n": 6,
+      "answer": 6,
+      "explanationEs": "'In the event, he made only two mistakes' contrasta con los nervios descritos en la frase: a pesar de estar tan nervioso, solo se equivocó dos veces. También encaja con el día del concierto, tras tres meses de ensayo."
+    }
+  ]
+}
