@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "listening-p2-001",
+  "type": "listening.p2",
+  "pool": "practice",
+  "title": "A garden on a car park roof",
+  "difficulty": 2,
+  "tags": [
+    "listening",
+    "environment",
+    "community"
+  ],
+  "instructions": "You will hear a person giving a talk. For questions 1–10, complete the sentences with a word or short phrase.",
+  "instructionsEs": "Escucharás una charla. Completa cada frase con una palabra o una expresión corta (1 a 3 palabras). Lo que escribas aparece literalmente en el audio, así que no cambies la forma de la palabra. Lee las frases antes de oír el audio y fíjate en qué tipo de palabra falta.",
+  "intro": "Part 2. You will hear a woman called Sophie Marsh talking about a community garden project. For questions 1 to 10, complete the sentences with a word or short phrase. You will hear the recording twice.",
+  "playCount": 2,
+  "script": [
+    {
+      "speaker": "Sophie Marsh",
+      "voice": "female",
+      "text": "Hello, everyone, and thank you for inviting me to talk about the Skyline Garden. I'm Sophie Marsh, and I'm the coordinator of the project. For anyone who hasn't visited yet, the garden sits on the roof of an old car park in the middle of the city. You take a lift to the sixth floor, walk up one more flight of stairs, and suddenly you're surrounded by flowers and vegetables."
+    },
+    {
+      "speaker": "Sophie Marsh",
+      "voice": "female",
+      "text": "The idea came from a group of neighbours who were worried about the lack of green space in our part of town. There was a playground, but no park, and some of the older residents hadn't seen a tree from their windows for years. At first, people suggested using an empty piece of land by the river, but the council wanted to build offices there. Then somebody pointed out that the car park next door had been closed for years, and that its roof was a huge, flat area that got plenty of sun."
+    },
+    {
+      "speaker": "Sophie Marsh",
+      "voice": "female",
+      "text": "Of course, a roof isn't a normal garden. The first thing the engineers told us was that it couldn't take much weight, so ordinary soil was out of the question. Instead, we fill our wooden beds with a very light mixture made mainly from coconut fibre, with just a little ordinary soil mixed in."
+    },
+    {
+      "speaker": "Sophie Marsh",
+      "voice": "female",
+      "text": "Our first year was a bit of a disaster, I'm afraid. The pigeons ate most of the lettuces, the beans never really grew, and the potatoes were tiny. The only crop that did well, and gave us enough to sell, was tomatoes. We had so many that we were giving them away to anyone who walked past."
+    },
+    {
+      "speaker": "Sophie Marsh",
+      "voice": "female",
+      "text": "Today the garden has a lot of regular helpers. When we started, I imagined that most of them would be students, but in fact the biggest group is retired people, who come in every morning with flasks of tea and plenty of advice. They've taught the younger volunteers more than any book could."
+    },
+    {
+      "speaker": "Sophie Marsh",
+      "voice": "female",
+      "text": "We also keep bees. We have four hives at the far end of the roof, and the honey is sold at the market on the high street every Saturday. It's so popular that it usually sells out before lunch, so if you want a jar, you had better get there early."
+    },
+    {
+      "speaker": "Sophie Marsh",
+      "voice": "female",
+      "text": "Another important part of our work is education. Local schools send classes to the garden, and children come every Wednesday during the term. Last year they planted a small wood of apple trees in large pots, and there was a lot of excitement when the first blossom appeared. Monday and Thursday are for adult workshops, such as composting and pruning."
+    },
+    {
+      "speaker": "Sophie Marsh",
+      "voice": "female",
+      "text": "People often ask what the hardest thing is. You might expect me to say the cold, or the rain, but plants cope with both. The real enemy up here is the wind. At that height it can flatten a row of young plants in a single night, so we have built wooden screens along the edges, and we tie everything down."
+    },
+    {
+      "speaker": "Sophie Marsh",
+      "voice": "female",
+      "text": "Money is another challenge. We were lucky enough to receive a grant from the council for the first beds, but the new greenhouse was paid for by a local building company, which also lent us two workers for a weekend to put it up. We're extremely grateful, as it has allowed us to grow seedlings all year round."
+    },
+    {
+      "speaker": "Sophie Marsh",
+      "voice": "female",
+      "text": "Looking ahead, we have a lot of plans. Next spring, we hope to open a café in the corner by the stairs, where visitors can try dishes made with our own vegetables. We've also been asked whether we'd like to open a second garden on another roof, but for the moment I think one is quite enough. Thank you very much for listening, and I hope to see some of you up there soon."
+    }
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "before": "The Skyline Garden is on the roof of an old",
+      "after": "in the city centre.",
+      "answers": [
+        "car park"
+      ],
+      "explanationEs": "Dice 'the roof of an old car park'. 'Playground' y 'river' son otros lugares que menciona después, pero no donde está el jardín."
+    },
+    {
+      "n": 2,
+      "before": "The project began because some neighbours were worried about the lack of",
+      "after": "in their area.",
+      "answers": [
+        "green space"
+      ],
+      "explanationEs": "'The lack of green space in our part of town'. Habla de un parque y de un parque infantil, pero la carencia que originó el proyecto es de espacio verde."
+    },
+    {
+      "n": 3,
+      "before": "To keep the weight down, the beds are filled mainly with",
+      "after": ".",
+      "answers": [
+        "coconut fibre"
+      ],
+      "explanationEs": "El techo no soporta peso, así que no usan tierra normal ('ordinary soil') sino sobre todo fibra de coco."
+    },
+    {
+      "n": 4,
+      "before": "In the first year, the only crop that grew well was",
+      "after": ".",
+      "answers": [
+        "tomatoes",
+        "tomato"
+      ],
+      "explanationEs": "Lechugas, judías y patatas fracasaron; 'the only crop that did well' fueron los tomates."
+    },
+    {
+      "n": 5,
+      "before": "The biggest group of regular volunteers is",
+      "after": ".",
+      "answers": [
+        "retired people",
+        "retired"
+      ],
+      "explanationEs": "Esperaba que fueran estudiantes, 'but in fact the biggest group is retired people'."
+    },
+    {
+      "n": 6,
+      "before": "The honey from the roof is sold at a",
+      "after": "every Saturday.",
+      "answers": [
+        "market"
+      ],
+      "explanationEs": "'The honey is sold at the market on the high street every Saturday'. 'High street' es la calle, no lo que se pide."
+    },
+    {
+      "n": 7,
+      "before": "Classes of schoolchildren visit the garden every",
+      "after": "during term time.",
+      "answers": [
+        "Wednesday",
+        "Wednesdays"
+      ],
+      "explanationEs": "'Children come every Wednesday'. Lunes y jueves son para talleres de adultos, no para los niños."
+    },
+    {
+      "n": 8,
+      "before": "Sophie says that the most serious problem on the roof is the",
+      "after": ".",
+      "answers": [
+        "wind",
+        "the wind"
+      ],
+      "explanationEs": "Frío y lluvia no son problema: 'the real enemy up here is the wind'."
+    },
+    {
+      "n": 9,
+      "before": "The new greenhouse was paid for by a local",
+      "after": ".",
+      "answers": [
+        "building company"
+      ],
+      "explanationEs": "El ayuntamiento financió los primeros bancales ('a grant from the council'), pero el invernadero lo pagó una empresa constructora local."
+    },
+    {
+      "n": 10,
+      "before": "Next spring, the project hopes to open a",
+      "after": "near the stairs.",
+      "answers": [
+        "café"
+      ],
+      "explanationEs": "'We hope to open a café in the corner by the stairs'. Un segundo jardín solo es una propuesta que ella no piensa aceptar por ahora."
+    }
+  ]
+}

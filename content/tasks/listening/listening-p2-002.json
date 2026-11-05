@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "listening-p2-002",
+  "type": "listening.p2",
+  "pool": "practice",
+  "title": "Learning to sail at forty",
+  "difficulty": 2,
+  "tags": [
+    "listening",
+    "leisure",
+    "sport"
+  ],
+  "instructions": "You will hear a person giving a talk. For questions 1–10, complete the sentences with a word or short phrase.",
+  "instructionsEs": "Escucharás una charla. Completa cada frase con una palabra o una expresión corta (1 a 3 palabras). Lo que escribas aparece literalmente en el audio, así que no cambies la forma de la palabra. Lee las frases antes de oír el audio y fíjate en qué tipo de palabra falta.",
+  "intro": "Part 2. You will hear a man called Paul Hendry talking about learning to sail. For questions 1 to 10, complete the sentences with a word or short phrase. You will hear the recording twice.",
+  "playCount": 2,
+  "script": [
+    {
+      "speaker": "Paul Hendry",
+      "voice": "male",
+      "text": "Good evening, everyone. My name's Paul Hendry, and I've been asked to tell you how I learned to sail, because the answer is: very late, and rather badly at first. I'm forty-one, and until last year I had never even been in a small boat. Several people gave me presents that year. My wife bought me a watch, and my colleagues gave me a cookery book, but the one that changed my life came from my sister. It was a voucher for a five-day beginners' course at a sailing school, and I suspect she gave it to me partly as a joke."
+    },
+    {
+      "speaker": "Paul Hendry",
+      "voice": "male",
+      "text": "I had imagined that we would be sailing on the sea, but the school turned out to be on a reservoir in the hills, about an hour from my home. I was a little disappointed at first, but I soon realised it was perfect for learning. There were no tides or big waves to worry about, and the water was calm enough for us to concentrate."
+    },
+    {
+      "speaker": "Paul Hendry",
+      "voice": "male",
+      "text": "There were just six of us in the group, ranging from a student of nineteen to a retired headmaster in his seventies. Our instructor was a woman called Kirsty, who used to work as a lifeguard before she became a sailor, and she was brilliant at keeping us calm."
+    },
+    {
+      "speaker": "Paul Hendry",
+      "voice": "male",
+      "text": "On the first morning, we didn't even touch a boat. We spent hours on land learning to tie knots, which I thought was a waste of time until I tried to do it with cold, wet hands later in the week. By the afternoon, though, we were on the water, and everything I had read in books suddenly made sense."
+    },
+    {
+      "speaker": "Paul Hendry",
+      "voice": "male",
+      "text": "I would like to say it all went smoothly, but on the second day I fell in. I had forgotten to duck when the boom swung across the boat, and it knocked me straight into the water. Luckily, I was wearing a wetsuit, which I had borrowed from the school, because the waterproof jacket I had bought specially turned out to be nowhere near good enough. The others laughed, but Kirsty told me that everybody falls in at least once."
+    },
+    {
+      "speaker": "Paul Hendry",
+      "voice": "male",
+      "text": "Wednesday was my favourite day, strangely, because there was no wind at all. We couldn't go anywhere, so Kirsty brought out a picnic, and we ate it sitting on the boats in the middle of the reservoir. Even so, it wasn't that day that made me fall in love with sailing. It was on Friday, when a gentle breeze started and I switched off the little engine. All I could hear was the water against the hull, and that peaceful silence is what I enjoy most."
+    },
+    {
+      "speaker": "Paul Hendry",
+      "voice": "male",
+      "text": "I passed the course and was given a certificate, which now hangs in my kitchen. I have joined a local sailing club, and next summer I'm planning something much bigger. A friend from the club and I want to cross the English Channel in a small yacht. Frankly, I'm quite nervous about it, but I've learned that if you wait until you feel ready, you will never begin anything. Thank you."
+    }
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "before": "Paul's course was a birthday present from his",
+      "after": ".",
+      "answers": [
+        "sister",
+        "his sister"
+      ],
+      "explanationEs": "Su mujer le regaló un reloj y sus compañeros un libro de cocina, pero 'the one that changed my life came from my sister'."
+    },
+    {
+      "n": 2,
+      "before": "The sailing school was beside a",
+      "after": "in the hills.",
+      "answers": [
+        "reservoir"
+      ],
+      "explanationEs": "Esperaba el mar ('the sea') pero era un embalse: 'the school turned out to be on a reservoir'."
+    },
+    {
+      "n": 3,
+      "before": "There were",
+      "after": "people in Paul's group.",
+      "answers": [
+        "six"
+      ],
+      "explanationEs": "'There were just six of us in the group'. Diecinueve y setenta y pico son edades de dos compañeros, no el número de personas."
+    },
+    {
+      "n": 4,
+      "before": "Before becoming a sailor, the instructor Kirsty worked as a",
+      "after": ".",
+      "answers": [
+        "lifeguard"
+      ],
+      "explanationEs": "'Who used to work as a lifeguard before she became a sailor'."
+    },
+    {
+      "n": 5,
+      "before": "On the first morning, the group learned how to tie",
+      "after": "on land.",
+      "answers": [
+        "knots"
+      ],
+      "explanationEs": "'We spent hours on land learning to tie knots'."
+    },
+    {
+      "n": 6,
+      "before": "Paul fell into the water when the",
+      "after": "swung across the boat.",
+      "answers": [
+        "boom",
+        "the boom"
+      ],
+      "explanationEs": "'I had forgotten to duck when the boom swung across the boat'."
+    },
+    {
+      "n": 7,
+      "before": "Paul was wearing a borrowed",
+      "after": "when he fell in.",
+      "answers": [
+        "wetsuit"
+      ],
+      "explanationEs": "Llevaba un traje de neopreno prestado. La chaqueta impermeable que había comprado no era lo bastante buena."
+    },
+    {
+      "n": 8,
+      "before": "On the day without wind, the group had a",
+      "after": "on the boats.",
+      "answers": [
+        "picnic"
+      ],
+      "explanationEs": "'We couldn't go anywhere, so Kirsty brought out a picnic'."
+    },
+    {
+      "n": 9,
+      "before": "What Paul enjoys most about sailing is the",
+      "after": "when the engine is off.",
+      "answers": [
+        "silence",
+        "peaceful silence"
+      ],
+      "explanationEs": "Con el motor apagado solo oye el agua; dice 'that peaceful silence is what I enjoy most'."
+    },
+    {
+      "n": 10,
+      "before": "Next summer, Paul and a friend plan to sail across the",
+      "after": ".",
+      "answers": [
+        "English Channel",
+        "the English Channel",
+        "Channel"
+      ],
+      "explanationEs": "'We want to cross the English Channel in a small yacht'."
+    }
+  ]
+}
