@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mock1-rue-p7",
+  "pool": "mock",
+  "title": "Six volunteering holidays",
+  "difficulty": 2,
+  "tags": [
+    "travel",
+    "nature"
+  ],
+  "instructions": "You are going to read a travel magazine feature about six volunteering holidays. For questions 1–10, choose from the sections (A–F). The sections may be chosen more than once.",
+  "instructionsEs": "Lee los textos y decide en qué sección (A–F) aparece cada afirmación. Una sección puede ser la respuesta de más de una pregunta, pero todas se usan.",
+  "type": "rue.p7",
+  "intro": "Six organisations describe the holiday projects they offer to volunteers.",
+  "sections": [
+    {
+      "label": "A",
+      "title": "Turtle patrol, Costa Rica",
+      "text": [
+        "Between July and October, hundreds of turtles come ashore on our beach to lay their eggs, and we need helpers to protect them. Volunteers walk the beach in pairs between ten at night and four in the morning, counting nests and moving any that are at risk from the tide. No experience is needed, only a willingness to go without much sleep; torches and warm socks are provided. Accommodation is in simple wooden cabins shared by four people, and breakfast is waiting at five. Many volunteers tell us that the moment they see a baby turtle reach the sea makes every sleepless night worthwhile."
+      ]
+    },
+    {
+      "label": "B",
+      "title": "Mountain path, the Alps",
+      "text": [
+        "Every summer, avalanches and storms destroy parts of the old mountain path between our two villages. For two weeks, small teams of volunteers carry stones, dig drainage channels and rebuild steps by hand. The work is exhausting, often eight hours a day on steep ground, so you should be fit. Volunteers need to bring their own sturdy boots and waterproof clothing, but gloves and tools are provided. Local farmers supply bread, cheese and soup, and the evenings are spent in a mountain hut around a wood stove."
+      ]
+    },
+    {
+      "label": "C",
+      "title": "English teaching, Vietnam",
+      "text": [
+        "Our village school has two hundred pupils but only one English teacher, so we welcome volunteers to help with conversation classes. We ask for a minimum stay of four weeks, since children need time to trust a new face and progress is slow in a shorter period. You will live with a local family, who provide a room and cook for you, and you will teach for about four hours a day. Afternoons are free for visiting the market or learning some Vietnamese. We prefer volunteers who have taught before, but enthusiasm matters most."
+      ]
+    },
+    {
+      "label": "D",
+      "title": "Community radio, Kenya",
+      "text": [
+        "Our small radio station broadcasts to about thirty villages, and we are training local teenagers to make their own programmes. Volunteers help them to learn how to use recording equipment, edit sound and present live shows. Some knowledge of audio software is helpful, although the most important quality is patience. The station is in a busy town, so you will have a room in a shared house with other staff. Programmes made by the young trainees have won two national prizes, and we hope to double our training places next year."
+      ]
+    },
+    {
+      "label": "E",
+      "title": "Grape harvest, Italy",
+      "text": [
+        "Our family vineyard needs extra hands for the grape harvest, which lasts about three weeks in September. The work is not difficult, just repetitive, and the days finish by early afternoon, before the heat becomes unbearable. Every evening we eat together at a long table in the garden, and the volunteers soon become part of the family. On Sundays everyone is free, and many volunteers use the day to visit the nearby hills and lakes, or the city of Verona, which is only forty minutes away by bus."
+      ]
+    },
+    {
+      "label": "F",
+      "title": "Donkey sanctuary, Ireland",
+      "text": [
+        "Our sanctuary in the west of Ireland looks after donkeys that have been abandoned or badly treated. We take only six volunteers at a time, so that everyone gets to know the animals personally and the donkeys are not frightened by crowds. The day begins at seven with feeding, followed by cleaning stables, checking injuries and long walks with the older animals. You will sleep in the farmhouse, and there is a small fee towards the cost of food. Several of our donkeys arrived too weak to stand, and seeing them run in the fields is the best reward we can offer."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "prompt": "asks volunteers to commit to staying for at least a month",
+      "answer": 2,
+      "evidence": "We ask for a minimum stay of four weeks",
+      "explanationEs": "En Vietnam piden una estancia mínima de cuatro semanas; ninguna otra fija un mínimo tan largo."
+    },
+    {
+      "n": 2,
+      "prompt": "requires volunteers to work through the night",
+      "answer": 0,
+      "evidence": "Volunteers walk the beach in pairs between ten at night and four in the morning",
+      "explanationEs": "En Costa Rica se patrulla la playa de diez de la noche a cuatro de la madrugada."
+    },
+    {
+      "n": 3,
+      "prompt": "limits the number of people who can take part at the same time",
+      "answer": 5,
+      "evidence": "We take only six volunteers at a time",
+      "explanationEs": "El santuario de burros acepta solo seis voluntarios a la vez."
+    },
+    {
+      "n": 4,
+      "prompt": "expects volunteers to bring some of their own equipment",
+      "answer": 1,
+      "evidence": "Volunteers need to bring their own sturdy boots and waterproof clothing",
+      "explanationEs": "En los Alpes hay que llevar botas y ropa impermeable; las herramientas sí las ponen ellos."
+    },
+    {
+      "n": 5,
+      "prompt": "mentions that volunteers eat every evening with the hosts",
+      "answer": 4,
+      "evidence": "Every evening we eat together at a long table in the garden",
+      "explanationEs": "En el viñedo italiano se cena juntos cada tarde en una mesa larga en el jardín."
+    },
+    {
+      "n": 6,
+      "prompt": "involves caring for animals that have been treated badly",
+      "answer": 5,
+      "evidence": "donkeys that have been abandoned or badly treated",
+      "explanationEs": "El santuario de Irlanda cuida burros abandonados o maltratados. En Costa Rica se protege a tortugas, pero no han sufrido maltrato."
+    },
+    {
+      "n": 7,
+      "prompt": "describes work that is physically exhausting",
+      "answer": 1,
+      "evidence": "The work is exhausting, often eight hours a day on steep ground",
+      "explanationEs": "El trabajo en la montaña es agotador, hasta ocho horas diarias en terreno empinado. En Italia, en cambio, se dice que no es difícil."
+    },
+    {
+      "n": 8,
+      "prompt": "says that no previous experience is needed",
+      "answer": 0,
+      "evidence": "No experience is needed",
+      "explanationEs": "Solo la sección de las tortugas dice expresamente que no hace falta experiencia. En la de inglés se prefiere gente que haya enseñado."
+    },
+    {
+      "n": 9,
+      "prompt": "gives volunteers a day off each week for sightseeing",
+      "answer": 4,
+      "evidence": "On Sundays everyone is free",
+      "explanationEs": "En Italia los domingos son libres y muchos aprovechan para visitar los lagos o Verona."
+    },
+    {
+      "n": 10,
+      "prompt": "teaches local young people a practical media skill",
+      "answer": 3,
+      "evidence": "we are training local teenagers to make their own programmes",
+      "explanationEs": "En Kenia se forma a adolescentes para hacer programas de radio: recoger, editar sonido y presentar en directo."
+    }
+  ]
+}
