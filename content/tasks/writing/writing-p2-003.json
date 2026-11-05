@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "writing-p2-003",
+  "pool": "practice",
+  "title": "Article: small steps for a greener home",
+  "difficulty": 2,
+  "tags": [
+    "environment",
+    "home"
+  ],
+  "type": "writing.p2",
+  "genre": "article",
+  "instructions": "Write your answer in 140–190 words in an appropriate style.",
+  "instructionsEs": "Escribe entre 140 y 190 palabras, con el formato y el registro que pide la tarea.",
+  "context": "You see this request on the website of an environmental organisation.\n\nGREENER LIVING\nWe are collecting articles on small changes that people can make at home to help the environment. Describe some changes that you think are easy to make, and explain why they are worth the effort.\n\nWrite your article.",
+  "targetReader": "website readers",
+  "register": "neutral",
+  "wordRange": [
+    140,
+    190
+  ],
+  "modelAnswer": {
+    "text": "Small Steps for a Greener Home\n\nMost of us would like to waste less, but we are not sure where to start. The good news is that a few simple habits can make a real difference.\n\nThe easiest change, in my experience, is to stop buying things you do not need. Before every purchase, I ask myself whether I will still use the item in six months. More often than not, the answer is no, and I save both money and space.\n\nAnother habit is to plan meals for the week. Families who do this throw away far less food, because they buy only what they will actually eat. Leftovers can be turned into soup or sandwiches the next day.\n\nFinally, repair instead of replace. A broken zip or a loose button takes five minutes to fix, yet many of us throw the whole garment away.\n\nNone of these ideas requires special skills or a big budget. Start with one, and you will soon find that being green is also being practical.",
+    "commentaryEs": "Content: ofrece tres cambios concretos (comprar menos, planificar comidas, reparar) y explica por qué merece la pena cada uno. Communicative Achievement: el tono práctico y motivador convence al lector; podría incluir alguna pregunta retórica para ser aún más cercano. Organisation: un párrafo por idea, con conectores sencillos y eficaces ('Another habit', 'Finally'), y cierre con una invitación. Language: buena colocación de expresiones como 'more often than not', 'throw away', 'make a real difference' y uso correcto de relativas y de 'whether'.",
+    "scores": {
+      "content": 5,
+      "communicativeAchievement": 4,
+      "organisation": 5,
+      "language": 4
+    }
+  },
+  "usefulLanguage": [
+    "The good news is that…",
+    "make a real difference",
+    "in my experience",
+    "more often than not",
+    "instead of replacing",
+    "Start with one, and you will…"
+  ],
+  "checklistEs": [
+    "Título atractivo y primera frase que capte al lector (una pregunta, un dato, una escena).",
+    "Tratas todos los puntos que pide la tarea, cada uno en su párrafo.",
+    "Tono cercano al lector: puedes dirigirte a él con \"you\" y usar alguna pregunta retórica.",
+    "Cierras con una frase que invite a hacer algo o deje una idea final.",
+    "Cuentas las palabras: entre 140 y 190.",
+    "Revisas concordancia, tiempos verbales y ortografía antes de entregar."
+  ]
+}

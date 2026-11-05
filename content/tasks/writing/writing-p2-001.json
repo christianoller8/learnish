@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "writing-p2-001",
+  "pool": "practice",
+  "title": "Article: learning outside the classroom",
+  "difficulty": 2,
+  "tags": [
+    "education",
+    "work"
+  ],
+  "type": "writing.p2",
+  "genre": "article",
+  "instructions": "Write your answer in 140–190 words in an appropriate style.",
+  "instructionsEs": "Escribe entre 140 y 190 palabras, con el formato y el registro que pide la tarea.",
+  "context": "You see this announcement in an English-language magazine for young people.\n\nLEARNING OUTSIDE THE CLASSROOM\nWe are looking for articles about something useful that you learnt outside school. Tell us what you learnt, how you learnt it and why other people should try it too. The best articles will be published next month.\n\nWrite your article.",
+  "targetReader": "magazine readers",
+  "register": "neutral",
+  "wordRange": [
+    140,
+    190
+  ],
+  "modelAnswer": {
+    "text": "Fixing Things, One Bike at a Time\n\nHave you ever felt helpless when your bicycle chain falls off? Two years ago, that was me. Instead of paying for a repair, I decided to learn how to do it myself.\n\nMy teacher was an unlikely one: Mr Alvarez, an elderly neighbour who ran a tiny workshop behind his house. He let me watch him on Saturday mornings and, little by little, handed me the tools. At first I made countless mistakes, but he never lost his patience. He simply said, 'Try again, and this time listen to the bike.'\n\nI am now able to mend punctures, adjust brakes and replace a chain in minutes. This has saved me a great deal of money, but the real benefit is confidence. I no longer assume that everything has to be bought, or fixed, by somebody else.\n\nIf you are curious, look for a skilled person near you and ask politely. You may be surprised how many people are happy to share what they know. Why not start this weekend?",
+    "commentaryEs": "Content: cubre los tres puntos pedidos (qué aprendió, cómo y por qué lo recomienda) con detalles propios. Communicative Achievement: el título y la pregunta inicial captan al lector, hay un toque de humor y el final lo invita a actuar, como corresponde a un artículo. Organisation: párrafos con una función clara (gancho, cómo aprendió, beneficios, invitación). Language: variedad de tiempos ('ran', 'has saved', 'am now able to'), estilo directo citado y buen vocabulario temático ('adjust brakes', 'mend punctures'). Un 5 también es posible si cuidas aún más el léxico menos común.",
+    "scores": {
+      "content": 5,
+      "communicativeAchievement": 5,
+      "organisation": 5,
+      "language": 4
+    }
+  },
+  "usefulLanguage": [
+    "Have you ever…?",
+    "Instead of…, I decided to…",
+    "little by little",
+    "I am now able to…",
+    "the real benefit is…",
+    "If you are curious, …",
+    "Why not…?"
+  ],
+  "checklistEs": [
+    "Título atractivo y primera frase que capte al lector (una pregunta, un dato, una escena).",
+    "Tratas todos los puntos que pide la tarea, cada uno en su párrafo.",
+    "Tono cercano al lector: puedes dirigirte a él con \"you\" y usar alguna pregunta retórica.",
+    "Cierras con una frase que invite a hacer algo o deje una idea final.",
+    "Cuentas las palabras: entre 140 y 190.",
+    "Revisas concordancia, tiempos verbales y ortografía antes de entregar."
+  ]
+}

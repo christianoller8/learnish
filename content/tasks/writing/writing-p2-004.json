@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "writing-p2-004",
+  "pool": "practice",
+  "title": "Article: a person who inspires me",
+  "difficulty": 3,
+  "tags": [
+    "relationships",
+    "education"
+  ],
+  "type": "writing.p2",
+  "genre": "article",
+  "instructions": "Write your answer in 140–190 words in an appropriate style.",
+  "instructionsEs": "Escribe entre 140 y 190 palabras, con el formato y el registro que pide la tarea.",
+  "context": "Your school magazine is publishing a series of articles called PEOPLE WHO INSPIRE US. You have decided to write about someone you admire.\n\nIn your article, say who the person is, explain what is special about them, and describe what other people could learn from them.\n\nWrite your article.",
+  "targetReader": "school magazine readers",
+  "register": "neutral",
+  "wordRange": [
+    140,
+    190
+  ],
+  "modelAnswer": {
+    "text": "The Woman Who Never Stopped Learning\n\nEverybody has someone who inspires them. For me, it is my grandmother, Rosa, who learnt to read at the age of fifty.\n\nRosa left school at ten to work on the family farm and spent most of her life believing that books were not for people like her. When her grandchildren began bringing home stories, she quietly asked a neighbour to teach her. Within a year she was reading the newspaper aloud at breakfast, mistakes and all.\n\nWhat impresses me most is not the achievement itself but her attitude. She was never embarrassed about starting late, and she laughed at her own errors. 'You cannot be good at something before you have been bad at it,' she often says.\n\nHer example has changed the way I study. When a subject seems too hard, I remember Rosa and her slow, stubborn progress.\n\nWe all know people like her. Perhaps it is time to tell them how much they have taught us.",
+    "commentaryEs": "Content: presenta a la persona, explica qué la hace especial y qué podemos aprender de ella, con una cita memorable. Communicative Achievement: combina narración breve y reflexión personal, y se dirige al lector al final con naturalidad. Organisation: cada párrafo avanza (quién es, qué hizo, por qué impresiona, qué cambió en el autor, cierre). Language: estructuras avanzadas ('What impresses me most is not … but …', 'before you have been bad at it', 'mistakes and all') y vocabulario preciso. Ejemplo de 5 completo.",
+    "scores": {
+      "content": 5,
+      "communicativeAchievement": 5,
+      "organisation": 5,
+      "language": 5
+    }
+  },
+  "usefulLanguage": [
+    "Everybody has someone who…",
+    "What impresses me most is…",
+    "not only … but also…",
+    "Her example has changed the way I…",
+    "Perhaps it is time to…",
+    "mistakes and all"
+  ],
+  "checklistEs": [
+    "Título atractivo y primera frase que capte al lector (una pregunta, un dato, una escena).",
+    "Tratas todos los puntos que pide la tarea, cada uno en su párrafo.",
+    "Tono cercano al lector: puedes dirigirte a él con \"you\" y usar alguna pregunta retórica.",
+    "Cierras con una frase que invite a hacer algo o deje una idea final.",
+    "Cuentas las palabras: entre 140 y 190.",
+    "Revisas concordancia, tiempos verbales y ortografía antes de entregar."
+  ]
+}

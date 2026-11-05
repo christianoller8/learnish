@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "writing-p2-012",
+  "pool": "practice",
+  "title": "Review: a film you have seen",
+  "difficulty": 2,
+  "tags": [
+    "media",
+    "culture"
+  ],
+  "type": "writing.p2",
+  "genre": "review",
+  "instructions": "Write your answer in 140–190 words in an appropriate style.",
+  "instructionsEs": "Escribe entre 140 y 190 palabras, con el formato y el registro que pide la tarea.",
+  "context": "You see this notice on an English-language film website.\n\nREVIEWS WANTED\nHave you seen a film that you would like to recommend, or warn people about? Write us a review. Say what the film is about, what you liked and disliked, and whether you would recommend it.\n\nWrite your review.",
+  "targetReader": "website readers",
+  "register": "neutral",
+  "wordRange": [
+    140,
+    190
+  ],
+  "modelAnswer": {
+    "text": "The Last Lighthouse: Worth the Wait?\n\nSet on a stormy island in the 1930s, The Last Lighthouse tells the story of Ellen, a young woman who takes over her late father's job as keeper. Isolated and short of supplies, she discovers a mysterious ship that seems to appear every night, and her search for the truth becomes increasingly dangerous.\n\nWhat impressed me most was the photography. Every scene looks like a painting, and the sound of the waves creates a tense atmosphere that stays with you. The lead actress is also excellent, conveying fear and determination with hardly any dialogue.\n\nOn the other hand, the pace is slow, especially in the middle, and the ending may leave some viewers confused. I found it moving, but not everybody will share my view.\n\nOverall, I would recommend this film to anybody who prefers atmosphere to action. Just be patient, and make sure you watch it in the dark.",
+    "commentaryEs": "Content: resume el argumento sin destripar el final, valora fotografía, interpretación y ritmo, y termina con una recomendación para un tipo de espectador concreto. Communicative Achievement: equilibra opinión positiva y críticas, y tiene una voz personal. Organisation: presentación, aspectos positivos, aspectos negativos y recomendación final. Language: participios y relativas bien usados ('Set on…', 'Isolated and short of supplies', 'conveying…'), y vocabulario crítico (atmosphere, pace, dialogue).",
+    "scores": {
+      "content": 5,
+      "communicativeAchievement": 5,
+      "organisation": 5,
+      "language": 5
+    }
+  },
+  "usefulLanguage": [
+    "Set in…, … tells the story of…",
+    "What impressed me most was…",
+    "creates a tense atmosphere",
+    "On the other hand, …",
+    "may leave some viewers…",
+    "I would recommend this … to anybody who…"
+  ],
+  "checklistEs": [
+    "Título atractivo y una breve presentación de lo que reseñas.",
+    "Describes qué es o de qué trata, sin contar toda la historia.",
+    "Das opinión equilibrada: puntos fuertes y débiles, con razones.",
+    "Terminas con una recomendación clara y dices a quién va dirigida.",
+    "Cuentas las palabras: entre 140 y 190.",
+    "Revisas concordancia, tiempos verbales y ortografía antes de entregar."
+  ]
+}
