@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "rue-p1-002",
+  "type": "rue.p1",
+  "pool": "practice",
+  "title": "Second-hand and proud",
+  "difficulty": 2,
+  "tags": [
+    "collocations",
+    "idioms",
+    "money"
+  ],
+  "instructions": "For questions 1–8, read the text below and decide which answer (A, B, C or D) best fits each gap.",
+  "instructionsEs": "Lee el texto y elige la opción (A–D) que mejor encaja en cada hueco.",
+  "text": [
+    "Not long ago, buying clothes from a charity shop was something people did only when they were hard {{1}}. Today, second-hand shopping has become a fashionable way to {{2}} your own style. Websites selling used clothes attract millions of visitors, and young people in particular are proud to wear a jacket with a history.",
+    "Environmental concerns are one of the driving {{3}} behind this trend. The fashion industry produces an enormous amount of waste, and many shoppers now feel uncomfortable about throwing away clothes after wearing them only a few times. Buying second-hand gives garments a second life, and the prices are often a {{4}} of what a new item would cost.",
+    "However, there are drawbacks. Popular items sell out within minutes, so keen buyers have to {{5}} an eye on their favourite websites all day. Some sellers have also started to charge high prices for vintage clothes, which {{6}} the purpose of buying second-hand. 'It's meant to be affordable,' says student Leila Hart, who furnished her entire flat from second-hand stores. 'If everything costs the same as in a normal shop, I might as well {{7}} for something new.' Even so, she says she will carry on, because finding a bargain is half the fun: 'It {{8}} me happy to know that something has found a new home.'"
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "options": [
+        "out",
+        "up",
+        "down",
+        "off"
+      ],
+      "answer": 1,
+      "tags": [
+        "idioms"
+      ],
+      "explanationEs": "'Be hard up' es una expresión informal que significa andar escaso de dinero. Con 'out', 'down' u 'off' no existe esa expresión."
+    },
+    {
+      "n": 2,
+      "options": [
+        "tell",
+        "state",
+        "say",
+        "express"
+      ],
+      "answer": 3,
+      "tags": [
+        "collocations"
+      ],
+      "explanationEs": "'Express your style' (expresar tu estilo) es la colocación natural. 'Tell', 'state' y 'say' no se combinan con 'style' de este modo."
+    },
+    {
+      "n": 3,
+      "options": [
+        "forces",
+        "powers",
+        "engines",
+        "strengths"
+      ],
+      "answer": 0,
+      "tags": [
+        "collocations"
+      ],
+      "explanationEs": "'Driving force' es la colocación fija para 'fuerza motriz' o 'motivo principal'. Los demás sustantivos no aceptan 'driving'."
+    },
+    {
+      "n": 4,
+      "options": [
+        "piece",
+        "part",
+        "fraction",
+        "share"
+      ],
+      "answer": 2,
+      "tags": [
+        "fixed-phrases"
+      ],
+      "explanationEs": "'A fraction of' significa 'una pequeña parte de' y es la expresión habitual para hablar de precios muy bajos. 'A part of' no transmite esa idea."
+    },
+    {
+      "n": 5,
+      "options": [
+        "hold",
+        "take",
+        "put",
+        "keep"
+      ],
+      "answer": 3,
+      "tags": [
+        "idioms"
+      ],
+      "explanationEs": "'Keep an eye on' significa vigilar o estar pendiente de algo. 'Hold', 'take' y 'put' no forman la expresión."
+    },
+    {
+      "n": 6,
+      "options": [
+        "loses",
+        "defeats",
+        "beats",
+        "breaks"
+      ],
+      "answer": 1,
+      "tags": [
+        "collocations"
+      ],
+      "explanationEs": "'Defeat the purpose' significa echar a perder el objetivo de algo. 'Lose', 'beat' y 'break' no se combinan con 'purpose' con este sentido."
+    },
+    {
+      "n": 7,
+      "options": [
+        "pick",
+        "choose",
+        "opt",
+        "decide"
+      ],
+      "answer": 2,
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "explanationEs": "'Opt for' significa optar por. Con 'pick', 'choose' o 'decide' la preposición 'for' no encaja (se diría 'pick', 'choose' sin preposición o 'decide on')."
+    },
+    {
+      "n": 8,
+      "options": [
+        "makes",
+        "does",
+        "gets",
+        "keeps"
+      ],
+      "answer": 0,
+      "tags": [
+        "collocations"
+      ],
+      "explanationEs": "'Make someone happy' es la estructura correcta (hacer feliz a alguien). 'Do', 'get' y 'keep' no funcionan con un adjetivo en esta posición."
+    }
+  ]
+}

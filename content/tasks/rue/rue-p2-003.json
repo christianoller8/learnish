@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "rue-p2-003",
+  "type": "rue.p2",
+  "pool": "practice",
+  "title": "Working from home",
+  "difficulty": 2,
+  "tags": [
+    "linkers",
+    "prepositions",
+    "work"
+  ],
+  "instructions": "For questions 1–8, read the text below and think of the word which best fits each gap. Use only one word in each gap.",
+  "instructionsEs": "Lee el texto y escribe una sola palabra en cada hueco.",
+  "text": [
+    "Since working from home became common, millions of employees have discovered {{1}} it has both advantages and disadvantages. On the positive side, there is no daily journey to the office, which saves both time and money. Many people also say they can concentrate better at home, {{2}} there are fewer interruptions from colleagues.",
+    "Nevertheless, remote working is not suitable for everyone. For some, the lack of contact with colleagues can lead to feelings of loneliness. Others find it hard to switch off after work, and end up answering emails late {{3}} the evening. It is also difficult for new employees to learn {{4}} their job when they cannot simply ask the person at the next desk.",
+    "Companies have responded in different ways. A few have asked staff to return to the office full-time, {{5}} others now offer a flexible arrangement which allows employees to spend part of the week at home. Experts believe that this 'hybrid' model is likely to become the standard {{6}} time. Whatever system a company chooses, one thing is clear: managers must learn to judge people {{7}} what they achieve, rather than how many hours they appear to be at their desks. Those {{8}} fail to do so risk losing their best workers."
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "answers": [
+        "that"
+      ],
+      "tags": [
+        "reported-speech"
+      ],
+      "explanationEs": "'Discover that + oración' introduce lo que se descubre. Aquí 'that' es la conjunción que enlaza ambas partes."
+    },
+    {
+      "n": 2,
+      "answers": [
+        "as",
+        "because",
+        "since"
+      ],
+      "tags": [
+        "linkers"
+      ],
+      "explanationEs": "Se necesita un conector de causa: 'as', 'because' o 'since' explican por qué se concentran mejor."
+    },
+    {
+      "n": 3,
+      "answers": [
+        "in",
+        "into"
+      ],
+      "tags": [
+        "prepositions"
+      ],
+      "explanationEs": "Con partes del día se usa 'in the evening'. También vale 'late into the evening' (hasta bien entrada la noche)."
+    },
+    {
+      "n": 4,
+      "answers": [
+        "about"
+      ],
+      "tags": [
+        "prepositions"
+      ],
+      "explanationEs": "'Learn about something' significa informarse o aprender sobre algo. Aquí: aprender cómo es su trabajo."
+    },
+    {
+      "n": 5,
+      "answers": [
+        "while",
+        "whereas",
+        "whilst",
+        "but"
+      ],
+      "tags": [
+        "linkers"
+      ],
+      "explanationEs": "Se contrapone lo que hacen unas empresas con lo que hacen otras. 'While' y 'whereas' sirven para contrastar dos situaciones."
+    },
+    {
+      "n": 6,
+      "answers": [
+        "in",
+        "over",
+        "with"
+      ],
+      "tags": [
+        "fixed-phrases"
+      ],
+      "explanationEs": "'In time', 'over time' y 'with time' significan 'con el tiempo'. Son expresiones fijas."
+    },
+    {
+      "n": 7,
+      "answers": [
+        "by",
+        "on"
+      ],
+      "tags": [
+        "prepositions"
+      ],
+      "explanationEs": "'Judge someone by something' significa juzgar a alguien por algo. 'Judge on' también es posible."
+    },
+    {
+      "n": 8,
+      "answers": [
+        "who",
+        "that"
+      ],
+      "tags": [
+        "relative-clauses"
+      ],
+      "explanationEs": "El relativo para personas es 'who', y 'that' también se acepta en defining relative clauses. Aquí se refiere a 'those' (directivos que no lo hacen)."
+    }
+  ]
+}

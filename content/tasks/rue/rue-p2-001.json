@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "rue-p2-001",
+  "type": "rue.p2",
+  "pool": "practice",
+  "title": "Learning an instrument as an adult",
+  "difficulty": 2,
+  "tags": [
+    "linkers",
+    "prepositions",
+    "education"
+  ],
+  "instructions": "For questions 1–8, read the text below and think of the word which best fits each gap. Use only one word in each gap.",
+  "instructionsEs": "Lee el texto y escribe una sola palabra en cada hueco.",
+  "text": [
+    "Many adults dream of learning to play a musical instrument, but few ever get {{1}} to it. They tell themselves that they are too old, or that they have not got enough time. The truth is that it is never too late to begin. Recent research suggests that adults can actually make progress {{2}} quickly than children, because they understand more about how to practise efficiently.",
+    "Choosing the right teacher is important. Some adults prefer to take lessons in a group. Others, {{3}} the other hand, feel more comfortable with a private tutor who can adapt every lesson to their needs. Whichever you choose, it is a good idea to practise little and often, {{4}} than in one long session once a week. Twenty minutes every day is far more useful {{5}} two hours on Sunday afternoon.",
+    "It also helps to set yourself realistic targets. Nobody expects you to play a difficult piece perfectly in the first month, or, {{6}} that matter, even in the first year. If you try to rush, you will only become frustrated. Instead, aim to enjoy the process. Many learners say the biggest reward is not performing in front of an audience, {{7}} the sense of calm that playing gives them. As one beginner put it, 'It is the only hour of the week {{8}} I do not think about work.'"
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "answers": [
+        "round",
+        "around"
+      ],
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "explanationEs": "'Get round to (doing) something' significa encontrar por fin el momento de hacerlo. Se admite 'round' y 'around'."
+    },
+    {
+      "n": 2,
+      "answers": [
+        "more"
+      ],
+      "tags": [
+        "comparison"
+      ],
+      "explanationEs": "Es una comparación con 'than': 'more quickly than'. Los adverbios de dos o más sílabas forman el comparativo con 'more'."
+    },
+    {
+      "n": 3,
+      "answers": [
+        "on"
+      ],
+      "tags": [
+        "fixed-phrases"
+      ],
+      "explanationEs": "'On the other hand' es la expresión fija para introducir un contraste. No admite otra preposición."
+    },
+    {
+      "n": 4,
+      "answers": [
+        "rather"
+      ],
+      "tags": [
+        "linkers"
+      ],
+      "explanationEs": "'Rather than' significa 'en lugar de'. Aquí va seguido de 'in one long session'."
+    },
+    {
+      "n": 5,
+      "answers": [
+        "than"
+      ],
+      "tags": [
+        "comparison"
+      ],
+      "explanationEs": "Tras el comparativo 'more useful' se usa 'than' para introducir el segundo término de la comparación."
+    },
+    {
+      "n": 6,
+      "answers": [
+        "for"
+      ],
+      "tags": [
+        "fixed-phrases"
+      ],
+      "explanationEs": "'For that matter' es una expresión fija que significa 'y ya puestos' o 'de hecho'. Solo admite 'for'."
+    },
+    {
+      "n": 7,
+      "answers": [
+        "but"
+      ],
+      "tags": [
+        "linkers"
+      ],
+      "explanationEs": "La estructura 'not X, but Y' contrapone dos ideas: no es actuar ante el público, sino la sensación de calma."
+    },
+    {
+      "n": 8,
+      "answers": [
+        "when",
+        "that"
+      ],
+      "tags": [
+        "relative-clauses"
+      ],
+      "explanationEs": "Tras un sustantivo de tiempo ('hour') se usa el relativo 'when'. En lengua informal también se acepta 'that'."
+    }
+  ]
+}

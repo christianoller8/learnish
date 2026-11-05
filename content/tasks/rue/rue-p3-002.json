@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "rue-p3-002",
+  "type": "rue.p3",
+  "pool": "practice",
+  "title": "A village that reinvented itself",
+  "difficulty": 2,
+  "tags": [
+    "word-formation",
+    "travel"
+  ],
+  "instructions": "For questions 1–8, read the text below. Use the word given in capitals at the end of some of the lines to form a word that fits in the gap in the same line.",
+  "instructionsEs": "Forma una palabra a partir de la palabra en mayúsculas para que encaje en el hueco.",
+  "text": [
+    "Twenty years ago, the village of Alcombe suffered from high {{1}}. The local mine had closed, young people were leaving for the city, and the one remaining shop could hardly survive. Today, the picture is completely different. The village is famous for its annual music festival, which attracts several thousand {{2}} each summer.",
+    "The change began when a group of {{3}} residents decided to turn the old mine buildings into an arts centre. At first, many neighbours were {{4}} about the idea, fearing it would be expensive and unpopular. However, the centre's first concert was a great {{5}}, and word soon spread.",
+    "Naturally, success has brought its own problems. Local people complain that the summer crowds make it almost {{6}} to park or even to buy a loaf of bread, and house prices have risen so sharply that few young families can afford to stay. The council is trying to find a {{7}} that keeps everybody happy, perhaps by limiting the number of tickets. For now, though, most villagers feel the festival has been a blessing, and many say they would be {{8}} to see it end."
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "stem": "EMPLOY",
+      "answers": [
+        "unemployment"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Después de 'high' hace falta un sustantivo. El contexto (la mina cerró) pide el sentido negativo: un- + employ + -ment = 'unemployment'."
+    },
+    {
+      "n": 2,
+      "stem": "VISIT",
+      "answers": [
+        "visitors"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "'Several thousand' va seguido de un sustantivo plural de persona: VISIT + -or + -s = 'visitors'."
+    },
+    {
+      "n": 3,
+      "stem": "CONCERN",
+      "answers": [
+        "concerned"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Delante de 'residents' hace falta un adjetivo. 'Concerned residents' son los vecinos preocupados."
+    },
+    {
+      "n": 4,
+      "stem": "ENTHUSIASM",
+      "answers": [
+        "unenthusiastic"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "El contexto ('fearing it would be expensive') pide un adjetivo negativo: un- + enthusiasm → 'unenthusiastic'."
+    },
+    {
+      "n": 5,
+      "stem": "SUCCEED",
+      "answers": [
+        "success"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Tras 'a great' hace falta un sustantivo. El sustantivo de SUCCEED es 'success' (cambia la terminación)."
+    },
+    {
+      "n": 6,
+      "stem": "POSSIBLE",
+      "answers": [
+        "impossible"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Se habla de un problema ('almost ... to park'), así que el adjetivo es negativo: im- + possible = 'impossible'. Ojo: el prefijo es im-, no un-."
+    },
+    {
+      "n": 7,
+      "stem": "SOLVE",
+      "answers": [
+        "solution"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Tras el artículo 'a' hace falta un sustantivo. El sustantivo de SOLVE es 'solution'."
+    },
+    {
+      "n": 8,
+      "stem": "HAPPY",
+      "answers": [
+        "unhappy"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Si el festival es una bendición, a los vecinos les disgustaría que acabara: un- + happy = 'unhappy'."
+    }
+  ]
+}
