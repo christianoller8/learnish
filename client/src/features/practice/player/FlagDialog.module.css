@@ -1,0 +1,34 @@
+.label {
+  display: block;
+  margin-top: var(--space-4);
+  font-size: 13px;
+  font-weight: 600;
+}
+.note {
+  display: block;
+  width: 100%;
+  margin-top: var(--space-1);
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--color-line-strong);
+  background: var(--color-surface);
+  font-size: 16px;
+  line-height: 22px;
+  resize: vertical;
+}
+.note:focus {
+  outline: none;
+  border-color: var(--color-focus);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-focus) 28%, transparent);
+}
+.error {
+  margin-top: var(--space-2);
+  color: var(--color-error);
+  font-size: 14px;
+}
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}

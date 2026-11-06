@@ -1,0 +1,166 @@
+/* Shared layout of the task bodies: split view (text + panel) and the stacked question cards. */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  min-height: calc(100dvh - 130px);
+}
+.reading {
+  padding: var(--space-7) var(--space-8) var(--space-8);
+  border-right: 1px solid var(--color-line);
+  min-width: 0;
+}
+.rubric {
+  font: italic 400 15px/22px var(--font-en);
+  color: var(--color-text-2);
+  max-width: 60ch;
+}
+.title {
+  margin-top: var(--space-4);
+  font: 600 30px/36px var(--font-en);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.cloze {
+  margin-top: var(--space-4);
+  max-width: 64ch;
+  font: 400 18px/34px var(--font-en);
+  hyphens: manual;
+}
+.cloze p + p {
+  margin-top: var(--space-4);
+}
+.panel {
+  padding: 28px var(--space-7) var(--space-7);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  background: var(--color-surface);
+  min-width: 0;
+  align-self: start;
+  position: sticky;
+  top: 64px;
+}
+.panelTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+}
+.panelCount {
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--color-text-2);
+  font-variant-numeric: tabular-nums;
+}
+.context {
+  font: 400 17px/27px var(--font-en);
+  color: var(--color-text-2);
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-2);
+}
+.context mark {
+  background: none;
+  color: var(--color-text);
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--color-focus);
+  padding: 0 2px;
+}
+.hint {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: 14px;
+  color: var(--color-text-3);
+}
+.stemBig {
+  font: 600 22px/28px var(--font-en);
+  letter-spacing: 0.04em;
+  color: var(--color-text);
+}
+
+/* Stacked question cards (Part 4, mini-tests, Listening) */
+.items {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: var(--space-7) var(--space-6) var(--space-10);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  scroll-margin-top: 88px;
+  transition: box-shadow var(--dur-fast) ease;
+}
+.item[data-current='true'] {
+  box-shadow: inset 0 0 0 2px var(--color-focus);
+}
+.itemHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.itemN {
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: 8px;
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-stretch: 75%;
+  font-weight: 800;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.prompt {
+  font: 500 19px/32px var(--font-en);
+}
+.checkRow {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding: var(--space-3) 0;
+  background: linear-gradient(to top, var(--color-bg) 70%, transparent);
+}
+
+@media (max-width: 1023px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .reading {
+    padding: var(--space-5) var(--space-4);
+    border-right: 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .panel {
+    position: static;
+    padding: var(--space-5) var(--space-4) var(--space-8);
+  }
+  .title {
+    font-size: 24px;
+    line-height: 30px;
+  }
+  .items {
+    padding: var(--space-5) var(--space-4) var(--space-10);
+  }
+}

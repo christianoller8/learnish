@@ -1,0 +1,89 @@
+.phase {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-7);
+  align-items: center;
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-2);
+}
+.prompt {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-text-3);
+}
+.text {
+  font: 500 24px/34px var(--font-en);
+  text-wrap: balance;
+}
+.promptActions {
+  display: flex;
+  gap: var(--space-2);
+}
+.hint {
+  font-size: 14px;
+  color: var(--color-text-3);
+}
+.controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+.recorder {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 180px;
+}
+.state {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-2);
+}
+.dot,
+.dotOn {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-line-strong);
+}
+.dotOn {
+  background: var(--color-error-solid);
+  animation: blink 1s ease-in-out infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+.buttons {
+  display: flex;
+  gap: var(--space-2);
+}
+:global(.rm) .dotOn {
+  animation: none;
+}
+@media (max-width: 767px) {
+  .phase {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-5) var(--space-4);
+    gap: var(--space-5);
+  }
+  .controls {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .text {
+    font-size: 21px;
+    line-height: 30px;
+  }
+}

@@ -1,0 +1,82 @@
+.player {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--skill-listening-tint);
+}
+.compact {
+  padding: var(--space-3) var(--space-4);
+  gap: var(--space-2);
+}
+.row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.play {
+  border-radius: var(--radius-full);
+}
+.status {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.bar {
+  width: 100%;
+}
+.caption {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-2);
+  font-variant-numeric: tabular-nums;
+}
+.hint,
+.loading {
+  font-size: 13px;
+  color: var(--color-text-3);
+}
+.bars {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 28px;
+  margin-left: auto;
+  color: var(--skill-listening);
+}
+.bars i {
+  width: 4px;
+  height: 100%;
+  border-radius: 2px;
+  background: currentColor;
+  transform: scaleY(0.25);
+  transform-origin: center;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.barsOn i {
+  animation: bar 900ms var(--ease-in-out) infinite alternate;
+  animation-delay: calc(var(--i) * -170ms);
+}
+@keyframes bar {
+  from {
+    transform: scaleY(0.25);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+:global(.rm) .barsOn i {
+  animation: none;
+  transform: scaleY(0.7);
+}
+@media (prefers-reduced-motion: reduce) {
+  .barsOn i {
+    animation: none;
+    transform: scaleY(0.7);
+  }
+}

@@ -1,0 +1,22 @@
+.meter {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 30px;
+}
+.meter i {
+  width: 5px;
+  height: var(--h);
+  border-radius: 2px;
+  background: var(--color-line-strong);
+  transition: background-color 90ms linear, transform 90ms linear;
+  transform: scaleY(0.85);
+  transform-origin: bottom;
+}
+.meter i.on {
+  background: var(--color-error-solid);
+  transform: scaleY(1);
+}
+:global(.rm) .meter i {
+  transition: none;
+}

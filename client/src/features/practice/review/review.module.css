@@ -1,0 +1,92 @@
+.root {
+  min-height: 100dvh;
+}
+.centered {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: var(--space-10) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.summary {
+  max-width: 40ch;
+}
+.doneActions {
+  display: flex;
+  gap: var(--space-3);
+}
+.card {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-6) var(--space-10);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+.meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-3);
+}
+.from span {
+  color: var(--color-text-2);
+}
+.box {
+  padding: 1px 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-3);
+}
+.sentence {
+  font: 500 21px/36px var(--font-en);
+}
+.situation {
+  font: italic 400 16px/24px var(--font-en);
+  color: var(--color-text-2);
+}
+.blank {
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-2);
+  box-shadow: inset 0 -2px 0 var(--color-line-strong);
+}
+.gapQuestion,
+.extract {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.taskMode {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-2);
+}
+.next {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 650;
+  color: var(--color-text-2);
+}
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+@media (max-width: 767px) {
+  .card {
+    padding: var(--space-5) var(--space-4) var(--space-10);
+  }
+  .sentence {
+    font-size: 19px;
+    line-height: 32px;
+  }
+}

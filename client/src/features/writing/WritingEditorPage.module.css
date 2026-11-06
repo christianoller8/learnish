@@ -1,0 +1,205 @@
+.root {
+  min-height: 100dvh;
+}
+.centered {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: var(--space-10) var(--space-4);
+}
+.skeletons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: var(--space-8);
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-6) var(--space-10);
+}
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.task {
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.rubric {
+  font: 400 17px/27px var(--font-en);
+}
+.question {
+  font: 600 20px/28px var(--font-en);
+}
+.notesTitle {
+  font: italic 400 16px/22px var(--font-en);
+  color: var(--color-text-2);
+}
+.notes {
+  margin: 0;
+  padding-left: var(--space-6);
+  font: 400 17px/27px var(--font-en);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.chip {
+  padding: 2px 12px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  font-size: 13px;
+  color: var(--color-text-2);
+}
+.chip b {
+  color: var(--color-text);
+  font-weight: 650;
+}
+.editor {
+  display: block;
+  width: 100%;
+  min-height: 420px;
+  padding: var(--space-5) var(--space-6);
+  border-radius: var(--radius-lg);
+  border: 1.5px solid var(--color-line-strong);
+  background: var(--color-surface);
+  font: 400 18px/30px var(--font-en);
+  color: var(--color-text);
+  resize: vertical;
+  hyphens: manual;
+  transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+}
+.editor::placeholder {
+  color: var(--color-text-disabled);
+  font-style: italic;
+}
+.editor:hover {
+  border-color: var(--color-text-3);
+}
+.editor:focus {
+  outline: none;
+  border-color: var(--color-focus);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-focus) 28%, transparent);
+}
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  position: sticky;
+  top: 88px;
+  align-self: start;
+}
+.sideTop {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: flex-start;
+}
+.words {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 14px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-2);
+  font-weight: 700;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+.words_below {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+.words_in {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+.words_above {
+  background: var(--color-error-bg);
+  color: var(--color-error);
+}
+.range {
+  font-size: 13px;
+  color: var(--color-text-3);
+}
+.checklist,
+.useful {
+  list-style: none;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.checklist label {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  font-size: 14px;
+  line-height: 20px;
+  cursor: pointer;
+}
+.checklist input {
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+  accent-color: var(--color-action);
+  flex: none;
+}
+.useful li {
+  padding: 4px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-2);
+  font: 400 15px/22px var(--font-en);
+}
+.save {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-3);
+}
+.save_saved {
+  color: var(--color-success);
+}
+.save_offline,
+.save_stale,
+.save_error {
+  color: var(--color-warning);
+}
+.bannerActions {
+  display: inline-flex;
+  gap: var(--space-2);
+}
+@media (max-width: 1023px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+    padding: var(--space-4);
+  }
+  .side {
+    position: static;
+  }
+  .editor {
+    min-height: 320px;
+    padding: var(--space-4);
+  }
+}
+:global(.rm) .words,
+:global(.rm) .editor {
+  transition-duration: 1ms;
+}

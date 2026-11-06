@@ -1,0 +1,143 @@
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.option {
+  position: relative;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) 22px;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 52px;
+  padding: 8px 14px 8px 10px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--color-line-strong);
+  background: var(--color-surface);
+  text-align: left;
+  color: var(--color-text);
+  transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, color var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease, transform var(--dur-press) var(--ease-out), opacity var(--dur-fast) ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .option:hover:not([aria-disabled='true']) {
+    border-color: var(--color-text-3);
+    background: var(--color-surface-2);
+  }
+}
+.option:active:not([aria-disabled='true']) {
+  transform: scale(0.985);
+}
+.option[aria-disabled='true'] {
+  cursor: default;
+}
+.key {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  display: grid;
+  place-items: center;
+  background: var(--color-surface-2);
+  box-shadow: inset 0 0 0 1px var(--color-line-strong);
+  font-stretch: 75%;
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--color-text-2);
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+.text {
+  font: 400 18px/24px var(--font-en);
+}
+.icon {
+  opacity: 0;
+}
+.icon path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+}
+
+.selected {
+  border-color: var(--color-text);
+}
+.selected .key {
+  background: var(--color-text);
+  color: var(--color-bg);
+  box-shadow: none;
+}
+.dim {
+  opacity: 0.55;
+}
+.correct {
+  border-color: var(--color-success-strong);
+  background: var(--color-success-bg);
+  animation: glow 560ms var(--ease-out) 1;
+}
+.correct .key {
+  background: var(--color-success-solid);
+  color: var(--color-on-success-solid);
+  box-shadow: none;
+}
+.correct .icon {
+  opacity: 1;
+  color: var(--color-success);
+}
+.correct .icon path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 240ms var(--ease-out) 60ms;
+}
+.incorrect {
+  border-color: var(--color-error-strong);
+  background: var(--color-error-bg);
+  animation: shake 360ms var(--ease-in-out) 1;
+}
+.incorrect .key {
+  background: var(--color-error-solid);
+  color: var(--color-on-error-solid);
+  box-shadow: none;
+}
+.incorrect .icon {
+  opacity: 1;
+  color: var(--color-error);
+}
+.incorrect .icon path {
+  stroke-dashoffset: 0;
+}
+
+@keyframes glow {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-success-strong) 45%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 10px color-mix(in srgb, var(--color-success-strong) 0%, transparent);
+  }
+}
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  15% {
+    transform: translateX(-7px);
+  }
+  30% {
+    transform: translateX(6px);
+  }
+  45% {
+    transform: translateX(-4px);
+  }
+  60% {
+    transform: translateX(3px);
+  }
+  75% {
+    transform: translateX(-1px);
+  }
+}
+
+/* Reduced motion: same information, no travel or halo */
+:global(.rm) .correct,
+:global(.rm) .incorrect {
+  animation: none;
+}
+:global(.rm) .option {
+  transition-duration: 1ms;
+}

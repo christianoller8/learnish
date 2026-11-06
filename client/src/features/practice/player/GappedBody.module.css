@@ -1,0 +1,200 @@
+.wide {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  height: calc(100dvh - 65px);
+}
+.textCol,
+.bankCol {
+  overflow-y: auto;
+  min-width: 0;
+  scrollbar-gutter: stable;
+}
+.textCol {
+  padding: var(--space-7) var(--space-8) var(--space-9);
+  border-right: 1px solid var(--color-line);
+}
+.bankCol {
+  padding: var(--space-6);
+}
+.narrow {
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.text {
+  max-width: 64ch;
+  font: 400 18px/32px var(--font-en);
+  hyphens: manual;
+}
+.text p + p {
+  margin-top: var(--space-4);
+}
+.rubric {
+  font: italic 400 15px/22px var(--font-en);
+  color: var(--color-text-2);
+}
+.title {
+  margin: var(--space-4) 0;
+  font: 600 30px/36px var(--font-en);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.slot {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  width: 100%;
+  margin: var(--space-2) 0;
+  padding: 6px 12px 6px 6px;
+  border-radius: var(--radius-md);
+  border: 1.5px dashed var(--color-slot);
+  background: transparent;
+  text-align: left;
+  font: inherit;
+  color: var(--color-text-3);
+  transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, transform var(--dur-press) var(--ease-out);
+}
+.slot:active {
+  transform: scale(0.99);
+}
+.n {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--color-line-strong);
+  font: 800 12px/1 var(--font-ui);
+  font-stretch: 75%;
+  color: var(--color-text-2);
+}
+.slotText i {
+  font-size: 15px;
+}
+.filled {
+  border-style: solid;
+  border-color: transparent;
+  background: var(--color-surface-2);
+  color: var(--color-text);
+}
+.current {
+  border-style: solid;
+  border-color: var(--color-focus);
+  background: color-mix(in srgb, var(--color-focus) 10%, var(--color-surface));
+}
+.correct {
+  border-style: solid;
+  border-color: var(--color-success-strong);
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+.incorrect {
+  border-style: solid;
+  border-color: var(--color-error-strong);
+  background: var(--color-error-bg);
+  color: var(--color-error);
+}
+.bank {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.bankTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.count {
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--color-text-2);
+  font-variant-numeric: tabular-nums;
+}
+.sentences {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.sentence {
+  position: relative;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--space-3);
+  padding: 10px 12px 10px 10px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--color-line-strong);
+  background: var(--color-surface);
+  text-align: left;
+  transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, opacity var(--dur-fast) ease,
+    transform var(--dur-press) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .sentence:hover:not([aria-disabled='true']) {
+    border-color: var(--color-text-3);
+    background: var(--color-surface-2);
+  }
+}
+.sentence:active:not([aria-disabled='true']) {
+  transform: scale(0.985);
+}
+.sentence[aria-disabled='true'] {
+  cursor: default;
+}
+.key {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  display: grid;
+  place-items: center;
+  background: var(--color-surface-2);
+  box-shadow: inset 0 0 0 1px var(--color-line-strong);
+  font-stretch: 75%;
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--color-text-2);
+}
+.sentenceText {
+  font: 400 16px/24px var(--font-en);
+  padding-top: 3px;
+}
+.tag {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-3);
+  color: var(--color-text-2);
+  white-space: nowrap;
+  margin-top: 3px;
+}
+.mine {
+  border-color: var(--color-text);
+}
+.mine .key {
+  background: var(--color-text);
+  color: var(--color-bg);
+  box-shadow: none;
+}
+.used {
+  opacity: 0.55;
+}
+.right {
+  border-color: var(--color-success-strong);
+  background: var(--color-success-bg);
+}
+.right .key {
+  background: var(--color-success-solid);
+  color: var(--color-on-success-solid);
+}
+.wrong {
+  border-color: var(--color-error-strong);
+  background: var(--color-error-bg);
+}
+:global(.rm) .slot,
+:global(.rm) .sentence {
+  transition-duration: 1ms;
+}
