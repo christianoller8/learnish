@@ -14,13 +14,14 @@ import styles from './PaperFrame.module.css';
  * confirmation before handing in. When the clock reaches zero it hands the paper in (`autoSubmit`), except for
  * Speaking, where the clock is only a guide.
  *
- * `children` is a render function that receives the remaining milliseconds.
+ * `children` is a render function that receives the remaining milliseconds. `onPausedChange` reports the pause
+ * state to the runner so it can stop what lives outside the frame (the Listening audio).
  *
  * @param {{ session: any, paper: any, examTitle: string, label: string, navigator?: import('react').ReactNode, extras?: import('react').ReactNode,
- *   autoSubmit?: boolean, describe: (remainingMs: number) => string, onSubmit: (options: { auto: boolean }) => Promise<void>,
+ *   autoSubmit?: boolean, onPausedChange?: (paused: boolean) => void, describe: (remainingMs: number) => string, onSubmit: (options: { auto: boolean }) => Promise<void>,
  *   onAbandon: () => void, children: (clock: { remainingMs: number, paused: boolean, busy: boolean }) => import('react').ReactNode }} props
  */
-export function PaperFrame({ session, paper, examTitle, label, navigator, extras, autoSubmit = true, describe, onSubmit, onAbandon, children }) {
+export function PaperFrame({ session, paper, examTitle, label, navigator, extras, autoSubmit = true, onPausedChange, describe, onSubmit, onAbandon, children }) {
   const api = useApi();
   const [paused, setPaused] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -83,8 +84,9 @@ export function PaperFrame({ session, paper, examTitle, label, navigator, extras
   useEffect(() => {
     sync.current = syncClock;
     counting.current = !paused && !busy;
+    onPausedChange?.(paused);
     epoch.current += 1;
-  }, [syncClock, paused, busy]);
+  }, [syncClock, paused, busy, onPausedChange]);
 
   useEffect(() => {
     if (!announce) return undefined;
