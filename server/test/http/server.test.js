@@ -2,11 +2,15 @@ import { request } from 'node:http';
 import { mkdtempSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { afterAll, describe, expect, it } from 'vitest';
+import { afterAll, describe, expect, it, vi } from 'vitest';
 import { buildApp } from '../../src/http/app.js';
 import { FIXTURES_DIR } from '../content/helpers.js';
 import { makeEnv } from '../services/helpers.js';
 import { startServer } from '../../src/main.js';
+
+// These tests start a real server (database, migrations, content load); under CPU load they can take far
+// longer than the global 30 s, as the content suites do.
+vi.setConfig({ testTimeout: 60000 });
 
 const getWithHost = (port, path, host) => new Promise((resolve, reject) => {
   const req = request({ host: '127.0.0.1', port, path, headers: { host } }, (res) => {
