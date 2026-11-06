@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "rue-p5-007",
+  "type": "rue.p5",
+  "pool": "practice",
+  "title": "Hello, world: a year of learning to code",
+  "difficulty": 2,
+  "tags": [
+    "technology",
+    "education"
+  ],
+  "instructions": "You are going to read a blog post by a woman who learnt to write computer programs in her forties. For questions 1–6, choose the answer (A, B, C or D) which you think fits best according to the text.",
+  "instructionsEs": "Lee el texto y elige la opción (A–D) que mejor responde a cada pregunta según lo que dice el texto.",
+  "textType": "blog",
+  "text": [
+    "A year ago today I sat in a windowless room above a bicycle shop and typed my first line of code. It printed the words 'Hello, world' on the screen, and I was so absurdly proud that I took a photo of the monitor and sent it to my mother. She replied with a thumbs-up and the question 'Is that all it does?' I have thought about that question a lot since. The honest answer, twelve months later, is yes, at first. Everything else has been the long road from that one line to something useful.",
+    "People ask why I did it. I was forty-one, a finance administrator at an insurance firm, and I was good at my job in the way that you are good at a job you have stopped noticing. Nothing was wrong. That was the problem. Then a colleague showed me a spreadsheet macro that did in four seconds what took me a whole Friday afternoon, and I felt something I had not felt for years: envy, followed almost immediately by curiosity. I wanted to know how it worked, and I could not find anyone who would explain it without a sigh.",
+    "So I enrolled on an evening course, three nights a week, taught by a patient man called Dev who had left a software job to become a teacher. The group was a mixed bag: a nurse, two students, a retired lorry driver and a woman who sold cheese at the market. The youngest, a boy of nineteen, could do in ten minutes what took me an hour. For the first term I was jealous. Then I noticed that he could not explain what he was doing, and I could. Explaining, I discovered, is half of programming, because a computer is the most literal-minded listener you will ever meet.",
+    "I will not pretend it was pleasant. In month four I spent nine days looking for a bug that turned out to be a single comma in the wrong place, and I came very close to giving up. What kept me going was Dev's advice to write down every error message I met, together with the solution, and to keep the list. By Christmas I had one hundred and forty-three entries. The list had become, without my intending it, a record of how much I had learnt, and on bad days I read it the way other people read old birthday cards.",
+    "In June I applied for a junior job at a small company that makes booking software for dentists. I assumed that my age would count against me. In the interview, the founder, who is younger than I am, told me that she had previously hired three twenty-two-year-olds who wrote beautiful code and could not talk to a customer. 'I can teach someone to write a function,' she said. 'I can't teach them to listen to an angry receptionist.' I started in September, on a salary about a fifth lower than my old one, and I have not regretted it for a single day.",
+    "Would I advise other people to do the same? I would advise them to be honest about their reasons. If you think programming is a way of escaping work you dislike, you will be disappointed, because it has its own boredom and its own Friday afternoons. If you want to feel like a beginner again, to be bad at something in front of other people and slowly stop being bad at it, then yes, absolutely. My mother, by the way, now asks me to fix her phone. I have explained that it does not work like that. She is not listening."
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "stem": "Why does the writer mention her mother's question in the first paragraph?",
+      "options": [
+        "To show that her mother disapproved of the career change.",
+        "To criticise her mother for not understanding technology.",
+        "To admit that her first achievement was in fact very small.",
+        "To explain why she felt nervous about her course."
+      ],
+      "answer": 2,
+      "evidence": "The honest answer, twelve months later, is yes, at first.",
+      "explanationEs": "A la pregunta '¿solo hace eso?' responde con honestidad que sí, al principio: su primer logro fue modesto. No critica a su madre ni habla de nervios ni de desaprobación."
+    },
+    {
+      "n": 2,
+      "stem": "What made the writer decide to learn to code?",
+      "options": [
+        "Seeing a colleague save time made her want to understand how it was done.",
+        "She had become unhappy in her job and wanted a change.",
+        "She wanted to earn more money than she did as an administrator.",
+        "Her employer had offered to pay for an evening course."
+      ],
+      "answer": 0,
+      "evidence": "envy, followed almost immediately by curiosity",
+      "explanationEs": "La macro de su compañero le provocó envidia y enseguida curiosidad. Ella misma dice 'Nothing was wrong': no estaba descontenta, y de hecho ahora cobra menos."
+    },
+    {
+      "n": 3,
+      "stem": "What did the writer realise about the nineteen-year-old on her course?",
+      "options": [
+        "He was too young to understand the course material.",
+        "He worked more slowly than she did.",
+        "He was unwilling to help the other students.",
+        "He lacked a skill that she already had."
+      ],
+      "answer": 3,
+      "evidence": "he could not explain what he was doing, and I could",
+      "explanationEs": "El chico era más rápido, pero no sabía explicar lo que hacía y ella sí; esa habilidad es 'la mitad de la programación'. No era más lento (era más rápido) ni se niega a ayudar."
+    },
+    {
+      "n": 4,
+      "stem": "What did the list of error messages turn out to be?",
+      "options": [
+        "A way of finding mistakes that Dev had missed.",
+        "A record that showed her how much progress she had made.",
+        "A guide that other students borrowed from her.",
+        "A reminder of the problems that had nearly made her quit."
+      ],
+      "answer": 1,
+      "evidence": "a record of how much I had learnt",
+      "explanationEs": "Sin que ella lo pretendiera, la lista se convirtió en prueba de cuánto había aprendido, y la releía en los días malos. Dev se la recomendó para trabajar, no para corregirle errores."
+    },
+    {
+      "n": 5,
+      "stem": "Why does the founder mention the three twenty-two-year-olds?",
+      "options": [
+        "To explain why she dislikes employing younger people.",
+        "To show that she values communication skills as well as technical ability.",
+        "To suggest that she regrets her earlier hiring decisions.",
+        "To warn the writer that the job will be difficult."
+      ],
+      "answer": 1,
+      "evidence": "could not talk to a customer",
+      "explanationEs": "Los tres programaban muy bien pero no sabían hablar con un cliente; ella prefiere enseñar a programar que enseñar a escuchar. Valora la comunicación, no rechaza a los jóvenes."
+    },
+    {
+      "n": 6,
+      "stem": "What advice does the writer give in the last paragraph?",
+      "options": [
+        "Everyone should learn to program, whatever their age.",
+        "People should avoid starting a new career after the age of forty.",
+        "Learners should be clear about why they want to learn, rather than hope to escape work they dislike.",
+        "Anyone who finds their job boring should retrain as a programmer."
+      ],
+      "answer": 2,
+      "evidence": "be honest about their reasons",
+      "explanationEs": "Aconseja ser honesto con los motivos: si buscas escapar de un trabajo que no te gusta, te decepcionarás, porque programar también tiene su aburrimiento. No lo recomienda a todo el mundo ni lo desaconseja a los cuarenta."
+    }
+  ]
+}

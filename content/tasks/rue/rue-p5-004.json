@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "rue-p5-004",
+  "type": "rue.p5",
+  "pool": "practice",
+  "title": "The art of being translated",
+  "difficulty": 3,
+  "tags": [
+    "culture",
+    "work"
+  ],
+  "instructions": "You are going to read a magazine interview with a literary translator. For questions 1–6, choose the answer (A, B, C or D) which you think fits best according to the text.",
+  "instructionsEs": "Lee el texto y elige la opción (A–D) que mejor responde a cada pregunta según lo que dice el texto.",
+  "textType": "interview-article",
+  "text": [
+    "On the desk in Marit Olsen's study there are three dictionaries, a cold cup of coffee and a printout covered in pencil. At fifty-eight, she is one of Britain's most respected translators of Norwegian fiction, yet she says she still opens every new novel with something close to dread. 'The first fifty pages are a negotiation,' she tells me. 'You have to find the voice. Until you can hear it in English, you are only swapping words, and that is not translation.'",
+    "She came to the job late. After university she worked in a publishing office, where one of her tasks was to check other people's translations against the originals. 'It was an education in how not to do it,' she says, laughing. 'Many of them were perfectly accurate and completely dead.' She began translating short stories in the evenings, unpaid, for a small magazine, and it was eleven years before she could afford to leave the office. Even then, her income was so unpredictable that her mother kept asking when she would find 'proper work'.",
+    "What Marit dislikes most is the idea that a good translation is one you forget is a translation. 'That's like saying a good pianist is one who makes you forget the piano,' she says. She believes readers should be allowed to feel that a book comes from somewhere else. Early in her career, an editor asked her to replace the brown goat's cheese that a character eats for breakfast in a Norwegian novel with cheddar, on the grounds that British readers would find it strange. She refused. 'If a character eats brown cheese, readers can be trusted to cope with it,' she says. 'Most of them will be curious. A few may even go and buy some.' The cheese stayed.",
+    "Humour is the hardest thing of all. In one novel she translated, a whole scene depended on a pun that does not exist in English. She spent three days trying to rescue it, filling a notebook with failed versions, before giving up and writing a completely different joke two lines further down. When the author read the finished book, he wrote to tell her he wished he had thought of it himself. 'That is the nicest thing anyone has said about my work,' she says, 'though it was not really a translation at all.'",
+    "The profession itself is less glamorous than its admirers imagine. Most translators are paid a fixed fee per thousand words and receive no share of a book's profits, however well it sells. Their names usually appear on the cover, if at all, in small print. A recent campaign has called for translators to be named on the front of every book, and Marit signed it without hesitation. But she is not optimistic that it will change very much. 'What I would really like is for reviewers to mention the translation at all, even to criticise it,' she says. 'Silence is worse than a bad review. It suggests that nobody noticed the book was written in another language.'",
+    "She is more relaxed about machine translation than many of her colleagues. She uses it herself occasionally, to check a technical term, and finds it good with facts and bad with tone. 'It will keep improving, and I expect it will take over a lot of dull work,' she says. 'But a novel is full of decisions that depend on what the writer wanted you to feel, and a program does not know what anybody wants.' These days she spends one afternoon a month advising a young translator, Ravi Shah, whose first book comes out in the spring. Her only rule, she says, is simple. 'Read every sentence aloud. If you stumble over it, so will the reader.'"
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "stem": "What does Marit say about the start of a new translation?",
+      "options": [
+        "She is unsure of the meaning of the author's vocabulary.",
+        "She must find the book's voice in English before the real work begins.",
+        "She prefers to translate the first fifty pages aloud.",
+        "She expects the early chapters to be the most enjoyable part."
+      ],
+      "answer": 1,
+      "evidence": "Until you can hear it in English, you are only swapping words",
+      "explanationEs": "Para ella las primeras cincuenta páginas son 'una negociación': hasta que no oye la voz en inglés, solo cambia palabras y eso no es traducir. No habla de vocabulario ni de leer en voz alta en ese momento, y empieza cada novela con 'casi pavor', no con placer."
+    },
+    {
+      "n": 2,
+      "stem": "What does Marit say about the translations she checked in the publishing office?",
+      "options": [
+        "They contained serious mistakes that she had to correct.",
+        "They had been written by people who had not read the originals.",
+        "They were correct but lifeless.",
+        "They left out parts of the original text."
+      ],
+      "answer": 2,
+      "evidence": "perfectly accurate and completely dead",
+      "explanationEs": "Dice que muchas eran 'perfectamente exactas y completamente muertas'. Es decir, correctas pero sin vida; por eso descarta los errores graves y las omisiones."
+    },
+    {
+      "n": 3,
+      "stem": "Why does the writer include the story about the brown cheese?",
+      "options": [
+        "To illustrate Marit's belief that readers do not need foreign details simplified for them.",
+        "To prove that foreign food is a good way of selling books.",
+        "To show that editors usually understand what readers want.",
+        "To describe a disagreement that ended her relationship with a publisher."
+      ],
+      "answer": 0,
+      "evidence": "readers can be trusted to cope with it",
+      "explanationEs": "Marit se negó a cambiar el queso por cheddar porque cree que los lectores pueden con lo extranjero. El texto no dice que el queso vendiera libros ni que el desacuerdo rompiera ninguna relación."
+    },
+    {
+      "n": 4,
+      "stem": "What does 'it' refer to in 'he wished he had thought of it himself'?",
+      "options": [
+        "The pun in the original novel.",
+        "The notebook of failed versions.",
+        "The book as a whole.",
+        "The joke she wrote in place of the pun."
+      ],
+      "answer": 3,
+      "evidence": "he wrote to tell her he wished he had thought of it himself",
+      "explanationEs": "Ella renunció al juego de palabras y escribió un chiste distinto dos líneas más abajo; el autor lamenta no haber pensado en ese chiste. El juego de palabras original ya era suyo, así que no podía envidiarlo."
+    },
+    {
+      "n": 5,
+      "stem": "What is Marit's attitude to the campaign for translators to be named on book covers?",
+      "options": [
+        "She disagrees with it because translators prefer to remain unnoticed.",
+        "She backs it, but would prefer reviewers to acknowledge translation.",
+        "She signed it only because colleagues asked her to.",
+        "She believes it would lead to better pay for translators."
+      ],
+      "answer": 1,
+      "evidence": "Marit signed it without hesitation",
+      "explanationEs": "La firmó sin dudarlo, pero lo que de verdad desea es que los críticos mencionen la traducción. No dice que la campaña vaya a subir los sueldos ni que la firmara por compromiso."
+    },
+    {
+      "n": 6,
+      "stem": "What does Marit say about machine translation?",
+      "options": [
+        "It is useful for factual points but weak when it comes to tone.",
+        "It is so inaccurate that she refuses to use it.",
+        "It will soon be able to replace translators of fiction.",
+        "It has already improved enough to deal with the decisions a novel requires."
+      ],
+      "answer": 0,
+      "evidence": "good with facts and bad with tone",
+      "explanationEs": "La usa a veces para un término técnico y la considera buena con los datos pero mala con el tono. Cree que mejorará, pero no que sepa qué quiere el escritor que sientas, así que no sustituirá la traducción de novela."
+    }
+  ]
+}
