@@ -1,13 +1,14 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Banner, Button, Icon, Progress, SegmentedControl } from '../../design/index.js';
+import { isTypingTarget } from '../practice/player/useQuestionKeys.js';
 import { cx } from '../../lib/utils/cx.js';
 import { RATES } from '../../lib/speech/prefs.js';
 import { buildQueue, createSpeechPlayer } from '../../lib/speech/tts.js';
 import { useVoices } from '../../lib/speech/useVoices.js';
 import styles from './AudioPlayer.module.css';
 
-/** Only one audio plays at a time: starting a player stops the previous one. */
-let stopCurrent = null;
+/** The player the user touched last: `R` and `Shift+R` act on it (starting a player already stops the previous one). */
+let keyboardOwner = null;
 
 /**
  * Voice availability notices shared by every listening screen: unsupported browser, no English voice
@@ -48,39 +49,90 @@ function Bars({ active }) {
 }
 
 /**
- * Practice audio player (DESIGN.md §7.4): play/stop, from the start, speed 0.85× / 1×, sentence progress
- * and current speaker. The script is read with the Web Speech API; with no voice it explains what to do.
+ * Practice audio player (DESIGN.md §7.4): play/stop, from the start, repeat the last sentence, speed 0.85× / 1×,
+ * sentence progress and current speaker. The script is read with the Web Speech API; with no voice it explains what to do.
+ * `onActive` reports the fragment that sounds (`{ turnIndex, chunkIndex }`) so a transcript can highlight it; it keeps
+ * pointing at the last fragment while stopped and clears when the whole audio has ended.
  *
- * @param {{ turns: { speaker: string, voice?: 'female'|'male', text: string }[], label?: string, compact?: boolean, voices?: ReturnType<typeof useVoices>, className?: string }} props
+ * Keys (when this was the last player used, outside text fields): `R` starts over, `Shift+R` repeats the last sentence.
+ *
+ * @param {{ turns: { speaker: string, voice?: 'female'|'male', text: string }[], label?: string, compact?: boolean, voices?: ReturnType<typeof useVoices>, className?: string, onActive?: (position: { turnIndex: number, chunkIndex: number } | null) => void }} props
  */
-export function AudioPlayer({ turns, label = 'Audio', compact = false, voices: voicesProp, className }) {
+export function AudioPlayer({ turns, label = 'Audio', compact = false, voices: voicesProp, className, onActive }) {
   const own = useVoices();
   const voices = voicesProp ?? own;
   const [rate, setRate] = useState(voices.rate);
   const [state, setState] = useState({ status: 'idle' });
-  const playerRef = useRef(null);
-
-  const player = useMemo(() => createSpeechPlayer({ onState: (next) => setState(next) }), []);
+  // Queue index of the last fragment that sounded, and where "Reproducir" continues after a stop (null = from the start).
+  const [spoken, setSpoken] = useState(null);
+  const [resumeAt, setResumeAt] = useState(null);
+  const [total, setTotal] = useState(0);
+  const handleState = (next) => {
+    setState(next);
+    if (next.status === 'playing') {
+      setSpoken(next.index);
+      setResumeAt(next.index);
+      setTotal(next.total);
+      onActive?.({ turnIndex: next.turnIndex, chunkIndex: next.chunkIndex });
+    } else if (next.status === 'ended') {
+      // The last fragment of the queue closes the audio; any other end is a repeated sentence that stays put.
+      const all = next.index === next.total - 1;
+      setResumeAt(all ? null : next.index);
+      if (all) onActive?.(null);
+    }
+  };
+  // The player is created once and always calls the latest handler.
+  const handlerRef = useRef(handleState);
   useEffect(() => {
-    playerRef.current = player;
+    handlerRef.current = handleState;
+  });
+  const [player] = useState(() => createSpeechPlayer({ onState: (next) => handlerRef.current(next) }));
+  const handle = useRef({});
+  useEffect(() => {
+    const mine = handle.current;
     return () => {
       player.stop();
-      if (stopCurrent === player.stop) stopCurrent = null;
+      if (keyboardOwner === mine) keyboardOwner = null;
     };
   }, [player]);
 
   const start = useCallback(
-    (nextRate = rate) => {
-      if (stopCurrent && stopCurrent !== player.stop) stopCurrent();
-      stopCurrent = player.stop;
-      player.play(buildQueue(turns, voices.picked, { rate: nextRate }));
+    (range, nextRate = rate) => {
+      keyboardOwner = handle.current;
+      player.play(buildQueue(turns, voices.picked, { rate: nextRate }), range);
     },
     [player, turns, voices.picked, rate],
   );
+  const restart = useCallback(() => start({ from: 0 }), [start]);
+  const repeatSentence = useCallback(() => {
+    if (spoken != null) start({ from: spoken, to: spoken });
+  }, [start, spoken]);
+
+  // R / Shift+R follow the player used last. Instant: no animation is tied to a key.
+  const latest = useRef({ restart, repeatSentence, status: state.status });
+  useEffect(() => {
+    latest.current = { restart, repeatSentence, status: state.status };
+  });
+  useEffect(() => {
+    const onKeyDown = (event) => {
+      if (keyboardOwner !== handle.current || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (isTypingTarget(event.target) || document.querySelector('dialog[open]')) return;
+      if (event.key === 'R' && event.shiftKey) {
+        event.preventDefault();
+        latest.current.repeatSentence();
+      } else if (event.key === 'r' && !event.shiftKey && latest.current.status !== 'idle') {
+        event.preventDefault();
+        latest.current.restart();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   const playing = state.status === 'playing';
   const disabled = !voices.supported || (voices.ready && voices.picked.quality === 'none');
-  const progress = playing && state.total ? (state.index + 1) / state.total : state.status === 'ended' ? 1 : 0;
+  const progress = playing && state.total ? (state.index + 1) / state.total : state.status === 'ended' && resumeAt == null ? 1 : 0;
+  const stoppedMidway = !playing && resumeAt != null && spoken != null;
 
   return (
     <div className={cx(styles.player, compact && styles.compact, className)} role="group" aria-label={label}>
@@ -90,13 +142,24 @@ export function AudioPlayer({ turns, label = 'Audio', compact = false, voices: v
           variant="primary"
           size={compact ? 'md' : 'lg'}
           icon={playing ? 'stop' : 'play'}
-          label={playing ? 'Parar el audio' : state.status === 'ended' ? 'Escuchar otra vez' : 'Reproducir el audio'}
+          label={playing ? 'Parar el audio' : state.status === 'ended' && resumeAt == null ? 'Escuchar otra vez' : 'Reproducir el audio'}
           disabled={disabled}
-          onClick={() => (playing ? player.stop() : start())}
+          onClick={() => (playing ? player.stop() : start({ from: resumeAt ?? 0 }))}
           className={styles.play}
         />
-        <Button variant="secondary" size={compact ? 'sm' : 'md'} icon="replay" disabled={disabled || state.status === 'idle'} onClick={() => start()}>
+        <Button variant="secondary" size={compact ? 'sm' : 'md'} icon="repeat" disabled={disabled || (state.status === 'idle' && spoken == null)} onClick={restart} aria-keyshortcuts="R">
           {compact ? 'Repetir' : 'Desde el principio'}
+        </Button>
+        <Button
+          variant="secondary"
+          size={compact ? 'sm' : 'md'}
+          icon="replay"
+          label={compact ? 'Repetir frase' : undefined}
+          disabled={disabled || spoken == null}
+          onClick={repeatSentence}
+          aria-keyshortcuts="Shift+R"
+        >
+          {compact ? undefined : 'Repetir frase'}
         </Button>
         {!compact && (
           <SegmentedControl
@@ -106,7 +169,7 @@ export function AudioPlayer({ turns, label = 'Audio', compact = false, voices: v
             onChange={(value) => {
               const next = Number(value);
               setRate(next);
-              if (playing) start(next);
+              if (playing) start({ from: 0 }, next);
             }}
             options={RATES.map((r) => ({ value: String(r), label: `${String(r).replace('.', ',')}×` }))}
           />
@@ -121,6 +184,8 @@ export function AudioPlayer({ turns, label = 'Audio', compact = false, voices: v
               <Icon name="volume" size={16} /> Frase {state.index + 1} de {state.total}
               {state.speaker ? <> · Hablando: <span lang="en">{state.speaker}</span></> : null}
             </>
+          ) : stoppedMidway ? (
+            `Parado en la frase ${spoken + 1} de ${total}`
           ) : state.status === 'ended' ? (
             'Audio terminado'
           ) : state.status === 'error' ? (

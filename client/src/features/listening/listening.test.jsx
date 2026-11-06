@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { buildQuestions } from '../practice/answerState.js';
 import { AudioPlayer } from './AudioPlayer.jsx';
 import { ListeningBody } from './ListeningBody.jsx';
+import { Transcript } from './Transcript.jsx';
 
 class FakeUtterance {
   constructor(text) {
@@ -66,6 +67,92 @@ describe('AudioPlayer', () => {
   });
 });
 
+// Two turns, the first one long enough to be read in two fragments.
+const longTurn = `${'The first sentence is quite long and keeps going for a while so that it fills a fragment. '.repeat(1).trim()} ${'The second sentence is also long and keeps going so that it needs its own fragment in the queue. Here is one more.'}`;
+const longTurns = [
+  { speaker: 'Woman', voice: 'female', text: longTurn },
+  { speaker: 'Man', voice: 'male', text: 'Thanks for that.' },
+];
+
+describe('AudioPlayer: repeat the sentence', () => {
+  afterEach(removeSynth);
+
+  it('is disabled until something has sounded, then repeats only the last fragment', async () => {
+    const synth = installSynth([hazel]);
+    const onActive = vi.fn();
+    render(<AudioPlayer turns={longTurns} label="Audio" onActive={onActive} />);
+    const repeat = screen.getByRole('button', { name: 'Repetir frase' });
+    expect(repeat).toBeDisabled();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Reproducir el audio' }));
+    expect(synth.speak).toHaveBeenCalledTimes(1);
+    const firstText = synth.speak.mock.calls[0][0].text;
+    expect(onActive).toHaveBeenLastCalledWith({ turnIndex: 0, chunkIndex: 0 });
+    expect(screen.getByRole('button', { name: 'Repetir frase' })).toBeEnabled();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Parar el audio' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Repetir frase' }));
+    expect(synth.speak).toHaveBeenCalledTimes(2);
+    expect(synth.speak.mock.calls[1][0].text).toBe(firstText);
+    // Only that fragment is queued: when it ends nothing else is spoken.
+    synth.speak.mock.calls[1][0].onend();
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(synth.speak).toHaveBeenCalledTimes(2);
+    expect(onActive).not.toHaveBeenLastCalledWith(null);
+  });
+
+  it('continues from the fragment where it stopped, and starts over once it has ended', async () => {
+    const synth = installSynth([hazel]);
+    render(<AudioPlayer turns={longTurns} label="Audio" />);
+    await userEvent.click(screen.getByRole('button', { name: 'Reproducir el audio' }));
+    // First fragment ends; after the pause the second one starts.
+    synth.speak.mock.calls[0][0].onend();
+    await vi.waitFor(() => expect(synth.speak).toHaveBeenCalledTimes(2));
+    const secondText = synth.speak.mock.calls[1][0].text;
+    await userEvent.click(screen.getByRole('button', { name: 'Parar el audio' }));
+    expect(screen.getByText(/Parado en la frase 2 de/)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Reproducir el audio' }));
+    expect(synth.speak.mock.calls.at(-1)[0].text).toBe(secondText);
+  });
+
+  it('Shift+R repeats the sentence of the player used last, but not while typing', async () => {
+    const synth = installSynth([hazel]);
+    render(
+      <>
+        <AudioPlayer turns={longTurns} label="Audio" />
+        <input aria-label="campo" />
+      </>,
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Reproducir el audio' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Parar el audio' }));
+    const count = synth.speak.mock.calls.length;
+    await userEvent.keyboard('{Shift>}R{/Shift}');
+    expect(synth.speak).toHaveBeenCalledTimes(count + 1);
+    await userEvent.click(screen.getByLabelText('campo'));
+    await userEvent.keyboard('{Shift>}R{/Shift}');
+    expect(synth.speak).toHaveBeenCalledTimes(count + 1);
+  });
+});
+
+describe('Transcript highlight', () => {
+  it('marks the fragment that sounds with aria-current', () => {
+    const script = [{ speaker: 'Woman', text: longTurn }];
+    const { rerender } = render(<Transcript script={script} defaultOpen active={{ turnIndex: 0, chunkIndex: 0 }} />);
+    const current = document.querySelectorAll('[aria-current="true"]');
+    expect(current).toHaveLength(1);
+    expect(current[0].textContent).toMatch(/^The first sentence/);
+    rerender(<Transcript script={script} defaultOpen active={{ turnIndex: 0, chunkIndex: 1 }} />);
+    expect(document.querySelector('[aria-current="true"]').textContent).toMatch(/second sentence/);
+    rerender(<Transcript script={script} defaultOpen active={null} />);
+    expect(document.querySelector('[aria-current="true"]')).toBeNull();
+  });
+
+  it('keeps the whole text readable', () => {
+    render(<Transcript script={[{ speaker: 'Man', text: 'Thanks for that.' }]} defaultOpen />);
+    expect(screen.getByText('Thanks for that.')).toBeInTheDocument();
+  });
+});
+
 describe('ListeningBody', () => {
   beforeEach(() => installSynth([hazel]));
   afterEach(removeSynth);
@@ -108,6 +195,7 @@ describe('ListeningBody', () => {
     render(<ListeningBody ctx={base({ mode: 'exam', showFeedback: false, results: { 'l.1': result } })} />);
     expect(screen.queryByRole('group', { name: 'Audio de la parte' })).not.toBeInTheDocument();
     expect(screen.queryByText('Ver la transcripción completa')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Repetir frase' })).not.toBeInTheDocument();
   });
 
   it('reports a chosen option', async () => {

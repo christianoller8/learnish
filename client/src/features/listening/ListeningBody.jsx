@@ -1,4 +1,4 @@
-import { Fragment } from 'react';
+import { Fragment, useState } from 'react';
 import { GapInput } from '../practice/player/Gap.jsx';
 import { ItemCard } from '../practice/player/ItemsBody.jsx';
 import { MatchSelect } from '../practice/player/MatchSelect.jsx';
@@ -20,6 +20,9 @@ export function ListeningBody({ ctx }) {
   const { task, questions, results } = ctx;
   const exam = ctx.mode === 'exam';
   const voices = useVoices();
+  // Fragment that sounds, by player (a shared one for Parts 2 and 4, one per question for Parts 1 and 3).
+  const [active, setActive] = useState({});
+  const watch = (key) => (position) => setActive((prev) => ({ ...prev, [key]: position }));
   const allGraded = questions.every((q) => results[q.id]);
   const used = new Set(questions.map((q) => ctx.answers[q.id]?.choice).filter((c) => typeof c === 'number'));
 
@@ -41,7 +44,7 @@ export function ListeningBody({ ctx }) {
 
       {sharedAudio && (
         <div className={local.sticky}>
-          <AudioPlayer turns={task.script} label="Audio de la parte" voices={voices} />
+          <AudioPlayer turns={task.script} label="Audio de la parte" voices={voices} onActive={watch('part')} />
         </div>
       )}
 
@@ -76,12 +79,12 @@ export function ListeningBody({ ctx }) {
                 <p className={local.situation} lang="en">
                   {q.context}
                 </p>
-                {!exam && <AudioPlayer turns={q.script} label={`Extracto ${q.n}`} compact voices={voices} />}
+                {!exam && <AudioPlayer turns={q.script} label={`Extracto ${q.n}`} compact voices={voices} onActive={watch(q.id)} />}
                 <p className={styles.prompt} lang="en">
                   {q.stem}
                 </p>
                 <OptionGroup label={`Opciones de la pregunta ${q.n}`} options={q.options} value={choice} correct={result?.correctAnswer?.choice} graded={Boolean(result)} disabled={ctx.readOnly} onSelect={pick} />
-                {result && !exam && <Transcript script={q.script} />}
+                {result && !exam && <Transcript script={q.script} active={active[q.id]} />}
               </>
             )}
             {task.type === 'listening.p2' && (
@@ -105,7 +108,7 @@ export function ListeningBody({ ctx }) {
                 <p className={local.speaker} lang="en">
                   {q.speakerLabel}
                 </p>
-                {!exam && <AudioPlayer turns={q.script} label={q.speakerLabel} compact voices={voices} />}
+                {!exam && <AudioPlayer turns={q.script} label={q.speakerLabel} compact voices={voices} onActive={watch(q.id)} />}
                 <MatchSelect
                   label={`Opción de ${q.speakerLabel}`}
                   count={task.options.length}
@@ -116,7 +119,7 @@ export function ListeningBody({ ctx }) {
                   used={used}
                   onSelect={pick}
                 />
-                {result && !exam && <Transcript script={q.script} />}
+                {result && !exam && <Transcript script={q.script} active={active[q.id]} />}
               </>
             )}
             {task.type === 'listening.p4' && (
@@ -131,7 +134,7 @@ export function ListeningBody({ ctx }) {
         );
       })}
 
-      {!exam && allGraded && (task.type === 'listening.p2' || task.type === 'listening.p4') && <Transcript script={task.script} title="Ver la transcripción completa" defaultOpen />}
+      {!exam && allGraded && (task.type === 'listening.p2' || task.type === 'listening.p4') && <Transcript script={task.script} title="Ver la transcripción completa" defaultOpen active={active.part} />}
     </div>
   );
 }

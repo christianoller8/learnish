@@ -29,6 +29,15 @@
   gap: var(--space-3);
   font: 400 16px/26px var(--font-en);
 }
+.chunk {
+  border-radius: 4px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+.active {
+  background: var(--color-selection);
+}
 .speaker {
   font: 700 13px/26px var(--font-ui);
   color: var(--color-text-2);
