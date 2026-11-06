@@ -1,0 +1,112 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+}
+.lead {
+  max-width: 60ch;
+}
+.tabs {
+  margin-top: var(--space-4);
+}
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-9);
+  margin-top: var(--space-6);
+}
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.pageHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-line);
+}
+.pageTitle {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.pageTitle h2 {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+.part {
+  font-stretch: 75%;
+  font-weight: 800;
+  color: var(--color-text-3);
+  font-variant-numeric: tabular-nums;
+}
+.count {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-3);
+  font-variant-numeric: tabular-nums;
+}
+.pageActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.minutes {
+  font-size: 13px;
+  color: var(--color-text-3);
+  margin-right: var(--space-2);
+}
+.description {
+  color: var(--color-text-2);
+  max-width: 64ch;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: var(--space-5) var(--space-4);
+  margin: 0;
+  padding: var(--space-2) 0 0;
+  list-style: none;
+}
+.slotTitle {
+  position: absolute;
+  inset: auto 8px 10px;
+  font-size: 12px;
+  line-height: 14px;
+  font-weight: 600;
+  color: var(--color-text-3);
+  text-align: center;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.skeletons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.skeletonRow {
+  display: flex;
+  gap: var(--space-4);
+}
+@media (max-width: 767px) {
+  .pageActions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .minutes {
+    flex-basis: 100%;
+  }
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  }
+}
