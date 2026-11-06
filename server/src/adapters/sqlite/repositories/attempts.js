@@ -97,7 +97,7 @@ export function createAttemptRepository(db) {
     },
 
     addUserAcceptedAnswer(questionId, answerNorm, at) {
-      db.prepare('INSERT OR IGNORE INTO user_accepted_answer (question_id, answer_norm, created_at) VALUES (@questionId, @answerNorm, @at)').run({ questionId, answerNorm, at });
+      db.prepare('INSERT INTO user_accepted_answer (question_id, answer_norm, created_at) VALUES (@questionId, @answerNorm, @at) ON CONFLICT(question_id, answer_norm) DO NOTHING').run({ questionId, answerNorm, at });
     },
 
     listUserAcceptedAnswers(questionId) {

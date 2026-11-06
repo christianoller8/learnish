@@ -7,7 +7,7 @@
 export function createTheoryProgressRepository(db) {
   return {
     markRead(topicId, at) {
-      return db.prepare('INSERT OR IGNORE INTO theory_progress (topic_id, read_at) VALUES (@topicId, @at)').run({ topicId, at }).changes > 0;
+      return db.prepare('INSERT INTO theory_progress (topic_id, read_at) VALUES (@topicId, @at) ON CONFLICT(topic_id) DO NOTHING').run({ topicId, at }).changes > 0;
     },
     listRead() {
       return db.prepare('SELECT topic_id, read_at FROM theory_progress ORDER BY read_at, topic_id').all().map((r) => ({ topicId: r.topic_id, readAt: r.read_at }));
