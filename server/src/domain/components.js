@@ -79,3 +79,29 @@ const TYPE_NAMES_ES = {
 export function typeNameEs(type) {
   return TYPE_NAMES_ES[type] ?? type;
 }
+
+const TYPE_DESCRIPTIONS_ES = {
+  'rue.p1': 'Elige la palabra que mejor encaja en cada hueco del texto.',
+  'rue.p2': 'Completa cada hueco con una sola palabra.',
+  'rue.p3': 'Forma la palabra que encaja a partir de la palabra dada.',
+  'rue.p4': 'Reescribe la frase con la palabra clave sin cambiarla.',
+  'rue.p5': 'Lee un texto largo y contesta preguntas de opción múltiple.',
+  'rue.p6': 'Coloca en el texto las frases que faltan.',
+  'rue.p7': 'Relaciona cada afirmación con la sección del texto.',
+  drill: 'Preguntas cortas para practicar un punto de gramática.',
+  'writing.p1': 'Escribe un ensayo con las dos ideas dadas y una tuya.',
+  'writing.p2': 'Escribe un artículo, correo, carta, informe o reseña.',
+  'listening.p1': 'Escucha ocho extractos breves y elige la respuesta.',
+  'listening.p2': 'Completa las frases con lo que oyes en el monólogo.',
+  'listening.p3': 'Relaciona a cada hablante con la opción que corresponde.',
+  'listening.p4': 'Escucha una entrevista y contesta preguntas.',
+  'speaking.p1': 'Contesta preguntas personales del examinador.',
+  'speaking.p2': 'Compara dos escenas y contesta una pregunta.',
+  'speaking.p3': 'Habla con tu compañero y llegad a una decisión.',
+  'speaking.p4': 'Comenta con el examinador el tema de la parte 3.',
+};
+
+/** Short Spanish description of a task type. */
+export function typeDescriptionEs(type) {
+  return TYPE_DESCRIPTIONS_ES[type] ?? '';
+}

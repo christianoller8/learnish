@@ -13,8 +13,7 @@ export default defineConfig({
       thresholds: {
         'src/domain/**': { lines: 90, branches: 90 },
         'src/content-schema/**': { lines: 85, branches: 80 },
-        // Phase 1 (BE): enable once src/services/** has files.
-        // 'src/services/**': { lines: 80, branches: 70 },
+        'src/services/**': { lines: 80, branches: 70 },
       },
     },
   },
