@@ -1,8 +1,5 @@
-import ReactDOM from 'react-dom/client'
-import App from './App.jsx'
-import './index.css'
+import ReactDOM from 'react-dom/client';
+import Pruebas from './features/sandbox/Pruebas.jsx';
 
-ReactDOM.createRoot(document.getElementById('root')).render(<App />)
-
-
-
+// Placeholder until the app shell lands (next commits).
+ReactDOM.createRoot(document.getElementById('root')).render(<Pruebas />);
