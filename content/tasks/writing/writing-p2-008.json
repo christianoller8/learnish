@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "writing-p2-008",
+  "pool": "practice",
+  "title": "Letter: thanking a host family",
+  "difficulty": 2,
+  "tags": [
+    "relationships",
+    "travel"
+  ],
+  "type": "writing.p2",
+  "genre": "letter",
+  "instructions": "Write your answer in 140–190 words in an appropriate style.",
+  "instructionsEs": "Escribe entre 140 y 190 palabras, con el formato y el registro que pide la tarea.",
+  "context": "You have just returned home after spending two weeks with an English host family, the Parkers, while attending a language course.\n\nWrite a letter to Jane and Tom Parker. In your letter, you should:\n- thank them for having you\n- say what you enjoyed most\n- invite them to visit you next summer.\n\nWrite your letter.",
+  "targetReader": "your English host family, the Parkers",
+  "register": "informal",
+  "wordRange": [
+    140,
+    190
+  ],
+  "modelAnswer": {
+    "text": "Dear Jane and Tom,\n\nI'm writing to say a huge thank you for having me in your home. I arrived back safely on Saturday, but I still feel as if part of me is in Bristol with you!\n\nI enjoyed so many things that it's difficult to choose. The day we spent walking along the coast was perfect, even though we got completely soaked, and I'll never forget Tom's attempt to teach me cricket in the garden. Jane, your cooking was wonderful, too. I've already tried to make your apple crumble, but sadly it didn't taste the same.\n\nMy English has improved enormously thanks to you. Talking to you every evening made me more confident, and my teacher says I speak much more naturally now.\n\nI would love to return the favour. Why don't you come and stay with us next summer? My parents would be delighted to show you around, and I promise the weather will be better!\n\nPlease give my love to Lucy and the dog.\n\nWith all my love,\nSofia",
+    "commentaryEs": "Content: agradece, cuenta con detalle qué le gustó (excursión, críquet, cocina) y hace la invitación con una razón. Communicative Achievement: tono cálido y personal, con humor ('I promise the weather will be better!'), adecuado para una familia que ha sido amable. Organisation: apertura, recuerdos, mejora de su inglés, invitación y despedida afectuosa. Language: contracciones y expresiones naturales ('return the favour', 'soaked'), pasados variados y 'even though'. Es registro informal, por eso se despide con 'With all my love'.",
+    "scores": {
+      "content": 5,
+      "communicativeAchievement": 5,
+      "organisation": 5,
+      "language": 5
+    }
+  },
+  "usefulLanguage": [
+    "I'm writing to say a huge thank you for…",
+    "I still feel as if…",
+    "I'll never forget…",
+    "thanks to you",
+    "I would love to return the favour.",
+    "Why don't you come and stay…?",
+    "With all my love,"
+  ],
+  "checklistEs": [
+    "Carta informal: \"Dear Jane and Tom,\" + \"Best wishes,\" / \"With love,\" / \"With all my love,\".",
+    "Primer párrafo con el motivo de la carta (\"I am writing to…\").",
+    "Cubres todos los puntos de la tarea con detalles concretos.",
+    "Registro coherente: formal (sin contracciones) o informal (con contracciones y tono cercano).",
+    "Cuentas las palabras: entre 140 y 190.",
+    "Revisas concordancia, tiempos verbales y ortografía antes de entregar."
+  ]
+}

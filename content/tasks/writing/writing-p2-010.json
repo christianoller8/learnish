@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "writing-p2-010",
+  "pool": "practice",
+  "title": "Report: public transport for young people",
+  "difficulty": 3,
+  "tags": [
+    "travel",
+    "environment"
+  ],
+  "type": "writing.p2",
+  "genre": "report",
+  "instructions": "Write your answer in 140–190 words in an appropriate style.",
+  "instructionsEs": "Escribe entre 140 y 190 palabras, con el formato y el registro que pide la tarea.",
+  "context": "The town council wants to know what young people think of local public transport. You have carried out a short survey among fifty students aged 14–18.\n\nWrite a report for the council. In your report, you should:\n- say what works well\n- describe the main problems\n- recommend changes.\n\nWrite your report.",
+  "targetReader": "the town council",
+  "register": "formal",
+  "wordRange": [
+    140,
+    190
+  ],
+  "modelAnswer": {
+    "text": "Report: Public Transport for Young People in Eastbury\n\nIntroduction\nThis report was written for the town council. It is based on a survey of fifty students aged 14 to 18 and looks at their experience of local buses and trains.\n\nStrengths\nMost respondents agree that the bus service is frequent during the day and that the new electronic ticket is convenient. The railway station is also within walking distance for the majority.\n\nWeaknesses\nThe main complaint is the lack of evening services. After nine o'clock there are no buses to the suburbs, so teenagers who attend late activities depend on their parents. In addition, student fares are considered too high, particularly for those travelling daily.\n\nRecommendations\nI recommend introducing two later buses on Friday and Saturday nights, and offering a reduced monthly pass to students. These measures would be inexpensive and would make a real difference.\n\nConclusion\nTransport in Eastbury works well during the day, but young people need better options in the evening.",
+    "commentaryEs": "Content: incluye lo que funciona, los problemas y las recomendaciones, apoyados en una encuesta. Communicative Achievement: tono formal y objetivo ('Most respondents agree'), y las recomendaciones son concretas y moderadas en coste. Organisation: encabezados bien elegidos (Strengths, Weaknesses, Recommendations) y conclusión que resume. Language: léxico propio de informes ('respondents', 'within walking distance', 'reduced monthly pass') y estructuras impersonales o pasivas ('are considered too high'). Muy buen modelo para el 5.",
+    "scores": {
+      "content": 5,
+      "communicativeAchievement": 5,
+      "organisation": 5,
+      "language": 5
+    }
+  },
+  "usefulLanguage": [
+    "This report is based on…",
+    "Most respondents agree that…",
+    "The main complaint is…",
+    "In addition, …",
+    "I recommend introducing…",
+    "These measures would…",
+    "within walking distance"
+  ],
+  "checklistEs": [
+    "Título y encabezados cortos (Introduction, ..., Recommendations/Conclusion).",
+    "Tratas cada punto que pide la tarea bajo su propio encabezado.",
+    "Registro neutro o formal y estilo impersonal; sin tono conversacional.",
+    "Propones recomendaciones concretas y realistas con \"I suggest / I recommend / should\".",
+    "Cuentas las palabras (los encabezados cuentan): entre 140 y 190.",
+    "Revisas concordancia, tiempos verbales y ortografía antes de entregar."
+  ]
+}

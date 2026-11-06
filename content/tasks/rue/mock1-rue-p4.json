@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mock1-rue-p4",
+  "type": "rue.p4",
+  "pool": "mock",
+  "title": "Key word transformations: mock exam 1",
+  "difficulty": 2,
+  "tags": [
+    "reported-speech",
+    "passive",
+    "comparison",
+    "linkers"
+  ],
+  "instructions": "For questions 1–6, complete the second sentence so that it has a similar meaning to the first sentence, using the word given. Do not change the word given. You must use between two and five words, including the word given.",
+  "instructionsEs": "Completa la segunda frase con 2 a 5 palabras, incluida la palabra clave, que no puedes cambiar.",
+  "questions": [
+    {
+      "n": 1,
+      "sentence": "I realised I had lost my keys only when I got home.",
+      "keyword": "UNTIL",
+      "before": "I didn't realise I had lost my keys",
+      "after": "home.",
+      "answers": [
+        "until I got",
+        "until I arrived",
+        "until I reached",
+        "until I came"
+      ],
+      "chunks": [
+        [
+          "until"
+        ],
+        [
+          "I got",
+          "I arrived",
+          "I reached",
+          "I came"
+        ]
+      ],
+      "explanationEs": "'Only when' se transforma en una negación con 'until': 'I didn't realise ... until I got home'."
+    },
+    {
+      "n": 2,
+      "sentence": "The coffee was so hot that I couldn't drink it.",
+      "keyword": "TOO",
+      "before": "The coffee was",
+      "after": "to drink.",
+      "answers": [
+        "too hot for me",
+        "far too hot for me",
+        "much too hot for me"
+      ],
+      "chunks": [
+        [
+          "too hot",
+          "far too hot",
+          "much too hot"
+        ],
+        [
+          "for me"
+        ]
+      ],
+      "explanationEs": "'So ... that' (consecuencia) equivale a 'too + adjetivo + for + persona + to + infinitivo'."
+    },
+    {
+      "n": 3,
+      "sentence": "Someone must repair the roof before winter.",
+      "keyword": "BE",
+      "before": "The roof",
+      "after": "repaired before winter.",
+      "answers": [
+        "must be",
+        "has to be",
+        "needs to be",
+        "has got to be"
+      ],
+      "chunks": [
+        [
+          "must",
+          "has to",
+          "needs to",
+          "has got to"
+        ],
+        [
+          "be"
+        ]
+      ],
+      "explanationEs": "En la pasiva con un modal se usa 'modal + be + participio': 'The roof must be repaired'."
+    },
+    {
+      "n": 4,
+      "sentence": "'Let's go to the beach,' said Lucy.",
+      "keyword": "SUGGESTED",
+      "before": "Lucy",
+      "after": "to the beach.",
+      "answers": [
+        "suggested going",
+        "suggested that we go",
+        "suggested we go",
+        "suggested we should go",
+        "suggested that we should go"
+      ],
+      "chunks": [
+        [
+          "suggested"
+        ],
+        [
+          "going",
+          "that we go",
+          "we go",
+          "we should go",
+          "that we should go"
+        ]
+      ],
+      "explanationEs": "'Suggest' lleva gerundio o una subordinada con 'that we go / should go'. No se usa 'suggest to + infinitivo'."
+    },
+    {
+      "n": 5,
+      "sentence": "I have never read such a boring book.",
+      "keyword": "MOST",
+      "before": "This is",
+      "after": "I have ever read.",
+      "answers": [
+        "the most boring book",
+        "easily the most boring book"
+      ],
+      "chunks": [
+        [
+          "the most",
+          "easily the most"
+        ],
+        [
+          "boring book"
+        ]
+      ],
+      "explanationEs": "'Never ... such a + adjetivo' se transforma en un superlativo con 'the most + adjetivo largo'."
+    },
+    {
+      "n": 6,
+      "sentence": "'Don't forget to lock the door,' Mum said to me.",
+      "keyword": "REMINDED",
+      "before": "Mum",
+      "after": "the door.",
+      "answers": [
+        "reminded me to lock"
+      ],
+      "chunks": [
+        [
+          "reminded me"
+        ],
+        [
+          "to lock"
+        ]
+      ],
+      "explanationEs": "'Remind + persona + to + infinitivo' expresa un recordatorio en estilo indirecto."
+    }
+  ]
+}

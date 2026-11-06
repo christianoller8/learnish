@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "writing-p2-005",
+  "pool": "practice",
+  "title": "Email: advice for a friend's visit",
+  "difficulty": 1,
+  "tags": [
+    "travel",
+    "friends"
+  ],
+  "type": "writing.p2",
+  "genre": "email",
+  "instructions": "Write your answer in 140–190 words in an appropriate style.",
+  "instructionsEs": "Escribe entre 140 y 190 palabras, con el formato y el registro que pide la tarea.",
+  "context": "You have received an email from your English-speaking friend, Chris, who is coming to stay with you for a week next month.\n\n---\nI can't wait to visit! I've never been to your city, so I'm not sure what to pack. What do you think we should do on my first day? And I'd love to try some typical food, so any ideas?\n---\n\nWrite your email to Chris, answering his questions.",
+  "targetReader": "your friend Chris",
+  "register": "informal",
+  "wordRange": [
+    140,
+    190
+  ],
+  "modelAnswer": {
+    "text": "Hi Chris,\n\nGreat to hear from you! I'm so excited that you're finally coming.\n\nFirst, packing. The weather can change quickly here, so bring a light jacket for the evenings as well as shorts and sunglasses. And don't forget comfortable shoes, because we'll do a lot of walking on cobbled streets.\n\nFor your first day, I suggest we take it easy. You'll probably be tired after the journey, so we could have a late breakfast, then stroll around the old town and watch the sunset from the bridge. We can leave the museums for later in the week.\n\nAs for food, you must try paella, but only in the evening, because that's when it's made properly! I'll also take you to my favourite bakery for a pastry unlike anything you've ever tasted.\n\nLet me know your flight details and I'll meet you at the airport.\n\nSee you soon,\nAlex",
+    "commentaryEs": "Content: responde a las tres preguntas (equipaje, primer día, comida) y añade un detalle práctico final (los datos del vuelo). Communicative Achievement: tono amistoso y natural, con contracciones, exclamaciones y expresiones coloquiales ('take it easy'), perfectas para un amigo. Organisation: saludo, un párrafo por pregunta y despedida. Language: sugerencias variadas ('I suggest we…', 'we could…'), 'a pastry unlike anything you've ever tasted' y buen uso de futuros. Para llegar al 5 en Language, añade una estructura más compleja, por ejemplo un condicional ('If you get tired, we could…').",
+    "scores": {
+      "content": 5,
+      "communicativeAchievement": 5,
+      "organisation": 5,
+      "language": 4
+    }
+  },
+  "usefulLanguage": [
+    "Great to hear from you!",
+    "I'm so excited that…",
+    "I suggest we…",
+    "we could…",
+    "As for…",
+    "Let me know…",
+    "See you soon,"
+  ],
+  "checklistEs": [
+    "Saludo y despedida adecuados al registro (informal: \"Hi Sam,\" y \"Best wishes\"; formal: \"Dear Ms Brooks,\" y \"Yours sincerely\").",
+    "Respondes a todas las preguntas o puntos de la tarea.",
+    "Explicas con claridad el motivo del correo en la primera frase.",
+    "Registro coherente de principio a fin: contracciones solo si es informal.",
+    "Cuentas las palabras: entre 140 y 190.",
+    "Revisas concordancia, tiempos verbales y ortografía antes de entregar."
+  ]
+}

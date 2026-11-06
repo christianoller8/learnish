@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mock2-writing-p1",
+  "pool": "mock",
+  "title": "Sport for every student",
+  "difficulty": 2,
+  "tags": [
+    "sport",
+    "education",
+    "linkers"
+  ],
+  "type": "writing.p1",
+  "genre": "essay",
+  "instructions": "Write an essay using ALL the notes and give reasons for your point of view. Write your answer in 140–190 words in an appropriate style.",
+  "instructionsEs": "Escribe un ensayo que trate las dos ideas dadas y añada una tercera idea tuya (your own idea). Justifica tu opinión y escribe entre 140 y 190 palabras.",
+  "context": "In your English class you have been talking about sport in schools. Now your English teacher has asked you to write an essay.",
+  "question": "Should every student be required to take part in sport at school?",
+  "notes": [
+    "the benefits for health",
+    "pressure to compete"
+  ],
+  "targetReader": "teacher",
+  "register": "neutral",
+  "wordRange": [
+    140,
+    190
+  ],
+  "modelAnswer": {
+    "text": "Many schools require every student to take part in sport, and this policy often provokes strong opinions. Personally, I believe it is justified, as long as schools offer a wide choice of activities.\n\nThe health benefits are the most obvious reason. Young people spend most of the day sitting in classrooms or looking at screens, so regular exercise is essential for their fitness and even for their mood. Habits learnt at school frequently last into adult life.\n\nSome students, however, dislike competition and feel embarrassed when they perform badly in front of their classmates. If teachers focus only on winning, these students may come to hate exercise altogether. This risk can be reduced by organising non-competitive options such as swimming, dance or hiking.\n\nAnother advantage is that sport gives confidence to students who struggle with academic subjects. A pupil who is never top of the class in mathematics may still shine on the football pitch, and this success can improve his or her attitude to school as a whole.\n\nOn balance, compulsory sport is a good idea when it is flexible and inclusive.",
+    "commentaryEs": "Content: cubre la salud y la presión por competir, y propone una solución a ese problema (actividades no competitivas). La idea propia es que el deporte da confianza a quien tiene dificultades académicas (cuarto párrafo). Communicative Achievement: opinión clara, matizada con la condición 'as long as schools offer a wide choice'; tono apropiado. Organisation: párrafos coherentes, con frase tema y conectores ('however', 'Another advantage', 'On balance'). Language: léxico variado ('non-competitive', 'inclusive', 'shine on the football pitch') y estructuras como 'may come to hate' y 'when it is flexible'. Para llegar al 5 en Language, usa alguna estructura más compleja.",
+    "scores": {
+      "content": 5,
+      "communicativeAchievement": 4,
+      "organisation": 5,
+      "language": 4
+    }
+  },
+  "usefulLanguage": [
+    "Personally, I believe it is justified, as long as…",
+    "The health benefits are the most obvious reason.",
+    "Some students, however, …",
+    "This risk can be reduced by…",
+    "Another advantage is that…",
+    "On balance, …"
+  ],
+  "checklistEs": [
+    "Tratas las dos ideas dadas y añades una tercera idea propia, desarrollada con una razón o un ejemplo.",
+    "Empiezas con una introducción que da tu postura y cierras con una conclusión que la retoma.",
+    "Cada idea va en su propio párrafo y empieza con un conector claro.",
+    "Usas un registro neutro o formal: sin contracciones ni expresiones coloquiales.",
+    "Cuentas las palabras: entre 140 y 190.",
+    "Revisas concordancia, tiempos verbales y ortografía antes de entregar."
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "id": "grammar-wishes-regrets",
+  "kind": "grammar",
+  "title": "Wishes and regrets",
+  "titleEs": "Deseos y arrepentimientos",
+  "summaryEs": "Con wish, if only y would rather expresas lo que te gustaría que fuese distinto. El tiempo verbal retrocede un paso: el pasado habla del presente y el past perfect habla del pasado.",
+  "level": "B2",
+  "tags": [
+    "wishes"
+  ],
+  "examRelevance": [
+    "rue.p2",
+    "rue.p4"
+  ],
+  "sections": [
+    {
+      "heading": "Wish + past simple (present situations)",
+      "headingEs": "Wish + past simple (situaciones presentes)",
+      "paragraphsEs": [
+        "Para lamentar algo que es verdad **ahora** o que no es posible, usa **wish + past simple**. El verbo va en pasado, pero el significado es presente. Con *be*, en inglés formal se prefiere **were** para todas las personas."
+      ],
+      "examples": [
+        {
+          "en": "I wish I had more free time.",
+          "es": "Ojalá tuviera más tiempo libre.",
+          "note": "Ahora no tengo tiempo libre."
+        },
+        {
+          "en": "She wishes she were taller.",
+          "es": "Ella querría ser más alta."
+        },
+        {
+          "en": "I wish I could speak French.",
+          "es": "Ojalá pudiera hablar francés.",
+          "note": "'Can' pasa a 'could'."
+        }
+      ]
+    },
+    {
+      "heading": "Wish + past perfect (regrets about the past)",
+      "headingEs": "Wish + past perfect (arrepentimientos del pasado)",
+      "paragraphsEs": [
+        "Para lamentar algo que ya ocurrió y no se puede cambiar, usa **wish + past perfect**. También se emplea **if only**, con más énfasis. Equivale a *I regret + gerundio* o *I'm sorry that I...*."
+      ],
+      "table": {
+        "columns": [
+          "Realidad",
+          "Deseo"
+        ],
+        "rows": [
+          [
+            "I didn't study enough.",
+            "I wish I had studied more."
+          ],
+          [
+            "I sent that email.",
+            "I wish I hadn't sent that email."
+          ],
+          [
+            "I can't swim.",
+            "If only I could swim."
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "en": "If only I had listened to her advice!",
+          "es": "¡Ojalá hubiera escuchado su consejo!"
+        }
+      ]
+    },
+    {
+      "heading": "Wish + would (complaints and changes)",
+      "headingEs": "Wish + would (quejas y cambios)",
+      "paragraphsEs": [
+        "Con **wish + would** expresas que te molesta algo que otra persona hace, o que quieres que cambie en el futuro. Solo se usa con sujetos distintos al de *wish* (no se dice *I wish I would...*) y con situaciones que podrían cambiar por voluntad de alguien."
+      ],
+      "examples": [
+        {
+          "en": "I wish you would stop leaving your plates in the sink.",
+          "es": "Ojalá dejaras de dejar los platos en el fregadero."
+        },
+        {
+          "en": "I wish it would stop raining.",
+          "es": "Ojalá dejara de llover.",
+          "note": "Aunque no depende de una persona, 'would' expresa impaciencia."
+        }
+      ]
+    },
+    {
+      "heading": "Would rather, it's time and other structures",
+      "headingEs": "Would rather, it's time y otras estructuras",
+      "paragraphsEs": [
+        "Con **would rather + sujeto distinto** se usa past simple para el presente y past perfect para el pasado: *I'd rather you didn't smoke here.* Con **it's time + sujeto** también va past simple: *It's time you went to bed.* Si el sujeto es el mismo, se usa el infinitivo: *I'd rather stay at home.*",
+        "**Hope** no cambia el tiempo: se usa cuando el deseo es posible. *I hope you enjoy the party* (sin retroceder)."
+      ],
+      "bullets": [
+        "*I'd rather you didn't* = preferiría que no lo hicieras.",
+        "*It's high time / about time + past simple* expresa que ya habría que hacerlo.",
+        "*Wish* no se combina con 'will' ni 'would' para el mismo sujeto: *I wish I had...*, no *I wish I would have...*."
+      ]
+    }
+  ],
+  "commonMistakes": [
+    {
+      "wrong": "I wish I have more time.",
+      "right": "I wish I had more time.",
+      "whyEs": "Para un deseo sobre el presente se retrocede un tiempo: past simple."
+    },
+    {
+      "wrong": "If only I would have studied harder.",
+      "right": "If only I had studied harder.",
+      "whyEs": "Para un arrepentimiento del pasado se usa past perfect, no 'would have'."
+    },
+    {
+      "wrong": "I wish it will stop raining.",
+      "right": "I wish it would stop raining.",
+      "whyEs": "Tras 'wish' no se usa 'will'. Para un cambio futuro se emplea 'would'."
+    },
+    {
+      "wrong": "I would rather you don't smoke.",
+      "right": "I would rather you didn't smoke.",
+      "whyEs": "Con 'would rather + otro sujeto' el verbo va en past simple."
+    },
+    {
+      "wrong": "I wish I would be taller.",
+      "right": "I wish I were taller.",
+      "whyEs": "Con el mismo sujeto no se usa 'would'; la situación presente se expresa con past simple."
+    }
+  ],
+  "examTipsEs": [
+    "Cuando veas 'wish' o 'if only' en una Parte 4, pregúntate: ¿hablo del presente (past simple) o del pasado (past perfect)?",
+    "Sustituye 'I regret not doing...' por 'I wish I had done...'. Es una transformación muy típica.",
+    "Memoriza 'It's time you + past simple' y 'I'd rather you + past simple': los examinadores las usan a menudo."
+  ],
+  "miniTestTaskId": "mt-wishes-regrets"
+}

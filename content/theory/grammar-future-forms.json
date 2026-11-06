@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "id": "grammar-future-forms",
+  "kind": "grammar",
+  "title": "Future forms",
+  "titleEs": "Formas de futuro",
+  "summaryEs": "En inglés no hay un único futuro. Eliges entre will, going to, presente continuo, presente simple y formas más avanzadas según la intención: predicción, plan, acuerdo o horario.",
+  "level": "B2",
+  "tags": [
+    "future-forms"
+  ],
+  "examRelevance": [
+    "rue.p2",
+    "rue.p4"
+  ],
+  "sections": [
+    {
+      "heading": "Will, going to and the present tenses",
+      "headingEs": "Will, going to y los presentes",
+      "paragraphsEs": [
+        "**Will** se usa para decisiones en el momento de hablar, promesas, ofrecimientos y predicciones basadas en opinión. **Be going to** expresa planes ya decididos y predicciones con evidencia visible. El **presente continuo** sirve para acuerdos ya organizados. El **presente simple** se usa para horarios y calendarios."
+      ],
+      "table": {
+        "columns": [
+          "Forma",
+          "Uso",
+          "Ejemplo"
+        ],
+        "rows": [
+          [
+            "will",
+            "Decisión inmediata, promesa, opinión",
+            "I'll have the soup, please."
+          ],
+          [
+            "be going to",
+            "Plan o evidencia presente",
+            "Look at those clouds! It's going to rain."
+          ],
+          [
+            "present continuous",
+            "Arreglo ya organizado",
+            "I'm meeting Sam at six."
+          ],
+          [
+            "present simple",
+            "Horario o calendario",
+            "The train leaves at 9.15."
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "en": "I'll carry that bag for you.",
+          "es": "Te llevo esa bolsa.",
+          "note": "Ofrecimiento espontáneo: will."
+        },
+        {
+          "en": "We're going to buy a flat next year.",
+          "es": "Vamos a comprar un piso el año que viene.",
+          "note": "Plan decidido: going to."
+        }
+      ]
+    },
+    {
+      "heading": "Time clauses",
+      "headingEs": "Oraciones de tiempo",
+      "paragraphsEs": [
+        "Después de **when, as soon as, until, before, after, once, by the time** y **if** no se usa will: se usa el **presente simple** (o el present perfect si la acción debe estar terminada) aunque se hable del futuro."
+      ],
+      "examples": [
+        {
+          "en": "I'll call you as soon as I get to the hotel.",
+          "es": "Te llamaré en cuanto llegue al hotel."
+        },
+        {
+          "en": "We'll leave once everyone has arrived.",
+          "es": "Nos iremos cuando todos hayan llegado."
+        }
+      ]
+    },
+    {
+      "heading": "Future continuous and future perfect",
+      "headingEs": "Future continuous y future perfect",
+      "paragraphsEs": [
+        "El **future continuous** (*will be + -ing*) describe una acción en curso en un momento futuro: *This time tomorrow I'll be flying to Rome.* El **future perfect** (*will have + participio*) indica que algo estará terminado antes de un momento futuro: *By Friday I'll have finished the report.*",
+        "Suelen ir con expresiones como *by the time, by next week, this time next year*."
+      ],
+      "examples": [
+        {
+          "en": "By the time you get home, I'll have cooked dinner.",
+          "es": "Para cuando llegues a casa, habré preparado la cena."
+        }
+      ]
+    },
+    {
+      "heading": "Other ways to talk about the future",
+      "headingEs": "Otras estructuras de futuro",
+      "paragraphsEs": [
+        "Para aportar variedad y precisión en el examen, estas estructuras se usan mucho en la Parte 4:"
+      ],
+      "bullets": [
+        "**Be about to + infinitivo**: estar a punto de. *The film is about to start.*",
+        "**Be due to + infinitivo**: estar previsto. *The plane is due to land at six.*",
+        "**Be bound to / be certain to**: seguro que. *She is bound to win.*",
+        "**Be likely to**: probablemente. *It is likely to rain later.*"
+      ],
+      "examples": [
+        {
+          "en": "The meeting is due to begin at ten.",
+          "es": "La reunión está prevista para las diez."
+        }
+      ]
+    }
+  ],
+  "commonMistakes": [
+    {
+      "wrong": "If it will rain, we will stay at home.",
+      "right": "If it rains, we will stay at home.",
+      "whyEs": "Tras 'if' no se usa will: se usa el presente simple."
+    },
+    {
+      "wrong": "I'll call you when I will arrive.",
+      "right": "I'll call you when I arrive.",
+      "whyEs": "Las oraciones de tiempo con 'when' van en presente simple."
+    },
+    {
+      "wrong": "Look at those clouds! It will rain.",
+      "right": "Look at those clouds! It's going to rain.",
+      "whyEs": "Hay evidencia visible en el presente: se usa 'going to'."
+    },
+    {
+      "wrong": "By next year I will live here for five years.",
+      "right": "By next year I will have lived here for five years.",
+      "whyEs": "Un periodo que se completa antes de un punto futuro pide future perfect."
+    }
+  ],
+  "examTipsEs": [
+    "Si ves 'when', 'as soon as', 'until' o 'if' delante de un hueco sobre el futuro, escribe presente, no 'will'.",
+    "'Be about to', 'be due to' y 'be bound to' son muy frecuentes en la Parte 4. Aprende su estructura completa.",
+    "'This time next week' casi siempre pide future continuous: 'I'll be lying on a beach'."
+  ],
+  "miniTestTaskId": "mt-future-forms"
+}

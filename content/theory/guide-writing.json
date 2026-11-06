@@ -1,0 +1,388 @@
+{
+  "schemaVersion": 1,
+  "id": "guide-writing",
+  "kind": "guide",
+  "title": "Writing: complete guide",
+  "titleEs": "Writing: guía completa",
+  "summaryEs": "Cómo es el paper de Writing, qué miran los examinadores en cada criterio y cómo estructurar el essay, el artículo, el email o carta, el informe y la reseña. Incluye frases útiles y una lista de comprobación.",
+  "level": "B2",
+  "tags": [
+    "linkers",
+    "fixed-phrases"
+  ],
+  "examRelevance": [
+    "writing.p1",
+    "writing.p2"
+  ],
+  "sections": [
+    {
+      "heading": "The paper at a glance",
+      "headingEs": "El paper de un vistazo",
+      "paragraphsEs": [
+        "El Writing dura **1 hora y 20 minutos** y tiene **dos tareas**, de 140 a 190 palabras cada una. Vale el 20 % de la nota total del examen.",
+        "La **Parte 1** es obligatoria y siempre es un **essay**: te dan una pregunta y dos ideas, y tú tienes que añadir una tercera idea propia. En la **Parte 2** eliges **una** tarea entre varias opciones: artículo, email o carta, informe o reseña. **No hay relato** en el formato actual."
+      ],
+      "table": {
+        "columns": [
+          "Parte",
+          "Qué te piden",
+          "Género",
+          "Palabras"
+        ],
+        "rows": [
+          [
+            "1",
+            "Obligatoria: pregunta, dos ideas dadas y una idea tuya",
+            "Essay",
+            "140–190"
+          ],
+          [
+            "2",
+            "Eliges una opción",
+            "Artículo, email/carta, informe o reseña",
+            "140–190"
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "en": "Write an essay using ALL the notes and give reasons for your point of view.",
+          "es": "Escribe un ensayo usando TODAS las ideas y razona tu punto de vista.",
+          "note": "Es la rúbrica típica de la Parte 1."
+        }
+      ]
+    },
+    {
+      "heading": "The four marking criteria",
+      "headingEs": "Los cuatro criterios de evaluación",
+      "paragraphsEs": [
+        "Cada tarea se puntúa de **0 a 5** en cuatro criterios, y cada tarea vale 20 puntos. En la app los usas para autoevaluarte y para entender el comentario del modelo."
+      ],
+      "table": {
+        "columns": [
+          "Criterio",
+          "Qué mide",
+          "Cómo sacar buena nota"
+        ],
+        "rows": [
+          [
+            "Content",
+            "Si cubres todos los puntos de la tarea y si lo que escribes es relevante.",
+            "Trata cada punto con una razón o un ejemplo. No te salgas del tema ni dejes ninguno sin cubrir."
+          ],
+          [
+            "Communicative Achievement",
+            "Si el formato, el registro y el tono son los que pide la tarea para ese lector.",
+            "Piensa en quién lee. Usa el género correcto (título en un artículo, encabezados en un informe) y un registro coherente."
+          ],
+          [
+            "Organisation",
+            "Si el texto está bien estructurado, con párrafos y conectores que guían al lector.",
+            "Un párrafo por idea, frase tema al principio, conectores variados y una conclusión."
+          ],
+          [
+            "Language",
+            "Vocabulario y gramática: variedad, precisión y corrección.",
+            "Mezcla estructuras (condicionales, pasivas, relativas), usa léxico preciso y revisa los errores básicos."
+          ]
+        ]
+      },
+      "bullets": [
+        "Quedarte **por debajo de 140 palabras** o **por encima de 190** puede penalizar, porque el texto queda corto o hay detalles irrelevantes.",
+        "Una letra clara es parte de la tarea: si el examinador no puede leerlo, no puede puntuarlo."
+      ]
+    },
+    {
+      "heading": "Part 1: the essay",
+      "headingEs": "Parte 1: el essay",
+      "paragraphsEs": [
+        "El essay es el género más argumentativo: aquí la **opinión y los argumentos** son lo central. El lector es tu profesor, así que el registro es **neutro o formal**: sin contracciones y sin lenguaje coloquial.",
+        "Usa las dos ideas dadas, pero con tus palabras, y añade una **tercera idea propia**. Cubrir bien esa tercera idea es clave en Content."
+      ],
+      "bullets": [
+        "**Introducción:** presenta el tema con una frase general y di cuál es tu postura.",
+        "**Párrafo 2:** primera idea dada, con razón o ejemplo.",
+        "**Párrafo 3:** segunda idea dada, con razón o ejemplo. Puedes mostrar el otro lado (\"however\", \"on the other hand\").",
+        "**Párrafo 4:** tu propia idea, introducida con algo como *\"Another point worth considering is…\"*.",
+        "**Conclusión:** retoma tu postura con otras palabras. No introduzcas ideas nuevas."
+      ],
+      "examples": [
+        {
+          "en": "In my opinion, practical skills deserve a place in the timetable.",
+          "es": "En mi opinión, las habilidades prácticas merecen un hueco en el horario.",
+          "note": "Postura clara en la introducción."
+        },
+        {
+          "en": "There is also a third point that is rarely mentioned.",
+          "es": "Hay también un tercer punto que rara vez se menciona.",
+          "note": "Así presentas tu idea propia."
+        },
+        {
+          "en": "Overall, the benefits outweigh the drawbacks, provided that…",
+          "es": "En conjunto, las ventajas superan a los inconvenientes, siempre que…",
+          "note": "Conclusión que retoma la postura."
+        }
+      ]
+    },
+    {
+      "heading": "Part 2: article",
+      "headingEs": "Parte 2: artículo",
+      "paragraphsEs": [
+        "Un artículo se publica en una revista o web, para lectores que **no tienes delante**. Tiene que ser **interesante**: el tono puede ser neutro o algo informal, y tienes libertad para dar tu opinión.",
+        "Dirígete al lector con *you*, usa alguna pregunta retórica y cuida el principio y el final."
+      ],
+      "bullets": [
+        "**Título** llamativo (no hace falta que sea una frase completa).",
+        "**Primera frase** que enganche: una pregunta, un dato o una escena.",
+        "**Cuerpo:** un párrafo por punto que pida la tarea. Incluye ejemplos o anécdotas.",
+        "**Cierre:** una invitación a hacer algo o una idea final."
+      ],
+      "examples": [
+        {
+          "en": "Have you ever felt helpless when your bicycle chain falls off?",
+          "es": "¿Alguna vez te has sentido impotente cuando se te sale la cadena de la bici?",
+          "note": "Pregunta retórica como gancho."
+        },
+        {
+          "en": "Why not start this weekend?",
+          "es": "¿Por qué no empiezas este fin de semana?",
+          "note": "Cierre que implica al lector."
+        }
+      ]
+    },
+    {
+      "heading": "Part 2: email and letter",
+      "headingEs": "Parte 2: email y carta",
+      "paragraphsEs": [
+        "En el email o la carta lo decisivo es el **registro**, que depende de quién sea el destinatario. A un amigo le escribes en **informal**; a un director, un gerente o un periódico, en **formal**.",
+        "Responde a **todas** las preguntas o puntos que aparezcan en la tarea. Suele haber un texto de partida: léelo con lápiz y subraya lo que te piden."
+      ],
+      "table": {
+        "columns": [
+          "Elemento",
+          "Informal (amigo, familia)",
+          "Formal (director, empresa, editor)"
+        ],
+        "rows": [
+          [
+            "Saludo",
+            "Hi Sam, / Dear Aunt Jo,",
+            "Dear Mr Carter, / Dear Sir or Madam,"
+          ],
+          [
+            "Motivo",
+            "I'm writing to say thank you for…",
+            "I am writing to enquire about…"
+          ],
+          [
+            "Cierre",
+            "Write soon! / See you soon,",
+            "I look forward to hearing from you."
+          ],
+          [
+            "Despedida",
+            "Best wishes, / Love,",
+            "Yours sincerely, (con nombre) / Yours faithfully, (sin nombre)"
+          ],
+          [
+            "Estilo",
+            "Contracciones, frases cortas, expresiones coloquiales.",
+            "Sin contracciones, frases completas y vocabulario más formal."
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "en": "I would be extremely grateful if you could check whether the items have been found.",
+          "es": "Le agradecería muchísimo que comprobara si se han encontrado los objetos.",
+          "note": "Petición formal."
+        },
+        {
+          "en": "Why don't you come and stay with us next summer?",
+          "es": "¿Por qué no venís a quedaros con nosotros el próximo verano?",
+          "note": "Invitación informal."
+        }
+      ]
+    },
+    {
+      "heading": "Part 2: report",
+      "headingEs": "Parte 2: informe",
+      "paragraphsEs": [
+        "Un informe está dirigido a alguien con autoridad (tu director, el ayuntamiento…) y tiene que ser **claro, ordenado y objetivo**. El registro es **formal o neutro**, con un estilo impersonal.",
+        "Usa **encabezados cortos** para cada sección. Cuentan para el número de palabras."
+      ],
+      "bullets": [
+        "**Título:** *Report on…* (por ejemplo, *Report on the School Library*).",
+        "**Introduction:** una frase con el objetivo del informe.",
+        "**Dos o tres secciones** con los puntos que pide la tarea (*Current use*, *Problems*…).",
+        "**Recommendations:** propuestas concretas con *I suggest / I recommend / should*.",
+        "**Conclusion:** una frase que resuma."
+      ],
+      "examples": [
+        {
+          "en": "The aim of this report is to describe how the library is currently used.",
+          "es": "El objetivo de este informe es describir cómo se usa actualmente la biblioteca."
+        },
+        {
+          "en": "I recommend introducing two later buses on Friday and Saturday nights.",
+          "es": "Recomiendo introducir dos autobuses más tardíos los viernes y sábados por la noche."
+        }
+      ]
+    },
+    {
+      "heading": "Part 2: review",
+      "headingEs": "Parte 2: reseña",
+      "paragraphsEs": [
+        "En una reseña **describes** algo (una película, un libro, un restaurante, una aplicación) y das tu **opinión razonada**. Tiene que ser equilibrada: puntos fuertes, puntos débiles y una recomendación clara.",
+        "No cuentes toda la historia: da lo justo para que el lector se haga una idea."
+      ],
+      "bullets": [
+        "**Título** atractivo, a veces con el nombre de lo que reseñas.",
+        "**Presentación:** qué es y de qué trata en pocas frases.",
+        "**Aspectos positivos** y **aspectos negativos**, con razones y ejemplos.",
+        "**Recomendación final:** para quién es y si merece la pena."
+      ],
+      "examples": [
+        {
+          "en": "What impressed me most was the photography.",
+          "es": "Lo que más me impresionó fue la fotografía."
+        },
+        {
+          "en": "I would recommend it to anybody who prefers atmosphere to action.",
+          "es": "Se lo recomendaría a cualquiera que prefiera ambiente a acción."
+        }
+      ]
+    },
+    {
+      "heading": "Register and tone",
+      "headingEs": "Registro y tono",
+      "paragraphsEs": [
+        "Mantén el mismo registro de principio a fin. Mezclar contracciones con frases muy formales es un error frecuente que baja la nota en Communicative Achievement."
+      ],
+      "table": {
+        "columns": [
+          "Registro",
+          "Cuándo",
+          "Rasgos"
+        ],
+        "rows": [
+          [
+            "Formal",
+            "Cartas y emails a desconocidos, informes, essays formales",
+            "Sin contracciones, voz pasiva, vocabulario preciso (*enquire*, *purchase*), saludos con *Dear Mr/Ms*."
+          ],
+          [
+            "Neutro",
+            "Essays, artículos, reseñas",
+            "Pocas contracciones o ninguna, tono educado, sin coloquialismos."
+          ],
+          [
+            "Informal",
+            "Emails y cartas a amigos",
+            "Contracciones, phrasal verbs, exclamaciones, preguntas directas."
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "en": "I am writing to enquire about two items that I left behind.",
+          "es": "Le escribo para consultar por dos objetos que me dejé.",
+          "note": "Formal."
+        },
+        {
+          "en": "I'm so excited that you're finally coming!",
+          "es": "¡Qué ilusión que por fin vengas!",
+          "note": "Informal."
+        }
+      ]
+    },
+    {
+      "heading": "Linkers and useful language",
+      "headingEs": "Conectores y lenguaje útil",
+      "paragraphsEs": [
+        "Los conectores son la columna vertebral de **Organisation**. No los repitas: usa de cada tipo uno o dos distintos."
+      ],
+      "table": {
+        "columns": [
+          "Función",
+          "Ejemplos"
+        ],
+        "rows": [
+          [
+            "Añadir",
+            "In addition, Moreover, Furthermore, What is more"
+          ],
+          [
+            "Contrastar",
+            "However, On the other hand, Nevertheless, Although, Whereas, Despite"
+          ],
+          [
+            "Causa y consecuencia",
+            "Because of, Therefore, As a result, For this reason"
+          ],
+          [
+            "Ordenar",
+            "Firstly, Secondly, Finally, To begin with"
+          ],
+          [
+            "Ejemplificar",
+            "For example, For instance, such as"
+          ],
+          [
+            "Concluir",
+            "In conclusion, To sum up, All things considered, Overall"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Time plan and final check",
+      "headingEs": "Plan de tiempo y revisión",
+      "paragraphsEs": [
+        "Con 80 minutos para dos tareas, reparte el tiempo. Una idea razonable: **5 minutos de plan** por tarea, unos **30 minutos** de escritura y **5 minutos** de revisión."
+      ],
+      "bullets": [
+        "**Planifica antes de escribir:** apunta los puntos y el orden de los párrafos.",
+        "**Lee la tarea dos veces:** ¿quién lee? ¿qué registro? ¿qué puntos tengo que cubrir?",
+        "**Cuenta las palabras** (140–190). Cuenta una línea y multiplica.",
+        "**Revisa** los tiempos verbales, la concordancia sujeto-verbo, los artículos y la ortografía.",
+        "Si te quedas sin tiempo, escribe una **conclusión corta** antes que dejar el texto sin cierre."
+      ]
+    }
+  ],
+  "commonMistakes": [
+    {
+      "wrong": "I'm writing to ask for information about the course. (en una carta formal)",
+      "right": "I am writing to enquire about the course.",
+      "whyEs": "En un registro formal no se usan contracciones, y *enquire* es más formal que *ask for*."
+    },
+    {
+      "wrong": "Firstly, … Firstly, … Firstly, …",
+      "right": "Firstly, … In addition, … Finally, …",
+      "whyEs": "Repetir el mismo conector empobrece Organisation y Language; usa uno distinto para cada paso."
+    },
+    {
+      "wrong": "In conclusion, I want to say a new thing: …",
+      "right": "In conclusion, the benefits outweigh the drawbacks.",
+      "whyEs": "La conclusión resume tu postura. Si añades una idea nueva, parece que el texto no estaba planificado."
+    },
+    {
+      "wrong": "Dear Sir or Madam, … Yours sincerely,",
+      "right": "Dear Sir or Madam, … Yours faithfully,",
+      "whyEs": "Con *Dear Sir or Madam* (sin nombre) se cierra con *Yours faithfully*; *Yours sincerely* va con *Dear Mr Carter*."
+    },
+    {
+      "wrong": "I think that the tourism is very bad for the towns.",
+      "right": "I believe that tourism can be harmful to historic towns.",
+      "whyEs": "No lleva artículo cuando hablamos en general (*tourism*) y conviene matizar con *can be*; una opinión demasiado tajante resta credibilidad."
+    }
+  ],
+  "examTipsEs": [
+    "Lee la tarea con lápiz: subraya al lector, el propósito y cada punto que debes cubrir.",
+    "En el essay, escribe siempre una idea propia y márcala con claridad (\"Another point worth considering is…\").",
+    "Elige en la Parte 2 el género que mejor domines, no el tema que más te guste.",
+    "Escribe frases que puedas controlar: es mejor una estructura compleja bien hecha que cinco con errores.",
+    "Reserva cinco minutos para revisar: la mayoría de errores se encuentran al releer con calma."
+  ],
+  "miniTestTaskId": null
+}

@@ -1,0 +1,489 @@
+{
+  "schemaVersion": 1,
+  "deck": "phrasal-verbs",
+  "title": "Phrasal verbs",
+  "titleEs": "Phrasal verbs",
+  "descriptionEs": "Verbos con partícula muy frecuentes en el B2 First, con su significado y un ejemplo. Aparecen en las Partes 1, 2 y 4.",
+  "cards": [
+    {
+      "id": "pv-001",
+      "front": "put off",
+      "back": "postpone; delay",
+      "meaningEs": "aplazar, posponer",
+      "example": "They put off the meeting until next week.",
+      "notesEs": "Separable: put the meeting off.",
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "pv-002",
+      "front": "give up",
+      "back": "stop; quit",
+      "meaningEs": "dejar, rendirse",
+      "example": "He gave up smoking last year.",
+      "notesEs": "Separable. Va seguido de gerundio.",
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "pv-003",
+      "front": "carry on",
+      "back": "continue",
+      "meaningEs": "continuar, seguir",
+      "example": "Please carry on with your work.",
+      "notesEs": "Inseparable. Puede ir con gerundio o con with.",
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "pv-004",
+      "front": "look after",
+      "back": "take care of",
+      "meaningEs": "cuidar",
+      "example": "She looks after her grandmother at weekends.",
+      "notesEs": "Inseparable.",
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "pv-005",
+      "front": "look forward to",
+      "back": "anticipate with pleasure",
+      "meaningEs": "tener ganas de, esperar con ilusión",
+      "example": "I am looking forward to seeing you.",
+      "notesEs": "El 'to' es una preposición: va seguido de gerundio.",
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "pv-006",
+      "front": "turn down",
+      "back": "reject; refuse",
+      "meaningEs": "rechazar",
+      "example": "She turned down the job offer.",
+      "notesEs": "Separable. También significa bajar el volumen.",
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "pv-007",
+      "front": "take up",
+      "back": "start a hobby or activity",
+      "meaningEs": "empezar una afición",
+      "example": "He took up tennis at the age of forty.",
+      "notesEs": "Separable.",
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "pv-008",
+      "front": "get over",
+      "back": "recover from",
+      "meaningEs": "superar, recuperarse de",
+      "example": "It took her weeks to get over the flu.",
+      "notesEs": "Inseparable.",
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "pv-009",
+      "front": "find out",
+      "back": "discover",
+      "meaningEs": "descubrir, averiguar",
+      "example": "I found out that the shop was closed.",
+      "notesEs": "Suele ir seguido de that o de una palabra interrogativa (find out what / where).",
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "pv-010",
+      "front": "come up with",
+      "back": "think of; produce",
+      "meaningEs": "se le ocurre, idear",
+      "example": "She came up with a brilliant idea.",
+      "notesEs": "Inseparable.",
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "pv-011",
+      "front": "run out of",
+      "back": "use all of; have none left",
+      "meaningEs": "quedarse sin",
+      "example": "We ran out of petrol on the motorway.",
+      "notesEs": "Inseparable.",
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "pv-012",
+      "front": "break down",
+      "back": "stop working",
+      "meaningEs": "averiarse",
+      "example": "Our car broke down on the way to the airport.",
+      "notesEs": "Intransitivo.",
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "pv-013",
+      "front": "set off",
+      "back": "start a journey",
+      "meaningEs": "ponerse en camino",
+      "example": "They set off at dawn.",
+      "notesEs": "También 'set out'.",
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "pv-014",
+      "front": "cut down on",
+      "back": "reduce",
+      "meaningEs": "reducir",
+      "example": "The doctor told him to cut down on sugar.",
+      "notesEs": "Inseparable.",
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "pv-015",
+      "front": "bring up",
+      "back": "raise a child; mention a subject",
+      "meaningEs": "criar; sacar un tema",
+      "example": "She was brought up by her grandparents.",
+      "notesEs": "Separable.",
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "pv-016",
+      "front": "fall out with",
+      "back": "quarrel with",
+      "meaningEs": "enfadarse con, pelearse con",
+      "example": "He fell out with his brother over money.",
+      "notesEs": "Inseparable.",
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "pv-017",
+      "front": "get on with",
+      "back": "have a good relationship with",
+      "meaningEs": "llevarse bien con",
+      "example": "I get on well with my colleagues.",
+      "notesEs": "También 'get along with'.",
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "pv-018",
+      "front": "make up",
+      "back": "invent; become friends again",
+      "meaningEs": "inventar; reconciliarse",
+      "example": "He made up an excuse for being late.",
+      "notesEs": "Separable.",
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "pv-019",
+      "front": "point out",
+      "back": "draw attention to",
+      "meaningEs": "señalar, hacer notar",
+      "example": "She pointed out a mistake in the report.",
+      "notesEs": "Separable.",
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "pv-020",
+      "front": "sort out",
+      "back": "solve; organise",
+      "meaningEs": "resolver, arreglar",
+      "example": "We need to sort out this problem today.",
+      "notesEs": "Separable.",
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "pv-021",
+      "front": "take after",
+      "back": "resemble a relative",
+      "meaningEs": "parecerse a (un familiar)",
+      "example": "She takes after her mother.",
+      "notesEs": "Inseparable. Solo para familiares.",
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "pv-022",
+      "front": "turn up",
+      "back": "arrive; appear",
+      "meaningEs": "aparecer, presentarse",
+      "example": "Only ten people turned up to the meeting.",
+      "notesEs": "Intransitivo.",
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "pv-023",
+      "front": "put up with",
+      "back": "tolerate",
+      "meaningEs": "aguantar, soportar",
+      "example": "I cannot put up with the noise any longer.",
+      "notesEs": "Inseparable.",
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "pv-024",
+      "front": "call off",
+      "back": "cancel",
+      "meaningEs": "cancelar",
+      "example": "The match was called off because of the rain.",
+      "notesEs": "Separable.",
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "pv-025",
+      "front": "catch up with",
+      "back": "reach someone ahead of you",
+      "meaningEs": "alcanzar a alguien",
+      "example": "Run ahead and I will catch up with you.",
+      "notesEs": "Inseparable.",
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "pv-026",
+      "front": "look up to",
+      "back": "admire",
+      "meaningEs": "admirar, respetar",
+      "example": "Many young players look up to him.",
+      "notesEs": "Inseparable. Lo contrario: look down on.",
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "pv-027",
+      "front": "look down on",
+      "back": "consider inferior",
+      "meaningEs": "despreciar, menospreciar",
+      "example": "She never looks down on people who make mistakes.",
+      "notesEs": "Inseparable.",
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "pv-028",
+      "front": "hold up",
+      "back": "delay",
+      "meaningEs": "retrasar",
+      "example": "The accident held up traffic for an hour.",
+      "notesEs": "Separable. También significa atracar.",
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "pv-029",
+      "front": "take over",
+      "back": "assume control of",
+      "meaningEs": "asumir el control, hacerse cargo",
+      "example": "A new manager has taken over the company.",
+      "notesEs": "Separable.",
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "pv-030",
+      "front": "work out",
+      "back": "find a solution; do exercise",
+      "meaningEs": "resolver; hacer ejercicio",
+      "example": "I worked out how to fix the printer.",
+      "notesEs": "Separable en el primer sentido.",
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "pv-031",
+      "front": "pick up",
+      "back": "learn without effort; collect",
+      "meaningEs": "aprender sobre la marcha; recoger",
+      "example": "She picked up Spanish while living in Madrid.",
+      "notesEs": "Separable.",
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "pv-032",
+      "front": "go through",
+      "back": "experience something difficult",
+      "meaningEs": "pasar por (una experiencia difícil)",
+      "example": "They went through a difficult time last year.",
+      "notesEs": "Inseparable.",
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "pv-033",
+      "front": "let down",
+      "back": "disappoint",
+      "meaningEs": "decepcionar, fallar a alguien",
+      "example": "I promised to help, and I do not want to let her down.",
+      "notesEs": "Separable.",
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "pv-034",
+      "front": "back up",
+      "back": "support",
+      "meaningEs": "respaldar, apoyar",
+      "example": "The evidence backs up her story.",
+      "notesEs": "Separable. También: hacer una copia de seguridad.",
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "pv-035",
+      "front": "show off",
+      "back": "boast; display proudly",
+      "meaningEs": "presumir, fardar",
+      "example": "He likes to show off his new phone.",
+      "notesEs": "Separable.",
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "pv-036",
+      "front": "drop out of",
+      "back": "leave a course before finishing",
+      "meaningEs": "abandonar (los estudios)",
+      "example": "He dropped out of university after one year.",
+      "notesEs": "Inseparable.",
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "pv-037",
+      "front": "get away with",
+      "back": "escape punishment for",
+      "meaningEs": "salirse con la suya",
+      "example": "The thief got away with it for years.",
+      "notesEs": "Inseparable.",
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "pv-038",
+      "front": "stand for",
+      "back": "represent; mean",
+      "meaningEs": "significar, representar",
+      "example": "What do the letters EU stand for?",
+      "notesEs": "Inseparable.",
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "pv-039",
+      "front": "end up",
+      "back": "finally be in a situation",
+      "meaningEs": "acabar (en un sitio o situación)",
+      "example": "We got lost and ended up in a different town.",
+      "notesEs": "Intransitivo; suele llevar gerundio o preposición.",
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "pv-040",
+      "front": "get by",
+      "back": "manage with difficulty",
+      "meaningEs": "arreglárselas",
+      "example": "She can get by in French when she travels.",
+      "notesEs": "Intransitivo.",
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "difficulty": 3
+    }
+  ]
+}

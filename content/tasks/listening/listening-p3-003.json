@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "listening-p3-003",
+  "type": "listening.p3",
+  "pool": "practice",
+  "title": "What people like about their work",
+  "difficulty": 2,
+  "tags": [
+    "listening",
+    "work"
+  ],
+  "instructions": "You will hear five short extracts in which people are talking about what they like about their jobs. For questions 1–5, choose from the list (A–H) what each speaker says. Use the letters only once. There are three extra letters which you do not need to use.",
+  "instructionsEs": "Escucharás 5 hablantes sobre un mismo tema y tienes 8 opciones (A–H); sobran 3. Cada letra se usa una sola vez. Lee las 8 opciones antes de empezar y marca palabras clave. En cada audio se mencionan ideas de otras opciones, pero solo una expresa lo que el hablante dice de verdad.",
+  "intro": "Part 3. You will hear five short extracts in which people are talking about what they like about their jobs. For questions 1 to 5, choose from the list, A to H, what each speaker says. Use the letters only once. There are three extra letters which you do not need to use. You will hear the recording twice.",
+  "playCount": 2,
+  "theme": "what they like about their jobs",
+  "options": [
+    "The salary is better than in my previous jobs.",
+    "I get on very well with the people I work with.",
+    "I can organise my own timetable.",
+    "I feel I am doing something useful for society.",
+    "It gives me the chance to travel.",
+    "I have opportunities to be creative.",
+    "I am always learning new things.",
+    "It is less stressful than my last job."
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "speakerLabel": "Speaker 1",
+      "script": [
+        {
+          "speaker": "Speaker One",
+          "voice": "male",
+          "text": "I repair aircraft engines, and the best part of my week is when the airline sends me abroad to fix a plane that can't leave. Last month it was Singapore, and next week it's Chile. It's a lot of time away from home, and the hours can be unpredictable, but I've seen places I'd never have chosen for a holiday. The pay is quite good, though I earned about the same at my last company. And I know all the engineers on my team well, but to be honest it's the journeys that I'd miss most."
+        }
+      ],
+      "answer": 4,
+      "explanationEs": "Lo mejor es que la aerolínea lo manda al extranjero (E). El sueldo es parecido al de su empresa anterior (A no) y el compañerismo no es lo que más valora."
+    },
+    {
+      "n": 2,
+      "speakerLabel": "Speaker 2",
+      "script": [
+        {
+          "speaker": "Speaker Two",
+          "voice": "female",
+          "text": "I design book covers for a small publisher. Every week there's a new story and a new challenge, and nobody tells me exactly what the cover should look like. They just say, 'surprise us.' That freedom to come up with something original is why I'd never go back to the advertising agency where I used to work, where I had to follow a strict style guide. The deadlines can be tight, and my manager is not always easy, but when I see one of my covers in a shop window, it makes everything worthwhile."
+        }
+      ],
+      "answer": 5,
+      "explanationEs": "Valora poder proponer ideas originales en cada portada (F, creatividad). El jefe no siempre es fácil (B no) y las fechas límite son ajustadas (H no)."
+    },
+    {
+      "n": 3,
+      "speakerLabel": "Speaker 3",
+      "script": [
+        {
+          "speaker": "Speaker Three",
+          "voice": "male",
+          "text": "I work for a charity that provides hot meals for elderly people who live alone. I'm not paid much at all, and I could earn double in an office. There are days when the work is tiring, too, as I'm on my feet from seven until four. But when I deliver a meal and see an old lady's face light up, I know that what I do matters to someone. That's what gets me out of bed. The volunteers change every week, so I hardly know anybody, but that doesn't bother me."
+        }
+      ],
+      "answer": 3,
+      "explanationEs": "Lo que le motiva es sentir que su trabajo importa a otras personas (D). Gana poco (A no), y los voluntarios cambian cada semana, así que apenas conoce a nadie (B no)."
+    },
+    {
+      "n": 4,
+      "speakerLabel": "Speaker 4",
+      "script": [
+        {
+          "speaker": "Speaker Four",
+          "voice": "female",
+          "text": "I translate legal documents, mostly from German, and I do it from a desk in my spare bedroom. It's the flexibility that I love. If I want to start at six and finish at two to pick up my children, nobody minds, as long as the work is delivered on Friday. I do sometimes miss chatting to colleagues, because it can be lonely. And no, I don't earn more than I did in the bank, but I wouldn't swap my freedom for it. I can also take a holiday whenever it suits my family, which is a huge advantage."
+        }
+      ],
+      "answer": 2,
+      "explanationEs": "Lo que valora es la flexibilidad de organizar su propio horario (C). Echa de menos a los compañeros (B no) y no gana más que en el banco (A no)."
+    },
+    {
+      "n": 5,
+      "speakerLabel": "Speaker 5",
+      "script": [
+        {
+          "speaker": "Speaker Five",
+          "voice": "male",
+          "text": "I'm an assistant in a bakery, and I start at four every morning, which my friends think is crazy. The shop is small, so there are only four of us, and we've been together for years. We laugh all the time, and the owner even comes in on Sundays to bake with us for fun. The work isn't difficult, and I don't need to think much while I knead the dough, though I earn a little less than I did at the office where I used to work. But what I'd really hate to lose is the team."
+        }
+      ],
+      "answer": 1,
+      "explanationEs": "Lo que más aprecia es el equipo: se llevan muy bien (B). Gana algo menos que en su antigua oficina (A no); lo que no querría perder es a su equipo."
+    }
+  ]
+}

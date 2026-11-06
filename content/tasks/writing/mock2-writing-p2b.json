@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mock2-writing-p2b",
+  "pool": "mock",
+  "title": "Letter: saving the local library",
+  "difficulty": 3,
+  "tags": [
+    "culture",
+    "education"
+  ],
+  "type": "writing.p2",
+  "genre": "letter",
+  "instructions": "Write your answer in 140–190 words in an appropriate style.",
+  "instructionsEs": "Escribe entre 140 y 190 palabras, con el formato y el registro que pide la tarea.",
+  "context": "You have read in the local newspaper that the town council plans to close the public library to save money. You decide to write a letter to the editor.\n\nIn your letter, you should:\n- explain why you think the library is important\n- say who would be affected by its closure\n- suggest another way to save money.\n\nWrite your letter.",
+  "targetReader": "the editor of a local newspaper",
+  "register": "formal",
+  "wordRange": [
+    140,
+    190
+  ],
+  "modelAnswer": {
+    "text": "Dear Editor,\n\nI was dismayed to read that the town council intends to close the public library. I am writing to urge readers and councillors to reconsider.\n\nThe library is far more than a collection of books. It offers free internet access, quiet space for study and activities for children, and for many people it is the only place where these things are available. Closing it would therefore affect students who cannot afford books, elderly people who depend on the weekly reading group, and families with young children.\n\nI understand that the council must reduce its spending, but there are alternatives. For example, the library could stay open on fewer days, or volunteers could run it on Saturday mornings, as happens in a neighbouring town. Charging a small yearly fee to those who can afford it might also provide useful income.\n\nA library is an investment in the future of a community. I sincerely hope that the council will think again.\n\nYours faithfully,\nPaula Ruiz",
+    "commentaryEs": "Content: explica la importancia de la biblioteca, nombra a los afectados (estudiantes, mayores, familias) y propone alternativas (menos días, voluntarios, cuota). Communicative Achievement: tono formal y persuasivo, con respeto hacia el ayuntamiento ('I understand that the council must…'). Organisation: motivo de la carta, argumentos, alternativas y cierre con una idea final. Language: vocabulario formal ('dismayed', 'urge', 'reconsider', 'investment') y estructuras como 'far more than', 'would therefore affect' y 'as happens in…'. 'Yours faithfully' porque se escribe a 'Dear Editor' sin nombre.",
+    "scores": {
+      "content": 5,
+      "communicativeAchievement": 5,
+      "organisation": 5,
+      "language": 5
+    }
+  },
+  "usefulLanguage": [
+    "I was dismayed to read that…",
+    "I am writing to urge… to reconsider.",
+    "far more than…",
+    "would therefore affect…",
+    "I understand that…, but there are alternatives.",
+    "I sincerely hope that…",
+    "Yours faithfully,"
+  ],
+  "checklistEs": [
+    "Si conoces el nombre: \"Dear Mr Carter,\" + \"Yours sincerely\". Si no lo conoces: \"Dear Sir or Madam,\" o \"Dear Editor,\" + \"Yours faithfully\".",
+    "Primer párrafo con el motivo de la carta (\"I am writing to…\").",
+    "Cubres todos los puntos de la tarea con detalles concretos.",
+    "Registro coherente: formal (sin contracciones) o informal (con contracciones y tono cercano).",
+    "Cuentas las palabras: entre 140 y 190.",
+    "Revisas concordancia, tiempos verbales y ortografía antes de entregar."
+  ]
+}

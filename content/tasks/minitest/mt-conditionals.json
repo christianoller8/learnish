@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mt-conditionals",
+  "type": "drill",
+  "pool": "minitest",
+  "title": "Mini-test: conditionals",
+  "difficulty": 2,
+  "tags": [
+    "conditionals"
+  ],
+  "instructions": "For questions 1–8, choose the correct option, complete the gap or finish the sentence, as shown in each question.",
+  "instructionsEs": "Mini-test de 8 preguntas sobre la ficha de teoría. Sigue la indicación de cada pregunta.",
+  "topicId": "grammar-conditionals",
+  "questions": [
+    {
+      "n": 1,
+      "format": "mcq",
+      "prompt": "If it ___ tomorrow, we'll cancel the match.",
+      "options": [
+        "will rain",
+        "rains",
+        "rained",
+        "would rain"
+      ],
+      "answer": 1,
+      "explanationEs": "Primer condicional: tras 'if' va presente simple, nunca will."
+    },
+    {
+      "n": 2,
+      "format": "mcq",
+      "prompt": "If she ___ harder, she would have passed the exam.",
+      "options": [
+        "had studied",
+        "studied",
+        "would study",
+        "has studied"
+      ],
+      "answer": 0,
+      "explanationEs": "Tercer condicional: if + past perfect, would have + participio."
+    },
+    {
+      "n": 3,
+      "format": "mcq",
+      "prompt": "You can borrow my car ___ you drive carefully.",
+      "options": [
+        "unless",
+        "in case",
+        "as long as",
+        "otherwise"
+      ],
+      "answer": 2,
+      "explanationEs": "'As long as' significa 'siempre que', con la condición de que. 'Unless' invertiría el sentido."
+    },
+    {
+      "n": 4,
+      "format": "gap",
+      "prompt": "We'll have a picnic ___ it rains.",
+      "answers": [
+        "unless"
+      ],
+      "explanationEs": "'Unless' = if ... not. Hacemos el picnic salvo que llueva."
+    },
+    {
+      "n": 5,
+      "format": "gap",
+      "prompt": "___ you told me earlier, I could have helped.",
+      "answers": [
+        "had"
+      ],
+      "explanationEs": "Condicional invertido del tercer tipo: 'Had you told me' equivale a 'If you had told me'."
+    },
+    {
+      "n": 6,
+      "format": "wordform",
+      "prompt": "If I ___ a million pounds, I would travel the world.",
+      "stem": "WIN",
+      "answers": [
+        "won"
+      ],
+      "explanationEs": "Segundo condicional: if + past simple. El pasado de 'win' es 'won'."
+    },
+    {
+      "n": 7,
+      "format": "kwt",
+      "sentence": "I'll lend you the book if you promise to return it.",
+      "keyword": "PROVIDED",
+      "before": "I'll lend you the book",
+      "after": "promise to return it.",
+      "answers": [
+        "provided you",
+        "provided that you"
+      ],
+      "chunks": [
+        [
+          "provided"
+        ],
+        [
+          "you",
+          "that you"
+        ]
+      ],
+      "explanationEs": "'Provided (that)' es un sinónimo de 'if' con matiz de condición necesaria."
+    },
+    {
+      "n": 8,
+      "format": "kwt",
+      "sentence": "I didn't know about the problem, so I didn't help.",
+      "keyword": "KNOWN",
+      "before": "If I",
+      "after": "about the problem, I would have helped.",
+      "answers": [
+        "had known"
+      ],
+      "chunks": [
+        [
+          "had"
+        ],
+        [
+          "known"
+        ]
+      ],
+      "explanationEs": "Tercer condicional: if + past perfect. 'Didn't know' pasa a 'had known'."
+    }
+  ]
+}

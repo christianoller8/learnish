@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "writing-p2-011",
+  "pool": "practice",
+  "title": "Report: a local music festival",
+  "difficulty": 3,
+  "tags": [
+    "culture",
+    "travel"
+  ],
+  "type": "writing.p2",
+  "genre": "report",
+  "instructions": "Write your answer in 140–190 words in an appropriate style.",
+  "instructionsEs": "Escribe entre 140 y 190 palabras, con el formato y el registro que pide la tarea.",
+  "context": "The tourist board in your area has asked you to write a report on last month's Spring Music Festival, which you attended. The board wants to know what was successful, what problems visitors had, and how the festival could be improved next year.\n\nWrite your report.",
+  "targetReader": "the tourist board",
+  "register": "formal",
+  "wordRange": [
+    140,
+    190
+  ],
+  "modelAnswer": {
+    "text": "Report on the Spring Music Festival\n\nIntroduction\nThe purpose of this report is to evaluate last month's Spring Music Festival and to recommend improvements for next year's event.\n\nPositive aspects\nThe programme was varied, with local bands, folk dancing and a children's concert. Attendance reached about five thousand, and many visitors said they were impressed by the friendly atmosphere. Local restaurants also reported a significant increase in customers.\n\nAreas for improvement\nDespite this success, there were several problems. The festival site was far from the town centre, and the shuttle bus was infrequent, leading to long queues. Moreover, there were too few toilets and almost no shade, which was unpleasant during the hot afternoon.\n\nRecommendations\nFirstly, the organisers should move the main stage closer to the centre. Secondly, buses should run every ten minutes. Finally, more facilities and tents should be provided.\n\nConclusion\nIf these changes are made, the festival could attract even more visitors.",
+    "commentaryEs": "Content: evalúa lo que funcionó, los problemas y las recomendaciones, y respalda cada punto con detalles (asistencia, restaurantes, colas, aseos). Communicative Achievement: informe formal, equilibrado y propositivo. Organisation: encabezados formales y bien elegidos ('Positive aspects', 'Areas for improvement') con un orden lógico. Language: buen control de conectores ('Despite this success', 'Moreover'), pasivas ('should be provided') y vocabulario preciso ('shuttle bus', 'attendance').",
+    "scores": {
+      "content": 5,
+      "communicativeAchievement": 5,
+      "organisation": 5,
+      "language": 5
+    }
+  },
+  "usefulLanguage": [
+    "The purpose of this report is to…",
+    "Despite this success, …",
+    "Moreover, …",
+    "leading to long queues",
+    "should be provided",
+    "If these changes are made, …"
+  ],
+  "checklistEs": [
+    "Título y encabezados cortos (Introduction, ..., Recommendations/Conclusion).",
+    "Tratas cada punto que pide la tarea bajo su propio encabezado.",
+    "Registro neutro o formal y estilo impersonal; sin tono conversacional.",
+    "Propones recomendaciones concretas y realistas con \"I suggest / I recommend / should\".",
+    "Cuentas las palabras (los encabezados cuentan): entre 140 y 190.",
+    "Revisas concordancia, tiempos verbales y ortografía antes de entregar."
+  ]
+}

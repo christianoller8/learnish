@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mock2-rue-p4",
+  "type": "rue.p4",
+  "pool": "mock",
+  "title": "Key word transformations: mock exam 2",
+  "difficulty": 3,
+  "tags": [
+    "phrasal-verbs",
+    "modals-deduction",
+    "passive",
+    "inversion"
+  ],
+  "instructions": "For questions 1–6, complete the second sentence so that it has a similar meaning to the first sentence, using the word given. Do not change the word given. You must use between two and five words, including the word given.",
+  "instructionsEs": "Completa la segunda frase con 2 a 5 palabras, incluida la palabra clave, que no puedes cambiar.",
+  "questions": [
+    {
+      "n": 1,
+      "sentence": "The film wasn't as good as I expected.",
+      "keyword": "LIVE",
+      "before": "The film",
+      "after": "my expectations.",
+      "answers": [
+        "didn't live up to",
+        "failed to live up to"
+      ],
+      "chunks": [
+        [
+          "didn't",
+          "failed to"
+        ],
+        [
+          "live up to"
+        ]
+      ],
+      "explanationEs": "'Live up to expectations' es una expresión fija: estar a la altura de lo esperado."
+    },
+    {
+      "n": 2,
+      "sentence": "She is likely to win the competition.",
+      "keyword": "CHANCE",
+      "before": "She",
+      "after": "winning the competition.",
+      "answers": [
+        "has a good chance of",
+        "stands a good chance of",
+        "has a strong chance of",
+        "has every chance of"
+      ],
+      "chunks": [
+        [
+          "has a good",
+          "stands a good",
+          "has a strong",
+          "has every"
+        ],
+        [
+          "chance of"
+        ]
+      ],
+      "explanationEs": "'Have a good chance of + gerundio' expresa probabilidad. Después de 'of' siempre va un gerundio."
+    },
+    {
+      "n": 3,
+      "sentence": "As soon as we left, it began to rain.",
+      "keyword": "HARDLY",
+      "before": "We had",
+      "after": "when it began to rain.",
+      "answers": [
+        "hardly left",
+        "hardly set off"
+      ],
+      "chunks": [
+        [
+          "hardly"
+        ],
+        [
+          "left",
+          "set off"
+        ]
+      ],
+      "explanationEs": "'Hardly + past perfect ... when' expresa que una acción ocurre justo después de otra."
+    },
+    {
+      "n": 4,
+      "sentence": "They think the thief entered through a window.",
+      "keyword": "THOUGHT",
+      "before": "The thief",
+      "after": "entered through a window.",
+      "answers": [
+        "is thought to have"
+      ],
+      "chunks": [
+        [
+          "is thought"
+        ],
+        [
+          "to have"
+        ]
+      ],
+      "explanationEs": "Pasiva impersonal sobre el pasado: 'is thought to have + participio'. Se usa 'have entered' porque la entrada ocurrió antes."
+    },
+    {
+      "n": 5,
+      "sentence": "I'm sure Maria didn't take your umbrella.",
+      "keyword": "TAKEN",
+      "before": "Maria",
+      "after": "your umbrella.",
+      "answers": [
+        "can't have taken",
+        "couldn't have taken"
+      ],
+      "chunks": [
+        [
+          "can't have",
+          "couldn't have"
+        ],
+        [
+          "taken"
+        ]
+      ],
+      "explanationEs": "Deducción negativa sobre el pasado: 'can't have + participio' (es imposible que lo haya hecho)."
+    },
+    {
+      "n": 6,
+      "sentence": "Take an umbrella because it might rain.",
+      "keyword": "CASE",
+      "before": "Take an umbrella",
+      "after": "rain.",
+      "answers": [
+        "in case it might",
+        "in case it should",
+        "just in case it might",
+        "just in case it should",
+        "in case it were to"
+      ],
+      "chunks": [
+        [
+          "in case",
+          "just in case"
+        ],
+        [
+          "it might",
+          "it should",
+          "it were to"
+        ]
+      ],
+      "explanationEs": "'In case' introduce una precaución ante algo posible. Después se usa presente, o 'should / might' para mayor duda."
+    }
+  ]
+}

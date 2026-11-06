@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "rue-p2-002",
+  "type": "rue.p2",
+  "pool": "practice",
+  "title": "The story of the umbrella",
+  "difficulty": 2,
+  "tags": [
+    "relative-clauses",
+    "linkers",
+    "culture"
+  ],
+  "instructions": "For questions 1–8, read the text below and think of the word which best fits each gap. Use only one word in each gap.",
+  "instructionsEs": "Lee el texto y escribe una sola palabra en cada hueco.",
+  "text": [
+    "The umbrella is such a familiar object {{1}} it is easy to forget how long its history is. The earliest umbrellas were not designed to protect people from rain at all. In ancient Egypt and China, they were used {{2}} a symbol of rank, and only the rich or powerful were allowed to be seen under one. It was not until later that people began to use them to keep dry.",
+    "In Britain, umbrellas were regarded as rather ridiculous well {{3}} the eighteenth century. Men who carried them in the street were often laughed at, and some were even attacked by coach drivers, {{4}} feared that umbrellas would cost them business. Jonas Hanway, a well-known traveller, is said to have done more than anyone else to change people's attitude. He carried one every day for thirty years, {{5}} the abuse he received.",
+    "Today umbrellas come in an astonishing variety of shapes and sizes. Some can withstand strong winds, while {{6}} can be folded into a bag small enough to fit in a pocket. Yet despite {{7}} these improvements, almost everybody has had the experience of watching their umbrella turn inside out in a storm. Perhaps that is {{8}} inventors are still trying to find a better design."
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "answers": [
+        "that"
+      ],
+      "tags": [
+        "linkers"
+      ],
+      "explanationEs": "La estructura 'such a + sustantivo + that' expresa consecuencia: es un objeto tan familiar que..."
+    },
+    {
+      "n": 2,
+      "answers": [
+        "as"
+      ],
+      "tags": [
+        "prepositions"
+      ],
+      "explanationEs": "'Use something as a symbol' significa usar algo como símbolo. 'As' introduce la función o el papel de algo."
+    },
+    {
+      "n": 3,
+      "answers": [
+        "into"
+      ],
+      "tags": [
+        "prepositions"
+      ],
+      "explanationEs": "'Well into the eighteenth century' significa hasta bien entrado el siglo XVIII. 'Well' va seguido de 'into'."
+    },
+    {
+      "n": 4,
+      "answers": [
+        "who"
+      ],
+      "tags": [
+        "relative-clauses"
+      ],
+      "explanationEs": "Es una oración de relativo no especificativa (con coma) cuyo antecedente es 'coach drivers', personas. En este tipo de oraciones no se usa 'that'."
+    },
+    {
+      "n": 5,
+      "answers": [
+        "despite",
+        "notwithstanding"
+      ],
+      "tags": [
+        "linkers"
+      ],
+      "explanationEs": "'Despite + sustantivo' expresa contraste: a pesar del maltrato. 'Although' exigiría una oración con sujeto y verbo."
+    },
+    {
+      "n": 6,
+      "answers": [
+        "others"
+      ],
+      "tags": [
+        "pronouns"
+      ],
+      "explanationEs": "La estructura 'some ..., while others ...' contrapone dos grupos del mismo conjunto. Aquí 'others' hace de pronombre plural."
+    },
+    {
+      "n": 7,
+      "answers": [
+        "all"
+      ],
+      "tags": [
+        "quantifiers"
+      ],
+      "explanationEs": "'Despite all these improvements' significa 'a pesar de todas estas mejoras'. 'All' va delante del demostrativo."
+    },
+    {
+      "n": 8,
+      "answers": [
+        "why"
+      ],
+      "tags": [
+        "relative-clauses"
+      ],
+      "explanationEs": "'That is why + oración' significa 'por eso'. Es una fórmula fija para introducir una consecuencia."
+    }
+  ]
+}

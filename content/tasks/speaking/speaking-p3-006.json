@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "speaking-p3-006",
+  "type": "speaking.p3",
+  "pool": "practice",
+  "title": "Healthy habits for students",
+  "difficulty": 2,
+  "tags": [
+    "speaking",
+    "health",
+    "education"
+  ],
+  "instructions": "Talk with your partner about the ideas on the card for about two minutes. Then decide together which one you would choose.",
+  "instructionsEs": "Parte 3 (tarea colaborativa): comenta con tu compañero las cinco ideas durante unos 2 minutos, sin acaparar la conversación. Pregúntale su opinión, reacciona a lo que dice y, al final, tomad una decisión conjunta (1 minuto). No hace falta comentar las cinco ideas por orden.",
+  "examinerPrompt": "Now I'd like you to talk about something together for about two minutes. A college wants its students to lead healthier lives. Here are some ideas, and a question for you to discuss.",
+  "centralQuestion": "How might each of these ideas help students to be healthier?",
+  "prompts": [
+    "cheaper healthy meals in the canteen",
+    "a quiet room for relaxing and sleeping",
+    "a phone-free hour before bedtime",
+    "free sports sessions at lunchtime",
+    "talks from doctors and dietitians"
+  ],
+  "decisionQuestion": "Now decide which idea would be the most effective.",
+  "partnerLines": [
+    "Healthy food is good, but students might still choose chips if they are cheaper.",
+    "I'm not sure students would listen to a talk. Would you?",
+    "Which of these would you personally use?"
+  ],
+  "usefulLanguage": [
+    "What do you think about this idea?",
+    "I see your point, but...",
+    "That could work because...",
+    "Shall we move on to the next one?",
+    "So, which one shall we choose?",
+    "I think we agree that...",
+    "Students are more likely to... if...",
+    "It would be easier to stick to because..."
+  ]
+}

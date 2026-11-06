@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mock1-listening-p1",
+  "type": "listening.p1",
+  "pool": "mock",
+  "title": "Mock 1 Listening Part 1",
+  "difficulty": 2,
+  "tags": [
+    "listening",
+    "travel",
+    "work",
+    "leisure"
+  ],
+  "instructions": "You will hear people talking in eight different situations. For questions 1–8, choose the best answer (A, B or C).",
+  "instructionsEs": "Escucharás 8 extractos cortos e independientes. Lee la pregunta antes de oír el audio: los distractores suelen mencionarse, pero no responden a lo que se pregunta. Elige solo una opción (A, B o C).",
+  "intro": "Part 1. You will hear people talking in eight different situations. For questions 1 to 8, choose the best answer, A, B or C. You will hear each recording twice.",
+  "playCount": 2,
+  "questions": [
+    {
+      "n": 1,
+      "context": "You hear two colleagues talking about their company moving to a new office.",
+      "stem": "What is the man most worried about?",
+      "options": [
+        "The noise in the open-plan space.",
+        "The longer journey to work.",
+        "The cost of parking near the building."
+      ],
+      "answer": 1,
+      "script": [
+        {
+          "speaker": "Kate",
+          "voice": "female",
+          "text": "Have you seen the plans for the new building? There's a roof terrace and a gym for the staff."
+        },
+        {
+          "speaker": "Omar",
+          "voice": "male",
+          "text": "I saw them. It looks fantastic, and I know a lot of people are thrilled about the open-plan floors. I'm sure the noise will drive me mad after a week, but I'll live with it. Parking isn't an issue, since the company is paying for spaces. What bothers me is the journey. I live twenty minutes from here, and I've worked out that it will take me over an hour each way, with two changes on the train."
+        },
+        {
+          "speaker": "Kate",
+          "voice": "female",
+          "text": "That's quite a lot. Have you asked about working from home on some days?"
+        },
+        {
+          "speaker": "Omar",
+          "voice": "male",
+          "text": "Not yet. I'll speak to my manager next week."
+        }
+      ],
+      "explanationEs": "Omar acepta el ruido ('I'll live with it') y el aparcamiento lo paga la empresa. Lo que le preocupa es el trayecto, que pasará de veinte minutos a más de una hora."
+    },
+    {
+      "n": 2,
+      "context": "You hear a woman talking about a cookery course she took.",
+      "stem": "Why did she decide to take the course?",
+      "options": [
+        "She wanted her son to see her cooking.",
+        "A friend had recommended it.",
+        "She was bored with her job."
+      ],
+      "answer": 0,
+      "script": [
+        {
+          "speaker": "Rosa",
+          "voice": "female",
+          "text": "I never expected to enjoy cooking. My friend Julia kept telling me to join her class, and she even offered to pay for the first lesson, but I said no. My job is quite busy, so boredom certainly wasn't a reason either. What changed my mind was my son's birthday. He asked for a cake, and I suddenly realised that I'd always bought one, and that he had never seen me make anything in the kitchen. That evening I booked a place. I want him to remember me baking with him, rather than handing him something from a box."
+        }
+      ],
+      "explanationEs": "Su amiga Julia insistió, pero Rosa se negó, y el trabajo no la aburre. Se apuntó al ver que su hijo nunca la había visto cocinar."
+    },
+    {
+      "n": 3,
+      "context": "You hear part of a radio advertisement for a new gym.",
+      "stem": "What is special about the new gym?",
+      "options": [
+        "It has facilities other gyms do not have.",
+        "It is cheaper than other gyms.",
+        "It is open all day and night."
+      ],
+      "answer": 2,
+      "script": [
+        {
+          "speaker": "Announcer",
+          "voice": "female",
+          "text": "Are you tired of gyms that close just when you finish work? Welcome to Energy Zone, the new fitness centre on Station Road. Whether you finish at six or at midnight, our doors are open day and night, every day of the year. Yes, you heard correctly. We never close. We have a swimming pool, a climbing wall and over a hundred machines, but you'll find those at other gyms, too. Our prices are the same as at other gyms, but we never close, and everyone can try us out free for a week. Come in, meet our trainers, and join today. Energy Zone. Your fitness, your time."
+        }
+      ],
+      "explanationEs": "La piscina y el rocódromo están en otros gimnasios ('you'll find those at other gyms, too') y los precios son iguales que en otros gimnasios. Lo especial es que nunca cierra."
+    },
+    {
+      "n": 4,
+      "context": "You hear two friends talking about a band they have just seen.",
+      "stem": "What does the woman think about the band's new songs?",
+      "options": [
+        "They are weaker than the first album.",
+        "They are better than she expected.",
+        "They sound exactly like the second album."
+      ],
+      "answer": 1,
+      "script": [
+        {
+          "speaker": "Ian",
+          "voice": "male",
+          "text": "Weren't they great? I wasn't expecting that."
+        },
+        {
+          "speaker": "Dina",
+          "voice": "female",
+          "text": "Honestly, I wasn't looking forward to it. Their first album was my favourite, and I thought the second one was a disappointment. But the new songs tonight were much stronger than I had feared. I'd say they've matured, and the singer seemed so much more confident than the last time I saw her. Though I did miss the old hits. They only played two."
+        },
+        {
+          "speaker": "Ian",
+          "voice": "male",
+          "text": "I noticed that. The crowd wanted more of them."
+        },
+        {
+          "speaker": "Dina",
+          "voice": "female",
+          "text": "True. But I'd happily listen to the new material all night."
+        }
+      ],
+      "explanationEs": "Dina esperaba poco, pero las canciones nuevas son 'much stronger than I had feared'. Echó de menos los éxitos antiguos, que es otra cosa."
+    },
+    {
+      "n": 5,
+      "context": "You hear a man talking about his first day as a teacher.",
+      "stem": "How did he feel at the end of the day?",
+      "options": [
+        "Tired but pleased.",
+        "Worried about the next day.",
+        "Disappointed with the pupils."
+      ],
+      "answer": 0,
+      "script": [
+        {
+          "speaker": "Chris",
+          "voice": "male",
+          "text": "I'd been dreading it for weeks. The night before, I hardly slept, and in the morning I couldn't eat breakfast. I thought the children would see straight away that I was new and behave terribly. In fact, they were lovely. A girl in the front row gave me an apple, and the head teacher popped in to say I was doing well. By lunchtime I had stopped shaking. By the end of the afternoon I was exhausted, my voice was hoarse, but I couldn't stop smiling. I'm not sure I'll feel that way every day, mind you."
+        }
+      ],
+      "explanationEs": "Estaba muy nervioso antes, pero los niños fueron encantadores. Termina agotado y con la voz ronca, pero sonriendo."
+    },
+    {
+      "n": 6,
+      "context": "You hear a customer talking to a shop assistant.",
+      "stem": "What does the customer decide to do?",
+      "options": [
+        "Get her money back.",
+        "Buy a different style of coat.",
+        "Exchange the jacket for a bigger size."
+      ],
+      "answer": 2,
+      "script": [
+        {
+          "speaker": "Customer",
+          "voice": "female",
+          "text": "I bought this jacket last Saturday, but it's a bit too tight across the shoulders."
+        },
+        {
+          "speaker": "Assistant",
+          "voice": "male",
+          "text": "I'm sorry about that. Would you like a refund? I can do that if you've got the receipt."
+        },
+        {
+          "speaker": "Customer",
+          "voice": "female",
+          "text": "I have it here, but I really like the colour, so I'd rather not. Do you have any other styles in navy blue?"
+        },
+        {
+          "speaker": "Assistant",
+          "voice": "male",
+          "text": "Only this one and a longer coat, which costs quite a bit more."
+        },
+        {
+          "speaker": "Customer",
+          "voice": "female",
+          "text": "No, that's not for me. Do you have this one in a larger size?"
+        },
+        {
+          "speaker": "Assistant",
+          "voice": "male",
+          "text": "Let me check. Yes, we have one in large."
+        },
+        {
+          "speaker": "Customer",
+          "voice": "female",
+          "text": "Then I'll swap it, please."
+        }
+      ],
+      "explanationEs": "Rechaza el reembolso y el abrigo largo (más caro). Pide la misma chaqueta en una talla mayor y decide cambiarla."
+    },
+    {
+      "n": 7,
+      "context": "You hear a woman talking about a visit to a science museum.",
+      "stem": "What impressed her most about the museum?",
+      "options": [
+        "The size of the building.",
+        "The chance to do experiments herself.",
+        "The quality of the shop."
+      ],
+      "answer": 1,
+      "script": [
+        {
+          "speaker": "Tara",
+          "voice": "female",
+          "text": "I'd read that it was the biggest museum in the country, and the building is certainly impressive, with a glass dome and an enormous entrance hall. I'd also heard that the shop was excellent, although I didn't buy anything. What I loved were the experiment rooms. You're allowed to touch everything. You can build a small bridge, find out what an earthquake feels like, even make your own rainbow. I spent three hours in one room without noticing, and my sister had to drag me out at closing time."
+        }
+      ],
+      "explanationEs": "El edificio es impresionante y la tienda tiene buena fama, pero lo que le encantó fueron las salas de experimentos, donde se puede tocar todo."
+    },
+    {
+      "n": 8,
+      "context": "You hear two flatmates discussing housework.",
+      "stem": "What do they agree to do?",
+      "options": [
+        "Take turns with the cleaning each week.",
+        "Pay a cleaner once a month.",
+        "Clean only when the flat gets really dirty."
+      ],
+      "answer": 0,
+      "script": [
+        {
+          "speaker": "Adam",
+          "voice": "male",
+          "text": "We can't go on like this. I've done the bathroom three times in a row."
+        },
+        {
+          "speaker": "Beth",
+          "voice": "female",
+          "text": "I know, I'm sorry. We could hire a cleaner, I suppose."
+        },
+        {
+          "speaker": "Adam",
+          "voice": "male",
+          "text": "It would cost too much. We'd each pay about fifty pounds a month."
+        },
+        {
+          "speaker": "Beth",
+          "voice": "female",
+          "text": "True. What about a timetable? We take turns each week with the kitchen, the bathroom and the floors."
+        },
+        {
+          "speaker": "Adam",
+          "voice": "male",
+          "text": "I'd rather do that than wait until the place is a total mess."
+        },
+        {
+          "speaker": "Beth",
+          "voice": "female",
+          "text": "Exactly. If we don't set a day, we'll never do it. Let's put a list on the fridge."
+        },
+        {
+          "speaker": "Adam",
+          "voice": "male",
+          "text": "Fine. I'll draw one up tonight."
+        }
+      ],
+      "explanationEs": "Descartan contratar a una limpiadora (demasiado caro) y esperar a que esté sucio. Acuerdan un calendario semanal por turnos."
+    }
+  ]
+}

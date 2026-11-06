@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mt-used-to-would",
+  "type": "drill",
+  "pool": "minitest",
+  "title": "Mini-test: used to and would",
+  "difficulty": 2,
+  "tags": [
+    "used-to"
+  ],
+  "instructions": "For questions 1–8, choose the correct option, complete the gap or finish the sentence, as shown in each question.",
+  "instructionsEs": "Mini-test de 8 preguntas sobre la ficha de teoría. Sigue la indicación de cada pregunta.",
+  "topicId": "grammar-used-to-would",
+  "questions": [
+    {
+      "n": 1,
+      "format": "mcq",
+      "prompt": "We ___ have a dog when I was little.",
+      "options": [
+        "would",
+        "used to",
+        "were used to",
+        "got used to"
+      ],
+      "answer": 1,
+      "explanationEs": "'Have a dog' es un estado, no una acción repetida: solo se puede usar 'used to'."
+    },
+    {
+      "n": 2,
+      "format": "mcq",
+      "prompt": "It took me a while to get used to ___ on the left.",
+      "options": [
+        "driving",
+        "drive",
+        "drove",
+        "to drive"
+      ],
+      "answer": 0,
+      "explanationEs": "En 'get used to' el 'to' es una preposición: gerundio."
+    },
+    {
+      "n": 3,
+      "format": "mcq",
+      "prompt": "Did you ___ to play the violin?",
+      "options": [
+        "used",
+        "using",
+        "use",
+        "be used"
+      ],
+      "answer": 2,
+      "explanationEs": "En preguntas con 'did' el verbo vuelve a su forma base: 'use to'."
+    },
+    {
+      "n": 4,
+      "format": "gap",
+      "prompt": "She didn't ___ to like coffee, but now she loves it.",
+      "answers": [
+        "use"
+      ],
+      "explanationEs": "En negativa con 'didn't', 'used' pierde la -d: 'use to'."
+    },
+    {
+      "n": 5,
+      "format": "gap",
+      "prompt": "When we were students, we ___ stay up all night talking.",
+      "answers": [
+        "would"
+      ],
+      "explanationEs": "Acción repetida en el pasado: 'would' vale. Con 'used' faltaría 'to'."
+    },
+    {
+      "n": 6,
+      "format": "wordform",
+      "prompt": "I can't get ___ to the noise of the city.",
+      "stem": "USE",
+      "answers": [
+        "used"
+      ],
+      "explanationEs": "'Get used to + sustantivo / gerundio' expresa acostumbrarse. Participio: 'used'."
+    },
+    {
+      "n": 7,
+      "format": "kwt",
+      "sentence": "I don't play football any more, but I did when I was young.",
+      "keyword": "USED",
+      "before": "I",
+      "after": "play football when I was young.",
+      "answers": [
+        "used to"
+      ],
+      "chunks": [
+        [
+          "used"
+        ],
+        [
+          "to"
+        ]
+      ],
+      "explanationEs": "'Used to + infinitivo' expresa un hábito del pasado que ya no se mantiene."
+    },
+    {
+      "n": 8,
+      "format": "kwt",
+      "sentence": "Living in a hot climate is normal for Carlos.",
+      "keyword": "USED",
+      "before": "Carlos",
+      "after": "living in a hot climate.",
+      "answers": [
+        "is used to"
+      ],
+      "chunks": [
+        [
+          "is used"
+        ],
+        [
+          "to"
+        ]
+      ],
+      "explanationEs": "'Be used to + -ing' significa estar acostumbrado a algo."
+    }
+  ]
+}

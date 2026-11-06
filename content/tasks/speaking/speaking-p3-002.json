@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "speaking-p3-002",
+  "type": "speaking.p3",
+  "pool": "practice",
+  "title": "Attracting visitors to a town centre",
+  "difficulty": 2,
+  "tags": [
+    "speaking",
+    "travel",
+    "culture"
+  ],
+  "instructions": "Talk with your partner about the ideas on the card for about two minutes. Then decide together which one you would choose.",
+  "instructionsEs": "Parte 3 (tarea colaborativa): comenta con tu compañero las cinco ideas durante unos 2 minutos, sin acaparar la conversación. Pregúntale su opinión, reacciona a lo que dice y, al final, tomad una decisión conjunta (1 minuto). No hace falta comentar las cinco ideas por orden.",
+  "examinerPrompt": "Now I'd like you to talk about something together for about two minutes. A town council wants more visitors to come to the town centre. Here are some ideas, and a question for you to discuss.",
+  "centralQuestion": "How might each of these changes make visitors want to come to the town centre?",
+  "prompts": [
+    "more street markets and festivals",
+    "free parking at weekends",
+    "more trees and flower gardens",
+    "a bicycle hire scheme",
+    "longer opening hours for shops"
+  ],
+  "decisionQuestion": "Now decide which change would work best.",
+  "partnerLines": [
+    "Free parking is useful, but would it bring tourists, or just local people?",
+    "I like the idea of gardens, but they take time to grow, don't they?",
+    "Which of these would cost the council the most?"
+  ],
+  "usefulLanguage": [
+    "What do you think about this idea?",
+    "I see your point, but...",
+    "That could work because...",
+    "Shall we move on to the next one?",
+    "So, which one shall we choose?",
+    "I think we agree that...",
+    "Visitors would come back if...",
+    "It would make the centre more lively because..."
+  ]
+}

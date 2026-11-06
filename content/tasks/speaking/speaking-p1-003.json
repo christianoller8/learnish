@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "speaking-p1-003",
+  "type": "speaking.p1",
+  "pool": "practice",
+  "title": "Work, study and plans",
+  "difficulty": 2,
+  "tags": [
+    "speaking",
+    "work",
+    "education"
+  ],
+  "instructions": "The examiner asks each candidate some questions about themselves. Answer clearly and give reasons and examples.",
+  "instructionsEs": "Parte 1 (unos 2 minutos en el examen): el examinador te hace preguntas personales. Responde con 2 o 3 frases, da un motivo y un ejemplo; evita contestar solo \"yes\" o \"no\". Habla de forma natural, sin recitar respuestas aprendidas.",
+  "topic": "Work, study and plans",
+  "examinerIntro": "Good morning. My name is Ms Clarke, and this is my colleague, who will just be listening. First, I'd like to ask you some questions about yourself.",
+  "questions": [
+    "What are you studying, or what do you do for a living?",
+    "What do you find most interesting about it?",
+    "Why do you want to improve your English?",
+    "Tell me about a teacher or a boss who has influenced you.",
+    "What would you like to be doing in five years' time?",
+    "Do you think it is better to study in a group or on your own?"
+  ]
+}

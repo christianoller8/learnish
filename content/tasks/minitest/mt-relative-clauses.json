@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mt-relative-clauses",
+  "type": "drill",
+  "pool": "minitest",
+  "title": "Mini-test: relative clauses",
+  "difficulty": 2,
+  "tags": [
+    "relative-clauses"
+  ],
+  "instructions": "For questions 1–8, choose the correct option, complete the gap or finish the sentence, as shown in each question.",
+  "instructionsEs": "Mini-test de 8 preguntas sobre la ficha de teoría. Sigue la indicación de cada pregunta.",
+  "topicId": "grammar-relative-clauses",
+  "questions": [
+    {
+      "n": 1,
+      "format": "mcq",
+      "prompt": "The woman ___ car was stolen called the police.",
+      "options": [
+        "who",
+        "whose",
+        "which",
+        "that"
+      ],
+      "answer": 1,
+      "explanationEs": "La posesión se expresa con 'whose': el coche de la mujer."
+    },
+    {
+      "n": 2,
+      "format": "mcq",
+      "prompt": "My brother, ___ lives in Canada, is visiting us.",
+      "options": [
+        "who",
+        "that",
+        "which",
+        "whose"
+      ],
+      "answer": 0,
+      "explanationEs": "Oración explicativa (con comas) sobre una persona: 'who'. En ese tipo de oración no se usa 'that'."
+    },
+    {
+      "n": 3,
+      "format": "mcq",
+      "prompt": "That's the café ___ we first met.",
+      "options": [
+        "which",
+        "who",
+        "where",
+        "what"
+      ],
+      "answer": 2,
+      "explanationEs": "El antecedente es un lugar y la oración no necesita preposición: 'where'."
+    },
+    {
+      "n": 4,
+      "format": "gap",
+      "prompt": "Everything ___ he told me was true.",
+      "answers": [
+        "that"
+      ],
+      "explanationEs": "Tras 'everything' el relativo es 'that'. 'What' no se usa porque ya incluye antecedente."
+    },
+    {
+      "n": 5,
+      "format": "gap",
+      "prompt": "The project, ___ took two years to finish, was a great success.",
+      "answers": [
+        "which"
+      ],
+      "explanationEs": "Antecedente cosa y oración explicativa con comas: 'which'."
+    },
+    {
+      "n": 6,
+      "format": "wordform",
+      "prompt": "The people ___ next door are very noisy.",
+      "stem": "LIVE",
+      "answers": [
+        "living"
+      ],
+      "explanationEs": "Se reduce 'who live' a una cláusula con -ing: 'the people living next door'."
+    },
+    {
+      "n": 7,
+      "format": "kwt",
+      "sentence": "This is the hotel. We stayed there last summer.",
+      "keyword": "WHERE",
+      "before": "This is the hotel",
+      "after": "last summer.",
+      "answers": [
+        "where we stayed"
+      ],
+      "chunks": [
+        [
+          "where"
+        ],
+        [
+          "we stayed"
+        ]
+      ],
+      "explanationEs": "Dos frases se unen con el relativo de lugar 'where', que sustituye a 'there'."
+    },
+    {
+      "n": 8,
+      "format": "kwt",
+      "sentence": "She is the girl. Her brother won the competition.",
+      "keyword": "WHOSE",
+      "before": "She is the girl",
+      "after": "won the competition.",
+      "answers": [
+        "whose brother"
+      ],
+      "chunks": [
+        [
+          "whose"
+        ],
+        [
+          "brother"
+        ]
+      ],
+      "explanationEs": "'Whose' sustituye al posesivo ('her') y va seguido del sustantivo."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "speaking-p1-004",
+  "type": "speaking.p1",
+  "pool": "practice",
+  "title": "Travel and holidays",
+  "difficulty": 2,
+  "tags": [
+    "speaking",
+    "travel"
+  ],
+  "instructions": "The examiner asks each candidate some questions about themselves. Answer clearly and give reasons and examples.",
+  "instructionsEs": "Parte 1 (unos 2 minutos en el examen): el examinador te hace preguntas personales. Responde con 2 o 3 frases, da un motivo y un ejemplo; evita contestar solo \"yes\" o \"no\". Habla de forma natural, sin recitar respuestas aprendidas.",
+  "topic": "Travel and holidays",
+  "examinerIntro": "Good morning. My name is Ms Clarke, and this is my colleague, who will just be listening. First, I'd like to ask you some questions about yourself.",
+  "questions": [
+    "Where did you go on your last holiday?",
+    "Do you prefer holidays by the sea or in the mountains? Why?",
+    "What is the most interesting place you have ever visited?",
+    "How do you usually travel when you go on holiday?",
+    "Tell me about a country you would like to visit one day.",
+    "What do you usually do to get ready for a trip?"
+  ]
+}

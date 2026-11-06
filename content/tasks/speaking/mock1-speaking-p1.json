@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mock1-speaking-p1",
+  "type": "speaking.p1",
+  "pool": "mock",
+  "title": "Mock 1 Speaking Part 1",
+  "difficulty": 2,
+  "tags": [
+    "speaking",
+    "daily-life",
+    "food"
+  ],
+  "instructions": "The examiner asks each candidate some questions about themselves. Answer clearly and give reasons and examples.",
+  "instructionsEs": "Parte 1 (unos 2 minutos en el examen): el examinador te hace preguntas personales. Responde con 2 o 3 frases, da un motivo y un ejemplo; evita contestar solo \"yes\" o \"no\". Habla de forma natural, sin recitar respuestas aprendidas.",
+  "topic": "Daily life and food",
+  "examinerIntro": "Good morning. My name is Ms Clarke, and this is my colleague, who will just be listening. First, I'd like to ask you some questions about yourself.",
+  "questions": [
+    "What time do you usually get up, and what is your morning routine like?",
+    "Do you prefer to eat at home or in restaurants? Why?",
+    "Tell me about a meal that you remember well.",
+    "What is your favourite part of the day?",
+    "How has your daily routine changed in the last few years?",
+    "What would you like to learn to cook?"
+  ]
+}

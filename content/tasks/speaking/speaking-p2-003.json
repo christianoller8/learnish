@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "speaking-p2-003",
+  "type": "speaking.p2",
+  "pool": "practice",
+  "title": "Celebrating special days",
+  "difficulty": 2,
+  "tags": [
+    "speaking",
+    "culture",
+    "family"
+  ],
+  "instructions": "You will each be given two scenes to compare. Talk on your own for about one minute, then listen to your partner and answer a short question.",
+  "instructionsEs": "Parte 2 (turno largo): hablas 1 minuto comparando las dos escenas y respondiendo a la pregunta de la tarjeta; no basta con describir. Tu compañero responde después a otra pregunta en unos 30 segundos. Compara, especula con \"might\" y \"perhaps\", y no te quedes callado si no sabes una palabra: explícala con otras.",
+  "examinerPrompt": "Here are two scenes showing people celebrating in different ways.",
+  "scenes": [
+    {
+      "caption": "A birthday meal at home",
+      "description": "A family of about eight people sit around a long table in a warm kitchen. A grandmother is carrying a cake with lit candles, and the youngest children are clapping. There are balloons on the walls and plates of food everywhere. Everyone is laughing and looking at the cake.",
+      "keywords": [
+        "family",
+        "home",
+        "kitchen",
+        "celebration",
+        "children"
+      ]
+    },
+    {
+      "caption": "A street festival",
+      "description": "It is night, and a huge crowd has filled a city street for a summer festival. A band is playing on a stage decorated with coloured lights, and many people are dancing. Others are holding up their phones to film. Food stalls line both sides of the street, and a smell of cooking hangs in the air.",
+      "keywords": [
+        "festival",
+        "crowd",
+        "music",
+        "dancing",
+        "night"
+      ]
+    }
+  ],
+  "question": "Compare the two scenes, and say why people might enjoy celebrating in these ways.",
+  "followUp": "Which kind of celebration do you prefer?",
+  "usefulLanguage": [
+    "Both scenes show people who...",
+    "In the first scene..., whereas in the second...",
+    "The main difference is that...",
+    "One thing they have in common is...",
+    "It looks as if...",
+    "Perhaps they have chosen this because...",
+    "The atmosphere is probably..."
+  ]
+}

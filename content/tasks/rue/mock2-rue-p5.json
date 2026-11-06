@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mock2-rue-p5",
+  "type": "rue.p5",
+  "pool": "mock",
+  "title": "The paper map's quiet comeback",
+  "difficulty": 2,
+  "tags": [
+    "technology",
+    "travel"
+  ],
+  "instructions": "You are going to read a newspaper article about paper maps. For questions 1–6, choose the answer (A, B, C or D) which you think fits best according to the text.",
+  "instructionsEs": "Lee el texto y elige la opción (A–D) que mejor responde a cada pregunta según lo que dice el texto.",
+  "textType": "article",
+  "text": [
+    "When the satellite navigation in my car failed halfway through a trip across Wales last winter, I did what any modern adult would do. I pulled over, shook my phone, and discovered that there was no signal. For ten minutes, I sat in a lay-by watching rain slide down the windscreen. Then I remembered the road atlas that my father had insisted on leaving in the boot, and which I had always mocked. It took me twenty minutes to find the right page and, to my surprise, I enjoyed every one of them.",
+    "I was not alone in this experience. Sales of paper maps in Britain have risen by almost a fifth in the past five years, according to booksellers, after decades of decline. Shops that sell walking equipment report that their customers are not only older people nostalgic for the days before smartphones; many are in their twenties. 'They tell us the same thing,' says one shop assistant in Keswick. 'They want to see the whole landscape, not just the next turn.' Even the bookshop in my own town, I discovered, now keeps a whole shelf of local walking maps beside the till.",
+    "That is precisely the point, according to Dr Ana Ferreira, a researcher in cognitive geography. Her studies compare people who follow a voice on a phone with people who use a paper map. When asked afterwards to sketch the route from memory, the first group usually produce drawings that are accurate in detail but wrong in shape. The second group do better at understanding where places are in relation to each other. 'A screen shows you where to go,' she explains. 'A map shows you where you are. Those are not the same kind of knowledge.'",
+    "This does not mean that digital navigation is the villain. Ferreira is quick to point out that apps are faster, more up to date and, for most journeys, perfectly adequate. Nobody would suggest spreading a map across a steering wheel on a motorway. Her concern is what happens when we stop making any effort to orient ourselves. 'The brain behaves a bit like a muscle,' she says. 'If you never ask it to find its way, it gets worse at it. Some of my students can't tell me which direction their own home is from the university.' She admits, with a smile, that she still uses her phone every day to find a restaurant.",
+    "Map-makers, meanwhile, are adapting rather than celebrating. The national mapping agency now sells paper maps that include a code which unlocks a digital version, and a growing number of customers buy both. 'Nobody wants to go back to the past,' says a spokesman. 'What they want is a choice.' Several small firms have also started producing hand-drawn maps of cities for tourists, with cafés, quiet corners and viewpoints marked in pencil, and these are selling faster than their official equivalents.",
+    "As for me, I now keep the atlas in the car on purpose. I rarely open it, but knowing it is there makes me less anxious, a bit like carrying an umbrella on a day when it probably will not rain. My nine-year-old niece, who watched me unfold it last Christmas, asked whether it was a very large napkin. And before every long journey, I spend five minutes looking at the route on paper. I may arrive no sooner than before, but I arrive knowing where I have been."
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "stem": "Why does the writer describe the incident in Wales at the start of the article?",
+      "options": [
+        "To show how unreliable modern technology can be.",
+        "To explain how he came to value something he had previously mocked.",
+        "To criticise his father's old-fashioned habits.",
+        "To introduce a dangerous situation that he survived."
+      ],
+      "answer": 1,
+      "evidence": "I enjoyed every one of them.",
+      "explanationEs": "Se burlaba del atlas de su padre, pero lo usó cuando falló el GPS y disfrutó cada minuto: aprendió a valorar algo que subestimaba. No hay peligro real ni crítica a su padre."
+    },
+    {
+      "n": 2,
+      "stem": "What does the writer say about the people who buy paper maps?",
+      "options": [
+        "They are mainly tourists who cannot get a phone signal.",
+        "They usually buy maps of the area where they live.",
+        "Most of them are older people who dislike smartphones.",
+        "They include a considerable number of young adults."
+      ],
+      "answer": 3,
+      "evidence": "many are in their twenties",
+      "explanationEs": "El texto aclara que los compradores no son solo mayores nostálgicos: muchos tienen veinte y pocos años."
+    },
+    {
+      "n": 3,
+      "stem": "What point does Dr Ferreira make when she says 'A screen shows you where to go. A map shows you where you are'?",
+      "options": [
+        "The two tools lead to different kinds of understanding.",
+        "People trust screens more than they trust maps.",
+        "Maps are only useful in unfamiliar places.",
+        "Maps are more accurate than apps."
+      ],
+      "answer": 0,
+      "evidence": "Those are not the same kind of knowledge.",
+      "explanationEs": "Ferreira cierra con 'no son el mismo tipo de conocimiento': cada herramienta genera una comprensión distinta del espacio. No compara la precisión de ambas."
+    },
+    {
+      "n": 4,
+      "stem": "What is Ferreira's main concern about digital navigation?",
+      "options": [
+        "Apps often give drivers the wrong directions.",
+        "Drivers use apps in places where it is dangerous to do so.",
+        "Relying completely on apps may weaken people's sense of direction.",
+        "Students spend too much of their time looking at their phones."
+      ],
+      "answer": 2,
+      "evidence": "If you never ask it to find its way, it gets worse at it.",
+      "explanationEs": "Compara el cerebro con un músculo que se debilita si no se usa. Ella misma admite que las apps son rápidas y adecuadas, y que nadie extendería un mapa en la autopista."
+    },
+    {
+      "n": 5,
+      "stem": "What does the spokesman's comment suggest about map-makers?",
+      "options": [
+        "They are worried that their sales will fall again.",
+        "They believe that digital maps are better than paper ones.",
+        "They want customers to stop using apps.",
+        "They see their future in offering both paper and digital versions."
+      ],
+      "answer": 3,
+      "evidence": "What they want is a choice.",
+      "explanationEs": "La agencia vende mapas en papel con un código para la versión digital y dice que los clientes quieren elegir: su futuro está en combinar ambos formatos."
+    },
+    {
+      "n": 6,
+      "stem": "Why does the writer keep the atlas in his car?",
+      "options": [
+        "He has stopped using his phone for directions.",
+        "It gives him a sense of security even though he seldom uses it.",
+        "He promised his father that he would always carry it.",
+        "He wants to avoid paying for a phone signal."
+      ],
+      "answer": 1,
+      "evidence": "knowing it is there makes me less anxious",
+      "explanationEs": "Casi nunca lo abre, pero saber que está le tranquiliza, como llevar un paraguas aunque probablemente no llueva."
+    }
+  ]
+}

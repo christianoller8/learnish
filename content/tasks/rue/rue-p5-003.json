@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "rue-p5-003",
+  "type": "rue.p5",
+  "pool": "practice",
+  "title": "Eighteen months without a car",
+  "difficulty": 2,
+  "tags": [
+    "environment",
+    "travel"
+  ],
+  "instructions": "You are going to read a blog post by a woman who sold her car. For questions 1–6, choose the answer (A, B, C or D) which you think fits best according to the text.",
+  "instructionsEs": "Lee el texto y elige la opción (A–D) que mejor responde a cada pregunta según lo que dice el texto.",
+  "textType": "blog",
+  "text": [
+    "When I sold my car last spring, I wrote a smug little post on this blog announcing that I would never need one again. Several readers kindly pointed out that I live ten minutes from a train station, work from home three days a week and have no children, so my 'bold experiment' was about as brave as giving up fishing in a desert. They had a point. But I'm going to keep going, and I think I owe you an honest update, because the reality has been stranger, and a lot less tidy, than my first post suggested.",
+    "Let's start with the money, since that is what everybody asks about. I'm saving roughly £280 a month once you count petrol, insurance, parking and the endless small repairs. That sounds impressive until I admit that I now spend about £90 of it on taxis, car-club hire and train tickets that cost more because I booked them late. I also bought a very good bike, which I'm trying not to think about. So the real saving is less dramatic than I like to say at dinner parties, but it is real, and it is growing as I get better at planning ahead.",
+    "Planning ahead is the part nobody warns you about. When you own a car, every journey is available at any moment, and you never have to decide anything in advance. Without one, a trip to my sister's house in the next county becomes a small project involving two timetables, a bus that runs only on weekdays and a phone call to see whether she can collect me from the station. At first I found this exhausting. Now I think it has quietly improved my life. I see my sister less often, but when I do we have a whole afternoon, because neither of us has made the visit casually.",
+    "The biggest surprise, though, has been the people. I had always thought of my street as a row of closed doors and parked cars. Walking to the shops, I started to recognise faces: the man who feeds the foxes, the teenager who practises the trumpet on his front step, the woman from number nine who, it turns out, has lived here for forty years and remembers when the road was a field. On the bus last winter, a stranger noticed me struggling with a broken umbrella and lent me hers, on the condition that I return it on the same route the following week. I did, and we now say hello whenever we meet. You cannot do that from behind a windscreen.",
+    "I don't want to pretend it's all pleasant. In January I stood at a bus stop in freezing rain for forty minutes, and I will admit that I spent most of that time composing furious messages to the bus company in my head. Twice I have missed a train and a family event as a result. And I have noticed that some friends now treat me slightly as a project, introducing me as 'the one who gave up her car' in a tone that suggests I've joined a monastery. That is tiring, and it's the one thing I'd change if I could.",
+    "So would I recommend it? Not to everyone. If you live in a village with one bus a day, or you care for someone who needs lifts to hospital, then a car is not a luxury, and anyone who says otherwise hasn't tried. But if you're curious and your circumstances allow it, I'd say try it for a month before you sell anything. Borrow a bike, read the timetables, talk to your neighbours. You may decide I am wrong, and that is fine. Just don't expect to come back exactly the same."
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "stem": "Why does the writer mention her readers' comments in the first paragraph?",
+      "options": [
+        "To admit that her circumstances made the change easier than she had suggested.",
+        "To complain that they had misunderstood her original post.",
+        "To explain why she is thinking of buying a car again.",
+        "To show that she was hurt by their criticism."
+      ],
+      "answer": 0,
+      "evidence": "work from home three days a week and have no children",
+      "explanationEs": "Reconoce que 'tenían razón' (They had a point): vive cerca de una estación y trabaja desde casa, así que su 'experimento' era fácil. No se queja ni piensa volver al coche."
+    },
+    {
+      "n": 2,
+      "stem": "What does the writer say about the money she has saved?",
+      "options": [
+        "It is greater than she had expected.",
+        "It has been falling since she sold the car.",
+        "It is smaller than she tends to claim.",
+        "It has disappeared now that she has bought a bike."
+      ],
+      "answer": 2,
+      "evidence": "So the real saving is less dramatic than I like to say at dinner parties",
+      "explanationEs": "Dice que el ahorro real es 'menos espectacular' de lo que cuenta en las cenas. Sigue siendo real y además crece, así que ni ha desaparecido ni está bajando."
+    },
+    {
+      "n": 3,
+      "stem": "What does 'this' refer to in 'At first I found this exhausting'?",
+      "options": [
+        "Visiting her sister less often.",
+        "Having to organise journeys in advance.",
+        "Depending on her sister for lifts.",
+        "Spending more on transport than before."
+      ],
+      "answer": 1,
+      "evidence": "At first I found this exhausting.",
+      "explanationEs": "Todo el párrafo habla de 'planificar con antelación' (horarios, autobús, llamada): eso es lo que le agotaba. Ver menos a su hermana lo valora ahora como algo positivo."
+    },
+    {
+      "n": 4,
+      "stem": "What is the writer's main point in the fourth paragraph?",
+      "options": [
+        "She was lucky to meet someone who lent her an umbrella.",
+        "Drivers are generally less friendly than other people.",
+        "Her neighbours are friendlier in winter than in summer.",
+        "Walking and using buses has helped her connect with people around her."
+      ],
+      "answer": 3,
+      "evidence": "I started to recognise faces",
+      "explanationEs": "Al ir andando y en autobús empezó a conocer a sus vecinos. La anécdota del paraguas es un ejemplo, no el argumento, y la generalización sobre los conductores es excesiva."
+    },
+    {
+      "n": 5,
+      "stem": "What does the writer say she would most like to change?",
+      "options": [
+        "The high price of train tickets.",
+        "The way some of her friends react to her decision.",
+        "The number of family events she misses.",
+        "The unreliable bus service in her area."
+      ],
+      "answer": 1,
+      "evidence": "some friends now treat me slightly as a project",
+      "explanationEs": "'That is tiring, and it's the one thing I'd change': 'that' se refiere a que sus amigos la tratan como un 'proyecto'. El autobús y los trenes perdidos son quejas, pero no lo único que cambiaría."
+    },
+    {
+      "n": 6,
+      "stem": "What is the writer's attitude to readers who are thinking of giving up their cars?",
+      "options": [
+        "She advises them to test the idea before committing to it.",
+        "She thinks it is a bad idea for most people.",
+        "She says she cannot give any useful advice.",
+        "She believes that everybody should do it."
+      ],
+      "answer": 0,
+      "evidence": "try it for a month before you sell anything",
+      "explanationEs": "Recomienda probar un mes antes de vender nada, y reconoce que no es para todos. No lo impone ni lo desaconseja."
+    }
+  ]
+}

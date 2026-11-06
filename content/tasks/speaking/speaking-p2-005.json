@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "speaking-p2-005",
+  "type": "speaking.p2",
+  "pool": "practice",
+  "title": "Where people shop",
+  "difficulty": 2,
+  "tags": [
+    "speaking",
+    "shopping",
+    "money"
+  ],
+  "instructions": "You will each be given two scenes to compare. Talk on your own for about one minute, then listen to your partner and answer a short question.",
+  "instructionsEs": "Parte 2 (turno largo): hablas 1 minuto comparando las dos escenas y respondiendo a la pregunta de la tarjeta; no basta con describir. Tu compañero responde después a otra pregunta en unos 30 segundos. Compara, especula con \"might\" y \"perhaps\", y no te quedes callado si no sabes una palabra: explícala con otras.",
+  "examinerPrompt": "Here are two scenes showing people shopping in different places.",
+  "scenes": [
+    {
+      "caption": "An outdoor market",
+      "description": "On a sunny Saturday morning, people crowd between the stalls of a lively street market. A stallholder is weighing tomatoes for an elderly customer, while a young man tries a piece of cheese. Colourful fruit and vegetables are piled high, and shoppers carry cloth bags. Everyone seems to be talking to the sellers.",
+      "keywords": [
+        "market",
+        "shopping",
+        "crowd",
+        "sun",
+        "elderly"
+      ]
+    },
+    {
+      "caption": "A shopping centre",
+      "description": "Two teenage friends walk through a large modern shopping centre, carrying several paper bags. Behind them, an escalator carries people up past shop windows full of clothes and electronics. The floors are shiny, the lights are bright, and music is playing quietly. One of the girls is looking at her phone.",
+      "keywords": [
+        "shop",
+        "shopping",
+        "friends",
+        "teenagers",
+        "phone"
+      ]
+    }
+  ],
+  "question": "Compare the two scenes, and say why people choose to shop in these places.",
+  "followUp": "Which of these two places would you prefer to go shopping in?",
+  "usefulLanguage": [
+    "Both scenes show people who...",
+    "In the first scene..., whereas in the second...",
+    "The main difference is that...",
+    "One thing they have in common is...",
+    "People probably choose... because...",
+    "The advantage of... is that..."
+  ]
+}

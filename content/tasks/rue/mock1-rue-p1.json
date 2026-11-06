@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mock1-rue-p1",
+  "type": "rue.p1",
+  "pool": "mock",
+  "title": "The charm of street markets",
+  "difficulty": 2,
+  "tags": [
+    "collocations",
+    "phrasal-verbs",
+    "culture"
+  ],
+  "instructions": "For questions 1–8, read the text below and decide which answer (A, B, C or D) best fits each gap.",
+  "instructionsEs": "Lee el texto y elige la opción (A–D) que mejor encaja en cada hueco.",
+  "text": [
+    "In an age of online shopping, it might seem surprising that street markets are still going {{1}}. Yet in towns across Britain, traders are reporting some of their busiest weekends for years. Many customers say they come for more than just the fresh bread and vegetables. 'You can't {{2}} the atmosphere,' says Carol Webb, who has sold cheese at her local market for thirty years. 'A street musician usually {{3}} up a tune, people stop to chat, and everyone leaves in a better mood than when they arrived.'",
+    "Not everything is easy for market traders, however. Rents for stalls have gone up, and bad weather can {{4}} out a day's takings in an hour. Supermarkets also offer cheaper prices, which makes it hard for small businesses to {{5}} with them.",
+    "Even so, many councils are {{6}} ways to support markets, recognising their value to the community. Some have introduced evening markets with street food and live music, hoping to attract younger visitors who might not otherwise pay a {{7}}. Carol is optimistic. 'We've survived worse,' she says. 'As long as people value good food and friendly faces, we'll {{8}} going.'"
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "options": [
+        "strong",
+        "hard",
+        "long",
+        "deep"
+      ],
+      "answer": 0,
+      "tags": [
+        "idioms"
+      ],
+      "explanationEs": "'Going strong' es una expresión fija: seguir con fuerza y éxito. 'Going hard', 'long' o 'deep' no existen con ese sentido."
+    },
+    {
+      "n": 2,
+      "options": [
+        "win",
+        "defeat",
+        "beat",
+        "overcome"
+      ],
+      "answer": 2,
+      "tags": [
+        "idioms"
+      ],
+      "explanationEs": "'You can't beat something' es una expresión coloquial para decir que nada supera a algo. Los otros verbos no se usan así con 'atmosphere'."
+    },
+    {
+      "n": 3,
+      "options": [
+        "plays",
+        "strikes",
+        "puts",
+        "takes"
+      ],
+      "answer": 1,
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "explanationEs": "'Strike up a tune' significa ponerse a tocar una melodía. 'Play up' significa portarse mal o dar problemas, y 'put up' o 'take up' no encajan con 'tune'."
+    },
+    {
+      "n": 4,
+      "options": [
+        "rub",
+        "sweep",
+        "brush",
+        "wipe"
+      ],
+      "answer": 3,
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "explanationEs": "'Wipe out' significa arrasar o hacer desaparecer por completo. 'Rub out' es borrar a lápiz y 'sweep out' o 'brush out' no se usan con dinero."
+    },
+    {
+      "n": 5,
+      "options": [
+        "fight",
+        "challenge",
+        "compete",
+        "struggle"
+      ],
+      "answer": 2,
+      "tags": [
+        "collocations"
+      ],
+      "explanationEs": "'Compete with' significa competir con. 'Fight with' es pelearse, 'challenge' no lleva 'with' y 'struggle with' es tener dificultades con algo."
+    },
+    {
+      "n": 6,
+      "options": [
+        "seeking",
+        "searching",
+        "hunting",
+        "looking"
+      ],
+      "answer": 0,
+      "tags": [
+        "collocations"
+      ],
+      "explanationEs": "'Seek ways to + infinitivo' se construye sin preposición. 'Search', 'hunt' y 'look' necesitan 'for' ('looking for ways')."
+    },
+    {
+      "n": 7,
+      "options": [
+        "journey",
+        "trip",
+        "walk",
+        "visit"
+      ],
+      "answer": 3,
+      "tags": [
+        "collocations"
+      ],
+      "explanationEs": "'Pay a visit' es la colocación fija (hacer una visita). 'Pay a trip', 'a journey' o 'a walk' no existen."
+    },
+    {
+      "n": 8,
+      "options": [
+        "stay",
+        "keep",
+        "hold",
+        "run"
+      ],
+      "answer": 1,
+      "tags": [
+        "fixed-phrases"
+      ],
+      "explanationEs": "'Keep going' significa seguir adelante. 'Stay going', 'hold going' y 'run going' no se dicen."
+    }
+  ]
+}

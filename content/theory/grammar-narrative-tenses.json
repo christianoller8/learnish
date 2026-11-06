@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "id": "grammar-narrative-tenses",
+  "kind": "grammar",
+  "title": "Narrative tenses",
+  "titleEs": "Tiempos narrativos",
+  "summaryEs": "Para contar una historia en pasado combinas past simple, past continuous y past perfect. Cada uno cumple una función distinta: los hechos, el fondo y lo que ocurrió antes.",
+  "level": "B2",
+  "tags": [
+    "narrative-tenses"
+  ],
+  "examRelevance": [
+    "rue.p2",
+    "rue.p4",
+    "rue.p1"
+  ],
+  "sections": [
+    {
+      "heading": "Three tenses, three jobs",
+      "headingEs": "Tres tiempos, tres funciones",
+      "paragraphsEs": [
+        "En una narración, el **past simple** cuenta los hechos principales en orden. El **past continuous** describe el escenario o una acción en curso. El **past perfect** retrocede a algo que ocurrió **antes** del momento del que hablas."
+      ],
+      "table": {
+        "columns": [
+          "Tiempo",
+          "Función",
+          "Ejemplo"
+        ],
+        "rows": [
+          [
+            "Past simple",
+            "Hechos en secuencia",
+            "He opened the door and walked in."
+          ],
+          [
+            "Past continuous",
+            "Acción en curso o escenario",
+            "It was raining and people were running for shelter."
+          ],
+          [
+            "Past perfect simple",
+            "Hecho anterior a otro pasado",
+            "When we arrived, the film had already started."
+          ],
+          [
+            "Past perfect continuous",
+            "Duración anterior a otro pasado",
+            "She was tired because she had been working all night."
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "en": "I was walking home when I saw an old friend.",
+          "es": "Iba andando a casa cuando vi a un viejo amigo.",
+          "note": "Acción larga interrumpida por una corta."
+        }
+      ]
+    },
+    {
+      "heading": "Past continuous and interruptions",
+      "headingEs": "Past continuous e interrupciones",
+      "paragraphsEs": [
+        "La acción **larga** va en past continuous y la acción **corta que la interrumpe** en past simple. Suelen unirlas **when** (para la interrupción) y **while** o **as** (para la acción larga).",
+        "Dos acciones largas que ocurren a la vez se pueden poner las dos en continuous: *While I was cooking, she was setting the table.*"
+      ],
+      "examples": [
+        {
+          "en": "While we were having dinner, the lights went out.",
+          "es": "Mientras cenábamos, se fue la luz."
+        },
+        {
+          "en": "The phone rang as I was leaving the house.",
+          "es": "El teléfono sonó cuando salía de casa."
+        }
+      ]
+    },
+    {
+      "heading": "Past perfect",
+      "headingEs": "Past perfect",
+      "paragraphsEs": [
+        "Se forma con *had + participio*. Lo necesitas cuando quieres dejar claro qué ocurrió **primero**. Si el orden ya está claro por conectores como *after* o *before*, el past simple también es posible, pero en el examen suele pedirse el past perfect.",
+        "El **past perfect continuous** (*had been + -ing*) explica la causa de una situación pasada: *Her eyes were red because she had been crying.*"
+      ],
+      "bullets": [
+        "Señales útiles: **by the time, already, just, never ... before, after, as soon as**.",
+        "**By the time** casi siempre va con past perfect en la otra parte: *By the time we got there, the shop had closed.*",
+        "Con **when**, el orden cambia el significado: *When I arrived, she left* (después) frente a *When I arrived, she had left* (antes)."
+      ],
+      "examples": [
+        {
+          "en": "He didn't recognise her because she had changed so much.",
+          "es": "No la reconoció porque había cambiado mucho."
+        }
+      ]
+    },
+    {
+      "heading": "Linking words in stories",
+      "headingEs": "Conectores en una historia",
+      "paragraphsEs": [
+        "Para dar ritmo a un relato usa **suddenly, meanwhile, eventually, in the end, at that moment, soon afterwards**. Evita repetir *and then* todo el rato."
+      ],
+      "examples": [
+        {
+          "en": "Eventually, the rain stopped and we continued our journey.",
+          "es": "Al final dejó de llover y continuamos el viaje."
+        }
+      ]
+    }
+  ],
+  "commonMistakes": [
+    {
+      "wrong": "When I arrived, the film already started.",
+      "right": "When I arrived, the film had already started.",
+      "whyEs": "La película empezó antes de que llegaras: hace falta past perfect."
+    },
+    {
+      "wrong": "I was having breakfast when the phone was ringing.",
+      "right": "I was having breakfast when the phone rang.",
+      "whyEs": "La interrupción es una acción corta y puntual: va en past simple."
+    },
+    {
+      "wrong": "He told me he lost his job last week.",
+      "right": "He told me he had lost his job the week before.",
+      "whyEs": "En estilo indirecto, un hecho anterior retrocede a past perfect."
+    },
+    {
+      "wrong": "While I was walking, I have seen an accident.",
+      "right": "While I was walking, I saw an accident.",
+      "whyEs": "En una narración en pasado no se mezcla el present perfect."
+    }
+  ],
+  "examTipsEs": [
+    "Antes de elegir el tiempo, pregúntate: ¿qué pasó primero? Si hay dos hechos pasados, el anterior suele ir en past perfect.",
+    "En los textos de la Parte 2 y 3 fíjate en 'had' + participio: es un hueco muy habitual para 'had'.",
+    "Una acción puntual que interrumpe (rang, arrived, saw) va en past simple; la que estaba en curso, en continuous."
+  ],
+  "miniTestTaskId": "mt-narrative-tenses"
+}

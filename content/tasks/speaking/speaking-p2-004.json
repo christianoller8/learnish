@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "speaking-p2-004",
+  "type": "speaking.p2",
+  "pool": "practice",
+  "title": "Places to work",
+  "difficulty": 2,
+  "tags": [
+    "speaking",
+    "work",
+    "technology"
+  ],
+  "instructions": "You will each be given two scenes to compare. Talk on your own for about one minute, then listen to your partner and answer a short question.",
+  "instructionsEs": "Parte 2 (turno largo): hablas 1 minuto comparando las dos escenas y respondiendo a la pregunta de la tarjeta; no basta con describir. Tu compañero responde después a otra pregunta en unos 30 segundos. Compara, especula con \"might\" y \"perhaps\", y no te quedes callado si no sabes una palabra: explícala con otras.",
+  "examinerPrompt": "Here are two scenes showing people working in different places.",
+  "scenes": [
+    {
+      "caption": "An open-plan office",
+      "description": "About thirty people work at long white desks in a large, noisy office. Most of them are wearing headphones and looking at their screens, while a few are talking on the phone. In one corner, three colleagues stand around a laptop discussing a problem. The lights are bright, and there is a coffee machine beside the door.",
+      "keywords": [
+        "office",
+        "computer",
+        "phone",
+        "working",
+        "people"
+      ]
+    },
+    {
+      "caption": "Working from home",
+      "description": "A young father sits at the kitchen table with a laptop, trying to finish a report. A small child is playing with toy cars on the floor beside him, and a pot is boiling on the cooker. There are dirty plates in the sink, but the man looks calm and is wearing a warm jumper and slippers.",
+      "keywords": [
+        "home",
+        "kitchen",
+        "computer",
+        "children",
+        "working"
+      ]
+    }
+  ],
+  "question": "Compare the two scenes, and say how the people might be feeling.",
+  "followUp": "Where would you prefer to work?",
+  "usefulLanguage": [
+    "They might be feeling... because...",
+    "I would imagine that...",
+    "It looks as if...",
+    "Perhaps they have chosen this because...",
+    "He might find it difficult to concentrate because...",
+    "I imagine they feel... since..."
+  ]
+}

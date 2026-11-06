@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "rue-p4-003",
+  "type": "rue.p4",
+  "pool": "practice",
+  "title": "Key word transformations: set 3",
+  "difficulty": 2,
+  "tags": [
+    "linkers",
+    "modals-obligation",
+    "relative-clauses",
+    "present-perfect"
+  ],
+  "instructions": "For questions 1–6, complete the second sentence so that it has a similar meaning to the first sentence, using the word given. Do not change the word given. You must use between two and five words, including the word given.",
+  "instructionsEs": "Completa la segunda frase con 2 a 5 palabras, incluida la palabra clave, que no puedes cambiar.",
+  "questions": [
+    {
+      "n": 1,
+      "sentence": "Although he was tired, Mark went to the party.",
+      "keyword": "DESPITE",
+      "before": "Mark went to the party",
+      "after": "tired.",
+      "answers": [
+        "despite being",
+        "despite feeling",
+        "despite his being"
+      ],
+      "chunks": [
+        [
+          "despite"
+        ],
+        [
+          "being",
+          "feeling",
+          "his being"
+        ]
+      ],
+      "explanationEs": "'Although' + oración se transforma en 'despite' + sustantivo o gerundio: 'despite being tired'."
+    },
+    {
+      "n": 2,
+      "sentence": "It isn't necessary for you to wear a tie.",
+      "keyword": "NEED",
+      "before": "You",
+      "after": "a tie.",
+      "answers": [
+        "don't need to wear",
+        "needn't wear"
+      ],
+      "chunks": [
+        [
+          "don't need to",
+          "needn't"
+        ],
+        [
+          "wear"
+        ]
+      ],
+      "explanationEs": "'Not necessary' se expresa con 'don't need to' o con el modal 'needn't' (sin 'to')."
+    },
+    {
+      "n": 3,
+      "sentence": "I last saw Emma at the wedding in June.",
+      "keyword": "SEEN",
+      "before": "I haven't",
+      "after": "the wedding in June.",
+      "answers": [
+        "seen Emma since",
+        "seen her since"
+      ],
+      "chunks": [
+        [
+          "seen"
+        ],
+        [
+          "Emma since",
+          "her since"
+        ]
+      ],
+      "explanationEs": "'The last time I saw' se convierte en present perfect negativo con 'since': 'I haven't seen Emma since ...'."
+    },
+    {
+      "n": 4,
+      "sentence": "The woman sitting next to me on the plane was a doctor.",
+      "keyword": "WHO",
+      "before": "The woman",
+      "after": "me on the plane was a doctor.",
+      "answers": [
+        "who sat next to",
+        "who was sitting next to",
+        "who sat beside",
+        "who was sitting beside"
+      ],
+      "chunks": [
+        [
+          "who"
+        ],
+        [
+          "sat next to",
+          "was sitting next to",
+          "sat beside",
+          "was sitting beside"
+        ]
+      ],
+      "explanationEs": "El participio 'sitting' se reescribe como oración de relativo con 'who': 'who sat / was sitting next to me'."
+    },
+    {
+      "n": 5,
+      "sentence": "The room was too small for all of us to fit in.",
+      "keyword": "ENOUGH",
+      "before": "The room",
+      "after": "for all of us to fit in.",
+      "answers": [
+        "wasn't big enough",
+        "wasn't large enough",
+        "wasn't spacious enough"
+      ],
+      "chunks": [
+        [
+          "wasn't"
+        ],
+        [
+          "big enough",
+          "large enough",
+          "spacious enough"
+        ]
+      ],
+      "explanationEs": "'Too + adjetivo' equivale a 'not + adjetivo opuesto + enough'. Ojo: 'enough' va detrás del adjetivo."
+    },
+    {
+      "n": 6,
+      "sentence": "It was wrong of you not to follow the doctor's advice.",
+      "keyword": "SHOULD",
+      "before": "You",
+      "after": "the doctor's advice.",
+      "answers": [
+        "should have followed",
+        "should not have ignored"
+      ],
+      "chunks": [
+        [
+          "should have",
+          "should not have"
+        ],
+        [
+          "followed",
+          "ignored"
+        ]
+      ],
+      "explanationEs": "Para criticar algo que ocurrió en el pasado se usa 'should have + participio': 'You should have followed ...'."
+    }
+  ]
+}

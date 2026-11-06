@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mock1-rue-p3",
+  "type": "rue.p3",
+  "pool": "mock",
+  "title": "A career in conservation",
+  "difficulty": 2,
+  "tags": [
+    "word-formation",
+    "nature"
+  ],
+  "instructions": "For questions 1–8, read the text below. Use the word given in capitals at the end of some of the lines to form a word that fits in the gap in the same line.",
+  "instructionsEs": "Forma una palabra a partir de la palabra en mayúsculas para que encaje en el hueco.",
+  "text": [
+    "Anna Kovacs has always loved animals, so studying biology at university was the obvious {{1}}. After graduating, she took a job with a wildlife charity, where her main {{2}} is to protect endangered birds that nest on the coast. The work is physically demanding: Anna spends long hours walking across wet, {{3}} ground, often in bad weather.",
+    "Despite the hardships, she says she has never been {{4}} with her career. Every spring she helps to count the number of chicks that survive, and it is encouraging to see that the {{5}} of some species is slowly rising. Not everything is positive, however. Rising sea levels and human activity have made some nesting sites {{6}}, and a few have disappeared altogether.",
+    "Anna believes that education is the key to the future. She regularly visits schools to talk about her work, and she is {{7}} that children who learn about nature at an early age are more likely to protect it as adults. 'Nobody can solve these problems alone,' she says. 'What we need is greater {{8}} between scientists, governments and ordinary people.'"
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "stem": "CHOOSE",
+      "answers": [
+        "choice"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Tras 'the obvious' hace falta un sustantivo. El sustantivo de CHOOSE cambia internamente: 'choice'."
+    },
+    {
+      "n": 2,
+      "stem": "RESPONSIBLE",
+      "answers": [
+        "responsibility"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "'Her main responsibility' es su principal responsabilidad. Se pasa del adjetivo al sustantivo: -ible → -ibility."
+    },
+    {
+      "n": 3,
+      "stem": "MUD",
+      "answers": [
+        "muddy"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Delante de 'ground' y junto a 'wet' hace falta un adjetivo: MUD + -y = 'muddy' (se duplica la d)."
+    },
+    {
+      "n": 4,
+      "stem": "SATISFY",
+      "answers": [
+        "dissatisfied"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "'Despite the hardships' y 'never been' piden el sentido negativo: dis- + satisfied = 'dissatisfied'. 'Satisfied' contradiría 'despite'."
+    },
+    {
+      "n": 5,
+      "stem": "POPULATE",
+      "answers": [
+        "population"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Después de 'the' y delante de 'of some species' hace falta un sustantivo: 'population' (la población de una especie)."
+    },
+    {
+      "n": 6,
+      "stem": "SUIT",
+      "answers": [
+        "unsuitable"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Hay amenazas y algunos lugares han desaparecido, así que el adjetivo es negativo: un- + suit + -able = 'unsuitable'."
+    },
+    {
+      "n": 7,
+      "stem": "CONVINCE",
+      "answers": [
+        "convinced"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "'Be convinced that ...' significa estar convencido de que. Se usa el participio de CONVINCE."
+    },
+    {
+      "n": 8,
+      "stem": "COOPERATE",
+      "answers": [
+        "cooperation",
+        "co-operation"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Tras 'greater' hace falta un sustantivo: COOPERATE → 'cooperation'. Se acepta también la forma con guion."
+    }
+  ]
+}

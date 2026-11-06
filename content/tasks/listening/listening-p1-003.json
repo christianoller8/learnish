@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "listening-p1-003",
+  "type": "listening.p1",
+  "pool": "practice",
+  "title": "Eight everyday situations 3",
+  "difficulty": 2,
+  "tags": [
+    "listening",
+    "travel",
+    "leisure"
+  ],
+  "instructions": "You will hear people talking in eight different situations. For questions 1–8, choose the best answer (A, B or C).",
+  "instructionsEs": "Escucharás 8 extractos cortos e independientes. Lee la pregunta antes de oír el audio: los distractores suelen mencionarse, pero no responden a lo que se pregunta. Elige solo una opción (A, B o C).",
+  "intro": "Part 1. You will hear people talking in eight different situations. For questions 1 to 8, choose the best answer, A, B or C. You will hear each recording twice.",
+  "playCount": 2,
+  "questions": [
+    {
+      "n": 1,
+      "context": "You hear a woman talking to an airline employee about her luggage.",
+      "stem": "What does she want the airline to do?",
+      "options": [
+        "Refund the cost of her flight.",
+        "Keep her suitcase at the airport until she collects it.",
+        "Deliver her suitcase to her hotel."
+      ],
+      "answer": 2,
+      "script": [
+        {
+          "speaker": "Mrs Patel",
+          "voice": "female",
+          "text": "Excuse me, my suitcase didn't come out on the belt, and everyone else's did."
+        },
+        {
+          "speaker": "Clerk",
+          "voice": "male",
+          "text": "I'm very sorry. Let me check. Yes, it seems to have been left behind at the airport you flew from. It should arrive on the next flight, which lands at nine tonight."
+        },
+        {
+          "speaker": "Mrs Patel",
+          "voice": "female",
+          "text": "I don't want any money back, and I'm certainly not going to wait here until nine. I'm staying at the Grand Hotel, near the river, and I have an important meeting in the morning. Could you have the case sent there as soon as it arrives?"
+        },
+        {
+          "speaker": "Clerk",
+          "voice": "male",
+          "text": "Of course. We'll send it by taxi, and the driver will leave it at reception."
+        }
+      ],
+      "explanationEs": "Rechaza el reembolso y no quiere esperar en el aeropuerto hasta las nueve. Lo que pide es que le lleven la maleta al hotel en cuanto llegue."
+    },
+    {
+      "n": 2,
+      "context": "You hear two friends talking about a new restaurant.",
+      "stem": "What disappointed the man about the restaurant?",
+      "options": [
+        "The small size of the portions.",
+        "The slow service.",
+        "The high prices."
+      ],
+      "answer": 0,
+      "script": [
+        {
+          "speaker": "Jess",
+          "voice": "female",
+          "text": "How was the new Italian place? I heard the queue was out of the door."
+        },
+        {
+          "speaker": "Adam",
+          "voice": "male",
+          "text": "It was busy, but the waiters were quick, and we had our starters within ten minutes, which surprised me. The food was delicious, and honestly, for the quality, the prices were fair. My only real complaint was the amount on the plate. I paid for a main course that was about the size of a starter. I had to order a dessert just so I wouldn't walk home hungry."
+        },
+        {
+          "speaker": "Jess",
+          "voice": "female",
+          "text": "Oh dear. I'll eat something first, then."
+        }
+      ],
+      "explanationEs": "El servicio fue rápido y los precios le parecen justos para la calidad. Su única queja es el tamaño de las raciones."
+    },
+    {
+      "n": 3,
+      "context": "You hear a man talking about moving from a city to a village.",
+      "stem": "What does he miss most about city life?",
+      "options": [
+        "Seeing his friends regularly.",
+        "Being able to go out in the evening.",
+        "Having a short journey to work."
+      ],
+      "answer": 1,
+      "script": [
+        {
+          "speaker": "Peter",
+          "voice": "male",
+          "text": "Everybody asked whether I'd regret leaving the city, and I said no. The commute is the same length as before, only now I'm on a quiet country road instead of a crowded train. And my friends visit most weekends, because they like the fresh air, so I see them nearly as often. What I do miss is the evenings. In the city I could walk to a cinema or a late-night café whenever I felt like it. Here everything closes at nine, and if I want to see a film I have to drive thirty minutes. It's a small price to pay, but I do notice it."
+        }
+      ],
+      "explanationEs": "El trayecto al trabajo es igual de largo y sigue viendo a sus amigos. Lo que echa de menos es la vida nocturna: cine y cafés abiertos hasta tarde."
+    },
+    {
+      "n": 4,
+      "context": "You hear a manager talking to her staff.",
+      "stem": "Why is the company changing its working hours?",
+      "options": [
+        "To allow more flexibility for employees.",
+        "To save money on electricity.",
+        "To deal with customer complaints."
+      ],
+      "answer": 0,
+      "script": [
+        {
+          "speaker": "Ms Reed",
+          "voice": "female",
+          "text": "Thank you all for coming. As you know, from next month the office will be open from eight until six, and you can choose when you work within those hours. I want to be clear about why. It isn't about electricity bills, as some of you have been saying. We looked at that and the saving would be tiny. And while a few customers have said they can't reach us early in the morning, those complaints are rare. The main reason is that many of you have told us you need to take children to school or avoid the rush hour. If we trust you to manage your own day, I think you'll be happier and more productive."
+        }
+      ],
+      "explanationEs": "Descarta el ahorro de electricidad (sería pequeño) y las quejas de clientes (son raras). El motivo principal es dar flexibilidad al personal."
+    },
+    {
+      "n": 5,
+      "context": "You hear a woman recommending a novel to a friend.",
+      "stem": "Why does she recommend the book?",
+      "options": [
+        "The story is full of surprises.",
+        "It is very easy to read.",
+        "The characters seem like real people."
+      ],
+      "answer": 2,
+      "script": [
+        {
+          "speaker": "Maria",
+          "voice": "female",
+          "text": "You must read this, Tom. I know you said you only enjoy thrillers, and this isn't one. Nothing much happens, to be honest, and you'll guess the ending by chapter ten. It isn't a quick read either. The sentences are long and it took me a week. But I stopped caring about all that because the people in it are so believable. By halfway I felt I knew them, and I actually missed them when I finished. It's the first novel in years that has made me want to phone the characters and ask how they're doing."
+        }
+      ],
+      "explanationEs": "Admite que no hay giros (el final se adivina) ni es de lectura rápida. Lo que la convence es que los personajes parecen personas reales."
+    },
+    {
+      "n": 6,
+      "context": "You hear two students talking before an exam.",
+      "stem": "How does the man feel about the exam?",
+      "options": [
+        "Worried that he has not revised enough.",
+        "Confident that he will do well.",
+        "Annoyed that it is so difficult."
+      ],
+      "answer": 0,
+      "script": [
+        {
+          "speaker": "Lucy",
+          "voice": "female",
+          "text": "Are you ready for tomorrow? I've been through my notes four times."
+        },
+        {
+          "speaker": "Sam",
+          "voice": "male",
+          "text": "I wish I could say the same. I know I should have started last week. I've done the first three chapters, but I haven't even opened the rest. I keep telling myself I'll stay up all night."
+        },
+        {
+          "speaker": "Lucy",
+          "voice": "female",
+          "text": "Don't panic. The paper isn't meant to be impossible, you know. Professor Lane told us it would be fair."
+        },
+        {
+          "speaker": "Sam",
+          "voice": "male",
+          "text": "I'm not complaining about the questions. It's my own fault. I just wish I had another few days."
+        }
+      ],
+      "explanationEs": "No se queja de la dificultad (admite que es culpa suya) ni está seguro de aprobar: le preocupa no haber repasado lo suficiente."
+    },
+    {
+      "n": 7,
+      "context": "You hear a radio weather forecast.",
+      "stem": "What advice does the presenter give for the weekend?",
+      "options": [
+        "Take a coat when going out on Sunday.",
+        "Put off a trip to the mountains until Sunday.",
+        "Plan outdoor activities for Saturday morning."
+      ],
+      "answer": 0,
+      "script": [
+        {
+          "speaker": "Presenter",
+          "voice": "male",
+          "text": "And now the weather for the weekend. Saturday starts with heavy fog in the hills, so if you're planning to drive up to the mountains, take extra care. By lunchtime, however, the fog will clear, and the afternoon will be warm and bright. That should be the best time for a picnic or a walk. Sunday looks very different. Clouds will move in from the west by mid-morning, and by the evening there will be rain across most of the country. It will also be much colder than recent days, so whatever you do, don't leave the house without a warm coat and an umbrella. I'd also advise against leaving a trip to the mountains until Sunday, as the clouds will be thick there by lunchtime."
+        }
+      ],
+      "explanationEs": "El consejo final es llevar abrigo y paraguas el domingo. La niebla del sábado solo pide precaución por la mañana y el mejor momento para salir es la tarde del sábado, no la mañana. Dejar la excursión a la montaña para el domingo se desaconseja, porque ese día habrá nubes."
+    },
+    {
+      "n": 8,
+      "context": "You hear a girl phoning her father.",
+      "stem": "Why is the girl phoning her father?",
+      "options": [
+        "She has lost her phone.",
+        "She needs him to pick her up.",
+        "She wants to stay out later."
+      ],
+      "answer": 1,
+      "script": [
+        {
+          "speaker": "Katie",
+          "voice": "female",
+          "text": "Dad, it's me. I'm sorry to ring so late. I'm using Bea's phone because mine has run out of battery. Yes, I'm fine. The party was great, and it's not finished yet, so lots of people are staying till midnight. But I thought I'd leave early. The last bus has gone, and Bea's brother doesn't have enough room in his car. I'm outside the leisure centre on Mill Road. Do you think you could come and get me? I'd rather not walk home in the dark. I'll wait by the door. Thanks, Dad."
+        }
+      ],
+      "explanationEs": "No ha perdido el móvil (se ha quedado sin batería) ni quiere quedarse más: el último autobús ya pasó y necesita que su padre la recoja."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mock2-rue-p6",
+  "pool": "mock",
+  "title": "The school that grows its lunch",
+  "difficulty": 2,
+  "tags": [
+    "food",
+    "education"
+  ],
+  "instructions": "You are going to read a magazine article about a school garden. Six sentences have been removed from the text. Choose from the sentences A–G the one which fits each gap (1–6). There is one extra sentence which you do not need to use.",
+  "instructionsEs": "Seis frases se han quitado del texto. Elige de entre las frases A–G la que encaja en cada hueco (1–6). Sobra una frase.",
+  "type": "rue.p6",
+  "text": [
+    "At Hillfield Primary School, the day's most important lesson takes place before the bell rings. By half past eight, a group of nine-year-olds is already kneeling in the vegetable beds behind the playground, holding trowels and arguing about worms. Nearby, a girl in oversized wellington boots is carrying a watering can almost as big as she is, and a boy is solemnly telling nobody in particular that the radishes are late. {{1}}",
+    "Mrs Joyce Adeyemi arrived at the school six years ago, when the space was a patch of broken concrete where old bicycles were stored. She had grown up on a farm in Nigeria and could not understand how children could reach the age of ten without ever having seen a potato come out of the ground. {{2}} 'The headteacher thought I was mad,' she says, laughing. 'I borrowed a wheelbarrow, asked a few parents for spades, and simply started.' Within a month, she had persuaded a local builder to remove the concrete and a garden centre to donate sixty bags of soil.",
+    "The first harvest was modest: a few bags of lettuce and some very small carrots. {{3}} The first lettuce was announced to the whole dining hall by a very proud eight-year-old. Today the garden produces enough vegetables to supply the school kitchen for nearly four months of the year, and the cook, Mr Salim, plans his menus around whatever is ripe. In October, the whole school holds a harvest lunch, to which parents, neighbours and the mayor are invited. This year, the main course was a pumpkin soup that took forty children three days to prepare.",
+    "The benefits go beyond the food. Teachers say that the garden has changed the way that some children behave. {{4}} One boy, who had struggled to concentrate in class all year, now spends his break times weighing tomatoes and recording the results in a notebook. His teacher says that it is now the neatest piece of writing in the class. Attendance has improved, too, which the headteacher puts down to the simple fact that tomatoes will not water themselves.",
+    "Not everything has gone smoothly. In the second summer, a hot, dry spell killed half of the plants, and in another year a fox got into the chicken run, and Mr Salim still jokes that it was the only visitor who ate everything on his plate. {{5}} Instead of giving up, Mrs Adeyemi turned each disaster into a lesson, and the children now check the weather forecast before every school day. When slugs arrived in force last spring, the pupils built traps from yoghurt pots and spent a week recording how many they caught.",
+    "Other schools have started to take notice. Last year, groups from eleven schools visited Hillfield to see the garden for themselves, and two have already begun their own. One of them is on the roof of a car park in the city centre, where the vegetables are watered with a hose borrowed from the fire brigade. {{6}} 'The vegetables are nice,' she says, 'but what I am really growing is curiosity.'"
+  ],
+  "sentences": [
+    "Pupils who rarely speak in lessons will happily spend ten minutes explaining how a bean plant climbs a stick.",
+    "Mr Salim, the school cook, had at first refused to use anything that had been grown by children.",
+    "The garden, which now covers an area the size of two tennis courts, was the idea of a single teacher.",
+    "Mrs Adeyemi, who has now been asked to advise the council on school gardens, is modest about the attention.",
+    "Her plan to turn it into a vegetable garden did not impress everybody.",
+    "After the second disaster, several parents suggested that the whole project should be abandoned.",
+    "But the children were so proud of them that they insisted on eating every leaf, even those that had been nibbled by snails."
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "answer": 2,
+      "explanationEs": "La frase presenta el jardín y dice que fue idea de 'a single teacher'; el párrafo siguiente empieza con el nombre de esa profesora, Mrs Joyce Adeyemi."
+    },
+    {
+      "n": 2,
+      "answer": 4,
+      "explanationEs": "'Her plan' retoma la idea de convertir el espacio en huerto y 'did not impress everybody' enlaza con la cita siguiente, 'The headteacher thought I was mad'. La frase sobre los padres que piden abandonar el proyecto no encaja aquí: en este punto todavía no ha habido ningún desastre."
+    },
+    {
+      "n": 3,
+      "answer": 6,
+      "explanationEs": "'But' contrasta con 'modest' (la cosecha fue pequeña) y 'them' se refiere a las lechugas y zanahorias. Después, 'Today...' señala el cambio hasta la actualidad. La frase sobrante presenta al cocinero antes de tiempo, cuando el siguiente párrafo lo presenta como 'the cook, Mr Salim'."
+    },
+    {
+      "n": 4,
+      "answer": 0,
+      "explanationEs": "El párrafo habla de cómo el jardín cambió el comportamiento de algunos niños; esta frase da un primer ejemplo y 'One boy...' añade otro caso concreto."
+    },
+    {
+      "n": 5,
+      "answer": 5,
+      "explanationEs": "'After the second disaster' enlaza con el verano seco y el zorro, y 'Instead of giving up' se entiende si antes alguien propuso abandonar el proyecto: aquí, varios padres."
+    },
+    {
+      "n": 6,
+      "answer": 3,
+      "explanationEs": "'She says' en la frase siguiente exige que la persona sea Mrs Adeyemi, y la cita 'The vegetables are nice...' muestra su modestia ante la atención recibida."
+    }
+  ]
+}

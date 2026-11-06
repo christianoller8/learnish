@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "listening-p3-004",
+  "type": "listening.p3",
+  "pool": "practice",
+  "title": "Why we stay active",
+  "difficulty": 2,
+  "tags": [
+    "listening",
+    "sport",
+    "health"
+  ],
+  "instructions": "You will hear five short extracts in which people are talking about why they do a regular sport or exercise. For questions 1–5, choose from the list (A–H) what each speaker says. Use the letters only once. There are three extra letters which you do not need to use.",
+  "instructionsEs": "Escucharás 5 hablantes sobre un mismo tema y tienes 8 opciones (A–H); sobran 3. Cada letra se usa una sola vez. Lee las 8 opciones antes de empezar y marca palabras clave. En cada audio se mencionan ideas de otras opciones, pero solo una expresa lo que el hablante dice de verdad.",
+  "intro": "Part 3. You will hear five short extracts in which people are talking about why they do a regular sport or exercise. For questions 1 to 5, choose from the list, A to H, what each speaker says. Use the letters only once. There are three extra letters which you do not need to use. You will hear the recording twice.",
+  "playCount": 2,
+  "theme": "why they do a regular sport or exercise",
+  "options": [
+    "A doctor advised me to take it up.",
+    "I wanted to spend more time outdoors.",
+    "I enjoy competing against other people.",
+    "I wanted to lose weight for a special occasion.",
+    "Having a friend with me keeps me going.",
+    "It costs very little.",
+    "It fits easily into a busy day.",
+    "I wanted to share an interest with my children."
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "speakerLabel": "Speaker 1",
+      "script": [
+        {
+          "speaker": "Speaker One",
+          "voice": "female",
+          "text": "I'm a lawyer, so I rarely get home before eight, and the gym classes in the evening were impossible for me. Now I swim for half an hour in the pool near my office at lunchtime. I leave my desk at twelve thirty, I'm back by two, and nobody even notices I've gone. The pool isn't cheap, but I don't mind paying for it. I don't particularly like swimming with other people, and I've never done a race. It's simply the one thing that I can manage without rearranging my diary."
+        }
+      ],
+      "answer": 6,
+      "explanationEs": "Nada en su agenda cambia: nada media hora a mediodía (G). La piscina no es barata (F no) y no compite (C)."
+    },
+    {
+      "n": 2,
+      "speakerLabel": "Speaker 2",
+      "script": [
+        {
+          "speaker": "Speaker Two",
+          "voice": "male",
+          "text": "I'd tried running on my own several times, and each time I gave up after about two weeks. It was always too easy to stay in bed. Then my neighbour Alex suggested we meet at the park gates at half past six, three mornings a week. Now, if I don't turn up, he rings my doorbell! My doctor asked me last year whether I exercised, and I changed the subject, so I ignored the hint until Alex asked me. I wouldn't be doing it without him. Not a chance. We even talk about the same things every morning, like old friends do."
+        }
+      ],
+      "answer": 4,
+      "explanationEs": "Corre con un vecino que lo espera cada mañana (E). El médico solo le preguntó si hacía ejercicio y él cambió de tema; no empezó por consejo médico (A no), sino cuando Alex se lo pidió."
+    },
+    {
+      "n": 3,
+      "speakerLabel": "Speaker 3",
+      "script": [
+        {
+          "speaker": "Speaker Three",
+          "voice": "female",
+          "text": "I spend all day in an office with no window, so by Friday I feel like I haven't seen daylight for a week. I used to take the car to work, but last spring I swapped it for a bicycle, and my route runs through a forest and along a river. I see herons and squirrels. I've lost a bit of weight, which is a bonus, but I didn't plan that. I'm not a competitive person at all. I just can't bear being shut inside for another minute, and cycling lets me breathe."
+        }
+      ],
+      "answer": 1,
+      "explanationEs": "Ha cambiado el coche por la bici para estar al aire libre (B). Perder peso fue un extra no planeado (D) y no es competitiva (C)."
+    },
+    {
+      "n": 4,
+      "speakerLabel": "Speaker 4",
+      "script": [
+        {
+          "speaker": "Speaker Four",
+          "voice": "male",
+          "text": "My two boys are mad about football. They kick a ball around the garden for hours, and for years I just watched from the kitchen window. Then my youngest said, 'Dad, why don't you play with us?' So I bought some boots, and we now play together every Saturday morning. I'm not very good, and I'm out of breath after ten minutes, which they find hilarious. I certainly didn't start it to get fit, and nobody told me to. What matters to me is seeing them laugh, and having something we can all enjoy."
+        }
+      ],
+      "answer": 7,
+      "explanationEs": "Juega al fútbol con sus hijos para compartir una afición (H). No lo hizo por forma física ni porque se lo mandaran (A no)."
+    },
+    {
+      "n": 5,
+      "speakerLabel": "Speaker 5",
+      "script": [
+        {
+          "speaker": "Speaker Five",
+          "voice": "female",
+          "text": "I play tennis for a club in the local league, and honestly the matches are my favourite part of the week. When the score is level at five all in the final set, my heart is racing, and that's the feeling I'm after. I do enjoy being outside, and the club has lovely courts, but I'd happily play indoors if I had to. Membership is rather expensive, but I don't mind. I've been doing it for twenty years, and I still hate losing, and I still love trying to win."
+        }
+      ],
+      "answer": 2,
+      "explanationEs": "Lo que busca es la emoción de competir en los partidos de liga (C). Le gusta estar al aire libre, pero jugaría en pista cubierta, y la cuota es cara, así que B y F no son."
+    }
+  ]
+}

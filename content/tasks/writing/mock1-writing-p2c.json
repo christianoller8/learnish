@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mock1-writing-p2c",
+  "pool": "mock",
+  "title": "Review: a museum visit",
+  "difficulty": 2,
+  "tags": [
+    "culture",
+    "travel"
+  ],
+  "type": "writing.p2",
+  "genre": "review",
+  "instructions": "Write your answer in 140–190 words in an appropriate style.",
+  "instructionsEs": "Escribe entre 140 y 190 palabras, con el formato y el registro que pide la tarea.",
+  "context": "A travel website is asking readers to review museums or exhibitions that they have visited.\n\nWrite a review of a museum or an exhibition. Describe what you saw, say what you liked and disliked, and explain whether you would advise other people to go.\n\nWrite your review.",
+  "targetReader": "readers of a travel website",
+  "register": "neutral",
+  "wordRange": [
+    140,
+    190
+  ],
+  "modelAnswer": {
+    "text": "A Journey Through Time\n\nThe City Science Museum may sound like a place for school trips only, but I recently spent a whole Sunday there and left wanting more. It occupies a beautifully restored factory, and each floor is devoted to a different area of discovery, from space to the human body.\n\nWhat I enjoyed most was the interactive approach. You are encouraged to touch, experiment and even build your own small machine, so nothing feels like a lecture. The planetarium show, which lasts only twenty minutes, was one of the most impressive things I have ever seen.\n\nUnfortunately, the museum can be unbearably crowded at midday, and the café charges high prices for very ordinary sandwiches. I would advise visitors to arrive at opening time and bring their own lunch.\n\nIn spite of these small problems, the museum is entertaining and educational for all ages. If you are in the city, it is certainly worth a visit.",
+    "commentaryEs": "Content: describe lo que vio (plantas, interactivos, planetario), lo que le gustó, lo que no (multitudes, precios) y da consejos. Communicative Achievement: equilibrado y práctico; los consejos concretos son valiosos para el lector. Organisation: introducción atractiva, aspectos positivos, aspectos negativos y recomendación final. Language: léxico rico ('devoted to', 'interactive approach', 'unbearably crowded') y estructuras como 'may sound like… but…', 'left wanting more' o 'In spite of'.",
+    "scores": {
+      "content": 5,
+      "communicativeAchievement": 5,
+      "organisation": 5,
+      "language": 5
+    }
+  },
+  "usefulLanguage": [
+    "may sound like … but…",
+    "is devoted to",
+    "What I enjoyed most was…",
+    "is encouraged to…",
+    "Unfortunately, …",
+    "I would advise visitors to…",
+    "it is certainly worth a visit"
+  ],
+  "checklistEs": [
+    "Título atractivo y una breve presentación de lo que reseñas.",
+    "Describes qué es o de qué trata, sin contar toda la historia.",
+    "Das opinión equilibrada: puntos fuertes y débiles, con razones.",
+    "Terminas con una recomendación clara y dices a quién va dirigida.",
+    "Cuentas las palabras: entre 140 y 190.",
+    "Revisas concordancia, tiempos verbales y ortografía antes de entregar."
+  ]
+}

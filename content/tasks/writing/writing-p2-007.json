@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "writing-p2-007",
+  "pool": "practice",
+  "title": "Letter: applying for a summer camp job",
+  "difficulty": 2,
+  "tags": [
+    "work",
+    "education"
+  ],
+  "type": "writing.p2",
+  "genre": "letter",
+  "instructions": "Write your answer in 140–190 words in an appropriate style.",
+  "instructionsEs": "Escribe entre 140 y 190 palabras, con el formato y el registro que pide la tarea.",
+  "context": "You see this advertisement in your school.\n\nACTIVITY LEADERS WANTED\nSunny Hill Summer Camp is looking for young, energetic people to work with children aged 8–12 during July and August. Apply by letter to Mr Carter, the director. Say why you would be suitable, describe any relevant experience and tell him when you are available.\n\nWrite your letter of application.",
+  "targetReader": "Mr Carter, the camp director",
+  "register": "formal",
+  "wordRange": [
+    140,
+    190
+  ],
+  "modelAnswer": {
+    "text": "Dear Mr Carter,\n\nI am writing to apply for the position of activity leader at your summer camp, which I saw advertised on the school noticeboard.\n\nI am eighteen and have just completed my secondary education. For the past two summers I have worked as a volunteer at a children's sports club, where I organised games and looked after groups of up to twelve children. This experience has taught me how to keep young people busy and how to stay calm when things go wrong. In addition, my English is fluent, and I hold a basic first-aid certificate.\n\nI am a patient, energetic person who enjoys working in a team, and I believe I would be a positive influence on the children in your care. I am available from the first of July until the end of August.\n\nI can provide the names of two referees and would be glad to attend an interview at any time convenient to you.\n\nI look forward to hearing from you.\n\nYours sincerely,\nDaniel Moreno",
+    "commentaryEs": "Content: cubre idoneidad, experiencia y disponibilidad, y añade datos útiles (primeros auxilios, referencias). Communicative Achievement: tono formal, seguro y cortés; cumple el propósito de convencer a un director. Organisation: motivo de la carta, experiencia, cualidades y disponibilidad, cierre con 'I look forward to hearing from you'. Language: buena colocación ('hold a certificate', 'a positive influence on'), oraciones de relativo y 'would be glad to'. Como se conoce el nombre, se cierra con 'Yours sincerely'. Language se queda en 4: las estructuras son correctas pero repetitivas. Varía algo más los inicios de frase (I am / I have se repiten en varios párrafos).",
+    "scores": {
+      "content": 5,
+      "communicativeAchievement": 5,
+      "organisation": 5,
+      "language": 4
+    }
+  },
+  "usefulLanguage": [
+    "I am writing to apply for…",
+    "which I saw advertised…",
+    "I have worked as…, where I…",
+    "This experience has taught me how to…",
+    "I believe I would be…",
+    "I am available from… until…",
+    "I look forward to hearing from you."
+  ],
+  "checklistEs": [
+    "Si conoces el nombre: \"Dear Mr Carter,\" + \"Yours sincerely\". Si no lo conoces: \"Dear Sir or Madam,\" o \"Dear Editor,\" + \"Yours faithfully\".",
+    "Primer párrafo con el motivo de la carta (\"I am writing to…\").",
+    "Cubres todos los puntos de la tarea con detalles concretos.",
+    "Registro coherente: formal (sin contracciones) o informal (con contracciones y tono cercano).",
+    "Cuentas las palabras: entre 140 y 190.",
+    "Revisas concordancia, tiempos verbales y ortografía antes de entregar."
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "listening-p3-002",
+  "type": "listening.p3",
+  "pool": "practice",
+  "title": "Things that happen when we travel",
+  "difficulty": 2,
+  "tags": [
+    "listening",
+    "travel"
+  ],
+  "instructions": "You will hear five short extracts in which people are talking about something that happened while they were travelling. For questions 1–5, choose from the list (A–H) what each speaker says. Use the letters only once. There are three extra letters which you do not need to use.",
+  "instructionsEs": "Escucharás 5 hablantes sobre un mismo tema y tienes 8 opciones (A–H); sobran 3. Cada letra se usa una sola vez. Lee las 8 opciones antes de empezar y marca palabras clave. En cada audio se mencionan ideas de otras opciones, pero solo una expresa lo que el hablante dice de verdad.",
+  "intro": "Part 3. You will hear five short extracts in which people are talking about something that happened while they were travelling. For questions 1 to 5, choose from the list, A to H, what each speaker says. Use the letters only once. There are three extra letters which you do not need to use. You will hear the recording twice.",
+  "playCount": 2,
+  "theme": "something that happened while they were travelling",
+  "options": [
+    "I had to ask a stranger for help.",
+    "I lost something valuable.",
+    "I was frightened for my safety.",
+    "I was delayed for many hours.",
+    "I felt I had been cheated.",
+    "I could not make myself understood.",
+    "I became ill.",
+    "I made a new friend while I was away."
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "speakerLabel": "Speaker 1",
+      "script": [
+        {
+          "speaker": "Speaker One",
+          "voice": "male",
+          "text": "When I landed, a man at the airport offered me a taxi at what he called a special price. It seemed fine until I arrived at my hotel and saw what the meter said. It was nearly three times the normal fare, as the receptionist told me later. I wasn't in any danger, and the driver was perfectly polite, which somehow made it worse. I had asked at the information desk about prices, but the woman was too busy to answer. I still feel foolish that I didn't check, and these days I always agree on the fare before I get in."
+        }
+      ],
+      "answer": 4,
+      "explanationEs": "Le cobraron casi el triple de la tarifa normal (E, 'cheated'). No hubo peligro (C) y nadie le ayudó en el mostrador (A no encaja)."
+    },
+    {
+      "n": 2,
+      "speakerLabel": "Speaker 2",
+      "script": [
+        {
+          "speaker": "Speaker Two",
+          "voice": "female",
+          "text": "It was the third day of my trip round Vietnam when I woke up with a terrible fever. I couldn't eat, and I could barely stand. The hotel owner called a doctor, who spoke excellent English, so explaining my symptoms was no problem at all, and I had medicine within the hour. I had planned to visit three temples that week, and I missed all of them, lying in bed with a wet towel on my head. But the worst part was feeling so weak and so far from home. My flight home was on time, and I was well enough to travel on the following Monday."
+        }
+      ],
+      "answer": 6,
+      "explanationEs": "Cayó enferma con fiebre (G). Se explicó sin problemas con el médico (F no vale) y no hubo retraso en su vuelo (D)."
+    },
+    {
+      "n": 3,
+      "speakerLabel": "Speaker 3",
+      "script": [
+        {
+          "speaker": "Speaker Three",
+          "voice": "male",
+          "text": "I had studied Japanese for a year and thought I was ready. But in the little town where I stayed, people spoke so quickly and used so many local expressions that I couldn't follow a word. When I tried to order dinner, I ended up with a plate of something I couldn't even identify. Nobody was unkind. In fact, the family who ran the guesthouse were wonderful, and I never felt unsafe. But every conversation felt like a puzzle, and I'd lie awake at night planning what to say the next day."
+        }
+      ],
+      "answer": 5,
+      "explanationEs": "No lograba entender ni hacerse entender en japonés (F). Nunca se sintió inseguro (C) y no menciona haber perdido nada ni haberse hecho amigo de alguien por ello."
+    },
+    {
+      "n": 4,
+      "speakerLabel": "Speaker 4",
+      "script": [
+        {
+          "speaker": "Speaker Four",
+          "voice": "female",
+          "text": "Our flight home was due to leave at noon, but a storm closed the airport, and we ended up sitting in the departure hall for almost twenty hours. They gave us a sandwich and a bottle of water, and that was it. I'm not normally a nervous traveller, and I never felt unsafe. I did lend my phone charger to a young man next to me, because his battery had died, but I didn't need any help myself. All I remember is the dreadful boredom, and the announcements that kept promising the next hour would be better."
+        }
+      ],
+      "answer": 3,
+      "explanationEs": "El aeropuerto cerró por una tormenta y esperó casi veinte horas (D). Fue ella quien ayudó a otro (A no encaja) y no se sintió insegura (C)."
+    },
+    {
+      "n": 5,
+      "speakerLabel": "Speaker 5",
+      "script": [
+        {
+          "speaker": "Speaker Five",
+          "voice": "male",
+          "text": "I was on a walking holiday in the mountains, and I stopped at a village café for lunch. An older man at the next table noticed my rucksack and started asking where I was from. We talked all afternoon, and in the end he invited me to stay with his family for the weekend. I had a map and a phone, so I never needed help from anybody, and nothing went wrong on the trip. But meeting him turned out to be the best thing that happened to me. We still send each other messages every month."
+        }
+      ],
+      "answer": 7,
+      "explanationEs": "Conoció a un hombre en el café y siguen en contacto (H, 'made a new friend'). Dice que nunca necesitó ayuda (A) y que nada salió mal (B y C no encajan)."
+    }
+  ]
+}

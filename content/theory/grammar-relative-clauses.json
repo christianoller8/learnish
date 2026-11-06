@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "id": "grammar-relative-clauses",
+  "kind": "grammar",
+  "title": "Relative clauses",
+  "titleEs": "Oraciones de relativo",
+  "summaryEs": "Las oraciones de relativo añaden información sobre un sustantivo. Debes distinguir las especificativas (sin comas) de las explicativas (con comas) y elegir bien el pronombre.",
+  "level": "B2",
+  "tags": [
+    "relative-clauses"
+  ],
+  "examRelevance": [
+    "rue.p2",
+    "rue.p4"
+  ],
+  "sections": [
+    {
+      "heading": "Defining and non-defining",
+      "headingEs": "Especificativas y explicativas",
+      "paragraphsEs": [
+        "Una oración de relativo **especificativa** (defining) identifica de qué persona o cosa hablas y **no lleva comas**: *The man who lives next door is a doctor.* Una **explicativa** (non-defining) solo añade información extra, **va entre comas** y no puede llevar *that*: *My brother, who lives in Canada, is visiting us.*"
+      ],
+      "table": {
+        "columns": [
+          "Pronombre",
+          "Se refiere a",
+          "Ejemplo"
+        ],
+        "rows": [
+          [
+            "who",
+            "personas",
+            "The woman who called was my aunt."
+          ],
+          [
+            "which",
+            "cosas",
+            "The book, which I loved, was a gift."
+          ],
+          [
+            "that",
+            "personas o cosas (solo especificativas)",
+            "The film that we saw was boring."
+          ],
+          [
+            "whose",
+            "posesión",
+            "The girl whose brother won is my friend."
+          ],
+          [
+            "where / when / why",
+            "lugar / tiempo / razón",
+            "That is the café where we met."
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "en": "The project, which took two years, was a success.",
+          "es": "El proyecto, que llevó dos años, fue un éxito."
+        }
+      ]
+    },
+    {
+      "heading": "Leaving out the relative pronoun",
+      "headingEs": "Omitir el pronombre relativo",
+      "paragraphsEs": [
+        "En una oración especificativa puedes **omitir** el pronombre si es el **objeto** del verbo del relativo: *The film (that) we saw was boring.* Si el pronombre es el **sujeto**, no se puede omitir: *The man who lives next door...*"
+      ],
+      "examples": [
+        {
+          "en": "Everything he told me was true.",
+          "es": "Todo lo que me dijo era cierto.",
+          "note": "Después de everything, all, something... se usa 'that', nunca 'what'."
+        }
+      ]
+    },
+    {
+      "heading": "Prepositions and quantifiers",
+      "headingEs": "Preposiciones y cuantificadores",
+      "paragraphsEs": [
+        "La preposición puede ir al final (informal) o delante del pronombre (formal): *The person I spoke to* / *The person to whom I spoke.* Con *whom* o *which* tras preposición no se usa *that*. En registro formal aparecen cuantificadores: **some of which, many of whom, none of whom**."
+      ],
+      "examples": [
+        {
+          "en": "The house in which she grew up is now a museum.",
+          "es": "La casa en la que creció es hoy un museo."
+        },
+        {
+          "en": "She has three sisters, two of whom live abroad.",
+          "es": "Tiene tres hermanas, dos de las cuales viven en el extranjero."
+        }
+      ]
+    },
+    {
+      "heading": "Participle clauses",
+      "headingEs": "Cláusulas de participio",
+      "paragraphsEs": [
+        "Una oración de relativo con sujeto se puede reducir con **-ing** (voz activa) o con el **participio** (voz pasiva): *The people who live next door* → *The people living next door.* *The photos that were taken in Rome* → *The photos taken in Rome.* Esto es muy típico en las transformaciones."
+      ],
+      "examples": [
+        {
+          "en": "The woman sitting next to me was a doctor.",
+          "es": "La mujer sentada a mi lado era médica."
+        }
+      ]
+    }
+  ],
+  "commonMistakes": [
+    {
+      "wrong": "The man who he lives next door is a doctor.",
+      "right": "The man who lives next door is a doctor.",
+      "whyEs": "El pronombre relativo ya hace de sujeto: no se repite 'he'."
+    },
+    {
+      "wrong": "My sister, that lives in Rome, is a nurse.",
+      "right": "My sister, who lives in Rome, is a nurse.",
+      "whyEs": "En una oración explicativa (con comas) no se usa 'that'."
+    },
+    {
+      "wrong": "Everything what he said was true.",
+      "right": "Everything that he said was true.",
+      "whyEs": "Tras 'everything, all, something, nothing' se usa 'that', no 'what'."
+    },
+    {
+      "wrong": "The house where I live in is old.",
+      "right": "The house where I live is old. / The house which I live in is old.",
+      "whyEs": "'Where' ya incluye la preposición 'in'; no se repite."
+    },
+    {
+      "wrong": "The girl whose her father is a pilot.",
+      "right": "The girl whose father is a pilot.",
+      "whyEs": "'Whose' sustituye al posesivo, que no se repite."
+    }
+  ],
+  "examTipsEs": [
+    "Mira si hay comas: con comas (non-defining) no puedes usar 'that' ni omitir el pronombre.",
+    "En la Parte 2 un hueco antes de un verbo suele ser 'who', 'which' o 'that'. Pregúntate si el antecedente es persona o cosa.",
+    "Las cláusulas de participio reducen una relativa: 'who sat next to me' = 'sitting next to me'."
+  ],
+  "miniTestTaskId": "mt-relative-clauses"
+}

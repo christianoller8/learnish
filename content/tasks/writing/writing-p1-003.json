@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "writing-p1-003",
+  "pool": "practice",
+  "title": "Smartphones for children",
+  "difficulty": 2,
+  "tags": [
+    "technology",
+    "linkers"
+  ],
+  "type": "writing.p1",
+  "genre": "essay",
+  "instructions": "Write an essay using ALL the notes and give reasons for your point of view. Write your answer in 140–190 words in an appropriate style.",
+  "instructionsEs": "Escribe un ensayo que trate las dos ideas dadas y añada una tercera idea tuya (your own idea). Justifica tu opinión y escribe entre 140 y 190 palabras.",
+  "context": "In your English class you have been talking about technology and young people. Now your English teacher has asked you to write an essay.",
+  "question": "Should children have their own smartphones before the age of fourteen?",
+  "notes": [
+    "keeping children safe",
+    "friendships"
+  ],
+  "targetReader": "teacher",
+  "register": "neutral",
+  "wordRange": [
+    140,
+    190
+  ],
+  "modelAnswer": {
+    "text": "Smartphones have become so common that many children now expect to receive one when they start secondary school. In my opinion, parents should be cautious about giving a phone to a child before the age of fourteen.\n\nSafety is the argument parents mention most often. A phone allows a child to call home if a bus is late or plans change, which is reassuring for everyone. However, the same device also gives access to content and contacts that parents cannot easily control.\n\nFriendship is the second consideration. Children who have no phone may be left out of group chats where plans are made, and this can make them feel isolated. Even so, nothing replaces meeting people face to face, so too much online contact is hardly helpful.\n\nAnother point that is often overlooked is sleep. Many young people keep their phones in their bedrooms and check them late at night, which leaves them tired and unable to concentrate at school.\n\nTo sum up, a simple phone for emergencies is acceptable, but a full smartphone should wait until a child is mature enough to use it responsibly.",
+    "commentaryEs": "Content: las dos notas (seguridad y amistades) están tratadas con ventajas e inconvenientes; la idea propia es el sueño y la concentración, desarrollada con una consecuencia concreta. Communicative Achievement: la postura es matizada ('a simple phone for emergencies is acceptable') y el registro es adecuado para un profesor. Organisation: párrafos bien separados y conectores ('However', 'Even so', 'Another point', 'To sum up'); la transición al cuarto párrafo podría ser un poco más fuerte. Language: muy buen control de estructuras: 'so common that', 'may be left out', 'which leaves them tired' y 'hardly helpful'. Communicative Achievement se queda en 4: la conclusión podría explicar mejor a quién beneficia la postura (padres y niños), con una razón añadida.",
+    "scores": {
+      "content": 5,
+      "communicativeAchievement": 4,
+      "organisation": 4,
+      "language": 5
+    }
+  },
+  "usefulLanguage": [
+    "should be cautious about…",
+    "Safety is the argument that…",
+    "However, the same device also…",
+    "Even so, nothing replaces…",
+    "Another point that is often overlooked is…",
+    "To sum up, …"
+  ],
+  "checklistEs": [
+    "Tratas las dos ideas dadas y añades una tercera idea propia, desarrollada con una razón o un ejemplo.",
+    "Empiezas con una introducción que da tu postura y cierras con una conclusión que la retoma.",
+    "Cada idea va en su propio párrafo y empieza con un conector claro.",
+    "Usas un registro neutro o formal: sin contracciones ni expresiones coloquiales.",
+    "Cuentas las palabras: entre 140 y 190.",
+    "Revisas concordancia, tiempos verbales y ortografía antes de entregar."
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "speaking-p1-001",
+  "type": "speaking.p1",
+  "pool": "practice",
+  "title": "Home and local area",
+  "difficulty": 1,
+  "tags": [
+    "speaking",
+    "home",
+    "daily-life"
+  ],
+  "instructions": "The examiner asks each candidate some questions about themselves. Answer clearly and give reasons and examples.",
+  "instructionsEs": "Parte 1 (unos 2 minutos en el examen): el examinador te hace preguntas personales. Responde con 2 o 3 frases, da un motivo y un ejemplo; evita contestar solo \"yes\" o \"no\". Habla de forma natural, sin recitar respuestas aprendidas.",
+  "topic": "Home and local area",
+  "examinerIntro": "Good morning. My name is Ms Clarke, and this is my colleague, who will just be listening. First, I'd like to ask you some questions about yourself.",
+  "questions": [
+    "Where do you live, and what do you like about the area?",
+    "What kind of home would you like to live in one day?",
+    "Tell me about the place where you spent most of your childhood.",
+    "How do you usually get around your town or city?",
+    "What do you do to relax when you are at home?",
+    "Is there anything you would like to change about the area where you live?"
+  ]
+}

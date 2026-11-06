@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mock2-listening-p4",
+  "type": "listening.p4",
+  "pool": "mock",
+  "title": "Mock 2 Listening Part 4: Mountain rescue",
+  "difficulty": 2,
+  "tags": [
+    "listening",
+    "sport",
+    "community"
+  ],
+  "instructions": "You will hear an interview. For questions 1–7, choose the best answer (A, B or C).",
+  "instructionsEs": "Escucharás una entrevista larga. Las 7 preguntas siguen el orden del audio. Lee las preguntas antes de empezar y marca la palabra clave de cada una. Las tres opciones suelen estar mencionadas en el audio: elige la que responde exactamente a lo que se pregunta.",
+  "intro": "Part 4. You will hear an interview with a man called Hugh Maddox, who is a volunteer with a mountain rescue team. For questions 1 to 7, choose the best answer, A, B or C. You will hear the recording twice.",
+  "playCount": 2,
+  "script": [
+    {
+      "speaker": "Nina",
+      "voice": "female",
+      "text": "Hugh Maddox works as a school caretaker, but in his free time he is a volunteer with the local mountain rescue team. Hugh, what made you join?"
+    },
+    {
+      "speaker": "Hugh",
+      "voice": "male",
+      "text": "I know it sounds like a cliché, but I was rescued myself. When I was sixteen, I went walking with two friends, and we got lost in fog on a hill we didn't know. It got dark, we were cold, and then a team of volunteers found us after four hours. They didn't lecture us. They gave us hot tea and drove us home. I decided there and then that one day I would do the same for someone else. It took me twenty years to get round to it, though. I had a family and a job, and I thought I wouldn't have the time."
+    },
+    {
+      "speaker": "Nina",
+      "voice": "female",
+      "text": "Do you ever get annoyed by people who need rescuing when they should have known better?"
+    },
+    {
+      "speaker": "Hugh",
+      "voice": "male",
+      "text": "People ask that a lot. And, to be honest, there are one or two who make you shake your head, like the man who set out in shorts in January. But mostly I feel sympathy. Everybody makes mistakes, and nobody calls us for fun. Some people say that anyone who is rescued should have to pay for it. I disagree, because that would stop them calling. If we were rude or critical, people would wait longer before asking for help, and that's when things become dangerous. So we always say, call early. We would rather come out for nothing than arrive too late."
+    },
+    {
+      "speaker": "Nina",
+      "voice": "female",
+      "text": "What qualities does a rescuer need?"
+    },
+    {
+      "speaker": "Hugh",
+      "voice": "male",
+      "text": "People assume strength, and obviously you need to be fit. But the best rescuers I know are the calm ones. When the wind is howling and someone is frightened and in pain, you need to think clearly and speak slowly. Experience helps too, of course, but I've seen people with twenty years behind them lose their heads, and a nervous newcomer cope brilliantly. So I'd say it's staying calm above all."
+    },
+    {
+      "speaker": "Nina",
+      "voice": "female",
+      "text": "Can you tell us about a difficult rescue?"
+    },
+    {
+      "speaker": "Hugh",
+      "voice": "male",
+      "text": "Last winter, we were called out to find a woman with a broken ankle high on a ridge, in a snowstorm. The helicopter couldn't fly, so we had to carry her down on a stretcher, which took nearly nine hours. The cold was awful, my fingers were numb, and the path was icy. But the hardest part, by far, wasn't the physical effort. It was keeping her spirits up, because she kept saying she was a nuisance. We were all exhausted by the time we reached the road, but the ambulance was waiting, and she waved from the window."
+    },
+    {
+      "speaker": "Nina",
+      "voice": "female",
+      "text": "How does your family feel about it?"
+    },
+    {
+      "speaker": "Hugh",
+      "voice": "male",
+      "text": "My wife worries, naturally. She says she can't sleep until I'm home, and the phone going off at three in the morning gives her a fright. But she's very proud, too, and she's the one who encouraged me to join. My teenage son thinks it's cool, although he tells nobody at school because he doesn't want to seem boastful."
+    },
+    {
+      "speaker": "Nina",
+      "voice": "female",
+      "text": "Has technology changed the work?"
+    },
+    {
+      "speaker": "Hugh",
+      "voice": "male",
+      "text": "Enormously. Most people carry a phone, and we can send them a link that tells us exactly where they are, to within a few metres. That has saved lives. The problem is that people trust their phones too much. They set out without a map, assume there will be a signal, and then discover there isn't, or the battery has died. A phone is a very good tool, but it isn't a substitute for common sense."
+    },
+    {
+      "speaker": "Nina",
+      "voice": "female",
+      "text": "Finally, what's your best advice for people who go walking?"
+    },
+    {
+      "speaker": "Hugh",
+      "voice": "male",
+      "text": "Tell somebody where you're going and when you'll be back. That's all. It sounds so simple, but if we don't know where to start looking, we can spend a whole night searching the wrong valley. A friend who knows your route is worth more than any equipment."
+    },
+    {
+      "speaker": "Nina",
+      "voice": "female",
+      "text": "Hugh Maddox, thank you very much."
+    }
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "stem": "Why did Hugh join the mountain rescue team?",
+      "options": [
+        "He had been rescued himself as a teenager.",
+        "A friend of his was already a member.",
+        "He had read about their work in the newspaper."
+      ],
+      "answer": 0,
+      "explanationEs": "Se perdió con dieciséis años y un equipo de voluntarios lo encontró. Decidió entonces que algún día haría lo mismo."
+    },
+    {
+      "n": 2,
+      "stem": "How does Hugh feel about people who need to be rescued?",
+      "options": [
+        "He is annoyed that they ignored advice.",
+        "He understands that anyone can make mistakes.",
+        "He thinks they should pay for the rescue."
+      ],
+      "answer": 1,
+      "explanationEs": "Algunos le hacen negar con la cabeza, pero siente sobre todo compasión. Rechaza que paguen, porque eso les haría dudar antes de llamar."
+    },
+    {
+      "n": 3,
+      "stem": "What does Hugh think is the most important quality for a rescuer?",
+      "options": [
+        "Physical strength.",
+        "Many years of experience.",
+        "The ability to stay calm."
+      ],
+      "answer": 2,
+      "explanationEs": "La fuerza y la experiencia se mencionan, pero 'staying calm above all'."
+    },
+    {
+      "n": 4,
+      "stem": "What was the hardest part of the rescue Hugh describes?",
+      "options": [
+        "Carrying her down the mountain.",
+        "Keeping the injured woman cheerful.",
+        "Working in the freezing cold."
+      ],
+      "answer": 1,
+      "explanationEs": "Cargarla duró nueve horas y hacía mucho frío, pero lo más difícil ('by far') no fue el esfuerzo físico, sino animarla."
+    },
+    {
+      "n": 5,
+      "stem": "How does Hugh's wife feel about his work?",
+      "options": [
+        "Proud of him, but anxious.",
+        "Angry about the calls in the night.",
+        "Keen for him to stop."
+      ],
+      "answer": 0,
+      "explanationEs": "Se preocupa y se asusta cuando suena el teléfono de madrugada, pero está orgullosa y fue quien lo animó a unirse."
+    },
+    {
+      "n": 6,
+      "stem": "What problem with mobile phones does Hugh mention?",
+      "options": [
+        "They do not show a position accurately.",
+        "Few walkers carry one.",
+        "Walkers depend on them too much."
+      ],
+      "answer": 2,
+      "explanationEs": "La localización es precisa y la mayoría de la gente lleva móvil. El problema es la confianza excesiva: salen sin mapa y sin comprobar la señal ni la batería."
+    },
+    {
+      "n": 7,
+      "stem": "What is Hugh's main piece of advice to walkers?",
+      "options": [
+        "Tell someone where you are going.",
+        "Buy the best equipment you can afford.",
+        "Avoid hills in the winter."
+      ],
+      "answer": 0,
+      "explanationEs": "'Tell somebody where you're going and when you'll be back'. Un amigo que conoce tu ruta vale más que cualquier equipo."
+    }
+  ]
+}

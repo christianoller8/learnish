@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "speaking-p2-007",
+  "type": "speaking.p2",
+  "pool": "practice",
+  "title": "Eating with other people",
+  "difficulty": 2,
+  "tags": [
+    "speaking",
+    "food",
+    "culture"
+  ],
+  "instructions": "You will each be given two scenes to compare. Talk on your own for about one minute, then listen to your partner and answer a short question.",
+  "instructionsEs": "Parte 2 (turno largo): hablas 1 minuto comparando las dos escenas y respondiendo a la pregunta de la tarjeta; no basta con describir. Tu compañero responde después a otra pregunta en unos 30 segundos. Compara, especula con \"might\" y \"perhaps\", y no te quedes callado si no sabes una palabra: explícala con otras.",
+  "examinerPrompt": "Here are two scenes showing people eating in different places.",
+  "scenes": [
+    {
+      "caption": "A restaurant dinner",
+      "description": "Four friends in smart clothes sit round a candlelit table in a busy restaurant at night. A waiter is pouring water into their glasses, and the menus are open in front of them. At the next table, a couple is looking at the dessert list. The room is full of conversation, and the food smells wonderful.",
+      "keywords": [
+        "restaurant",
+        "friends",
+        "night",
+        "celebration"
+      ]
+    },
+    {
+      "caption": "Cooking together at home",
+      "description": "A mother and her two teenage children are making pasta in a small, untidy kitchen. The boy is chopping onions with tears in his eyes, while his sister stirs a pan and reads a recipe on a tablet. Flour is on the floor, music is playing, and there are pots on every surface. Everyone is laughing.",
+      "keywords": [
+        "family",
+        "kitchen",
+        "cooking",
+        "home",
+        "teenagers"
+      ]
+    }
+  ],
+  "question": "Compare the two scenes, and say why people might choose to eat in these ways.",
+  "followUp": "Which of these two meals would you prefer to have?",
+  "usefulLanguage": [
+    "Both scenes show people who...",
+    "In the first scene..., whereas in the second...",
+    "The main difference is that...",
+    "One thing they have in common is...",
+    "The reason why people might do this is...",
+    "In my opinion..."
+  ]
+}

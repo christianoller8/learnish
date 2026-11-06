@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "rue-p7-001",
+  "pool": "practice",
+  "title": "Second chances: five career changes",
+  "difficulty": 2,
+  "tags": [
+    "work",
+    "relationships"
+  ],
+  "instructions": "You are going to read an article in which five people describe changing their careers. For questions 1–10, choose from the sections (A–E). The sections may be chosen more than once.",
+  "instructionsEs": "Lee los textos y decide en qué sección (A–E) aparece cada afirmación. Una sección puede ser la respuesta de más de una pregunta, pero todas se usan.",
+  "type": "rue.p7",
+  "intro": "Five people describe how they started a completely new career, and what it has been like.",
+  "sections": [
+    {
+      "label": "A",
+      "title": "Marta, the former lawyer",
+      "text": [
+        "For eleven years I was a commercial lawyer, and I was good at it, which is partly why I stayed so long. The salary was hard to give up. When I finally left, my income fell by more than half, and my parents, who had paid for my education, were not happy. They have since forgiven me, mainly because I bring them honey every month. What surprised me was how calming the physical side of beekeeping is. You can't hurry bees. If you are tense, they seem to know, and you have to slow down or go home. Some days I think that is the real reason I changed: not the deadlines, but the fact that nothing in my old life ever taught me to be quiet."
+      ]
+    },
+    {
+      "label": "B",
+      "title": "Daniel, the former accountant",
+      "text": [
+        "I spent fourteen years as an accountant before I trained as a primary-school teacher. I did the course part-time, in the evenings, while still working, which meant two years with almost no free time. I was by far the oldest student, and for the first term I felt like somebody's parent. Strangely, my old job turned out to be useful: I now manage the school trip budget in half the time of my colleagues, and nobody argues with my spreadsheets. What I did not expect was how much patience the work demands. If I had known how much I would enjoy it, I would have moved ten years sooner."
+      ]
+    },
+    {
+      "label": "C",
+      "title": "Priya, the former nurse",
+      "text": [
+        "I worked as a nurse for nine years, mostly on night shifts, and I was exhausted. Programming began as a hobby: I taught myself with free online lessons, an hour or two before each shift. When I decided to apply for proper jobs, I discovered that employers wanted a degree I did not have. I sent more than sixty applications and received two replies, both polite refusals. In the end, it was a friend of a friend who introduced me to the manager of a small software company, and he gave me a chance. I am happy, but I miss patients more than I expected. Nobody on a screen ever says thank you the way a patient does."
+      ]
+    },
+    {
+      "label": "D",
+      "title": "Tom, the former footballer",
+      "text": [
+        "I was a professional footballer until I was twenty-nine. Then a knee injury ended my career in a single afternoon, and for months I had no idea what to do with myself. A physiotherapist who had treated me for years suggested that I might make a good one myself. I thought it was a ridiculous idea, but I started the training course to please him. Now I work with injured teenagers, and I can honestly say that having been a patient helps: they believe me when I tell them that the dull exercises are worth it. I did not choose this life, but I would not go back."
+      ]
+    },
+    {
+      "label": "E",
+      "title": "Yasmin, the former journalist",
+      "text": [
+        "After sixteen years in journalism, I was made redundant when my newspaper closed its local office. I used the payment to buy a small bookshop that was about to shut down. The first year was frightening: I took so little money that I nearly gave up in the autumn. What saved us was an idea we had not planned, which was to hold evening readings and invite local writers. Now people come not just to buy books but to meet each other. I work longer hours than I ever did as a reporter, but I'm much less anxious about them."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "prompt": "learnt the necessary skills without a teacher",
+      "answer": 2,
+      "evidence": "I taught myself with free online lessons",
+      "explanationEs": "Priya aprendió a programar sola con clases gratuitas en línea ('taught myself'). Los demás siguieron cursos o aprendieron con ayuda."
+    },
+    {
+      "n": 2,
+      "prompt": "accepted a big drop in income when changing career",
+      "answer": 0,
+      "evidence": "my income fell by more than half",
+      "explanationEs": "Marta cuenta que sus ingresos cayeron más de la mitad al dejar la abogacía."
+    },
+    {
+      "n": 3,
+      "prompt": "thinks that having been through the same problem helps them gain people's trust",
+      "answer": 3,
+      "evidence": "they believe me when I tell them that the dull exercises are worth it",
+      "explanationEs": "Tom explica que, por haber sido paciente, sus pacientes jóvenes le creen cuando les dice que los ejercicios aburridos valen la pena."
+    },
+    {
+      "n": 4,
+      "prompt": "studied for a formal qualification for the new job while still working in the old one",
+      "answer": 1,
+      "evidence": "I did the course part-time, in the evenings, while still working",
+      "explanationEs": "Daniel hizo el curso a tiempo parcial, por las tardes, mientras seguía trabajando. Tom también se formó, pero después de lesionarse, no mientras trabajaba."
+    },
+    {
+      "n": 5,
+      "prompt": "almost abandoned the new project soon after starting it",
+      "answer": 4,
+      "evidence": "nearly gave up in the autumn",
+      "explanationEs": "Yasmin estuvo a punto de rendirse en el primer otoño por lo poco que ingresaba la librería."
+    },
+    {
+      "n": 6,
+      "prompt": "had to give up the first career because of physical damage",
+      "answer": 3,
+      "evidence": "a knee injury ended my career in a single afternoon",
+      "explanationEs": "Una lesión de rodilla acabó con la carrera de futbolista de Tom. Yasmin también dejó su trabajo sin querer, pero por un despido, no por motivos físicos."
+    },
+    {
+      "n": 7,
+      "prompt": "uses something learnt in the previous job to do part of the new job faster",
+      "answer": 1,
+      "evidence": "I now manage the school trip budget in half the time of my colleagues",
+      "explanationEs": "Daniel gestiona el presupuesto de las excursiones en la mitad de tiempo gracias a su experiencia como contable."
+    },
+    {
+      "n": 8,
+      "prompt": "stayed in the first career for a long time partly because of the salary",
+      "answer": 0,
+      "evidence": "The salary was hard to give up.",
+      "explanationEs": "Marta dice que se quedó tanto tiempo en parte porque 'el sueldo era difícil de dejar'. Ningún otro de los cinco menciona haber aguantado por dinero."
+    },
+    {
+      "n": 9,
+      "prompt": "was recommended to an employer through a personal contact",
+      "answer": 2,
+      "evidence": "it was a friend of a friend who introduced me to the manager of a small software company",
+      "explanationEs": "Un amigo de un amigo presentó a Priya al director de una empresa. En el caso de Tom, el fisioterapeuta solo le sugirió formarse; no le consiguió un empleo."
+    },
+    {
+      "n": 10,
+      "prompt": "now has to work longer hours but feels under less pressure",
+      "answer": 4,
+      "evidence": "I work longer hours than I ever did as a reporter, but I'm much less anxious about them",
+      "explanationEs": "Yasmin dice que trabaja más horas que como periodista, pero con mucha menos ansiedad."
+    }
+  ]
+}

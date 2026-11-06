@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "writing-p2-002",
+  "pool": "practice",
+  "title": "Article: a perfect weekend in our town",
+  "difficulty": 2,
+  "tags": [
+    "travel",
+    "culture"
+  ],
+  "type": "writing.p2",
+  "genre": "article",
+  "instructions": "Write your answer in 140–190 words in an appropriate style.",
+  "instructionsEs": "Escribe entre 140 y 190 palabras, con el formato y el registro que pide la tarea.",
+  "context": "You see this notice in the local newspaper of an English-speaking town twinned with your own.\n\nA PERFECT WEEKEND\nOur readers are planning a visit to your town. Write an article describing how a visitor could spend a perfect weekend there. Say what they should see and do, and why you recommend it.\n\nWrite your article.",
+  "targetReader": "readers of a local newspaper",
+  "register": "neutral",
+  "wordRange": [
+    140,
+    190
+  ],
+  "modelAnswer": {
+    "text": "Two Days, One Perfect Weekend\n\nIf you think there is nothing to do in our town, think again. With a little planning, a weekend here can be unforgettable.\n\nBegin on Saturday morning at the old market, where local farmers sell fresh bread and cheese. Buy a picnic and walk up to the castle gardens, whose views over the river are the best in the region. Spend the afternoon exploring the narrow streets of the old quarter, with its tiny galleries and tempting cafés.\n\nOn Sunday, hire a bicycle and follow the river path to the village of Alba, about ten kilometres away. The ride is flat, so it suits all ages, and there is a family-run restaurant at the end where you can try the local fish stew. You will not regret it.\n\nWhat makes the town special is not any single sight but its slow, friendly rhythm. Come with an open mind, and you will leave planning your next visit.",
+    "commentaryEs": "Content: ordena el fin de semana por días e incluye qué ver, qué hacer y por qué (mercado, castillo, ruta en bici, restaurante). Communicative Achievement: usa imperativos y 'you' para dirigirse al visitante y mantiene un tono entusiasta pero natural. Organisation: tras la introducción, cada párrafo se ocupa de un día, con la conclusión como cierre. Language: oraciones de relativo ('whose views', 'where local farmers…'), vocabulario descriptivo ('narrow streets', 'tempting', 'slow, friendly rhythm') y estructuras variadas ('not any single sight but…'). Es un modelo de 5 en las cuatro áreas.",
+    "scores": {
+      "content": 5,
+      "communicativeAchievement": 5,
+      "organisation": 5,
+      "language": 5
+    }
+  },
+  "usefulLanguage": [
+    "If you think … think again.",
+    "Begin on Saturday morning at…",
+    "where you can try…",
+    "whose views are the best in…",
+    "suits all ages",
+    "You will not regret it.",
+    "Come with an open mind."
+  ],
+  "checklistEs": [
+    "Título atractivo y primera frase que capte al lector (una pregunta, un dato, una escena).",
+    "Tratas todos los puntos que pide la tarea, cada uno en su párrafo.",
+    "Tono cercano al lector: puedes dirigirte a él con \"you\" y usar alguna pregunta retórica.",
+    "Cierras con una frase que invite a hacer algo o deje una idea final.",
+    "Cuentas las palabras: entre 140 y 190.",
+    "Revisas concordancia, tiempos verbales y ortografía antes de entregar."
+  ]
+}

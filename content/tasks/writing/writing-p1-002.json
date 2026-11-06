@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "writing-p1-002",
+  "pool": "practice",
+  "title": "Banning cars from city centres",
+  "difficulty": 2,
+  "tags": [
+    "environment",
+    "linkers"
+  ],
+  "type": "writing.p1",
+  "genre": "essay",
+  "instructions": "Write an essay using ALL the notes and give reasons for your point of view. Write your answer in 140–190 words in an appropriate style.",
+  "instructionsEs": "Escribe un ensayo que trate las dos ideas dadas y añada una tercera idea tuya (your own idea). Justifica tu opinión y escribe entre 140 y 190 palabras.",
+  "context": "In your English class you have been talking about transport in big cities. Now your English teacher has asked you to write an essay.",
+  "question": "Should cars be banned from city centres?",
+  "notes": [
+    "air quality and health",
+    "the effect on shops and businesses"
+  ],
+  "targetReader": "teacher",
+  "register": "neutral",
+  "wordRange": [
+    140,
+    190
+  ],
+  "modelAnswer": {
+    "text": "Traffic is one of the biggest problems facing modern cities, and a growing number of councils are considering banning cars from their centres. Although such a policy has some risks, I am convinced that it would be worth trying.\n\nFirst, cars are a major source of air pollution, which causes breathing problems, especially among children and older people. Removing them from the centre would almost certainly make the air cleaner and the streets quieter.\n\nShop owners, however, often fear that customers will stay away if they cannot park nearby. This is a fair concern, but experience in other cities suggests that people who walk past a shop are more likely to go in than people who drive past it. Delivery vans could still be allowed at certain hours.\n\nA further advantage is that the freed space could be used for cafés, markets and playgrounds. A centre designed for people rather than vehicles would encourage neighbours to meet and would give the whole city a stronger identity.\n\nIn conclusion, a ban would be a bold step, but its benefits are likely to outweigh its costs.",
+    "commentaryEs": "Content: desarrolla las dos notas (salud y calidad del aire; comercios) y la idea propia aparece en el cuarto párrafo: usar el espacio liberado para cafés, mercados y parques y reforzar la vida de barrio. Communicative Achievement: toma postura desde la introducción, reconoce la objeción de los comerciantes ('a fair concern') y la rebate con un argumento, lo que da madurez al texto. Organisation: cinco párrafos con funciones claras y conectores variados ('First', 'however', 'A further advantage'). Language: vocabulario preciso ('air pollution', 'freed space', 'identity') y estructuras como 'is likely to', 'would almost certainly' y 'rather than'.",
+    "scores": {
+      "content": 5,
+      "communicativeAchievement": 5,
+      "organisation": 5,
+      "language": 4
+    }
+  },
+  "usefulLanguage": [
+    "Traffic is one of the biggest problems facing…",
+    "I am convinced that it would be worth trying.",
+    "This is a fair concern, but…",
+    "A further advantage is that…",
+    "is likely to / would almost certainly",
+    "In conclusion, the benefits are likely to outweigh the costs."
+  ],
+  "checklistEs": [
+    "Tratas las dos ideas dadas y añades una tercera idea propia, desarrollada con una razón o un ejemplo.",
+    "Empiezas con una introducción que da tu postura y cierras con una conclusión que la retoma.",
+    "Cada idea va en su propio párrafo y empieza con un conector claro.",
+    "Usas un registro neutro o formal: sin contracciones ni expresiones coloquiales.",
+    "Cuentas las palabras: entre 140 y 190.",
+    "Revisas concordancia, tiempos verbales y ortografía antes de entregar.",
+    "Si reconoces una objeción antes de rebatirla, tu texto gana en equilibrio."
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "id": "grammar-used-to-would",
+  "kind": "grammar",
+  "title": "Used to, would and get used to",
+  "titleEs": "Used to, would y get used to",
+  "summaryEs": "Used to + infinitivo habla de hábitos y estados pasados que ya no existen. Would solo vale para hábitos. Be used to + -ing significa estar acostumbrado. No se deben mezclar.",
+  "level": "B2",
+  "tags": [
+    "used-to"
+  ],
+  "examRelevance": [
+    "rue.p4",
+    "rue.p2"
+  ],
+  "sections": [
+    {
+      "heading": "Used to + infinitive",
+      "headingEs": "Used to + infinitivo",
+      "paragraphsEs": [
+        "Se refiere a **hábitos** y **estados** del pasado que ya no son verdad. No hay forma de presente: para costumbres actuales se usa el presente simple. En negativa y pregunta, **did + use to** (sin la -d)."
+      ],
+      "examples": [
+        {
+          "en": "I used to play football when I was young.",
+          "es": "Antes jugaba al fútbol cuando era joven."
+        },
+        {
+          "en": "Did you use to live near the sea?",
+          "es": "¿Vivías antes cerca del mar?"
+        },
+        {
+          "en": "She didn't use to like coffee.",
+          "es": "Antes no le gustaba el café."
+        }
+      ]
+    },
+    {
+      "heading": "Would for past habits",
+      "headingEs": "Would para hábitos pasados",
+      "paragraphsEs": [
+        "**Would** también habla de hábitos pasados, pero **solo de acciones repetidas**, no de estados. Es más literario y suele aparecer cuando ya has fijado el pasado en la frase anterior. *We used to have a dog* (estado) no puede ser *We would have a dog*."
+      ],
+      "table": {
+        "columns": [
+          "Idea",
+          "used to",
+          "would"
+        ],
+        "rows": [
+          [
+            "Acción repetida",
+            "We used to go camping every summer.",
+            "We would go camping every summer."
+          ],
+          [
+            "Estado",
+            "I used to have long hair.",
+            "No se usa would."
+          ],
+          [
+            "Hecho único",
+            "No se usa.",
+            "No se usa. Past simple."
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "en": "When we were students, we would stay up all night talking.",
+          "es": "Cuando éramos estudiantes, nos quedábamos despiertos toda la noche hablando."
+        }
+      ]
+    },
+    {
+      "heading": "Be used to and get used to",
+      "headingEs": "Be used to y get used to",
+      "paragraphsEs": [
+        "**Be used to + -ing / sustantivo** significa estar acostumbrado a algo. **Get used to** expresa el proceso de acostumbrarse. En ambos casos el *to* es una preposición, así que se sigue de gerundio o sustantivo. No confundas esto con *used to + infinitivo*."
+      ],
+      "bullets": [
+        "*I'm used to getting up early.* = estoy acostumbrado.",
+        "*It took me a while to get used to driving on the left.* = acostumbrarme.",
+        "*I used to get up early.* = antes me levantaba temprano (ya no)."
+      ],
+      "examples": [
+        {
+          "en": "She isn't used to the cold weather yet.",
+          "es": "Todavía no está acostumbrada al clima frío."
+        }
+      ]
+    },
+    {
+      "heading": "Typical exam transformations",
+      "headingEs": "Transformaciones típicas",
+      "paragraphsEs": [
+        "En la Parte 4 es común la relación entre *did ... in the past* y *used to*, y entre *find something strange* y *not be used to*:"
+      ],
+      "bullets": [
+        "*I don't play tennis now, but I did when I was a child. → I used to play tennis.*",
+        "*Living in a city is strange for me. → I am not used to living in a city.*",
+        "*Driving on the right is normal for Carlos. → Carlos is used to driving on the right.*"
+      ]
+    }
+  ],
+  "commonMistakes": [
+    {
+      "wrong": "I used to going to the beach.",
+      "right": "I used to go to the beach.",
+      "whyEs": "'Used to' (hábito pasado) va con infinitivo, no con gerundio."
+    },
+    {
+      "wrong": "I'm used to get up early.",
+      "right": "I'm used to getting up early.",
+      "whyEs": "'Be used to' lleva gerundio, porque 'to' es una preposición."
+    },
+    {
+      "wrong": "Did you used to play the violin?",
+      "right": "Did you use to play the violin?",
+      "whyEs": "Con 'did' el verbo vuelve a su forma base: 'use to'."
+    },
+    {
+      "wrong": "I would live in London when I was a child.",
+      "right": "I used to live in London when I was a child.",
+      "whyEs": "'Live' es un estado: no se puede expresar con 'would'."
+    },
+    {
+      "wrong": "She is used to live alone.",
+      "right": "She is used to living alone.",
+      "whyEs": "Tras 'be used to' va gerundio o sustantivo."
+    }
+  ],
+  "examTipsEs": [
+    "Mira lo que viene después de 'to': infinitivo = hábito pasado (used to); gerundio = acostumbrado (be/get used to).",
+    "Para estados (live, have, be, like) usa solo 'used to'. 'Would' es para acciones repetidas.",
+    "Cuenta bien: en la Parte 4 'didn't use to' son cuatro palabras (didn't = did not)."
+  ],
+  "miniTestTaskId": "mt-used-to-would"
+}

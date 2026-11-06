@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "id": "grammar-reported-speech",
+  "kind": "grammar",
+  "title": "Reported speech",
+  "titleEs": "Estilo indirecto",
+  "summaryEs": "En el estilo indirecto cuentas lo que alguien dijo sin citar sus palabras exactas. Los tiempos retroceden, cambian los pronombres y las expresiones de tiempo, y eliges bien el verbo de comunicación.",
+  "level": "B2",
+  "tags": [
+    "reported-speech"
+  ],
+  "examRelevance": [
+    "rue.p4",
+    "rue.p2"
+  ],
+  "sections": [
+    {
+      "heading": "Tense changes (backshift)",
+      "headingEs": "Cambios de tiempo (backshift)",
+      "paragraphsEs": [
+        "Cuando el verbo introductorio está en pasado (*said, told, asked*), los tiempos suelen retroceder un paso. Los pronombres y los marcadores de tiempo y lugar también se adaptan a la nueva perspectiva."
+      ],
+      "table": {
+        "columns": [
+          "Estilo directo",
+          "Estilo indirecto"
+        ],
+        "rows": [
+          [
+            "present simple",
+            "past simple"
+          ],
+          [
+            "present continuous",
+            "past continuous"
+          ],
+          [
+            "past simple / present perfect",
+            "past perfect"
+          ],
+          [
+            "will / can / may",
+            "would / could / might"
+          ],
+          [
+            "now / today / tomorrow",
+            "then / that day / the next day"
+          ],
+          [
+            "here / this",
+            "there / that"
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "en": "'I'm going to Paris next week,' she said. → She said she was going to Paris the following week.",
+          "es": "Dijo que iba a París la semana siguiente."
+        }
+      ]
+    },
+    {
+      "heading": "Reported questions, orders and requests",
+      "headingEs": "Preguntas, órdenes y peticiones",
+      "paragraphsEs": [
+        "En las **preguntas indirectas** no hay inversión ni auxiliar *do*: *He asked me where the station was.* Las preguntas de sí o no usan **if** o **whether**. Las **órdenes y peticiones** se expresan con *tell / ask + persona + to + infinitivo* (o *not to* en negativa)."
+      ],
+      "examples": [
+        {
+          "en": "'Where do you live?' → She asked me where I lived.",
+          "es": "Me preguntó dónde vivía."
+        },
+        {
+          "en": "'Don't touch the paintings!' → The guard told us not to touch the paintings.",
+          "es": "El guarda nos dijo que no tocáramos los cuadros."
+        }
+      ]
+    },
+    {
+      "heading": "Reporting verbs",
+      "headingEs": "Verbos de comunicación",
+      "paragraphsEs": [
+        "Muchas transformaciones piden un verbo introductorio concreto. Cada uno tiene un patrón que debes aprender completo."
+      ],
+      "table": {
+        "columns": [
+          "Patrón",
+          "Verbos",
+          "Ejemplo"
+        ],
+        "rows": [
+          [
+            "+ to-infinitivo",
+            "promise, refuse, offer, agree, threaten",
+            "He promised to help."
+          ],
+          [
+            "+ persona + to-infinitivo",
+            "ask, tell, advise, warn, remind, invite",
+            "She reminded me to lock the door."
+          ],
+          [
+            "+ -ing",
+            "suggest, admit, deny, apologise for, accuse of",
+            "He denied breaking the window."
+          ],
+          [
+            "+ that + oración",
+            "say, explain, claim, suggest, admit",
+            "She explained that she was late."
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "en": "Tim apologised for breaking the vase.",
+          "es": "Tim se disculpó por romper el jarrón.",
+          "note": "'Apologise' lleva 'for' + gerundio."
+        }
+      ]
+    },
+    {
+      "heading": "When tenses do not change",
+      "headingEs": "Cuándo no retroceden los tiempos",
+      "paragraphsEs": [
+        "Si el verbo introductorio está en presente (*She says...*) o si lo que se cuenta sigue siendo verdad, el tiempo puede quedarse igual: *He said the Earth goes round the Sun.* Los modales *would, could, might, should, ought to* y *must* (obligación) tampoco cambian."
+      ],
+      "examples": [
+        {
+          "en": "He told me that he lives in Madrid.",
+          "es": "Me dijo que vive en Madrid.",
+          "note": "Todavía vive allí."
+        }
+      ]
+    }
+  ],
+  "commonMistakes": [
+    {
+      "wrong": "She said me that she was tired.",
+      "right": "She told me that she was tired. / She said that she was tired.",
+      "whyEs": "'Tell' lleva objeto directo de persona; 'say' no (se diría 'said to me')."
+    },
+    {
+      "wrong": "He asked me where was the station.",
+      "right": "He asked me where the station was.",
+      "whyEs": "En las preguntas indirectas no hay inversión: sujeto antes del verbo."
+    },
+    {
+      "wrong": "He suggested me to go.",
+      "right": "He suggested that I go. / He suggested going.",
+      "whyEs": "'Suggest' no admite 'persona + to + infinitivo'."
+    },
+    {
+      "wrong": "She asked if could she borrow my pen.",
+      "right": "She asked if she could borrow my pen.",
+      "whyEs": "Se mantiene el orden afirmativo (sujeto + verbo) en la oración subordinada."
+    }
+  ],
+  "examTipsEs": [
+    "Antes de responder, identifica el verbo introductorio y recuerda su patrón completo (promise to / remind someone to / suggest -ing).",
+    "Cambia pronombres, tiempos y expresiones de tiempo a la vez. Es donde se pierden más puntos.",
+    "En la Parte 4 son frecuentes: 'asked me where / whether', 'told me not to', 'advised me to', 'apologised for'."
+  ],
+  "miniTestTaskId": "mt-reported-speech"
+}

@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "speaking-p2-006",
+  "type": "speaking.p2",
+  "pool": "practice",
+  "title": "Keeping fit",
+  "difficulty": 2,
+  "tags": [
+    "speaking",
+    "sport",
+    "health"
+  ],
+  "instructions": "You will each be given two scenes to compare. Talk on your own for about one minute, then listen to your partner and answer a short question.",
+  "instructionsEs": "Parte 2 (turno largo): hablas 1 minuto comparando las dos escenas y respondiendo a la pregunta de la tarjeta; no basta con describir. Tu compañero responde después a otra pregunta en unos 30 segundos. Compara, especula con \"might\" y \"perhaps\", y no te quedes callado si no sabes una palabra: explícala con otras.",
+  "examinerPrompt": "Here are two scenes showing people doing exercise in different places.",
+  "scenes": [
+    {
+      "caption": "A busy gym",
+      "description": "In a bright modern gym, about a dozen people are working out on running machines and exercise bikes, all facing a row of television screens. Loud music is playing. A trainer in a blue shirt is helping a woman with a heavy weight. The windows are steamed up and the air feels warm.",
+      "keywords": [
+        "gym",
+        "running",
+        "cycling",
+        "music",
+        "people"
+      ]
+    },
+    {
+      "caption": "A mountain walk",
+      "description": "A group of four friends in walking boots and waterproof jackets are climbing a steep path on a mountain. Pine trees grow on both sides, and the sun is shining through the branches. One of them is pointing at the view, while another is drinking from a water bottle. They are all breathing heavily but smiling.",
+      "keywords": [
+        "mountain",
+        "hiking",
+        "friends",
+        "forest",
+        "sun"
+      ]
+    }
+  ],
+  "question": "Compare the two scenes, and say what might be difficult about doing these activities.",
+  "followUp": "Which of these activities would you prefer to do regularly?",
+  "usefulLanguage": [
+    "Both scenes show people who...",
+    "In the first scene..., whereas in the second...",
+    "The main difference is that...",
+    "One thing they have in common is...",
+    "One challenge might be...",
+    "It could be tiring because...",
+    "It must take a lot of..."
+  ]
+}

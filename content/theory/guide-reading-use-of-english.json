@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "id": "guide-reading-use-of-english",
+  "kind": "guide",
+  "title": "Reading and Use of English: exam guide",
+  "titleEs": "Guía de Reading and Use of English",
+  "summaryEs": "Un solo paper de 75 minutos con 7 partes y 52 preguntas. Reading suma 42 puntos y Use of English 28. Aquí tienes qué evalúa cada parte, cuánto vale y cómo repartir el tiempo.",
+  "level": "B2",
+  "tags": [
+    "reading",
+    "use-of-english",
+    "exam-strategy"
+  ],
+  "examRelevance": [
+    "rue.p1",
+    "rue.p2",
+    "rue.p3",
+    "rue.p4",
+    "rue.p5",
+    "rue.p6",
+    "rue.p7"
+  ],
+  "sections": [
+    {
+      "heading": "The paper at a glance",
+      "headingEs": "El paper de un vistazo",
+      "paragraphsEs": [
+        "Reading and Use of English es **un único paper de 1 hora y 15 minutos** (75 minutos) con **7 partes y 52 preguntas**. Pesa el 40 % de la nota final. A efectos de puntuación se separan dos componentes: **Reading** (Partes 1, 5, 6 y 7: 42 puntos) y **Use of English** (Partes 2, 3 y 4: 28 puntos). En la Cambridge English Scale se promedian los cinco componentes del examen.",
+        "No hay penalización por errores: **responde siempre todas las preguntas**, aunque sea una conjetura."
+      ],
+      "table": {
+        "columns": [
+          "Parte",
+          "Tarea",
+          "Preguntas",
+          "Puntos por pregunta",
+          "Componente"
+        ],
+        "rows": [
+          [
+            "1",
+            "Multiple-choice cloze (léxico)",
+            "8",
+            "1",
+            "Reading"
+          ],
+          [
+            "2",
+            "Open cloze",
+            "8",
+            "1",
+            "Use of English"
+          ],
+          [
+            "3",
+            "Word formation",
+            "8",
+            "1",
+            "Use of English"
+          ],
+          [
+            "4",
+            "Key word transformations",
+            "6",
+            "hasta 2",
+            "Use of English"
+          ],
+          [
+            "5",
+            "Multiple choice (texto largo)",
+            "6",
+            "2",
+            "Reading"
+          ],
+          [
+            "6",
+            "Gapped text",
+            "6",
+            "2",
+            "Reading"
+          ],
+          [
+            "7",
+            "Multiple matching",
+            "10",
+            "1",
+            "Reading"
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "en": "Total: 8 + 8 + 8 + 6 + 6 + 6 + 10 = 52 questions.",
+          "es": "Total: 52 preguntas. Reading 42 puntos, Use of English 28 puntos."
+        }
+      ]
+    },
+    {
+      "heading": "Parts 1 to 3: the gapped texts",
+      "headingEs": "Partes 1 a 3: los textos con huecos",
+      "paragraphsEs": [
+        "**Parte 1 (multiple-choice cloze).** Un texto con 8 huecos y cuatro opciones por hueco. Evalúa sobre todo **léxico**: colocaciones, phrasal verbs, expresiones fijas, conectores y matices de significado entre palabras parecidas. Lee el texto entero primero, elige la opción por colocación y comprueba que las otras tres fallan.",
+        "**Parte 2 (open cloze).** Un texto con 8 huecos sin opciones: se escribe **una sola palabra**. Casi siempre es una palabra gramatical: preposición, artículo, pronombre, auxiliar, conjunción, cuantificador o partícula de un phrasal verb. Mira la palabra anterior y la siguiente.",
+        "**Parte 3 (word formation).** Un texto con 8 huecos y una palabra raíz en mayúsculas al final de la línea. Debes formar la palabra correcta: decide qué categoría falta (sustantivo, adjetivo, adverbio, verbo) y si hace falta un **prefijo negativo** o un **plural**. Comprueba siempre la ortografía."
+      ],
+      "bullets": [
+        "Lee el texto completo antes de rellenar nada: el sentido global ayuda a decidir.",
+        "Las palabras del hueco deben encajar en la **gramática y en el significado**.",
+        "En las Partes 2 y 3 la ortografía cuenta: una palabra mal escrita no puntúa."
+      ],
+      "examples": [
+        {
+          "en": "Part 1: 'make a difference' (not 'do a difference').",
+          "es": "Parte 1: la colocación decide la respuesta."
+        },
+        {
+          "en": "Part 3: SUCCEED → successful / unsuccessful.",
+          "es": "Parte 3: piensa si el contexto pide la forma positiva o negativa."
+        }
+      ]
+    },
+    {
+      "heading": "Part 4: key word transformations",
+      "headingEs": "Parte 4: key word transformations",
+      "paragraphsEs": [
+        "Hay **6 preguntas**. Das una frase, una **palabra clave que no puedes cambiar** y una segunda frase a medias. Completas el hueco con **entre 2 y 5 palabras, incluida la clave**. Cada pregunta vale **hasta 2 puntos**: 1 punto por cada una de las dos partes de la respuesta, de modo que un error pequeño no te cuesta todo.",
+        "Se evalúa la gramática y el vocabulario de B2: pasivas, estilo indirecto, condicionales, wish, comparativos, modales, phrasal verbs, conectores y estructuras como *used to* o la causativa. **Las contracciones cuentan como dos palabras** (*don't* = *do not*)."
+      ],
+      "bullets": [
+        "Lee la frase original y la segunda: identifica qué estructura falta.",
+        "Escribe la respuesta usando la palabra clave tal cual, sin cambiar su forma.",
+        "Cuenta las palabras. Más de 5 invalida la respuesta, y menos de 2 también.",
+        "No repitas palabras que ya aparecen antes o después del hueco."
+      ],
+      "examples": [
+        {
+          "en": "I haven't seen her for a month. LAST → The last time I saw her was a month ago.",
+          "es": "Estructura típica: haven't + for ↔ the last time ... was ... ago."
+        }
+      ]
+    },
+    {
+      "heading": "Parts 5 to 7: the reading tasks",
+      "headingEs": "Partes 5 a 7: las tareas de lectura",
+      "paragraphsEs": [
+        "**Parte 5 (multiple choice).** Un texto largo (artículo, extracto de novela, blog) con **6 preguntas de cuatro opciones**, que valen 2 puntos cada una. Evalúan detalle, opinión, actitud, propósito, inferencia y referencia. Las preguntas siguen el orden del texto: subraya la evidencia y descarta las opciones que contradicen o que añaden información que no está.",
+        "**Parte 6 (gapped text).** Un texto del que se han quitado **6 frases**, con **7 frases** para elegir (una sobra). Vale 2 puntos por pregunta. Fíjate en los **pronombres, conectores y referencias** antes y después de cada hueco. Comprueba al final que la frase elegida mantiene la lógica del párrafo.",
+        "**Parte 7 (multiple matching).** Un texto largo dividido en secciones o varios textos cortos y **10 afirmaciones** que debes asociar con una sección. Vale 1 punto por pregunta. Es una tarea de **lectura selectiva (scanning)**: busca ideas, no palabras idénticas, porque el examen parafrasea."
+      ],
+      "examples": [
+        {
+          "en": "Part 6: a gap after 'However' needs a contrast with the sentence before it.",
+          "es": "Parte 6: el conector del hueco te da la relación lógica con la frase anterior."
+        }
+      ]
+    },
+    {
+      "heading": "Time strategy for 75 minutes",
+      "headingEs": "Estrategia de tiempo para los 75 minutos",
+      "paragraphsEs": [
+        "Los 75 minutos son para las 7 partes seguidas, así que repartirlos bien es clave. Una guía razonable es dedicar aproximadamente **25 minutos a las Partes 1 a 4** y **45 minutos a las Partes 5 a 7**, dejando unos **5 minutos finales para repasar** y pasar las respuestas a la hoja.",
+        "No tienes que seguir el orden de las partes. Muchos candidatos empiezan por la que les resulta más fácil y dejan las más densas para el final."
+      ],
+      "table": {
+        "columns": [
+          "Bloque",
+          "Tiempo orientativo",
+          "Cómo usarlo"
+        ],
+        "rows": [
+          [
+            "Partes 1 a 3",
+            "≈ 15 minutos",
+            "Unos 5 minutos por parte; no te atasques en un solo hueco."
+          ],
+          [
+            "Parte 4",
+            "≈ 10 minutos",
+            "Menos de 2 minutos por pregunta; revisa el recuento de palabras."
+          ],
+          [
+            "Parte 5",
+            "≈ 15 minutos",
+            "Lee el texto una vez y busca evidencia para cada pregunta."
+          ],
+          [
+            "Parte 6",
+            "≈ 12 minutos",
+            "Marca conectores y referencias; comprueba el resultado final."
+          ],
+          [
+            "Parte 7",
+            "≈ 13 minutos",
+            "Lectura selectiva; no leas todo con detalle."
+          ],
+          [
+            "Repaso",
+            "≈ 5 minutos",
+            "Revisa ortografía y huecos en blanco."
+          ]
+        ]
+      },
+      "bullets": [
+        "Si una pregunta te frena, marca una respuesta provisional, sigue y vuelve al final.",
+        "Las Partes 5 a 7 dan más puntos por pregunta (2 puntos las Partes 5 y 6): no las dejes para el último minuto."
+      ],
+      "examples": [
+        {
+          "en": "Check: have you answered all 52 questions?",
+          "es": "Antes de acabar, comprueba que no has dejado ninguna pregunta en blanco."
+        }
+      ]
+    }
+  ],
+  "commonMistakes": [
+    {
+      "wrong": "Part 2: writing two words in one gap.",
+      "right": "Write only one word per gap.",
+      "whyEs": "En la Parte 2 una respuesta con dos palabras se considera incorrecta."
+    },
+    {
+      "wrong": "Part 4: changing the key word (WRITE → wrote).",
+      "right": "Use the key word exactly as given.",
+      "whyEs": "La palabra clave no se puede modificar; si la cambias, la respuesta no puntúa."
+    },
+    {
+      "wrong": "Part 4: answering with more than five words.",
+      "right": "Use between two and five words, including the key word.",
+      "whyEs": "Una respuesta fuera del rango de 2 a 5 palabras no puntúa."
+    }
+  ],
+  "examTipsEs": [
+    "Responde siempre todas las preguntas: no hay puntos negativos.",
+    "En las Partes 1 a 3, lee el texto entero antes de rellenar. El sentido global te ahorra errores.",
+    "En la Parte 4, las contracciones cuentan como dos palabras. Cuenta antes de pasar la respuesta.",
+    "En las Partes 5 a 7 busca la evidencia en el texto: la respuesta correcta siempre se puede justificar con una frase concreta.",
+    "Entrena con tiempo real: haz las siete partes en 75 minutos en los simulacros."
+  ],
+  "miniTestTaskId": null
+}

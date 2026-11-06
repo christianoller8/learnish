@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mock2-rue-p3",
+  "type": "rue.p3",
+  "pool": "mock",
+  "title": "The Festival of Lights",
+  "difficulty": 2,
+  "tags": [
+    "word-formation",
+    "culture"
+  ],
+  "instructions": "For questions 1–8, read the text below. Use the word given in capitals at the end of some of the lines to form a word that fits in the gap in the same line.",
+  "instructionsEs": "Forma una palabra a partir de la palabra en mayúsculas para que encaje en el hueco.",
+  "text": [
+    "Every autumn, the small town of Marlow comes alive with the Festival of Lights, an event that has been {{1}} for over a hundred years. The celebration began as a way for local fishermen to give thanks for a {{2}} year at sea, and today it attracts people from all over the country.",
+    "The highlight is a procession through the streets, in which hundreds of children carry lanterns they have made themselves. The designs are often extremely {{3}}: last year there were glowing fish, birds and even a life-sized dragon. Teachers say that making lanterns is a valuable {{4}} experience for pupils, because it encourages teamwork and creative thinking.",
+    "Of course, organising such a large event is not easy. Volunteers must deal with road closures and, if the weather is {{5}}, with rain that can ruin hours of work. Some residents have also complained about the {{6}} caused by the crowds, although most agree that the benefits are {{7}} greater than the problems. For many visitors, the festival is a reminder of the importance of local {{8}} in a world that often seems to be changing too fast."
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "stem": "CELEBRATE",
+      "answers": [
+        "celebrated"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "'Has been celebrated' es un present perfect pasivo: hace falta el participio de CELEBRATE."
+    },
+    {
+      "n": 2,
+      "stem": "PROSPER",
+      "answers": [
+        "prosperous"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Entre 'a' y 'year' hace falta un adjetivo: PROSPER + -ous = 'prosperous' (próspero)."
+    },
+    {
+      "n": 3,
+      "stem": "IMAGINE",
+      "answers": [
+        "imaginative"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "'Extremely imaginative' describe diseños llenos de ideas originales. IMAGINE → imagin + -ative."
+    },
+    {
+      "n": 4,
+      "stem": "EDUCATE",
+      "answers": [
+        "educational"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Delante de 'experience' hace falta un adjetivo: EDUCATE → 'educational'."
+    },
+    {
+      "n": 5,
+      "stem": "FAVOUR",
+      "answers": [
+        "unfavourable",
+        "unfavorable"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "La lluvia que estropea el trabajo indica mal tiempo: un- + favour + -able = 'unfavourable'. Se acepta 'unfavorable'."
+    },
+    {
+      "n": 6,
+      "stem": "CONVENIENT",
+      "answers": [
+        "inconvenience"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Tras 'the' hace falta un sustantivo con sentido negativo (las molestias): in- + convenient → 'inconvenience'."
+    },
+    {
+      "n": 7,
+      "stem": "CONSIDER",
+      "answers": [
+        "considerably"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Delante del comparativo 'greater' hace falta un adverbio: CONSIDER → 'considerably' (notablemente)."
+    },
+    {
+      "n": 8,
+      "stem": "TRADITION",
+      "answers": [
+        "traditions"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Tras 'local' y delante de 'in a world ...' hace falta un sustantivo plural: 'traditions'. Se refiere a las tradiciones locales en general."
+    }
+  ]
+}

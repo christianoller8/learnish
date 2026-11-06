@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "id": "grammar-passive-causative",
+  "kind": "grammar",
+  "title": "Passive voice and causative",
+  "titleEs": "Voz pasiva y causativa",
+  "summaryEs": "La pasiva pone el foco en la acción o en quien la recibe. La causativa (have / get something done) expresa que alguien hace algo por ti. Ambas son muy frecuentes en las transformaciones.",
+  "level": "B2",
+  "tags": [
+    "passive",
+    "causative"
+  ],
+  "examRelevance": [
+    "rue.p4",
+    "rue.p2",
+    "rue.p3"
+  ],
+  "sections": [
+    {
+      "heading": "Forming the passive",
+      "headingEs": "Formación de la pasiva",
+      "paragraphsEs": [
+        "La pasiva se forma con el verbo **be** en el tiempo que corresponda + el **participio pasado**. El sujeto de la oración activa pasa a ser el agente (*by ...*), que solo se menciona si es importante."
+      ],
+      "table": {
+        "columns": [
+          "Tiempo",
+          "Pasiva",
+          "Ejemplo"
+        ],
+        "rows": [
+          [
+            "Present simple",
+            "am / is / are + participio",
+            "The room is cleaned every day."
+          ],
+          [
+            "Present continuous",
+            "am / is / are being + participio",
+            "The room is being cleaned."
+          ],
+          [
+            "Past simple",
+            "was / were + participio",
+            "The room was cleaned yesterday."
+          ],
+          [
+            "Present perfect",
+            "has / have been + participio",
+            "The room has been cleaned."
+          ],
+          [
+            "Future",
+            "will be + participio",
+            "The room will be cleaned tomorrow."
+          ],
+          [
+            "Modal",
+            "modal + be + participio",
+            "The room must be cleaned."
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "en": "A new stadium is being built in the city centre.",
+          "es": "Se está construyendo un nuevo estadio en el centro de la ciudad."
+        }
+      ]
+    },
+    {
+      "heading": "When to use the passive",
+      "headingEs": "Cuándo usar la pasiva",
+      "paragraphsEs": [
+        "Usa la pasiva cuando **no se sabe** quién hace la acción, cuando **no importa**, o cuando quieres destacar el objeto. Es habitual en textos formales y científicos. Solo los verbos transitivos tienen pasiva: *happen, arrive, die* o *seem* no."
+      ],
+      "bullets": [
+        "Verbos con dos objetos: *She was given a prize* (más natural que *A prize was given to her*).",
+        "Infinitivo y gerundio: *He hates being interrupted. She wants to be told the truth.*",
+        "El agente se omite si no aporta información: *My bike was stolen* (no *by someone*)."
+      ],
+      "examples": [
+        {
+          "en": "The window was broken during the storm.",
+          "es": "La ventana se rompió durante la tormenta."
+        }
+      ]
+    },
+    {
+      "heading": "Reporting passives",
+      "headingEs": "Pasivas impersonales",
+      "paragraphsEs": [
+        "Con verbos como *say, think, believe, know, report, expect* hay dos estructuras equivalentes. **It + passive + that:** *It is said that he is a spy.* **Sujeto + passive + to-infinitive:** *He is said to be a spy.* Si la acción es anterior, se usa **to have + participio**: *He is said to have left the country.*"
+      ],
+      "examples": [
+        {
+          "en": "The thief is thought to have entered through a window.",
+          "es": "Se cree que el ladrón entró por una ventana."
+        }
+      ]
+    },
+    {
+      "heading": "Causative: have / get something done",
+      "headingEs": "Causativa: have / get something done",
+      "paragraphsEs": [
+        "Se forma con **have + objeto + participio** (más neutro) o **get + objeto + participio** (más coloquial). Indica que otra persona hace un servicio para ti, o que algo te ocurre sin que lo hagas tú. Si algo desagradable te ocurre, también se usa: *I had my wallet stolen.*"
+      ],
+      "table": {
+        "columns": [
+          "Activa",
+          "Causativa"
+        ],
+        "rows": [
+          [
+            "A mechanic repaired our car.",
+            "We had our car repaired."
+          ],
+          [
+            "Someone is going to paint the house.",
+            "We are going to get the house painted."
+          ],
+          [
+            "Someone stole my bag.",
+            "I had my bag stolen."
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "en": "She has her hair cut every six weeks.",
+          "es": "Se corta el pelo cada seis semanas (se lo cortan)."
+        }
+      ]
+    }
+  ],
+  "commonMistakes": [
+    {
+      "wrong": "The report is writing now.",
+      "right": "The report is being written now.",
+      "whyEs": "Un proceso en curso en pasiva usa 'am/is/are being + participio'."
+    },
+    {
+      "wrong": "The accident was happened at noon.",
+      "right": "The accident happened at noon.",
+      "whyEs": "'Happen' es intransitivo y no tiene pasiva."
+    },
+    {
+      "wrong": "I cut my hair yesterday. (at a hairdresser)",
+      "right": "I had my hair cut yesterday.",
+      "whyEs": "Si lo hace otra persona, se usa la causativa; con 'cut' solo, significa que lo hiciste tú."
+    },
+    {
+      "wrong": "He is said that he is rich.",
+      "right": "It is said that he is rich. / He is said to be rich.",
+      "whyEs": "La pasiva impersonal tiene dos estructuras; no se mezclan."
+    }
+  ],
+  "examTipsEs": [
+    "En la Parte 4, si la frase empieza con 'They think / People say / Someone must', piensa en una pasiva impersonal o con modal.",
+    "Recuerda que en la pasiva el tiempo verbal se marca en 'be', no en el participio.",
+    "'Have something done' no significa que lo hagas tú: es el signo de una causativa."
+  ],
+  "miniTestTaskId": "mt-passive-causative"
+}

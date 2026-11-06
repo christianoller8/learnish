@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mock1-speaking-p2",
+  "type": "speaking.p2",
+  "pool": "mock",
+  "title": "Mock 1 Speaking Part 2: Holidays",
+  "difficulty": 2,
+  "tags": [
+    "speaking",
+    "travel",
+    "leisure"
+  ],
+  "instructions": "You will each be given two scenes to compare. Talk on your own for about one minute, then listen to your partner and answer a short question.",
+  "instructionsEs": "Parte 2 (turno largo): hablas 1 minuto comparando las dos escenas y respondiendo a la pregunta de la tarjeta; no basta con describir. Tu compañero responde después a otra pregunta en unos 30 segundos. Compara, especula con \"might\" y \"perhaps\", y no te quedes callado si no sabes una palabra: explícala con otras.",
+  "examinerPrompt": "Here are two scenes showing people on holiday in different places.",
+  "scenes": [
+    {
+      "caption": "Camping by a lake",
+      "description": "A family of four has pitched a green tent beside a calm lake in the mountains. The father is cooking sausages on a small stove, while two children paddle in the shallow water. The mother sits in a folding chair with a book. The sun is going down behind the hills, and a few ducks float on the water.",
+      "keywords": [
+        "camping",
+        "family",
+        "mountain",
+        "children",
+        "cooking"
+      ]
+    },
+    {
+      "caption": "Sightseeing in a city",
+      "description": "A group of tourists follow a guide with a bright umbrella through a crowded old square. Many of them are taking photographs of a tall cathedral, while others check maps on their phones. A street musician is playing the violin near a fountain, and the cafés around the square are full. It is a hot summer afternoon.",
+      "keywords": [
+        "city",
+        "crowd",
+        "phone",
+        "music",
+        "sun"
+      ]
+    }
+  ],
+  "question": "Compare the two scenes, and say what the people might enjoy about spending their holiday in these ways.",
+  "followUp": "Which kind of holiday would you prefer?",
+  "usefulLanguage": [
+    "Both scenes show people who...",
+    "In the first scene..., whereas in the second...",
+    "The main difference is that...",
+    "They might be feeling... because...",
+    "Perhaps they have chosen this because...",
+    "It looks as if..."
+  ]
+}

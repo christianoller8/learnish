@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mt-comparison",
+  "type": "drill",
+  "pool": "minitest",
+  "title": "Mini-test: comparison",
+  "difficulty": 2,
+  "tags": [
+    "comparison"
+  ],
+  "instructions": "For questions 1–8, choose the correct option, complete the gap or finish the sentence, as shown in each question.",
+  "instructionsEs": "Mini-test de 8 preguntas sobre la ficha de teoría. Sigue la indicación de cada pregunta.",
+  "topicId": "grammar-comparison",
+  "questions": [
+    {
+      "n": 1,
+      "format": "mcq",
+      "prompt": "This exam was ___ than the last one.",
+      "options": [
+        "more easy",
+        "most easy",
+        "easier",
+        "the easiest"
+      ],
+      "answer": 2,
+      "explanationEs": "Adjetivo corto acabado en -y: comparativo con -er (easier)."
+    },
+    {
+      "n": 2,
+      "format": "mcq",
+      "prompt": "It's by far ___ restaurant in town.",
+      "options": [
+        "the best",
+        "better",
+        "the better",
+        "best"
+      ],
+      "answer": 0,
+      "explanationEs": "'By far' se combina con un superlativo: 'the best'."
+    },
+    {
+      "n": 3,
+      "format": "mcq",
+      "prompt": "The ___ you practise, the better you'll get.",
+      "options": [
+        "most",
+        "much",
+        "many",
+        "more"
+      ],
+      "answer": 3,
+      "explanationEs": "Estructura 'the + comparativo, the + comparativo': 'the more ..., the better ...'."
+    },
+    {
+      "n": 4,
+      "format": "gap",
+      "prompt": "She isn't as tall ___ her brother.",
+      "answers": [
+        "as"
+      ],
+      "explanationEs": "La estructura negativa es 'not as + adjetivo + as'."
+    },
+    {
+      "n": 5,
+      "format": "gap",
+      "prompt": "There are far ___ cars on the roads now than when I was a child, so traffic is terrible.",
+      "answers": [
+        "more"
+      ],
+      "explanationEs": "El contexto indica aumento: 'far more cars'. 'Far' es un modificador de comparativos."
+    },
+    {
+      "n": 6,
+      "format": "wordform",
+      "prompt": "This is the ___ journey I've ever made.",
+      "stem": "LONG",
+      "answers": [
+        "longest"
+      ],
+      "explanationEs": "Después de 'the' y con 'ever' se necesita un superlativo: 'longest'."
+    },
+    {
+      "n": 7,
+      "format": "kwt",
+      "sentence": "My sister's flat is bigger than mine.",
+      "keyword": "NOT",
+      "before": "My flat",
+      "after": "as my sister's.",
+      "answers": [
+        "is not as big",
+        "is not as large"
+      ],
+      "chunks": [
+        [
+          "is not"
+        ],
+        [
+          "as big",
+          "as large"
+        ]
+      ],
+      "explanationEs": "'Bigger than' se reformula con 'not as big as': misma comparación, orden invertido."
+    },
+    {
+      "n": 8,
+      "format": "kwt",
+      "sentence": "Maria is the hardest-working student in the class.",
+      "keyword": "ANYONE",
+      "before": "Maria works harder",
+      "after": "in the class.",
+      "answers": [
+        "than anyone else"
+      ],
+      "chunks": [
+        [
+          "than"
+        ],
+        [
+          "anyone else"
+        ]
+      ],
+      "explanationEs": "Un superlativo se puede expresar como comparativo con 'than anyone else'."
+    }
+  ]
+}

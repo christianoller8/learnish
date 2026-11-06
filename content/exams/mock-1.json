@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "mock-1",
+  "title": "Simulacro completo 1",
+  "papers": [
+    {
+      "paper": "rue",
+      "minutes": 75,
+      "tasks": [
+        "mock1-rue-p1",
+        "mock1-rue-p2",
+        "mock1-rue-p3",
+        "mock1-rue-p4",
+        "mock1-rue-p5",
+        "mock1-rue-p6",
+        "mock1-rue-p7"
+      ]
+    },
+    {
+      "paper": "writing",
+      "minutes": 80,
+      "part1": "mock1-writing-p1",
+      "part2Options": [
+        "mock1-writing-p2a",
+        "mock1-writing-p2b",
+        "mock1-writing-p2c"
+      ]
+    },
+    {
+      "paper": "listening",
+      "minutes": 40,
+      "tasks": [
+        "mock1-listening-p1",
+        "mock1-listening-p2",
+        "mock1-listening-p3",
+        "mock1-listening-p4"
+      ]
+    },
+    {
+      "paper": "speaking",
+      "minutes": 14,
+      "tasks": [
+        "mock1-speaking-p1",
+        "mock1-speaking-p2",
+        "mock1-speaking-p3",
+        "mock1-speaking-p4"
+      ]
+    }
+  ]
+}

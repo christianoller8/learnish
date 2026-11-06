@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "id": "grammar-verb-patterns",
+  "kind": "grammar",
+  "title": "Verb patterns: -ing and infinitive",
+  "titleEs": "Patrones verbales: -ing e infinitivo",
+  "summaryEs": "Cada verbo exige un patrón: gerundio, infinitivo con to, infinitivo sin to o persona + infinitivo. Algunos verbos cambian de significado según el patrón. Hay que aprenderlos en bloques.",
+  "level": "B2",
+  "tags": [
+    "verb-patterns"
+  ],
+  "examRelevance": [
+    "rue.p2",
+    "rue.p4",
+    "rue.p3"
+  ],
+  "sections": [
+    {
+      "heading": "Verb + -ing",
+      "headingEs": "Verbo + -ing",
+      "paragraphsEs": [
+        "Algunos verbos van siempre seguidos de gerundio, y también cualquier verbo que vaya tras una **preposición**. Los más habituales: *enjoy, avoid, finish, keep, mind, suggest, deny, admit, consider, risk, practise, imagine, can't help, can't stand, look forward to, be used to*."
+      ],
+      "examples": [
+        {
+          "en": "She avoided answering the question.",
+          "es": "Evitó contestar a la pregunta."
+        },
+        {
+          "en": "I'm looking forward to seeing you.",
+          "es": "Tengo ganas de verte.",
+          "note": "En 'look forward to' el 'to' es una preposición, así que va con -ing."
+        }
+      ]
+    },
+    {
+      "heading": "Verb + to-infinitive",
+      "headingEs": "Verbo + to + infinitivo",
+      "paragraphsEs": [
+        "Van seguidos de infinitivo con *to*: *decide, hope, manage, refuse, promise, agree, offer, plan, afford, fail, seem, appear, pretend, learn, expect, want, would like*. Con una persona como objeto: *want / expect / ask / tell / advise / allow / persuade / remind / warn + persona + to + infinitivo*."
+      ],
+      "examples": [
+        {
+          "en": "He managed to pass the exam.",
+          "es": "Consiguió aprobar el examen."
+        },
+        {
+          "en": "My parents allowed me to stay out late.",
+          "es": "Mis padres me permitieron volver tarde."
+        }
+      ]
+    },
+    {
+      "heading": "Infinitive without to",
+      "headingEs": "Infinitivo sin to",
+      "paragraphsEs": [
+        "Tras los modales y tras **make** y **let** (con objeto) se usa el infinitivo sin *to*: *She made me wait. They let us go.* En pasiva, *make* sí lleva *to*: *I was made to wait.* **Help** admite las dos formas."
+      ],
+      "examples": [
+        {
+          "en": "The teacher made us rewrite the essay.",
+          "es": "La profesora nos hizo reescribir la redacción."
+        }
+      ]
+    },
+    {
+      "heading": "Verbs that change meaning",
+      "headingEs": "Verbos que cambian de significado",
+      "paragraphsEs": [
+        "Con algunos verbos el patrón cambia el sentido. Presta especial atención a estos:"
+      ],
+      "table": {
+        "columns": [
+          "Verbo",
+          "+ -ing",
+          "+ to-infinitivo"
+        ],
+        "rows": [
+          [
+            "remember",
+            "recordar algo ya hecho: I remember locking the door.",
+            "recordar hacer algo: Remember to lock the door."
+          ],
+          [
+            "forget",
+            "olvidar algo hecho: I'll never forget meeting her.",
+            "olvidar hacer: I forgot to call him."
+          ],
+          [
+            "stop",
+            "dejar de hacer: He stopped smoking.",
+            "detenerse para hacer: He stopped to smoke."
+          ],
+          [
+            "try",
+            "probar, experimentar: Try adding salt.",
+            "intentar: I tried to open the door."
+          ],
+          [
+            "regret",
+            "lamentar algo hecho: I regret telling her.",
+            "lamentar informar: I regret to tell you that..."
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "en": "Tim apologised for breaking the vase.",
+          "es": "Tim se disculpó por romper el jarrón.",
+          "note": "Los verbos con preposición ('apologise for', 'insist on') llevan -ing."
+        }
+      ]
+    }
+  ],
+  "commonMistakes": [
+    {
+      "wrong": "I enjoy to swim.",
+      "right": "I enjoy swimming.",
+      "whyEs": "'Enjoy' va seguido de gerundio."
+    },
+    {
+      "wrong": "She suggested to go to the cinema.",
+      "right": "She suggested going to the cinema. / She suggested that we go to the cinema.",
+      "whyEs": "'Suggest' no admite to + infinitivo."
+    },
+    {
+      "wrong": "He made me to wait.",
+      "right": "He made me wait.",
+      "whyEs": "Tras 'make + persona' (en activa) se usa infinitivo sin 'to'."
+    },
+    {
+      "wrong": "I'm looking forward to see you.",
+      "right": "I'm looking forward to seeing you.",
+      "whyEs": "En 'look forward to' el 'to' es una preposición: va con -ing."
+    },
+    {
+      "wrong": "I stopped to smoke last year.",
+      "right": "I stopped smoking last year.",
+      "whyEs": "'Stop to do' significa detenerse para hacer algo; para dejar un hábito se usa 'stop doing'."
+    }
+  ],
+  "examTipsEs": [
+    "Cuando el hueco va tras una preposición, casi siempre la respuesta es un gerundio.",
+    "Aprende los verbos en bloques: 'suggest + -ing', 'promise + to', 'let + infinitivo sin to'.",
+    "En Word Formation, el patrón verbal puede orientarte: si el hueco va tras 'enjoy', busca un gerundio o sustantivo."
+  ],
+  "miniTestTaskId": "mt-verb-patterns"
+}
