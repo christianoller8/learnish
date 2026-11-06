@@ -230,9 +230,9 @@ export function createApiClient({ baseUrl = '/api', fetchImpl, timeoutMs = DEFAU
     /** @param {number} id  @param {{ questionId: string, response: object }[]} answers */
     saveExamAnswers: (id, answers, o) => request('PUT', `/exam-sessions/${enc(id)}/answers`, { body: { answers }, ...o }),
     /**
-     * Timer heartbeat / pause / resume. Pass `{ keepalive: true }` from `pagehide`
+     * Timer heartbeat / pause / resume / settle. Pass `{ keepalive: true }` from `pagehide`
      * (`sendBeacon` cannot carry the mandatory header).
-     * @param {number} id  @param {'heartbeat'|'pause'|'resume'} action
+     * @param {number} id  @param {'heartbeat'|'pause'|'resume'|'settle'} action
      */
     examTimer: (id, action, o) => post(`/exam-sessions/${enc(id)}/timer`, { action }, o),
     submitExamPaper: (id, paper, o) => post(`/exam-sessions/${enc(id)}/papers/${enc(paper)}/submit`, undefined, o),

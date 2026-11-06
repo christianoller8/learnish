@@ -52,12 +52,13 @@ export function ObjectivePaperRun({ session, paper, tasks, examTitle, onSubmit, 
   const [current, setCurrent] = useState(0);
   const [flagged, setFlagged] = useState(() => new Set());
   const [sheet, setSheet] = useState(false);
+  const [paused, setPaused] = useState(false);
   const plan = useMemo(() => (isListening ? buildExamAudioPlan(tasks) : []), [isListening, tasks]);
   const onSegment = useCallback((segment) => {
     setPartIndex(segment.taskIndex);
     setCurrent(0);
   }, []);
-  const audio = useExamAudio({ plan, enabled: isListening, onSegment });
+  const audio = useExamAudio({ plan, enabled: isListening && !paused, onSegment });
 
   const task = tasks[partIndex];
   const partQuestions = useMemo(() => buildQuestions(task), [task]);
@@ -121,6 +122,7 @@ export function ObjectivePaperRun({ session, paper, tasks, examTitle, onSubmit, 
       examTitle={examTitle}
       label={`${isListening ? 'Listening' : 'Reading and Use of English'} · Part ${partOf(task)}`}
       navigator={narrow ? null : navigator}
+      onPausedChange={setPaused}
       extras={
         <>
           {narrow && (
@@ -150,9 +152,9 @@ export function ObjectivePaperRun({ session, paper, tasks, examTitle, onSubmit, 
       }}
       onAbandon={onAbandon}
     >
-      {({ paused, busy }) => (
+      {({ paused: framePaused, busy }) => (
         <>
-          <QuestionShortcuts enabled={!paused && !busy} questions={partQuestions} current={current} onPick={(id, choice) => setAnswer(id, { choice })} onMove={setCurrent} onMark={toggleFlag} />
+          <QuestionShortcuts enabled={!framePaused && !busy} questions={partQuestions} current={current} onPick={(id, choice) => setAnswer(id, { choice })} onMove={setCurrent} onMark={toggleFlag} />
           {offline && (
             <div className={styles.banner}>
               <Banner kind="warning" title="No consigo guardar tus respuestas">
