@@ -447,10 +447,10 @@ export function createRepositories(state, clock) {
     listByTask: (taskId) => clone(state.writing.filter((w) => w.taskId === taskId).sort((a, b) => a.createdAt - b.createdAt || a.id - b.id)),
     listRecent: (limit) => clone(state.writing.filter((w) => w.status === 'submitted').sort((a, b) => b.submittedAt - a.submittedAt || b.id - a.id).slice(0, limit)),
     listByExamSession: (examSessionId) => clone(state.writing.filter((w) => w.examSessionId === examSessionId)),
-    hasSubmitted: (taskId) => state.writing.some((w) => w.taskId === taskId && w.status === 'submitted'),
-    countSubmitted: () => state.writing.filter((w) => w.status === 'submitted').length,
-    submittedGenres: () => state.writing.filter((w) => w.status === 'submitted' && w.isFirstSubmission).sort((a, b) => a.submittedAt - b.submittedAt || a.id - b.id).map((w) => w.genre),
-    lastSubmittedDay: () => state.writing.filter((w) => w.status === 'submitted').map((w) => w.submittedDay).sort().at(-1) ?? null,
+    hasSubmitted: (taskId) => state.writing.some((w) => w.taskId === taskId && w.status === 'submitted' && w.wordCount > 0),
+    countSubmitted: () => state.writing.filter((w) => w.status === 'submitted' && w.wordCount > 0).length,
+    submittedGenres: () => state.writing.filter((w) => w.status === 'submitted' && w.wordCount > 0 && w.isFirstSubmission).sort((a, b) => a.submittedAt - b.submittedAt || a.id - b.id).map((w) => w.genre),
+    lastSubmittedDay: () => state.writing.filter((w) => w.status === 'submitted' && w.wordCount > 0).map((w) => w.submittedDay).sort().at(-1) ?? null,
     listFirstSubmissions: ({ sinceDay } = {}) => state.writing
       .filter((w) => w.isFirstSubmission && (!sinceDay || w.submittedDay >= sinceDay))
       .map((w) => ({ taskId: w.taskId, genre: w.genre, submittedAt: w.submittedAt, submittedDay: w.submittedDay, selfScores: clone(w.selfScores), selfTotal: w.selfTotal })),

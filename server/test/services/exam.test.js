@@ -271,6 +271,26 @@ describe('ExamService full mock exam', () => {
     expect(q1.explanationEs).toMatch(/\S/);
   });
 
+  it('an empty Writing paper is recorded but earns nothing and unlocks nothing', async () => {
+    const env = makeEnv();
+    const session = open(env);
+    const { exam } = env.services;
+    exam.startPaper(session.id, 'rue');
+    exam.submitPaper(session.id, 'rue');
+    exam.startPaper(session.id, 'writing', { part2TaskId: 'mock1-writing-p2a' });
+    const done = exam.submitPaper(session.id, 'writing');
+    expect(done.paperResult.status).toBe('awaiting_self_assessment');
+    expect(done.rewards.items.filter((i) => i.source.startsWith('writing_'))).toEqual([]);
+    expect(done.rewards.sticker).toBeNull();
+    const subs = env.adapters.writing.listByExamSession(session.id);
+    expect(subs.map((r) => [r.status, r.isFirstSubmission])).toEqual([['submitted', false], ['submitted', false]]);
+    expect(env.adapters.writing.countSubmitted()).toBe(0);
+    expect(env.adapters.writing.submittedGenres()).toEqual([]);
+    expect(env.adapters.writing.hasSubmitted('mock1-writing-p1')).toBe(false);
+    expect(await codeOf(() => env.services.writing.modelAnswer('mock1-writing-p1'))).toBe('MODEL_ANSWER_LOCKED');
+    expect(exam.report(session.id).session.papers[1].status).toBe('submitted');
+  });
+
   it('requires choosing a valid second writing task', async () => {
     const env = makeEnv();
     const session = open(env);
