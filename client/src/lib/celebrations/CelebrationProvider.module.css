@@ -1,0 +1,30 @@
+.xpFly {
+  position: fixed;
+  z-index: var(--z-confetti);
+  left: 0;
+  top: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px 0 6px;
+  border-radius: 999px;
+  background: var(--color-xp);
+  color: #15172e;
+  font-stretch: 75%;
+  font-weight: 850;
+  font-size: 15px;
+  box-shadow: 0 8px 18px -8px rgb(21 23 46 / 0.45);
+  pointer-events: none;
+  will-change: transform, opacity;
+  white-space: nowrap;
+}
+.stickerFly {
+  position: fixed;
+  z-index: var(--z-confetti);
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  opacity: 0;
+}

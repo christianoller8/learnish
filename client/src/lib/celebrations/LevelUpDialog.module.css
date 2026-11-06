@@ -1,0 +1,166 @@
+.card {
+  width: min(440px, calc(100vw - 32px));
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-modal);
+  padding: 28px 28px 24px;
+  text-align: center;
+  position: relative;
+}
+.stage {
+  position: relative;
+  width: 196px;
+  height: 246px;
+  margin: 4px auto 0;
+  display: grid;
+  place-items: center;
+}
+.slot {
+  position: absolute;
+  inset: 0;
+  border: 2px dashed var(--color-slot);
+  border-radius: 18px;
+}
+.slotDisc {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  min-width: 26px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-stretch: 75%;
+  font-weight: 800;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-2);
+  box-shadow: inset 0 0 0 1.5px var(--color-slot);
+}
+.sticker {
+  position: relative;
+}
+.title {
+  margin: 18px 0 0;
+  font-stretch: 75%;
+  font-weight: 800;
+  font-size: 38px;
+  line-height: 40px;
+  letter-spacing: -0.02em;
+}
+.text {
+  margin: 10px 0 0;
+  color: var(--color-text-2);
+  font-size: 16px;
+  line-height: 24px;
+  text-wrap: pretty;
+}
+.actions {
+  margin-top: 24px;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.confetti {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
+
+/* Choreography (ms): card 0-420, slot visible then fades 500-900, sticker drops 260-880,
+   text rises 640-1180 staggered 80 ms. */
+.playing {
+  animation: card-in 420ms var(--ease-out) both;
+}
+.playing .sticker {
+  animation: drop 620ms var(--ease-snap) 260ms both;
+}
+.playing .slot {
+  animation: slot-fade 900ms ease both;
+}
+.playing .title {
+  animation: rise 360ms var(--ease-out) 640ms both;
+}
+.playing .text {
+  animation: rise 360ms var(--ease-out) 720ms both;
+}
+.playing .actions {
+  animation: rise 360ms var(--ease-out) 820ms both;
+}
+.done .slot {
+  opacity: 0;
+}
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-64px) rotate(-12deg) scale(1.16);
+  }
+  60% {
+    opacity: 1;
+  }
+  82% {
+    transform: translateY(0) rotate(-2deg) scale(0.98, 1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+@keyframes slot-fade {
+  0%,
+  55% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Reduced motion: the dialog appears already composed with a short fade */
+:global(.rm) .playing,
+:global(.rm) .card {
+  animation: fade-in 200ms ease both;
+}
+:global(.rm) .playing .sticker,
+:global(.rm) .playing .title,
+:global(.rm) .playing .text,
+:global(.rm) .playing .actions,
+:global(.rm) .playing .slot {
+  animation: none;
+}
+:global(.rm) .slot {
+  opacity: 0;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

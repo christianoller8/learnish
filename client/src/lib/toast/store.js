@@ -16,6 +16,8 @@ export const TOAST_MAX = 4;
  * @property {number|null} [duration]  ms visible; null = sticky. Default 4200
  * @property {string} [key]  a toast with the same key replaces the previous one
  * @property {any} [leading]  custom leading node (React element) instead of the kind icon
+ * @property {string} [icon]  icon name replacing the kind icon
+ * @property {'bronze'|'silver'|'gold'|'holo'} [foil]  paints the icon tile with a foil (badge toasts)
  */
 /** @typedef {ToastInput & { id: number, kind: string, leaving: boolean }} Toast */
 

@@ -16,7 +16,7 @@
  *   | { type: 'perfect' }
  *   | { type: 'goal', goal: import('../api/types.js').Rewards['dailyGoal'] }
  *   | { type: 'streak', streak: import('../api/types.js').Rewards['streak'] }
- *   | { type: 'level-up', level: number, previousLevel: number, title: string, xpTotal: number, xpForNextLevel: number|null }} CelebrationEvent
+ *   | { type: 'level-up', level: number, previousLevel: number, title: string, xpTotal: number, xpForNextLevel: number|null, xpIntoLevel: number }} CelebrationEvent
  */
 
 export const EVENT_ORDER = ['xp', 'sticker', 'badge', 'perfect', 'goal', 'streak', 'level-up'];
@@ -47,6 +47,7 @@ export function translateRewards(rewards, { perfect = false, origin } = {}) {
       title: rewards.level.title,
       xpTotal: rewards.xpTotal,
       xpForNextLevel: rewards.level.xpForNextLevel,
+      xpIntoLevel: rewards.level.xpIntoLevel,
     });
   }
   return events;
@@ -92,7 +93,7 @@ export function mergeEvents(events) {
         levelUp = levelUp
           ? { ...event, previousLevel: Math.min(levelUp.previousLevel, event.previousLevel), level: Math.max(levelUp.level, event.level) }
           : { ...event };
-        if (levelUp && event.level >= levelUp.level) levelUp = { ...levelUp, title: event.title, xpTotal: event.xpTotal, xpForNextLevel: event.xpForNextLevel };
+        if (levelUp && event.level >= levelUp.level) levelUp = { ...levelUp, title: event.title, xpTotal: event.xpTotal, xpForNextLevel: event.xpForNextLevel, xpIntoLevel: event.xpIntoLevel };
         break;
       default:
         break;
