@@ -116,6 +116,16 @@ describe('WritingService self-assessment and model', () => {
     expect(second.rewards.items.some((i) => i.source === 'writing_self_assess')).toBe(false);
   });
 
+  it('stores the self-assessment of a blank mock submission but pays no XP', () => {
+    const env = makeEnv();
+    const { submission } = env.services.writing.createSubmission({ taskId: 'writing-p1-001' });
+    const blank = env.services.writing.submit(submission.id, { allowEmpty: true }).submission;
+    expect(blank.wordCount).toBe(0);
+    const result = env.services.writing.selfAssess(blank.id, SCORES);
+    expect(result.submission).toMatchObject({ selfScores: SCORES, selfTotal: 14 });
+    expect(result.rewards.items.some((i) => i.source === 'writing_self_assess')).toBe(false);
+  });
+
   it('does not allow assessing a draft', async () => {
     const env = makeEnv();
     const { submission } = env.services.writing.createSubmission({ taskId: 'writing-p1-001' });

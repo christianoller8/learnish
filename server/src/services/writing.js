@@ -139,7 +139,8 @@ export function createWritingService({ adapters, clock, ai, gamification }) {
       if (row.status !== 'submitted') throw conflict('Primero entrega el texto para poder autoevaluarlo.');
       const { now, day } = stamp();
       const total = writingTotal(scores);
-      const firstTime = row.selfTotal === null;
+      // A blank mock submission keeps its self-assessment but earns no XP.
+      const firstTime = row.selfTotal === null && row.wordCount > 0;
       const updated = writing.update(id, { selfScores: scores, selfTotal: total, updatedAt: now });
       const items = firstTime ? [{ ...xpFor('writing_self_assess'), refType: 'writing', refId: id, idempotencyKey: idempotencyKey('writing_self_assess', id) }] : [];
       const rewards = gamification.apply({ now, day }, items);

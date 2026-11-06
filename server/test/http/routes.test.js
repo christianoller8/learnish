@@ -333,6 +333,7 @@ describe('mock exams', () => {
     expect((await ctx.post(`/api/exam-sessions/${id}/timer`, { action: 'heartbeat' })).json().timer.running).toBe(true);
     expect((await ctx.post(`/api/exam-sessions/${id}/timer`, { action: 'pause' })).json().timer.running).toBe(false);
     expect((await ctx.post(`/api/exam-sessions/${id}/timer`, { action: 'dance' })).statusCode).toBe(400);
+    expect((await ctx.post(`/api/exam-sessions/${id}/timer`, { action: 'settle' })).json().timer).toMatchObject({ running: false });
     expect((await ctx.post(`/api/exam-sessions/${id}/papers/rue/start`)).statusCode).toBe(200);
     const submitted = await ctx.post(`/api/exam-sessions/${id}/papers/rue/submit`);
     expect(submitted.json().paperResult.status).toBe('scored');

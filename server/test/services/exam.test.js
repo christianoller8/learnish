@@ -132,6 +132,32 @@ describe('ExamService flow and timers', () => {
     expect(env.services.exam.timer(relaxed.id, 'resume').timer.remainingMs).toBe(65 * MIN);
   });
 
+  it('settle pauses a running paper at its last heartbeat, even in exam mode', () => {
+    const env = makeEnv();
+    const session = open(env, false);
+    env.services.exam.startPaper(session.id, 'rue');
+    env.clock.advance(3 * MIN);
+    env.services.exam.timer(session.id, 'heartbeat');
+    env.clock.advance(10_000); // reloaded 10 s after the last heartbeat: still fresh, so a read would not settle
+    expect(env.services.exam.timer(session.id, 'settle').timer).toEqual({ remainingMs: 72 * MIN, running: false, endsAt: null });
+    env.clock.advance(5 * MIN);
+    expect(env.services.exam.get(session.id).session.papers[0].timer).toEqual({ remainingMs: 72 * MIN, running: false, endsAt: null });
+  });
+
+  it('settle on a paused paper changes nothing, and never submits an expired one', () => {
+    const env = makeEnv();
+    const relaxed = open(env, true);
+    env.services.exam.startPaper(relaxed.id, 'rue');
+    env.clock.advance(10 * MIN);
+    const paused = env.services.exam.timer(relaxed.id, 'pause').timer;
+    expect(env.services.exam.timer(relaxed.id, 'settle').timer).toEqual(paused);
+    env.services.exam.timer(relaxed.id, 'resume');
+    env.clock.advance(75 * MIN);
+    env.services.exam.timer(relaxed.id, 'heartbeat'); // time is up, heartbeat at the deadline
+    expect(env.services.exam.timer(relaxed.id, 'settle').timer).toEqual({ remainingMs: 0, running: false, endsAt: null });
+    expect(env.services.exam.get(relaxed.id).session.papers[0].status).toBe('submitted');
+  });
+
   it('timer needs a paper in progress', async () => {
     const env = makeEnv();
     const session = open(env);
