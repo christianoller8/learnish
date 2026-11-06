@@ -8,6 +8,10 @@ import TopicPage from './TopicPage.jsx';
 
 configure({ asyncUtilTimeout: 5000 });
 
+const speechDouble = vi.hoisted(() => ({ value: null }));
+vi.mock('../../lib/speech/index.js', async (importOriginal) => ({ ...(await importOriginal()), useSpeech: () => speechDouble.value }));
+speechDouble.value = { supported: true, ready: true, available: true, speaking: false, speak: async () => 'ended', stop: () => {} };
+
 const list = {
   items: [
     { id: 'guide-writing', kind: 'guide', title: 'Writing paper guide', titleEs: 'Guía del paper de Writing', summaryEs: 'Qué se pide.', tags: ['writing'], readAt: null, miniTest: null },
@@ -85,6 +89,20 @@ describe('Theory topic', () => {
       'href',
       '#/practice/task/mt-conditionals?mode=minitest&return=%2Ftheory%2Fgrammar-conditionals',
     );
+  });
+
+  it('speaks each English example without its emphasis marks', async () => {
+    const speak = vi.fn(async () => 'ended');
+    speechDouble.value = { supported: true, ready: true, available: true, speaking: false, speak, stop: vi.fn() };
+    render({ getTheory: vi.fn(async () => topicResponse()), getAlbum: vi.fn(async () => sample.album) });
+    await userEvent.click(await screen.findByRole('button', { name: 'Escuchar el ejemplo' }));
+    expect(speak).toHaveBeenCalledWith('If it rains, we stay.');
+  });
+
+  it('disables the example speaker when there is no English voice', async () => {
+    speechDouble.value = { supported: true, ready: true, available: false, speaking: false, speak: vi.fn(), stop: vi.fn() };
+    render({ getTheory: vi.fn(async () => topicResponse()), getAlbum: vi.fn(async () => sample.album) });
+    expect(await screen.findByRole('button', { name: 'Escuchar el ejemplo' })).toBeDisabled();
   });
 
   it('marks the sheet as read from the button and shows it as read', async () => {

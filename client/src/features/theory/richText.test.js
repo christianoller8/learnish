@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { examRelevanceLabel, filterTopics, groupTopics, parseRich } from './richText.js';
+import { examRelevanceLabel, filterTopics, groupTopics, parseRich, plainRich } from './richText.js';
 
 describe('parseRich', () => {
   it('returns plain text as one token', () => {
@@ -62,5 +62,12 @@ describe('filterTopics', () => {
   });
   it('returns everything for an empty query', () => {
     expect(filterTopics(topics, '  ')).toHaveLength(3);
+  });
+});
+
+describe('plainRich', () => {
+  it('drops the bold and italic marks and keeps the words', () => {
+    expect(plainRich('If it *rains*, we **stay** in.')).toBe('If it rains, we stay in.');
+    expect(plainRich(undefined)).toBe('');
   });
 });

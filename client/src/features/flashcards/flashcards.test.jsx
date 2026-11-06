@@ -142,10 +142,13 @@ describe('SessionPage pronunciation', () => {
   });
 
   it('stops the sound when the button is pressed while speaking', async () => {
-    speechDouble.value = makeSpeech({ speaking: true });
+    speechDouble.value = makeSpeech({ speak: vi.fn(() => new Promise(() => {})) });
     renderSession(api());
     await screen.findByText('put off');
-    await userEvent.click(screen.getByRole('button', { name: 'Escuchar la pronunciación' }));
+    const button = screen.getByRole('button', { name: 'Escuchar la pronunciación' });
+    await userEvent.click(button);
+    expect(button).toHaveAttribute('aria-pressed', 'true');
+    await userEvent.click(button);
     expect(speechDouble.value.stop).toHaveBeenCalled();
   });
 
