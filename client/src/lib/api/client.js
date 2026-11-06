@@ -10,6 +10,8 @@ import { ApiError } from './errors.js';
 
 const DEFAULT_TIMEOUT_MS = 30_000;
 const AI_TIMEOUT_MS = 150_000;
+const EXPLAIN_TIMEOUT_MS = 45_000;
+const GENERATE_TIMEOUT_MS = 270_000;
 const AUDIO_TYPES = ['audio/webm', 'audio/ogg', 'audio/mp4'];
 
 /**
@@ -238,6 +240,33 @@ export function createApiClient({ baseUrl = '/api', fetchImpl, timeoutMs = DEFAU
     submitExamPaper: (id, paper, o) => post(`/exam-sessions/${enc(id)}/papers/${enc(paper)}/submit`, undefined, o),
     abandonExamSession: (id, o) => post(`/exam-sessions/${enc(id)}/abandon`, undefined, o),
     getExamReport: (id, o) => get(`/exam-sessions/${enc(id)}/report`, undefined, o),
+
+    // ---- v2.1: progress over time, challenges, AI study, speaking feedback (MEJORAS §2.8) ----
+    /** @param {{ days?: number }} [q] */
+    getComponentSeries: (q, o) => get('/progress/components', q, o),
+    /** @param {{ component?: import('./types.js').Component, days?: number, limit?: number }} [q] */
+    getAnswerStrip: (q, o) => get('/progress/answers', q, o),
+    getReadiness: (o) => get('/progress/readiness', undefined, o),
+    /** @param {{ week?: string }} [q]  Monday as YYYY-MM-DD */
+    getWeeklySummary: (q, o) => get('/progress/weekly', q, o),
+    getWeekChallenges: (o) => get('/challenges/week', undefined, o),
+    /** @param {{ weeks?: number }} [q] */
+    getChallengeHistory: (q, o) => get('/challenges/history', q, o),
+    /** "Explícame este error": one Haiku call, up to 45 s. */
+    explainAttempt: (attemptId, o) => post(`/practice/attempts/${enc(attemptId)}/explanation`, undefined, { timeout: EXPLAIN_TIMEOUT_MS, ...o }),
+    /** @param {{ type: import('./types.js').GenerationType, difficulty?: 1|2|3, topic?: string }} input  generation can take up to 270 s */
+    generateTask: (input, o) => post('/generated', input, { timeout: GENERATE_TIMEOUT_MS, ...o }),
+    /** @param {{ type?: import('./types.js').GenerationType, status?: 'active'|'flagged' }} [q] */
+    listGeneratedTasks: (q, o) => get('/generated', q, o),
+    /** @param {string} id  @param {{ status: 'active'|'flagged', note?: string }} patch */
+    updateGeneratedTask: (id, patch, o) => request('PATCH', `/generated/${enc(id)}`, { body: patch, ...o }),
+    deleteGeneratedTask: (id, o) => request('DELETE', `/generated/${enc(id)}`, o),
+    /** @param {number} recordingId  @param {{ text: string, lang: string, engine: 'web-speech'|'manual', edited: boolean, confidence: number|null }} input */
+    saveRecordingTranscript: (recordingId, input, o) => request('PUT', `/speaking/recordings/${enc(recordingId)}/transcript`, { body: input, ...o }),
+    /** @param {{ taskId: string, recordingIds: number[] }} input  up to 150 s */
+    requestSpeakingFeedback: (input, o) => post('/speaking/feedback', input, { timeout: AI_TIMEOUT_MS, ...o }),
+    /** @param {{ taskId: string }} q */
+    listSpeakingFeedback: (q, o) => get('/speaking/feedback', q, o),
 
     // ---- Migration and client errors (§7.11) ----
     getLegacyStatus: (o) => get('/migration/legacy', undefined, o),

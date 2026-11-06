@@ -51,7 +51,23 @@ export const qk = {
     all: ['progress'],
     summary: (days) => ['progress', 'summary', days ?? null],
     history: (days) => ['progress', 'history', days ?? null],
+    components: (days) => ['progress', 'components', days ?? null],
+    answers: (component, days, limit) => ['progress', 'answers', component ?? null, days ?? null, limit ?? null],
+    readiness: ['progress', 'readiness'],
+    weekly: (week) => ['progress', 'weekly', week ?? null],
   },
+
+  challenges: {
+    all: ['challenges'],
+    week: ['challenges', 'week'],
+    history: (weeks) => ['challenges', 'history', weeks ?? null],
+  },
+
+  generated: {
+    all: ['generated'],
+    list: (filters = {}) => ['generated', 'list', filters],
+  },
+  explanation: (attemptId) => ['explanation', attemptId],
 
   gamification: ['gamification'],
   album: ['album'],
@@ -79,6 +95,7 @@ export const qk = {
     tasks: ['speaking', 'tasks'],
     recordings: (q = {}) => ['speaking', 'recordings', q],
     assessments: (q = {}) => ['speaking', 'assessments', q],
+    feedback: (taskId) => ['speaking', 'feedback', taskId],
   },
 
   migration: {
@@ -89,4 +106,4 @@ export const qk = {
 /**
  * Keys a reward-giving mutation invalidates (everything derived from XP, progress and the plan).
  */
-export const REWARD_INVALIDATIONS = [qk.gamification, qk.album, qk.progress.all, qk.plan.today, qk.review.summary];
+export const REWARD_INVALIDATIONS = [qk.gamification, qk.album, qk.progress.all, qk.plan.today, qk.review.summary, qk.challenges.all];
