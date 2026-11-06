@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "rue-p6-006",
+  "pool": "practice",
+  "title": "A hill farm lets the water in",
+  "difficulty": 3,
+  "tags": [
+    "nature",
+    "money"
+  ],
+  "instructions": "You are going to read a magazine article about a farming family. Six sentences have been removed from the text. Choose from the sentences A–G the one which fits each gap (1–6). There is one extra sentence which you do not need to use.",
+  "instructionsEs": "Seis frases se han quitado del texto. Elige de entre las frases A–G la que encaja en cada hueco (1–6). Sobra una frase.",
+  "type": "rue.p6",
+  "text": [
+    "On the morning after the river burst its banks, Ffion Pugh walked down to the bottom field and could not find it. Where forty sheep had been grazing the evening before, there was a brown lake with a gate poking out of the middle. {{1}} The farm, at the head of a narrow valley in mid-Wales, had belonged to her husband's family for five generations, and in a single night it had lost its fences, a barn and most of its topsoil.",
+    "The first weeks were a blur of insurance forms and borrowed pumps. {{2}} The insurers paid for the barn, but not for the soil, which is the one thing a farm cannot do without. 'You can rebuild a wall in a week,' says Ffion's husband, Dai. 'It takes a hundred years to make a field.' For a while the couple talked, in the evenings, about selling up and moving to a town where nothing could wash away.",
+    "By the spring it was clear that the farm could not carry on as it had before. {{3}} Dai, who had sold his lambs at the same market for thirty years, found this harder to accept than anyone. He spent most of that summer repairing walls on the higher ground, as though mending them would make the valley go back to what it had been.",
+    "It was their daughter, Carys, who suggested another way of using the land. She had trained as an ecologist and was working for a conservation charity in Cardiff. {{4}} The idea was to plant trees on the steepest slopes, because roots hold back water, and to turn the wrecked bottom fields into a wetland that would soak up the next flood before it reached the village a mile downstream.",
+    "A government scheme now pays the family for each hectare they give over to wetland and woodland, which makes up for most of the income they lost. {{5}} 'I thought it was daft,' he admits. 'A farmer turning good ground into a bog. My father would have turned in his grave.' It was a visit to a farm in Somerset, where he watched a pond fill and empty in the course of an afternoon, that finally changed his mind.",
+    "Two winters later the river rose again, higher than it had been on that terrible night. This time the new wetland filled slowly, the water spread across the bottom fields and the village stayed dry. {{6}} 'It was the first time in my life I had been pleased to see water in my field,' he says.",
+    "The farm is smaller now. Dai runs a hundred and fifty sheep on the higher ground, and Ffion has started selling eggs at the gate. Walkers come in the evenings to watch the birds that have settled on the wetland, and Carys comes home most weekends to count them. 'We did not choose any of this,' Ffion says. 'But I would not go back.' Last month the river rose once more, a little, and the family went down to the gate together just to watch the water spread out across the grass and quietly stop."
+  ],
+  "sentences": [
+    "The charity she worked for had spent several years trying to buy land in the valley.",
+    "The bottom fields, buried under gravel, would take a decade to recover, and there was no money to wait for them.",
+    "Dai was the last member of the family to be persuaded.",
+    "She stood there for a long time, unable to understand what she was looking at.",
+    "Dai stood on the hill and watched the bottom fields disappear, and, to his own astonishment, he cheered.",
+    "She had read about farms elsewhere that were paid to store floodwater on their land.",
+    "Their neighbours were generous with tractors and tea, but money was a different matter."
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "answer": 3,
+      "explanationEs": "Ffion 'could not find' el campo y ve un lago marrón; la frase D describe su desconcierto ante lo que ve y prepara la descripción de lo perdido en la granja."
+    },
+    {
+      "n": 2,
+      "answer": 6,
+      "explanationEs": "La frase G da la ayuda de los vecinos y contrasta ('but money was a different matter') con lo que sigue: los seguros pagan el granero pero no la tierra. Sin ese contraste, 'but not for the soil' queda suelto."
+    },
+    {
+      "n": 3,
+      "answer": 1,
+      "explanationEs": "'Dai... found this harder to accept' necesita algo que aceptar: que los campos bajos tardarían una década en recuperarse y no había dinero para esperar. 'This' retoma esa idea."
+    },
+    {
+      "n": 4,
+      "answer": 5,
+      "explanationEs": "'The idea was to...' necesita una idea ya mencionada: Carys había leído sobre granjas pagadas por almacenar agua de inundación. La frase sobrante (la organización quería comprar tierras) no introduce ninguna idea."
+    },
+    {
+      "n": 5,
+      "answer": 2,
+      "explanationEs": "El 'he' de 'he admits' necesita un referente: Dai, el último en convencerse. Además 'I thought it was daft' explica por qué le costó aceptar el plan descrito antes."
+    },
+    {
+      "n": 6,
+      "answer": 4,
+      "explanationEs": "La cita final ('the first time in my life I had been pleased to see water in my field') solo tiene sentido después de ver cómo el agua cubría los campos y él se alegraba."
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "rue-p6-008",
+  "pool": "practice",
+  "title": "The orchestra with no conductor",
+  "difficulty": 3,
+  "tags": [
+    "culture",
+    "work"
+  ],
+  "instructions": "You are going to read a magazine article about an orchestra. Six sentences have been removed from the text. Choose from the sentences A–G the one which fits each gap (1–6). There is one extra sentence which you do not need to use.",
+  "instructionsEs": "Seis frases se han quitado del texto. Elige de entre las frases A–G la que encaja en cada hueco (1–6). Sobra una frase.",
+  "type": "rue.p6",
+  "text": [
+    "At first sight, the rehearsal at St Aidan's Hall looks like chaos. Thirty-two musicians sit in a rough circle, there is no podium and nobody is waving a baton. {{1}} Yet when the leader of the first violins gives a small nod, the whole orchestra begins together, and the opening bars of a Schubert symphony fill the room.",
+    "The Dunmore Chamber Orchestra was founded in 2009 by a cellist called Hannah Voss, who had grown tired of playing under conductors who, in her words, 'waved their arms at the music instead of listening to it'. {{2}} She and five friends from music college decided to find out, and they have never gone back.",
+    "The system sounds simple, but it is not. Each season the players choose a different member to lead each piece, and any musician may speak in rehearsal, as long as they speak briefly. {{3}} 'The rule is that you may criticise anything except people,' says Hannah. 'You can say the passage at bar forty is too slow. You cannot say that the second oboe is too slow.'",
+    "The result, according to the players, is a particular kind of listening. Without a conductor to follow, everyone has to follow everyone else. {{4}} 'You cannot hide,' says Tomasz, a clarinettist who joined from a large London orchestra. 'In my old job I could play badly for a whole bar and nobody would notice. Here it would be noticed instantly, by thirty-one people.'",
+    "It is not an easy way to work. Rehearsals take about a third longer than they would with a conductor, because every decision has to be discussed, and the orchestra has twice come close to splitting over the choice of programme. {{5}} 'We are not a democracy in which the majority wins,' Hannah says. 'We carry on talking until nobody minds enough to object. It is slow, but afterwards nobody can say they were not consulted.'",
+    "Audiences, at least, seem to enjoy the difference. {{6}} 'People watch us more closely,' says Hannah. 'They try to work out who is leading, and they are usually wrong, because the leadership moves around the circle from bar to bar.' Last year the orchestra sold out the town hall for a concert of Beethoven and Haydn, and a newspaper critic described it as 'the most attentive playing I have heard in a decade'.",
+    "The programme is chosen with care. The orchestra avoids large works that depend on a single, forceful interpretation, and prefers music from the eighteenth and early nineteenth centuries, written for small groups of players who knew one another well. 'Haydn wrote for people he ate dinner with,' Tomasz says. 'You can hear the conversation in the music, and conversation is what we are good at.'",
+    "Not every musician is suited to the life. Several players have left because they missed the security of being told what to do, and the orchestra now holds a trial rehearsal for every applicant, in which the candidate is asked to disagree with someone politely. Hannah says it is the best test she has found. 'Anyone can play the notes,' she says. 'What we need is people who can play the notes and listen to an argument at the same time.'"
+  ],
+  "sentences": [
+    "Disagreements are expected, but they have to be about the music and never about the person.",
+    "At concerts, the players look at one another far more than at the audience, and the result is oddly intimate.",
+    "A visitor could be forgiven for thinking that the players had simply turned up to practise on their own.",
+    "After the second crisis, they agreed to settle such arguments by consensus rather than by a vote.",
+    "She wondered whether a group of good players could manage without one.",
+    "Many professional orchestras employ a conductor who is paid more than several of the players put together.",
+    "That means every player is exposed in a way that is rare in larger groups."
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "answer": 2,
+      "explanationEs": "Describe el aspecto caótico de la sala y el siguiente 'Yet when the leader ... nods' introduce el contraste: parece una práctica individual, pero empiezan todos a la vez."
+    },
+    {
+      "n": 2,
+      "answer": 4,
+      "explanationEs": "'Find out' necesita una pregunta previa: Hannah se preguntaba si buenos músicos podrían tocar sin director. 'One' en la frase se refiere a 'conductor'."
+    },
+    {
+      "n": 3,
+      "answer": 0,
+      "explanationEs": "Se permite hablar en el ensayo, y esta frase añade el límite: los desacuerdos son sobre la música, no sobre las personas. La cita que sigue ('criticise anything except people') la desarrolla."
+    },
+    {
+      "n": 4,
+      "answer": 6,
+      "explanationEs": "Si todos siguen a todos, cada músico queda expuesto ('That means...'). Eso enlaza con 'You cannot hide' de Tomasz. La frase sobrante habla del sueldo de los directores y no conecta con la cita."
+    },
+    {
+      "n": 5,
+      "answer": 3,
+      "explanationEs": "'The second crisis' retoma 'twice come close to splitting', y 'such arguments' se resuelven por consenso. La cita siguiente ('We are not a democracy in which the majority wins') explica ese método."
+    },
+    {
+      "n": 6,
+      "answer": 1,
+      "explanationEs": "Habla del público; la frase describe cómo ven los conciertos, y la cita de Hannah ('People watch us more closely') lo continúa. 'Audiences' en la frase anterior es el antecedente."
+    }
+  ]
+}
