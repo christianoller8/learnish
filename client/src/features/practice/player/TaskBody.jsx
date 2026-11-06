@@ -1,5 +1,7 @@
 import { ClozeBody } from './ClozeBody.jsx';
+import { GappedBody } from './GappedBody.jsx';
 import { ItemsBody } from './ItemsBody.jsx';
+import { ReadingBody } from './ReadingBody.jsx';
 
 /**
  * Picks the renderer of a task type. Used by the practice player, the error review and the mock exam.
@@ -14,6 +16,11 @@ export function TaskBody({ ctx }) {
     case 'rue.p4':
     case 'drill':
       return <ItemsBody ctx={ctx} />;
+    case 'rue.p5':
+    case 'rue.p7':
+      return <ReadingBody ctx={ctx} />;
+    case 'rue.p6':
+      return <GappedBody ctx={ctx} />;
     default:
       return null;
   }
