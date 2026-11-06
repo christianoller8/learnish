@@ -68,7 +68,9 @@
         "while",
         "whereas",
         "whilst",
-        "but"
+        "but",
+        "although",
+        "though"
       ],
       "tags": [
         "linkers"

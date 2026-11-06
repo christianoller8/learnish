@@ -55,12 +55,13 @@
       "n": 4,
       "stem": "SATISFY",
       "answers": [
-        "dissatisfied"
+        "dissatisfied",
+        "unsatisfied"
       ],
       "tags": [
         "word-formation"
       ],
-      "explanationEs": "'Despite the hardships' y 'never been' piden el sentido negativo: dis- + satisfied = 'dissatisfied'. 'Satisfied' contradiría 'despite'."
+      "explanationEs": "'Despite the hardships' y 'never been' piden el sentido negativo: dis- + satisfied = 'dissatisfied'. 'Unsatisfied' también existe, pero es menos habitual. 'Satisfied' contradiría 'despite'."
     },
     {
       "n": 5,
