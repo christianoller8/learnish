@@ -1,12 +1,19 @@
 import { configure, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Route } from 'wouter';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderWithApp } from '../dashboard/renderWithApp.jsx';
 import DecksPage from './DecksPage.jsx';
 import SessionPage from './SessionPage.jsx';
 
 configure({ asyncUtilTimeout: 5000 });
+
+const speechDouble = vi.hoisted(() => ({ value: null }));
+vi.mock('../../lib/speech/index.js', async (importOriginal) => ({ ...(await importOriginal()), useSpeech: () => speechDouble.value }));
+const makeSpeech = (over = {}) => ({ supported: true, ready: true, available: true, speaking: false, speak: vi.fn(async () => 'ended'), stop: vi.fn(), ...over });
+beforeEach(() => {
+  speechDouble.value = makeSpeech();
+});
 
 const card = (id, front, back) => ({ id, deck: 'phrasal-verbs', front, back, meaningEs: `${back} (es)`, example: `Example with ${front}.`, tags: [], difficulty: 2 });
 const queue = {
@@ -98,6 +105,55 @@ describe('SessionPage', () => {
   it('says there is nothing to study when the queue is empty', async () => {
     renderSession({ getVocabQueue: vi.fn(async () => ({ items: [] })) });
     expect(await screen.findByText('Hoy no te toca ninguna tarjeta')).toBeInTheDocument();
+  });
+});
+
+describe('SessionPage pronunciation', () => {
+  const api = () => ({ getVocabQueue: vi.fn(async () => queue), gradeVocabCard: vi.fn() });
+
+  it('speaks the word with the button and the example once the card is flipped', async () => {
+    renderSession(api());
+    await screen.findByText('put off');
+    expect(screen.queryByRole('button', { name: 'Escuchar el ejemplo' })).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Escuchar la pronunciación' }));
+    expect(speechDouble.value.speak).toHaveBeenLastCalledWith('put off');
+    await userEvent.click(screen.getByRole('button', { name: /Ver la respuesta/ }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Escuchar el ejemplo' }));
+    expect(speechDouble.value.speak).toHaveBeenLastCalledWith('Example with put off.');
+  }, 20_000);
+
+  it('P speaks the visible face: the word on the front, the example on the back', async () => {
+    renderSession(api());
+    await screen.findByText('put off');
+    await userEvent.keyboard('p');
+    expect(speechDouble.value.speak).toHaveBeenLastCalledWith('put off');
+    await userEvent.keyboard(' ');
+    await screen.findByRole('group', { name: '¿Qué tal ha ido?' });
+    await userEvent.keyboard('P');
+    expect(speechDouble.value.speak).toHaveBeenLastCalledWith('Example with put off.');
+  });
+
+  it('says a collocation with its gap filled', async () => {
+    const colloc = { items: [{ card: { ...card('c-1', 'make a ___', 'decision'), deck: 'collocations' }, srs: null, isNew: true }] };
+    renderSession({ getVocabQueue: vi.fn(async () => colloc), gradeVocabCard: vi.fn() }, '/flashcards/collocations');
+    await screen.findByText('make a ___');
+    await userEvent.click(screen.getByRole('button', { name: 'Escuchar la pronunciación' }));
+    expect(speechDouble.value.speak).toHaveBeenLastCalledWith('make a decision');
+  });
+
+  it('stops the sound when the button is pressed while speaking', async () => {
+    speechDouble.value = makeSpeech({ speaking: true });
+    renderSession(api());
+    await screen.findByText('put off');
+    await userEvent.click(screen.getByRole('button', { name: 'Escuchar la pronunciación' }));
+    expect(speechDouble.value.stop).toHaveBeenCalled();
+  });
+
+  it('disables the button when there is no English voice', async () => {
+    speechDouble.value = makeSpeech({ available: false });
+    renderSession(api());
+    await screen.findByText('put off');
+    expect(screen.getByRole('button', { name: 'Escuchar la pronunciación' })).toBeDisabled();
   });
 });
 

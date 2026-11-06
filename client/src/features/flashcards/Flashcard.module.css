@@ -89,8 +89,8 @@
 }
 .example {
   color: var(--color-text-2);
-  font-size: 17px;
-  line-height: 26px;
+  font-size: calc(17px * var(--reading-scale, 1));
+  line-height: calc(26px * var(--reading-scale, 1));
 }
 .note {
   font-size: 13px;

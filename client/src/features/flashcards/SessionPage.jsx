@@ -6,6 +6,7 @@ import { Progress } from '../../design/ui/Progress.jsx';
 import { Icon } from '../../design/icons/Icon.jsx';
 import { Kbd } from '../../design/ui/Tags.jsx';
 import { useApi } from '../../lib/api/ApiProvider.jsx';
+import { useSpeech } from '../../lib/speech/index.js';
 import { errorMessage } from '../../lib/api/errors.js';
 import { qk } from '../../lib/query/keys.js';
 import { useRewardingMutation } from '../../lib/query/useRewardingMutation.js';
@@ -15,6 +16,8 @@ import { formatXp } from '../../lib/utils/format.js';
 import { plural } from '../../lib/utils/plural.js';
 import { useSkeletonGate } from '../../lib/utils/useSkeletonGate.js';
 import { Flashcard } from './Flashcard.jsx';
+import { SpeakButton } from './SpeakButton.jsx';
+import { pronunciationText, visibleFaceText } from './pronunciation.js';
 import { useVocabCards, useVocabQueue } from './queries.js';
 import { GRADES, dueLabel, gradeDays, initialState, sessionReducer, summarize } from './session.js';
 import styles from './SessionPage.module.css';
@@ -27,6 +30,8 @@ function Session({ queue, deck, deckLabel }) {
   const [state, dispatch] = useReducer(sessionReducer, queue, initialState);
   const cardRef = useRef(null);
   const current = state.queue[state.index];
+  const speech = useSpeech();
+  const { speak, stop } = speech;
 
   const grade = useRewardingMutation(({ cardId, grade: value }) => api.gradeVocabCard(cardId, value), {
     extraInvalidate: [qk.vocab.all],
@@ -48,6 +53,14 @@ function Session({ queue, deck, deckLabel }) {
   useEffect(() => {
     const onKey = (event) => {
       if (event.ctrlKey || event.metaKey || event.altKey || isTyping(event.target)) return;
+      if (event.key === 'p' || event.key === 'P') {
+        const shown = state.queue[state.index]?.card;
+        if (shown && !state.done) {
+          event.preventDefault();
+          speak(visibleFaceText(shown, state.flipped));
+        }
+        return;
+      }
       const option = GRADES.find((g) => g.key === event.key);
       if (option) {
         event.preventDefault();
@@ -59,7 +72,10 @@ function Session({ queue, deck, deckLabel }) {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [onGrade, state.done]);
+  }, [onGrade, speak, state.done, state.flipped, state.index, state.queue]);
+
+  // A new card must not keep talking about the previous one.
+  useEffect(() => stop, [state.index, stop]);
 
   // Keep keyboard flow: every new card takes the focus.
   useEffect(() => {
@@ -96,6 +112,10 @@ function Session({ queue, deck, deckLabel }) {
           deckLabel={deckLabel(current.card.deck)}
           onFlip={() => dispatch({ type: 'flip' })}
         />
+        <div className={styles.speak} role="group" aria-label="Pronunciación">
+          <SpeakButton speech={speech} text={pronunciationText(current.card)} label="Escuchar la pronunciación" />
+          {state.flipped && current.card.example ? <SpeakButton speech={speech} text={current.card.example} label="Escuchar el ejemplo" /> : null}
+        </div>
         <p className="sr-only" aria-live="polite">
           {state.flipped ? `Respuesta: ${current.card.back}. ${current.card.meaningEs}` : ''}
         </p>
@@ -129,7 +149,7 @@ function Session({ queue, deck, deckLabel }) {
               Ver la respuesta
             </Button>
             <p className={styles.keys}>
-              <Kbd>Espacio</Kbd> para girar, <Kbd>1</Kbd> a <Kbd>4</Kbd> para calificar
+              <Kbd>Espacio</Kbd> para girar, <Kbd>1</Kbd> a <Kbd>4</Kbd> para calificar, <Kbd>P</Kbd> para escuchar
             </p>
           </div>
         )}
