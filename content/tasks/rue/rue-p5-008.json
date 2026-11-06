@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "rue-p5-008",
+  "type": "rue.p5",
+  "pool": "practice",
+  "title": "An island learns to wait",
+  "difficulty": 3,
+  "tags": [
+    "nature",
+    "environment"
+  ],
+  "instructions": "You are going to read a magazine article about a project to restore woodland on a small island. For questions 1–6, choose the answer (A, B, C or D) which you think fits best according to the text.",
+  "instructionsEs": "Lee el texto y elige la opción (A–D) que mejor responde a cada pregunta según lo que dice el texto.",
+  "textType": "article",
+  "text": [
+    "When the last farmer left the island of Inchcarra in 1994, the sheep stayed behind. For over two decades they grazed the hills down to a smooth green carpet, and the ten remaining residents, most of them retired, were content to call the result peaceful. Then, in 2017, an ecologist called Rosa Calder arrived with a spade, a list of native trees and a proposal that most of the islanders thought was mad: remove the sheep, plant a forest and wait.",
+    "'People assumed I wanted to turn the island into a museum,' she says. 'In fact I wanted the opposite: a place that works for people and for wildlife at the same time.' She spent her first winter in a rented caravan, knocking on doors. The flock belonged to Hamish Rae, a retired shepherd who now lives on the mainland, and he agreed to part with it only after Rosa promised to find a buyer who would keep the animals together. She did. The sheep now graze a farm in Perthshire, and Hamish, she says, has visited them twice.",
+    "In the first spring, volunteers planted four thousand saplings of birch, rowan, hazel and oak. A third of them died within a year, killed by wind and salt spray. Rosa was not surprised. 'Trees on an island are like people on an island,' she says. 'They have to learn to hold on.' The survivors, protected from deer by high fences, are now taller than the volunteers who planted them, and in the sheltered hollows the first wild flowers have returned to the ground beneath them.",
+    "Not everything that happened was welcome. Within three years the number of skylarks on the island had doubled, but the curlews that had nested on the grazed hills left, because they depend on short grass. 'I knew there would be losers,' Rosa says. 'Knowing it didn't make it easier to watch.' She now mows a small meadow each August in the hope that a few pairs will come back, and so far two have.",
+    "The islanders' attitude has changed more slowly. Morag Ferguson, who has lived on Inchcarra for seventy-one years and served on the community council for forty, admits she signed the agreement mainly to avoid an argument. 'I thought it would fail, and I thought I would be proved right,' she says. What changed her mind was not the trees but the people who came to look at them. Last summer the island's only guest house was fully booked from May to September for the first time in its history, and Morag's niece has started a boat trip to see the seabirds. 'I will never say I was wrong,' Morag says, 'but I will say I was surprised.'",
+    "Critics point out that a few hundred hectares of young woodland will not save the planet, and Rosa agrees with them. 'It's a small experiment,' she says. 'The point is not the size. It is that people can see it, walk through it and argue about it.' She has stopped trying to predict what the island will look like in fifty years. 'Last week an otter walked across the beach in front of me,' she says. 'Ten years ago nobody would have believed that. So I have given up forecasting, and I just keep my eyes open.'"
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "stem": "How did most islanders react to Rosa's original proposal?",
+      "options": [
+        "They welcomed it because the island seemed too quiet.",
+        "They asked her to take the sheep away immediately.",
+        "They wanted to turn the island into a museum.",
+        "They thought it was an unrealistic idea."
+      ],
+      "answer": 3,
+      "evidence": "a proposal that most of the islanders thought was mad",
+      "explanationEs": "La mayoría pensaba que la propuesta era una locura ('mad'). La palabra 'museum' la usa Rosa para describir lo que la gente suponía, no lo que quería nadie, y no se habla de echar a las ovejas."
+    },
+    {
+      "n": 2,
+      "stem": "What condition did Hamish Rae set for selling his flock?",
+      "options": [
+        "That the sheep should stay together.",
+        "That he could visit the island whenever he wanted.",
+        "That the sheep should remain on Inchcarra.",
+        "That Rosa should pay a high price for the animals."
+      ],
+      "answer": 0,
+      "evidence": "find a buyer who would keep the animals together",
+      "explanationEs": "Solo accedió cuando ella prometió encontrar un comprador que mantuviera juntos a los animales. Los animales se fueron a Perthshire, así que no se quedaron en la isla."
+    },
+    {
+      "n": 3,
+      "stem": "What does Rosa mean when she says 'Trees on an island are like people on an island'?",
+      "options": [
+        "They are lonely when they are planted far from other trees.",
+        "They are easier to look after than those on the mainland.",
+        "They have to become strong to survive difficult conditions.",
+        "They grow faster when there are more of them."
+      ],
+      "answer": 2,
+      "evidence": "They have to learn to hold on.",
+      "explanationEs": "Un tercio murió por el viento y la sal, y Rosa dice que los árboles 'tienen que aprender a aguantar'. La comparación habla de resistencia, no de soledad ni de rapidez de crecimiento."
+    },
+    {
+      "n": 4,
+      "stem": "What does Rosa say about the loss of the curlews?",
+      "options": [
+        "She had not realised that the grazed hills were important to them.",
+        "She had expected some species to suffer, but still found it hard.",
+        "She regrets that the project caused so much damage.",
+        "She is confident that they will soon return in large numbers."
+      ],
+      "answer": 1,
+      "evidence": "Knowing it didn't make it easier to watch.",
+      "explanationEs": "Sabía que habría 'perdedores' pero verlo le costó igual. Solo han vuelto dos parejas, así que no hay motivo para esperar un regreso masivo, y tampoco se arrepiente del proyecto."
+    },
+    {
+      "n": 5,
+      "stem": "What has made Morag Ferguson more positive about the project?",
+      "options": [
+        "The arrival of visitors who have brought business to the island.",
+        "The speed at which the trees have grown.",
+        "The fact that she was proved right about the sheep.",
+        "The agreement of the community council."
+      ],
+      "answer": 0,
+      "evidence": "What changed her mind was not the trees but the people who came to look at them.",
+      "explanationEs": "Lo que le hizo cambiar de opinión no fueron los árboles sino los visitantes: la casa de huéspedes llena y la excursión en barco de su sobrina. Firmó solo para evitar una discusión."
+    },
+    {
+      "n": 6,
+      "stem": "Why has Rosa stopped predicting what the island will look like?",
+      "options": [
+        "She is discouraged by the criticism of the project.",
+        "She believes the project will probably fail.",
+        "She has found that nature can surprise her.",
+        "She will soon be leaving the island."
+      ],
+      "answer": 2,
+      "evidence": "Ten years ago nobody would have believed that.",
+      "explanationEs": "Pone el ejemplo de la nutria: algo impensable hace diez años. Por eso ha dejado de pronosticar y se limita a observar. Ella misma admite las críticas sin desanimarse."
+    }
+  ]
+}

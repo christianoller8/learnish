@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "rue-p7-004",
+  "pool": "practice",
+  "title": "Four fitness trackers, four verdicts",
+  "difficulty": 3,
+  "tags": [
+    "technology",
+    "health"
+  ],
+  "instructions": "You are going to read a magazine feature in which four people give their opinions of fitness trackers. For questions 1–10, choose from the people (A–D). The sections may be chosen more than once.",
+  "instructionsEs": "Lee los textos y decide en qué sección (A–D) aparece cada afirmación. Una sección puede ser la respuesta de más de una pregunta, pero todas se usan.",
+  "type": "rue.p7",
+  "intro": "Four readers tell us what they think of the fitness trackers they have been wearing.",
+  "sections": [
+    {
+      "label": "A",
+      "title": "Mei, a marathon runner",
+      "text": [
+        "I bought the watch two months before my first marathon, and for distance it is remarkable: its readings matched the official course within a few metres, which I checked, being that sort of person. The training plans are useful too. What I did not expect was the strap. After three weeks my wrist came up in a red, itchy rash, and I had to switch to a cloth band that I ordered online. The battery is the other weakness. The manufacturer promises a week, but with the GPS switched on it lasts about two days, so I charge it every other evening, and I have twice left the house with a dead watch and a long run ahead of me. Even so, I would buy it again. My brother has already asked to borrow it for his own race, and I have politely refused."
+      ]
+    },
+    {
+      "label": "B",
+      "title": "Greg, a retired surveyor",
+      "text": [
+        "My daughter gave me a sleep ring for my birthday, and I was delighted until about the third week. The ring has no screen, so every morning I had to pick up my phone to find out my score, and the number was often a poor one. I started to lie awake wondering how bad the score would be, which, as you can imagine, did nothing for my sleep. My wife eventually hid the phone in a drawer until breakfast. The ring itself is comfortable and, I am told, accurate, but I am no longer sure that knowing is better than not knowing. I still wear it, though I now look at the score only on Sundays, and I try not to take it personally. My daughter has asked several times whether I like it, and I have said yes every time, which is a small lie of the kind that fathers tell."
+      ]
+    },
+    {
+      "label": "C",
+      "title": "Aisha, a primary school teacher",
+      "text": [
+        "Mine cost thirty pounds and does almost nothing: it counts steps, checks my pulse and vibrates when I have been sitting too long. It has no GPS, no sleep score and no apps, and I love it. The battery lasts over a month, which means I forget that it is there, and because it is waterproof I wear it for my early swims at the leisure centre. Best of all, our staff room runs a weekly step challenge, and nothing makes me walk to the far photocopier like the knowledge that Mr Okoye is ahead of me by four thousand steps. I have no idea whether it has improved my health, but it has certainly improved my competitiveness. My husband thinks it is hilarious that a thirty-pound band has more influence over me than he has ever had."
+      ]
+    },
+    {
+      "label": "D",
+      "title": "Tobias, a bank clerk",
+      "text": [
+        "I tore a ligament in my knee last year, and my physio asked me to wear a tracker so that she could see how much weight I was putting on the leg. At first it was fascinating. Every week I took the figures to my appointment and she adjusted my exercises accordingly. By the fourth month, however, I had recovered, and the novelty had gone; the watch now lives in a drawer next to the old batteries. I would recommend one to anyone coming back from an injury. As a lifestyle accessory, I think it has a shelf life of about three months, and I am sure I am not the only person with a drawer like mine. My brother-in-law, who owns the very latest model, has not worn his since the summer either, although he would never admit it."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "prompt": "found that the device's readings made them anxious",
+      "answer": 1,
+      "evidence": "I started to lie awake wondering how bad the score would be",
+      "explanationEs": "Greg (B) empezó a preocuparse por su puntuación de sueño y dormía peor. Fíjate en que sigue usando el anillo, así que no es la sección que dejó el aparato."
+    },
+    {
+      "n": 2,
+      "prompt": "values the fact that the device needs charging very rarely",
+      "answer": 2,
+      "evidence": "The battery lasts over a month",
+      "explanationEs": "Aisha (C) dice que la batería dura más de un mes y por eso se olvida de que la lleva. En A la batería es el punto débil."
+    },
+    {
+      "n": 3,
+      "prompt": "had a physical reaction to wearing the device",
+      "answer": 0,
+      "evidence": "my wrist came up in a red, itchy rash",
+      "explanationEs": "A Mei (A) le salió un sarpullido en la muñeca por la correa y tuvo que cambiarla por una de tela."
+    },
+    {
+      "n": 4,
+      "prompt": "stopped wearing the device once the initial interest had faded",
+      "answer": 3,
+      "evidence": "the novelty had gone; the watch now lives in a drawer",
+      "explanationEs": "Tobias (D) se recuperó, perdió el interés y ahora el reloj está en un cajón. Greg (B) sigue llevando su anillo."
+    },
+    {
+      "n": 5,
+      "prompt": "shows the information collected by the device to a health professional",
+      "answer": 3,
+      "evidence": "I took the figures to my appointment",
+      "explanationEs": "Tobias (D) lleva cada semana los datos a su fisioterapeuta, que ajusta los ejercicios según ellos."
+    },
+    {
+      "n": 6,
+      "prompt": "enjoys competing with other people using the device",
+      "answer": 2,
+      "evidence": "our staff room runs a weekly step challenge",
+      "explanationEs": "Aisha (C) participa en un reto semanal de pasos en la sala de profesores y camina más por no quedar por detrás de un compañero."
+    },
+    {
+      "n": 7,
+      "prompt": "complains that the device has to be charged too often",
+      "answer": 0,
+      "evidence": "with the GPS switched on it lasts about two days",
+      "explanationEs": "En A, el fabricante promete una semana, pero con el GPS la batería dura unos dos días y Mei tiene que cargarla cada dos noches."
+    },
+    {
+      "n": 8,
+      "prompt": "has to use another device in order to see the results",
+      "answer": 1,
+      "evidence": "The ring has no screen, so every morning I had to pick up my phone",
+      "explanationEs": "El anillo de Greg (B) no tiene pantalla, así que tiene que mirar el teléfono para ver la puntuación."
+    },
+    {
+      "n": 9,
+      "prompt": "is impressed by how accurately the device measures distance",
+      "answer": 0,
+      "evidence": "its readings matched the official course within a few metres",
+      "explanationEs": "Mei (A) comprobó que las mediciones coincidían con el recorrido oficial con unos pocos metros de diferencia."
+    },
+    {
+      "n": 10,
+      "prompt": "is able to wear the device while doing a water sport",
+      "answer": 2,
+      "evidence": "because it is waterproof I wear it for my early swims",
+      "explanationEs": "La pulsera de Aisha (C) es resistente al agua y se la pone cuando va a nadar al polideportivo."
+    }
+  ]
+}

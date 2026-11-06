@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "rue-p6-004",
+  "pool": "practice",
+  "title": "The lighthouse that became a library",
+  "difficulty": 2,
+  "tags": [
+    "culture",
+    "home"
+  ],
+  "instructions": "You are going to read a magazine article about a village library. Six sentences have been removed from the text. Choose from the sentences A–G the one which fits each gap (1–6). There is one extra sentence which you do not need to use.",
+  "instructionsEs": "Seis frases se han quitado del texto. Elige de entre las frases A–G la que encaja en cada hueco (1–6). Sobra una frase.",
+  "type": "rue.p6",
+  "text": [
+    "For a hundred and forty years, the lighthouse at Skellan Point warned ships away from the rocks. Then, in 1991, it was automated, its last keeper retired to the mainland and the building was left to the gulls. {{1}} It was therefore a surprise to everyone, including the council, when a group of villagers proposed turning it into a library.",
+    "The idea came from Dilys Pryce, a retired teacher who had spent forty years persuading children to read. {{2}} 'When I was small I used to look up at the light from my bedroom and think it must be the best place in the world to read a book,' she says. 'I never said so aloud, because I was sure people would laugh.' When she finally mentioned it at a village meeting, nobody laughed. Several people said they had been thinking the same thing for years.",
+    "Raising the money took four years. {{3}} Then a retired engineer in Vancouver, whose grandfather had been a keeper at Skellan Point, read about the project online and sent a cheque for forty thousand pounds. After that, the grants began to arrive, and the committee, which had been meeting in Dilys's kitchen, moved into a proper office above the post office.",
+    "The conversion was not simple. Every plank, window frame and bookshelf had to be carried up the cliff path by hand, since no vehicle could reach the door. {{4}} The builders solved the problem by fitting the shelves into the curve of the wall, so that the books now follow the shape of the tower, row above row, all the way to the top.",
+    "The library opened on a windy Saturday in May, with a queue of eighty people at the door. {{5}} By the end of the first year it had lent more than nine thousand books, a remarkable figure for a village of three hundred and twelve people. The volunteers, all of them unpaid, say that the real number of readers is much higher, because visitors who cannot borrow simply sit on the stairs and read.",
+    "The building itself rewards a slow visit. Each floor has its own character: fiction on the ground floor, where the keepers once stored the oil; local history and old maps on the first, in what used to be the keepers' kitchen; and children's books in a round room halfway up, furnished with beanbags instead of chairs. The brass fittings have been polished rather than replaced, and the steps, worn into shallow dips by a hundred and forty years of boots, have been left exactly as they were.",
+    "The lamp room at the top, where the great lens once turned, is now a reading room with a single armchair. {{6}} 'It is the only chair in the county that everybody wants,' says Dilys, who is seventy-four and still takes her turn on Thursday afternoons, 'and nobody has ever argued about it.' Nobody who has read up there, she adds, has ever been in a hurry to come down again."
+  ],
+  "sentences": [
+    "The curved walls made matters worse, because no standard shelf would fit against them.",
+    "For years nobody could think of a use for a tower with no electricity, no road and a staircase of a hundred and twelve steps.",
+    "A rival plan to turn the tower into a holiday cottage had recently been rejected by the council.",
+    "There is a waiting list for it, which the volunteers manage with a notebook and a great deal of tact.",
+    "She had also grown up in the village, in a cottage within sight of the tower.",
+    "Many of them had come only to climb the tower and admire the view, but most left with a book under their arm.",
+    "For the first two years the total grew so slowly that several committee members suggested giving up."
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "answer": 1,
+      "explanationEs": "'It was therefore a surprise' necesita una causa: durante años nadie encontró un uso para una torre sin luz ni carretera. La frase C (un plan rival) contradice esa idea, porque sí habría habido un uso propuesto."
+    },
+    {
+      "n": 2,
+      "answer": 4,
+      "explanationEs": "Dilys recuerda mirar la luz 'desde mi dormitorio' cuando era pequeña: antes hay que decir que creció en el pueblo, a la vista de la torre ('She had also grown up...')."
+    },
+    {
+      "n": 3,
+      "answer": 6,
+      "explanationEs": "'Then a retired engineer ... sent a cheque' contrasta con un periodo anterior de lento avance: 'For the first two years the total grew so slowly...'. La frase marca el 'antes' del 'Then'."
+    },
+    {
+      "n": 4,
+      "answer": 0,
+      "explanationEs": "'The builders solved the problem' pide un problema ya descrito: las paredes curvas no admitían estanterías normales ('made matters worse', después de cargar todo a mano)."
+    },
+    {
+      "n": 5,
+      "answer": 5,
+      "explanationEs": "'Many of them' se refiere a las ochenta personas de la cola. La frase explica por qué luego se prestaron tantos libros: la gente vino a ver la vista y se llevó un libro."
+    },
+    {
+      "n": 6,
+      "answer": 3,
+      "explanationEs": "'It' se refiere al sillón único del texto anterior, y la lista de espera enlaza con la cita siguiente: 'the only chair in the county that everybody wants'."
+    }
+  ]
+}

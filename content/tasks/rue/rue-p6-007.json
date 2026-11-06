@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "rue-p6-007",
+  "pool": "practice",
+  "title": "Learning to sign with a phone",
+  "difficulty": 3,
+  "tags": [
+    "technology",
+    "education"
+  ],
+  "instructions": "You are going to read a magazine article about an app that teaches sign language. Six sentences have been removed from the text. Choose from the sentences A–G the one which fits each gap (1–6). There is one extra sentence which you do not need to use.",
+  "instructionsEs": "Seis frases se han quitado del texto. Elige de entre las frases A–G la que encaja en cada hueco (1–6). Sobra una frase.",
+  "type": "rue.p6",
+  "text": [
+    "When her daughter Maya was found to be profoundly deaf at the age of five months, Ines Calloway decided to learn British Sign Language. {{1}} The nearest course was forty miles away, had a nine-month waiting list and met on Tuesday afternoons, when she was at work. 'I remember sitting in the car park of the council offices, thinking, I am going to have to teach myself,' she says.",
+    "She bought books, but books are a poor way of learning a language made of movement. {{2}} Videos were better, though not by much: the signers moved too quickly, and there was nobody to tell her whether her own hands were doing the right thing. Eventually she found a deaf tutor, Callum, who agreed to give her lessons over a video call at eleven at night, after Maya had gone to bed.",
+    "'Those lessons changed everything,' Ines says. 'Callum could see my mistakes and correct them in seconds. I kept thinking, why can't a phone do that?' She was a software developer, so, with Callum's help and a small loan, she began to build an app that uses the phone's camera to watch a learner's hands and compare the signs with a model. {{3}} 'The first version confused a wave with the sign for tomorrow,' she says. 'Callum laughed for a week.'",
+    "It took two years to get it right. The team grew to six people, including three deaf signers who recorded thousands of examples and spent months testing early versions on their own families. {{4}} 'The hardest thing was facial expression,' says Callum, who now works for the company full time. 'In BSL, raised eyebrows can turn a statement into a question. A program that only watches the hands will never understand that, however clever it is.'",
+    "The app, called Signpost, was launched last spring and has been downloaded by more than two hundred thousand people. {{5}} Schools use it, hospitals use it, and one bus company has asked every driver to learn thirty basic signs so that they can greet deaf passengers properly. Ines admits she had not expected that. 'I built it for people like me,' she says. 'It turns out there are a great many of us.'",
+    "The company is still small. Ines works from a converted garage behind her house, and the team meets on Thursday mornings, when the deaf members sign and the hearing members, who are expected to keep up, practise what they have learnt. Callum insists on one rule: nobody is allowed to speak aloud during the meeting, however tempting it might be, not even to apologise for a mistake. 'It keeps us honest,' he says. 'And it keeps the rest of us humble.'",
+    "Not everyone is enthusiastic. Some members of the deaf community worry that an app can never replace the experience of meeting other signers, and that hearing people may use it as an excuse not to find a real teacher. {{6}} 'Signpost is a first step,' she says. 'If it gets you into a class, it has done its job.' Meanwhile, at home, Maya, who is now six, corrects her mother's signing with a patience that Ines finds both touching and a little humiliating."
+  ],
+  "sentences": [
+    "Ines takes this criticism seriously, and the app now ends every course with a list of local classes taught by deaf tutors.",
+    "Their feedback made it clear that hands were only part of the story.",
+    "A drawing of a hand cannot show how the fingers move, or how the face, which carries much of the grammar, changes a meaning.",
+    "Maya, who is now six, signs more fluently than most of the adults in her class.",
+    "The prototype was, to begin with, painfully inaccurate.",
+    "Many of them are not parents of deaf children, as Ines had assumed, but ordinary people who simply want to talk to a neighbour or a colleague.",
+    "Finding a course, however, turned out to be much harder than she had expected."
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "answer": 6,
+      "explanationEs": "La frase anuncia que encontrar un curso fue difícil y la siguiente lo ilustra con detalles (curso lejano, lista de espera, horario imposible). No encaja en el hueco 3, que trata de construir la aplicación."
+    },
+    {
+      "n": 2,
+      "answer": 2,
+      "explanationEs": "Explica por qué los libros son malos para un idioma de movimiento (un dibujo no muestra el movimiento ni la cara). Y 'Videos were better, though not by much' compara con lo que acaba de decirse."
+    },
+    {
+      "n": 3,
+      "answer": 4,
+      "explanationEs": "La frase dice que el prototipo era muy impreciso, y la cita siguiente lo confirma con el ejemplo de la confusión entre un saludo y 'tomorrow'."
+    },
+    {
+      "n": 4,
+      "answer": 1,
+      "explanationEs": "'Their feedback' retoma lo que dijeron los tres signantes sordos al probar el programa, y prepara 'The hardest thing was facial expression': las manos no eran toda la historia."
+    },
+    {
+      "n": 5,
+      "answer": 5,
+      "explanationEs": "'Many of them' se refiere a las doscientas mil personas descargadoras. Que no sean solo padres de niños sordos conecta con 'Schools use it, hospitals use it' y con 'I had not expected that'."
+    },
+    {
+      "n": 6,
+      "answer": 0,
+      "explanationEs": "'This criticism' retoma la objeción de la comunidad sorda; la respuesta (listar clases con profesores sordos) conecta con la cita 'Signpost is a first step... If it gets you into a class'."
+    }
+  ]
+}

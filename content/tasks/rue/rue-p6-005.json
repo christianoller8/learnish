@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "rue-p6-005",
+  "pool": "practice",
+  "title": "The courier who never retired",
+  "difficulty": 2,
+  "tags": [
+    "work",
+    "health"
+  ],
+  "instructions": "You are going to read a magazine article about a cycle courier. Six sentences have been removed from the text. Choose from the sentences A–G the one which fits each gap (1–6). There is one extra sentence which you do not need to use.",
+  "instructionsEs": "Seis frases se han quitado del texto. Elige de entre las frases A–G la que encaja en cada hueco (1–6). Sobra una frase.",
+  "type": "rue.p6",
+  "text": [
+    "At a quarter past seven on a wet Tuesday morning, Jean Mercer is already on her third delivery. She weaves between buses on a battered green bicycle with a parcel strapped to her back, and she reaches a solicitor's office four minutes ahead of schedule. {{1}} Jean is sixty-four, and she has been a cycle courier for twenty-two years.",
+    "She took up the job at forty-two, after the printing firm where she worked as an accounts clerk closed down. {{2}} 'I had always cycled to work,' she says. 'It seemed silly to let a good pair of legs go to waste.' Six months became a year, and a year became a career. She has never had another job since, and she says she has never had a boss she liked as much as the traffic.",
+    "The work is harder than it looks. Couriers are paid per delivery, so a slow day means a thin wage, and on a busy day Jean covers about eighty kilometres, in every kind of weather, with her lunch eaten standing up beside a lamp post. {{3}} 'People say I must be fit,' she says. 'I am not fit, I am just used to it. There is a difference, and my knees know it.'",
+    "Winter is the worst season. In January the roads are slick with salt and the daylight lasts barely eight hours, so Jean fits lights to every part of the bicycle that will take them and wears a jacket so bright that, as one colleague puts it, it can be seen from space. She has been knocked off twice, once by a taxi door and once by a van whose driver, she is certain, never saw her. She broke a wrist both times. On each occasion she was back in the dispatch office within a week, offering to do the paperwork, to the despair of her husband and the amusement of everybody else.",
+    "The younger couriers, most of whom are in their twenties, treat her with a mixture of awe and suspicion. {{4}} 'She knows every shortcut in the city,' says Tariq, who is twenty-three and has worked beside her for two years. 'I follow her and pretend I'm not following her.' Not all of the newer riders are so generous. A few resent being overtaken by someone old enough to be their grandmother, and one has been known to take the long way round to avoid it. Jean pretends not to notice, and takes the shortcut.",
+    "The job itself has changed beyond recognition. When Jean started, instructions were written on carbon paper and she found her way by memory; now every delivery is allocated by an app that tracks her position and times her to the minute. {{5}} 'I know where the app wants me to go,' she says. 'It doesn't know that the bridge is shut on Thursdays for the market.'",
+    "Her husband, a retired bus driver, would like her to stop. {{6}} 'Next year, perhaps,' she says, which is what she has said for the last four years. In the meantime she has bought a new bicycle, a lighter one with an electric motor that she swears she will never switch on."
+  ],
+  "sentences": [
+    "Their suspicion tends to melt the first time they try to keep up with her on a long afternoon.",
+    "They have had the same conversation every winter since she turned sixty, and it always ends in the same way.",
+    "The receptionist signs for the parcel without looking up, as though a grey-haired woman in a rain cape were perfectly ordinary.",
+    "Yet she dismisses any suggestion that the job keeps her healthy.",
+    "A friend suggested couriering as a stopgap, and Jean assumed she would last six months.",
+    "Jean uses the technology, but she trusts it only up to a point.",
+    "The firm that employs her has twice been voted the best in the city, though she insists that is thanks to the dispatchers."
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "answer": 2,
+      "explanationEs": "La recepcionista firma sin mirar 'como si una mujer de pelo gris fuera lo más normal'; eso prepara la revelación de la frase siguiente: 'Jean is sixty-four'."
+    },
+    {
+      "n": 2,
+      "answer": 4,
+      "explanationEs": "Tras cerrar la imprenta, un amigo le sugiere mensajería como solución temporal. Enlaza con 'Six months became a year' del final del párrafo y con su respuesta 'I had always cycled to work'."
+    },
+    {
+      "n": 3,
+      "answer": 3,
+      "explanationEs": "'Yet' contrasta con los ochenta kilómetros diarios: cabría pensar que está sana, pero lo niega, y la cita siguiente ('I am not fit, I am just used to it') lo confirma."
+    },
+    {
+      "n": 4,
+      "answer": 0,
+      "explanationEs": "'Their suspicion' retoma 'awe and suspicion' del párrafo, y la cita de Tariq ('She knows every shortcut... I follow her') muestra cómo se les pasa la desconfianza al intentar seguirla."
+    },
+    {
+      "n": 5,
+      "answer": 5,
+      "explanationEs": "Después de la aplicación que la controla al minuto, 'the technology' retoma ese tema y 'only up to a point' prepara su comentario: la app no sabe que el puente está cerrado los jueves."
+    },
+    {
+      "n": 6,
+      "answer": 1,
+      "explanationEs": "'The same conversation' se refiere a que su marido quiere que lo deje; la respuesta 'Next year, perhaps' es lo que ella dice 'for the last four years', coherente con cada invierno desde los sesenta."
+    }
+  ]
+}

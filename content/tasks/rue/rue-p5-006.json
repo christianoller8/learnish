@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "rue-p5-006",
+  "type": "rue.p5",
+  "pool": "practice",
+  "title": "Into the North Sea before breakfast",
+  "difficulty": 2,
+  "tags": [
+    "health",
+    "sport"
+  ],
+  "instructions": "You are going to read a magazine article about cold-water swimming. For questions 1–6, choose the answer (A, B, C or D) which you think fits best according to the text.",
+  "instructionsEs": "Lee el texto y elige la opción (A–D) que mejor responde a cada pregunta según lo que dice el texto.",
+  "textType": "article",
+  "text": [
+    "Every morning at seven, whatever the weather, a group of about thirty people gather on the shingle beach at Marsh End and walk into the North Sea. In January the water is rarely warmer than seven degrees. The swimmers, who range in age from nineteen to eighty-one, shriek, gasp and then, within minutes, fall silent. Dr Leila Hart, a GP who has swum here for six years, says the silence is the point. 'For ten minutes you cannot think about anything except the water,' she says. 'Nothing else gets in. No emails, no patients, no shopping lists.'",
+    "Cold-water swimming has grown so quickly that the town council has built a changing shelter and put up a sign warning of the tides. Ten years ago the Marsh End group had four members. Now it has a waiting list for its winter safety course. Many members say they joined for their health, citing claims that cold water reduces stress, improves sleep and strengthens the immune system. Dr Hart is cautious about all three. 'There is some interesting research,' she says, 'but most of it is small and short-term. What I can say is that my patients who swim tend to feel better, and I am not sure it matters whether the explanation is the cold or the company.'",
+    "She is much firmer about safety. Cold shock, the gasping and racing heartbeat that can follow sudden immersion, is the main danger, and it is at its worst in the first minute. Beginners are taught to enter slowly, to keep their heads above the surface and to get out when their hands stop working properly. 'The rule is simple,' says Tom Aldous, who leads the safety course. 'If you can't do up a button, you have stayed in too long. Don't argue with your fingers.' The group also insists that nobody swims alone and that everyone brings a warm drink and a spare hat.",
+    "Paradoxically, Tom says, the greatest risk comes not from beginners but from people with some experience. 'Beginners are terrified, so they are careful,' he says. 'The ones who get into trouble are in their second winter. They have stopped being frightened, but they have not yet learnt what they don't know.' He has seen swimmers stay in for twenty minutes because they felt fine, only to discover on the beach that they could not stand without help. For this reason the course includes a session on how to recognise the early signs of trouble in other people as well as in yourself.",
+    "Not everyone is delighted by the boom. Alan Pugh, a retired fisherman who has swum off this beach every morning since the 1970s, resents the crowds, the brightly coloured robes and the flasks of hot chocolate. 'They've turned it into a fashion,' he says. Yet he admits that the newcomers came to his rescue when he slipped on the shingle last February and could not get up. Three swimmers carried him to the shelter and wrapped him in their coats until the ambulance arrived. 'I still call them tourists,' he says, grinning. 'But I say it more softly now.'",
+    "Dr Hart believes that the movement will outlast the fashion. 'Fashions end,' she says. 'But people have discovered that they like being somewhere cold with other people, early in the morning, with nothing to prove. That doesn't go out of style.' She has recently begun to suggest a trial month of supervised sea swimming to patients with mild anxiety. So far, eleven of the fourteen who tried it have carried on after the month ended. 'That proves nothing scientifically,' she adds. 'But I would be very happy with those figures from a pill.'"
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "stem": "What does Dr Hart value most about swimming in the sea?",
+      "options": [
+        "The feeling of competing against other swimmers.",
+        "The chance to improve her own health.",
+        "The way it stops her thinking about anything else.",
+        "The opportunity to spend time with her patients."
+      ],
+      "answer": 2,
+      "evidence": "you cannot think about anything except the water",
+      "explanationEs": "Para ella el silencio es 'el punto': durante diez minutos solo piensa en el agua y nada más entra. No habla de competir ni de su propia salud, y los pacientes aparecen como algo de lo que se desconecta."
+    },
+    {
+      "n": 2,
+      "stem": "What is Dr Hart's view of the health claims made for cold water?",
+      "options": [
+        "The research looks promising, but it is not strong enough to explain the benefits.",
+        "She rejects them because most studies are badly designed.",
+        "She accepts them because her patients say they feel better.",
+        "She believes the benefits are caused entirely by the company of other swimmers."
+      ],
+      "answer": 0,
+      "evidence": "most of it is small and short-term",
+      "explanationEs": "Es prudente: hay investigación interesante pero pequeña y a corto plazo, y no sabe si el efecto se debe al frío o a la compañía. No las rechaza ni las acepta, y tampoco dice que todo sea cosa de la compañía."
+    },
+    {
+      "n": 3,
+      "stem": "Why does Tom Aldous mention buttons?",
+      "options": [
+        "To show how hard it is to get dressed after a swim.",
+        "To explain why beginners should wear gloves.",
+        "To warn that cold shock is worst in the first minute.",
+        "To give swimmers an easy way of judging when to leave the water."
+      ],
+      "answer": 3,
+      "evidence": "If you can't do up a button, you have stayed in too long.",
+      "explanationEs": "Es una regla práctica: si los dedos ya no pueden abrochar un botón, llevas demasiado tiempo en el agua. El 'cold shock' se menciona antes, sin relación con los botones."
+    },
+    {
+      "n": 4,
+      "stem": "What does Tom say about swimmers in their second winter?",
+      "options": [
+        "They are more likely to be frightened than beginners.",
+        "They may take risks because they are no longer afraid.",
+        "They often leave the group after a bad experience.",
+        "They know more than they realise."
+      ],
+      "answer": 1,
+      "evidence": "They have stopped being frightened, but they have not yet learnt what they don't know.",
+      "explanationEs": "Han perdido el miedo pero aún no saben lo que ignoran, así que se arriesgan más que los principiantes. Es lo contrario de 'saber más de lo que creen'."
+    },
+    {
+      "n": 5,
+      "stem": "How does Alan Pugh feel about the newcomers?",
+      "options": [
+        "He wants the council to limit the number of swimmers.",
+        "He believes they have made the beach safer.",
+        "He is proud that his hobby has become so popular.",
+        "He still dislikes the changes but is grateful for their help."
+      ],
+      "answer": 3,
+      "evidence": "I still call them tourists",
+      "explanationEs": "Se queja de la moda y de las multitudes, pero admite que los recién llegados lo ayudaron cuando se cayó, y por eso dice 'tourists' con más suavidad. No pide límites ni presume de la popularidad."
+    },
+    {
+      "n": 6,
+      "stem": "Why does Dr Hart mention the eleven patients out of fourteen?",
+      "options": [
+        "To prove that sea swimming is an effective treatment for anxiety.",
+        "To argue that the council should pay for supervised swimming.",
+        "To suggest encouraging results while admitting they are not scientific proof.",
+        "To show that patients prefer swimming to medication."
+      ],
+      "answer": 2,
+      "evidence": "That proves nothing scientifically",
+      "explanationEs": "Once de catorce siguieron nadando, pero ella misma dice que 'no prueba nada científicamente'; aun así, le alegran esas cifras. No afirma que sea un tratamiento probado ni compara con la medicación de los pacientes."
+    }
+  ]
+}

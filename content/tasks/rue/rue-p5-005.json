@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "rue-p5-005",
+  "type": "rue.p5",
+  "pool": "practice",
+  "title": "The roses next door",
+  "difficulty": 2,
+  "tags": [
+    "relationships",
+    "home"
+  ],
+  "instructions": "You are going to read an extract from a novel. For questions 1–6, choose the answer (A, B, C or D) which you think fits best according to the text.",
+  "instructionsEs": "Lee el texto y elige la opción (A–D) que mejor responde a cada pregunta según lo que dice el texto.",
+  "textType": "novel-extract",
+  "text": [
+    "The key stuck in the lock, as it had always done, and I had to lift the door slightly by the handle before it turned. Inside, the house smelled of dust and lavender polish, and for a moment I was nine years old again, standing in the hall in wet shoes while my aunt Ruth told me not to touch the barometer. I put my bag down on the stairs. The estate agent was due at twelve. It was half past ten, which gave me plenty of time to do what I had promised myself I would not do, which was walk through every room.",
+    "In the kitchen, the calendar still showed March, the month she had gone into hospital. Someone had circled the fourteenth in red and written 'Dr P.' beside it, in the small upright handwriting that had once corrected my spelling in birthday cards. I turned the page forward to November, because it seemed wrong to leave it. Then I turned it back. Ruth had not been a sentimental woman. She had kept her husband's coat on its hook by the door for thirty years, but only, she once told me, because it was a good coat and the hook was free.",
+    "Upstairs, the box room had been left exactly as it was: the narrow bed, the pale blue blanket, the shelf of paperbacks with cracked spines. I had expected to feel something tidy and bittersweet. What I actually felt was irritation, at the agent's timetable, at my brother for being abroad and leaving all this to me, and at myself for not having come in the spring, when I could still have asked her about things. I stood in the doorway for longer than I meant to, then went down and made tea.",
+    "There was a knock at the back door before I had finished it. A man of about seventy stood on the step holding a tin, with the air of someone who has rehearsed his lines. 'Mr Okafor,' he said. 'From next door. I was very fond of your aunt, and I don't want to disturb you.' He held out the tin. 'It is only shortbread. I did not bake it myself, so you need not be afraid.' I laughed, which surprised me, and asked him in. He refused the chair I offered, but accepted a cup of tea, which he drank standing by the window and looking at the garden.",
+    "'She would never let me touch the roses,' he said. 'Eleven years I offered. Every spring I would say, Ruth, they need cutting back, and every spring she would say, they know what they're doing.' He turned from the window. 'And do you know, she was right. Look at them.' I looked. The bushes along the wall were enormous, ragged and covered in buds, and I could see no sign that anyone had ever tried to control them. I thought of the garden I had imagined on the train, neat and mournful, and felt oddly relieved.",
+    "'She talked about you, you know,' he said, without looking at me. 'Not often. She was not a woman for talking. But when your letters came she read them twice, once to herself and once, very loudly, to the cat.' I said nothing. I had written perhaps four letters in as many years, short ones, mostly about work. It had never occurred to me that anyone would keep them, let alone read them aloud.",
+    "The agent's car pulled up outside at five to twelve. Mr Okafor put his cup in the sink, thanked me for the tea and went out through the back, taking care to close the gate behind him. I stood in the kitchen with the tin of shortbread, listening to footsteps on the front path. 'Lovely property,' the agent said, shaking my hand, 'and a wonderful garden, if you don't mind a little work.' 'It's fine as it is,' I said, and was surprised by how much I meant it."
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "stem": "What does the narrator suggest in the first paragraph?",
+      "options": [
+        "He would have preferred not to look round every room.",
+        "He is worried that the estate agent will arrive late.",
+        "He remembers the house as being larger than it is.",
+        "He is angry that his aunt left him the house."
+      ],
+      "answer": 0,
+      "evidence": "what I had promised myself I would not do",
+      "explanationEs": "Se había prometido a sí mismo no recorrer todas las habitaciones, pero lo va a hacer: eso muestra que lo habría evitado. No hay ninguna queja sobre el agente (llega a la hora), ni sobre el tamaño de la casa ni enfado con la tía."
+    },
+    {
+      "n": 2,
+      "stem": "Why did the narrator turn the calendar page forward and then back again?",
+      "options": [
+        "He wanted to check the date of his aunt's hospital appointment.",
+        "He realised that he had turned it to the wrong month.",
+        "He felt uneasy about both leaving it as it was and changing it.",
+        "He was looking for a note that his aunt had left for him."
+      ],
+      "answer": 2,
+      "evidence": "I turned the page forward to November, because it seemed wrong to leave it. Then I turned it back.",
+      "explanationEs": "Le parecía mal dejar el calendario en marzo, pero al pasar la página también le pareció mal y la devolvió: no sabe qué hacer con algo que su tía dejó así. El texto no dice que buscara una fecha ni una nota, ni que se equivocara de mes."
+    },
+    {
+      "n": 3,
+      "stem": "What does the detail about the husband's coat show about Ruth?",
+      "options": [
+        "She was unable to accept her husband's death.",
+        "She was a practical person rather than a sentimental one.",
+        "She often forgot to tidy things away.",
+        "She wanted visitors to think her husband was still alive."
+      ],
+      "answer": 1,
+      "evidence": "only, she once told me, because it was a good coat and the hook was free",
+      "explanationEs": "El abrigo seguía allí no por nostalgia, sino 'porque era un buen abrigo y el gancho estaba libre'. Eso confirma que Ruth no era sentimental, sino práctica."
+    },
+    {
+      "n": 4,
+      "stem": "How did the narrator feel when he saw the roses?",
+      "options": [
+        "Annoyed that nobody had looked after them.",
+        "Embarrassed by Mr Okafor's comments about them.",
+        "Sad that they reminded him of his aunt.",
+        "Glad that the garden was not as sad a place as he had pictured."
+      ],
+      "answer": 3,
+      "evidence": "felt oddly relieved",
+      "explanationEs": "Se había imaginado un jardín 'pulcro y melancólico' y, al ver los rosales salvajes y llenos de capullos, se siente aliviado. No expresa enfado, vergüenza ni tristeza específica por las rosas."
+    },
+    {
+      "n": 5,
+      "stem": "What does Mr Okafor's remark about the letters suggest?",
+      "options": [
+        "Ruth valued the narrator's letters more than he had realised.",
+        "Ruth was disappointed by how short the letters were.",
+        "Ruth found the letters amusing rather than touching.",
+        "Ruth showed the letters to all of her neighbours."
+      ],
+      "answer": 0,
+      "evidence": "she read them twice, once to herself and once, very loudly, to the cat",
+      "explanationEs": "Ruth leía cada carta dos veces, una de ellas en voz alta, y las guardaba; el narrador nunca imaginó que le importaran tanto. Nada indica decepción, burla ni que se las enseñara a los vecinos."
+    },
+    {
+      "n": 6,
+      "stem": "What does the narrator mean by 'It's fine as it is' at the end?",
+      "options": [
+        "He thinks the agent is exaggerating the amount of work needed.",
+        "He does not want to spend money improving the garden.",
+        "He has come to like the garden the way his aunt left it.",
+        "He has decided that he will not sell the house after all."
+      ],
+      "answer": 2,
+      "evidence": "was surprised by how much I meant it",
+      "explanationEs": "Responde al comentario del agente sobre 'un poco de trabajo': tras hablar con Okafor ve el jardín salvaje como algo valioso y lo dice en serio. No se habla de dinero ni de que vaya a dejar de vender."
+    }
+  ]
+}
