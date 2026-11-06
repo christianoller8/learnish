@@ -2,6 +2,12 @@
    No component uses literal colours, radii or durations: everything goes through these variables.
    Dark theme: the same block lives under the media query (system) and under [data-theme="dark"] (explicit). */
 
+/* Size of English reading texts (R3). `data-reading-size` is set on <html> from the profile. */
+:root { --reading-scale: 1; }
+:root[data-reading-size="s"] { --reading-scale: 0.889; }
+:root[data-reading-size="l"] { --reading-scale: 1.111; }
+:root[data-reading-size="xl"] { --reading-scale: 1.222; }
+
 :root {
   color-scheme: light;
   --font-ui: "Archivo Variable", "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;

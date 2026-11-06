@@ -164,6 +164,9 @@ export function createCelebrationBus() {
 /** The app-wide bus. */
 export const celebrationBus = createCelebrationBus();
 
+/** Whether celebrations are being retained (a mock exam is in progress). */
+export const isCelebrationHeld = () => celebrationBus.isHeld();
+
 /** @type {typeof celebrationBus.celebrate} */
 export const celebrate = (rewards, options) => celebrationBus.celebrate(rewards, options);
 export const holdCelebrations = () => celebrationBus.holdCelebrations();
