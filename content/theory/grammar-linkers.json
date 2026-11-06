@@ -122,9 +122,9 @@
       "whyEs": "La finalidad se expresa con 'to + infinitivo'; 'for' no se usa con un verbo."
     },
     {
-      "wrong": "He was ill. Therefore he stayed at home.",
-      "right": "He was ill. Therefore, he stayed at home.",
-      "whyEs": "Los conectores formales de resultado llevan una coma después."
+      "wrong": "He was ill, therefore he stayed at home.",
+      "right": "He was ill. Therefore, he stayed at home. / He was ill; therefore, he stayed at home.",
+      "whyEs": "Dos oraciones completas no se unen solo con una coma: usa punto o punto y coma antes de 'therefore', y coma después."
     },
     {
       "wrong": "Because of he was late, we started without him.",

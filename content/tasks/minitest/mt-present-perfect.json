@@ -7,8 +7,7 @@
   "title": "Mini-test: present perfect",
   "difficulty": 2,
   "tags": [
-    "present-perfect",
-    "narrative-tenses"
+    "present-perfect"
   ],
   "instructions": "For questions 1–8, choose the correct option, complete the gap or finish the sentence, as shown in each question.",
   "instructionsEs": "Mini-test de 8 preguntas sobre la ficha de teoría. Sigue la indicación de cada pregunta.",
@@ -65,11 +64,11 @@
     {
       "n": 5,
       "format": "gap",
-      "prompt": "She has lived in Madrid ___ she was a child.",
+      "prompt": "She has lived in Madrid ever ___ she was a child.",
       "answers": [
         "since"
       ],
-      "explanationEs": "'Since' + oración en pasado indica el punto de partida de una situación que continúa."
+      "explanationEs": "'Ever since' + oración en pasado indica el punto de partida de una situación que continúa hasta ahora. Con 'for' haría falta un periodo (for ten years)."
     },
     {
       "n": 6,
@@ -109,14 +108,16 @@
       "before": "She",
       "after": "on a plane before.",
       "answers": [
-        "has never flown"
+        "has never flown",
+        "has never been"
       ],
       "chunks": [
         [
           "has never"
         ],
         [
-          "flown"
+          "flown",
+          "been"
         ]
       ],
       "explanationEs": "'It's the first time + present perfect' equivale a 'never + present perfect + before'."

@@ -32,7 +32,8 @@
     {
       "n": 2,
       "answers": [
-        "so"
+        "so",
+        "such"
       ],
       "tags": [
         "linkers"
@@ -86,7 +87,9 @@
         "if",
         "provided",
         "providing",
-        "assuming"
+        "assuming",
+        "supposing",
+        "as"
       ],
       "tags": [
         "conditionals"

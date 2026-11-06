@@ -57,9 +57,10 @@
       "format": "gap",
       "prompt": "She ___ me that the meeting was cancelled.",
       "answers": [
-        "told"
+        "told",
+        "informed"
       ],
-      "explanationEs": "'Tell' lleva persona como objeto. 'Say' no admite 'me' directamente."
+      "explanationEs": "'Tell' (o 'inform') lleva persona como objeto. 'Say' no admite 'me' directamente."
     },
     {
       "n": 5,

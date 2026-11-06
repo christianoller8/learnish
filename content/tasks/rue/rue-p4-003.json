@@ -136,6 +136,8 @@
       "after": "the doctor's advice.",
       "answers": [
         "should have followed",
+        "should have taken",
+        "should have listened to",
         "should not have ignored"
       ],
       "chunks": [
@@ -145,6 +147,8 @@
         ],
         [
           "followed",
+          "taken",
+          "listened to",
           "ignored"
         ]
       ],

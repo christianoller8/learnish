@@ -64,11 +64,11 @@
     {
       "n": 5,
       "format": "gap",
-      "prompt": "When we were students, we ___ stay up all night talking.",
+      "prompt": "When we were students, we ___ to stay up all night talking.",
       "answers": [
-        "would"
+        "used"
       ],
-      "explanationEs": "Acción repetida en el pasado: 'would' vale. Con 'used' faltaría 'to'."
+      "explanationEs": "Hábito del pasado: 'used to + infinitivo'. Aquí 'to' ya está escrito, así que falta 'used'."
     },
     {
       "n": 6,

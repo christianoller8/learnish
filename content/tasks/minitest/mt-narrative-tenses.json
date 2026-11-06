@@ -66,9 +66,10 @@
       "format": "gap",
       "prompt": "I was reading in bed ___ I heard a strange noise.",
       "answers": [
-        "when"
+        "when",
+        "as"
       ],
-      "explanationEs": "'When' introduce la acción corta que interrumpe a la larga. 'While' no se usa con una acción puntual."
+      "explanationEs": "'When' (o 'as') introduce la acción corta que interrumpe a la larga. 'While' no se usa con una acción puntual."
     },
     {
       "n": 6,
@@ -111,7 +112,8 @@
       "after": "dinner.",
       "answers": [
         "while I was cooking",
-        "while I was making"
+        "while I was making",
+        "while I was preparing"
       ],
       "chunks": [
         [
@@ -119,7 +121,8 @@
         ],
         [
           "I was cooking",
-          "I was making"
+          "I was making",
+          "I was preparing"
         ]
       ],
       "explanationEs": "'While' introduce la acción larga en past continuous; la corta (rang) va en past simple."

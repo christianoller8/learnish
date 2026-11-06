@@ -28,7 +28,7 @@
       "tags": [
         "prepositions"
       ],
-      "explanationEs": "'At the start' y 'from the start' son expresiones habituales: 'desde el principio'. Aquí se acepta cualquiera de las dos."
+      "explanationEs": "'At the start' y 'from the start' son expresiones habituales: 'al principio' (at the start) y 'desde el principio' (from the start). Aquí se acepta cualquiera de las dos."
     },
     {
       "n": 2,
@@ -87,7 +87,9 @@
         "while",
         "whereas",
         "whilst",
-        "but"
+        "but",
+        "although",
+        "though"
       ],
       "tags": [
         "linkers"
