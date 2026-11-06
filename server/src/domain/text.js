@@ -170,7 +170,11 @@ export function normalize(input) {
   // Thousands separators, then everything that is not a letter, digit or apostrophe.
   s = s.replace(/(?<=\d),(?=\d{3}(?!\d))/g, '').replace(/[^a-z0-9'\s]/g, ' ');
   // Apostrophes that do not sit between two letters or digits (quotes, dogs').
-  s = s.replace(/(?<![a-z0-9])'|'(?![a-z0-9])/g, '');
+  // A lone leading 's or 'd (a clitic attached to the word before the gap) is kept for variants().
+  s = s
+    .replace(/(^|\s)'([sd])(?=\s|$)/g, '$1\u0001$2')
+    .replace(/(?<![a-z0-9])'|'(?![a-z0-9])/g, '')
+    .replace(/\u0001/g, "'");
   const tokens = s.split(/\s+/).filter(Boolean);
   return numberWordsToDigits(tokens).map(ukSpelling).join(' ');
 }
@@ -193,7 +197,9 @@ export function variants(normalized) {
   if (tokens.length === 0) return [''];
 
   const options = tokens.map((token) => {
-    const s = /^(.+)'s$/.exec(token);
+    if (token === "'s") return ['has', 'is'];
+    if (token === "'d") return ['had', 'would'];
+    const s =/^(.+)'s$/.exec(token);
     if (s) return [`${s[1]} is`, `${s[1]} has`, `${s[1]}s`];
     const d = /^(.+)'d$/.exec(token);
     if (d) return [`${d[1]} would`, `${d[1]} had`];
@@ -257,7 +263,7 @@ export function countWords(text) {
 export function kwtWordCount(text) {
   const normalized = normalize(text);
   if (normalized === '') return 0;
-  return normalized.split(' ').reduce((total, token) => total + (token.includes("'") ? 2 : 1), 0);
+  return normalized.split(' ').reduce((total, token) => total + (token.includes("'") && token !== "'s" && token !== "'d" ? 2 : 1), 0);
 }
 
 function containsTokens(haystack, needle) {
