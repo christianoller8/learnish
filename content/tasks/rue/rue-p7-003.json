@@ -63,7 +63,7 @@
       "prompt": "carries on working while living on the boat",
       "answer": 1,
       "evidence": "my office is the saloon table",
-      "explanationEs": "Lorna (B) dirige un pequeño negocio de traducción desde la mesa del salón. Samir (C) es un ingeniero ya jubilado."
+      "explanationEs": "Lorna (B) dirige un pequeño negocio de traducción desde la mesa del salón. Samir (C) trabajó cuarenta años diseñando bombas."
     },
     {
       "n": 3,
@@ -76,7 +76,7 @@
       "n": 4,
       "prompt": "admits to being anxious about the safety of family members",
       "answer": 3,
-      "evidence": "Of course I do",
+      "evidence": "People ask if I worry about the children falling in. Of course I do.",
       "explanationEs": "Petra (D) responde 'Of course I do' a si le preocupa que los niños se caigan al agua, y por eso todos llevan chaleco salvavidas."
     },
     {
@@ -84,7 +84,7 @@
       "prompt": "decided to live on a boat after working out that it would cost less than renting",
       "answer": 4,
       "evidence": "did the sums on the back of an envelope",
-      "explanationEs": "Joss (E) hizo las cuentas y compara lo gastado (unos 11 000 libras) con casi 20 000 de alquiler. Lorna (B) paga un amarre caro, no compara con ningún alquiler."
+      "explanationEs": "Joss (E) hizo las cuentas y compara lo gastado (unas 11 000 libras) con casi 20 000 de alquiler. Lorna (B) paga un amarre caro, no compara con ningún alquiler."
     },
     {
       "n": 6,
