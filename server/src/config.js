@@ -31,7 +31,7 @@ export const HOST = '127.0.0.1';
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
 /**
- * @param {{ port?: number, dataDir?: string, contentDir?: string, clientDist?: string, dev?: boolean, sqliteDriver?: string, noBrowser?: boolean }} [options]
+ * @param {{ port?: number, dataDir?: string, contentDir?: string, clientDist?: string, dev?: boolean, sqliteDriver?: string, noBrowser?: boolean, aiFake?: boolean, secretCipher?: string }} [options]
  * @param {Record<string, string|undefined>} [env]
  */
 export function loadConfig(options = {}, env = process.env) {
@@ -47,6 +47,10 @@ export function loadConfig(options = {}, env = process.env) {
     dev: options.dev ?? (env.LEARNISH_DEV === '1' || process.argv.includes('--dev')),
     sqliteDriver: options.sqliteDriver ?? env.LEARNISH_SQLITE_DRIVER ?? 'auto',
     noBrowser: options.noBrowser ?? env.LEARNISH_NO_BROWSER === '1',
+    /** `LEARNISH_AI_FAKE=1`: a simulated Claude for end-to-end tests; it never calls Anthropic. */
+    aiFake: options.aiFake ?? env.LEARNISH_AI_FAKE === '1',
+    /** `LEARNISH_SECRET_CIPHER=dpapi|aes-gcm` forces the cipher of the API key; 'auto' picks by platform. */
+    secretCipher: options.secretCipher ?? env.LEARNISH_SECRET_CIPHER ?? 'auto',
     aiModel: AI_MODEL,
     version: APP_VERSION,
     repoRoot,

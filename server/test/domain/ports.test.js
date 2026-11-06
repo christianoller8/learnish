@@ -15,7 +15,7 @@ describe('ports', () => {
     expect(PORT_METHODS.attempts).toHaveLength(24);
     expect(PORT_METHODS.profile).toEqual(['get', 'update']);
     expect(PORT_METHODS.uow).toEqual(['transaction']);
-    expect(PORT_METHODS.ai).toEqual(['reviewWriting', 'testKey']);
+    expect(PORT_METHODS.ai).toEqual(['reviewWriting', 'explainMistake', 'generateTask', 'reviewSpeaking', 'testKey']);
   });
 
   it('lists the v2.1 ports and the methods they add to the existing ones', () => {

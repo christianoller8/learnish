@@ -70,6 +70,23 @@
 /** @typedef {{ lang: 'en-GB'|'en-US'|'en', engine: 'web-speech'|'manual', edited: boolean, confidence: number|null, wordCount: number, savedAt: number }} TranscriptMeta */
 /** @typedef {object} SpeakingFeedback  Structured output of the Speaking review (R19, SPEAKING_FEEDBACK_SCHEMA). */
 /**
+ * What Claude gets to explain a wrong answer (R10).
+ * @typedef {{ taskType: TaskType, component: Component, format: AnswerFormat, instructions: string,
+ *   context: { sentence?: string, options?: string[], stem?: string, keyword?: string, before?: string, after?: string,
+ *     passage?: string, evidence?: string, sentences?: string[], script?: object[] },
+ *   question: { n: number, stem?: string, options?: string[] }, responseText: string, score: number, maxScore: number,
+ *   reason: string|null, correctAnswers: string[], explanationEs: string }} ExplainInput
+ */
+/** @typedef {{ type: 'rue.p1'|'rue.p2'|'rue.p3'|'rue.p4'|'rue.p5', difficulty: 1|2|3, topic: string|null, avoidTitles: string[], repair: { previous: object, issues: string[] }|null }} GenerateInput */
+/**
+ * What Claude gets to review a Speaking attempt (R19).
+ * @typedef {{ taskType: TaskType, part: 1|2|3|4,
+ *   task: { title: string, examinerPrompt?: string, questions?: string[], question?: string, followUp?: string,
+ *     scenes?: { caption: string, description: string }[], centralQuestion?: string, prompts?: string[], decisionQuestion?: string },
+ *   takes: { recordingId: number, promptIndex: number, promptText: string|null, transcript: string, wordCount: number,
+ *     durationMs: number, wordsPerMinute: number, engine: 'web-speech'|'manual', edited: boolean }[] }} SpeakingReviewInput
+ */
+/**
  * @typedef {{ taskId: string, recordingIds: number[], transcripts: { recordingId: number, promptIndex: number, text: string, wordCount: number }[],
  *   feedback: SpeakingFeedback, model: string, createdAt: number, dayKey: DayKey }} NewSpeakingAiFeedback
  */
@@ -149,7 +166,8 @@
  *   level: { level: number, title: string, xpIntoLevel: number, xpForNextLevel: number|null, progress: number, leveledUp: boolean, previousLevel: number },
  *   badgesUnlocked: { id: string, name: string, descriptionEs: string, icon: string, tier: 'bronze'|'silver'|'gold'|'holo', xp: number }[],
  *   sticker: { number: number, taskId: string, pageId: string, pageTitleEs: string, component: Component, score: number|null, maxScore: number|null, variant: AlbumSticker['variant'], isNew: boolean } | null,
- *   streak: { current: number, longest: number, extendedToday: boolean },
+ *   streak: { current: number, longest: number, extendedToday: boolean, freezes: number, freezeEarned: boolean },
+ *   challengesCompleted: { weekStart: DayKey, slot: 1|2|3, kind: string, titleEs: string, xp: number }[],
  *   dailyGoal: { goalXp: number, todayXp: number, met: boolean, justMet: boolean } }} Rewards
  */
 

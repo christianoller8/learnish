@@ -33,4 +33,17 @@ describe('loadConfig', () => {
     expect(APP_VERSION).toBe('2.1.0');
     expect(loadConfig({ port: 0 }, {}).version).toBe('2.1.0');
   });
+
+  it('turns the simulated AI on only with LEARNISH_AI_FAKE=1', () => {
+    expect(loadConfig({ port: 0 }, {}).aiFake).toBe(false);
+    expect(loadConfig({ port: 0 }, { LEARNISH_AI_FAKE: '1' }).aiFake).toBe(true);
+    expect(loadConfig({ port: 0 }, { LEARNISH_AI_FAKE: 'true' }).aiFake).toBe(false);
+    expect(loadConfig({ port: 0, aiFake: true }, {}).aiFake).toBe(true);
+  });
+
+  it('lets LEARNISH_SECRET_CIPHER choose the cipher of the key and defaults to auto', () => {
+    expect(loadConfig({ port: 0 }, {}).secretCipher).toBe('auto');
+    expect(loadConfig({ port: 0 }, { LEARNISH_SECRET_CIPHER: 'aes-gcm' }).secretCipher).toBe('aes-gcm');
+    expect(loadConfig({ port: 0 }, { LEARNISH_SECRET_CIPHER: 'dpapi' }).secretCipher).toBe('dpapi');
+  });
 });

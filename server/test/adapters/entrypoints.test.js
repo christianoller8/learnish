@@ -32,8 +32,8 @@ describe('public entry points', () => {
     expect(typeof createRecordingStorage).toBe('function');
     expect(typeof createClientErrorLog).toBe('function');
     expect(typeof createAnthropicClient).toBe('function');
-    const client = createAnthropicClient({ model: 'claude-opus-5-5' });
-    expect(Object.keys(client).sort()).toEqual(['reviewWriting', 'testKey']);
+    const client = createAnthropicClient();
+    expect(Object.keys(client).sort()).toEqual(['explainMistake', 'generateTask', 'reviewSpeaking', 'reviewWriting', 'testKey']);
   });
 });
 
