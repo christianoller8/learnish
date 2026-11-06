@@ -1,0 +1,110 @@
+.wrap {
+  margin-top: var(--space-4);
+}
+.area {
+  position: relative;
+  width: 100%;
+}
+.chart {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+}
+.chart text {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  fill: var(--color-text-3);
+  font-weight: 600;
+}
+.grid {
+  stroke: var(--color-line);
+  stroke-width: 1;
+}
+.base {
+  stroke: var(--color-line-strong);
+  stroke-width: 1;
+}
+.line {
+  fill: none;
+  stroke: var(--color-data);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 900ms var(--ease-out) 100ms forwards;
+}
+.dot {
+  fill: var(--color-surface);
+  stroke: var(--color-data);
+  stroke-width: 2;
+  transition: r var(--dur-fast) var(--ease-out);
+}
+.dotActive {
+  fill: var(--color-data);
+}
+.hit {
+  fill: transparent;
+  outline: none;
+}
+.hit:focus-visible {
+  stroke: var(--color-focus);
+  stroke-width: 2;
+  rx: 6;
+}
+.tip {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-size: 13px;
+  line-height: 18px;
+  box-shadow: var(--shadow-pop);
+  opacity: 0;
+  transform: translate(-50%, calc(-100% - 8px)) scale(0.97);
+  transition: opacity 125ms ease-out, transform 125ms ease-out;
+  white-space: nowrap;
+}
+.tipOn {
+  opacity: 1;
+  transform: translate(-50%, calc(-100% - 12px)) scale(1);
+}
+.foot {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 4px;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.table th,
+.table td {
+  padding: 8px 4px;
+  text-align: right;
+  border-bottom: 1px solid var(--color-line);
+}
+.table th:first-child {
+  text-align: left;
+}
+.table thead th {
+  font-size: 12px;
+  color: var(--color-text-3);
+  font-weight: 600;
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+:global(.rm) .line {
+  animation: none;
+  stroke-dashoffset: 0;
+}
