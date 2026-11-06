@@ -18,6 +18,11 @@ const PAGE_TITLES = {
   drill: 'Teoría', exam: 'Simulacros',
 };
 
+/** Spanish title of an album page. */
+export function pageTitleEs(pageId) {
+  return PAGE_TITLES[pageId];
+}
+
 /**
  * Slots of the album in order, numbered globally from 1.
  * @param {{ id: string, type: string, pool: string, title: string, sortOrder: number }[]} tasks
