@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "rue-p7-005",
+  "pool": "practice",
+  "title": "Six city breaks, six verdicts",
+  "difficulty": 2,
+  "tags": [
+    "travel",
+    "culture"
+  ],
+  "instructions": "You are going to read a magazine feature in which six travellers write about a city break. For questions 1–10, choose from the cities (A–F). The sections may be chosen more than once.",
+  "instructionsEs": "Lee los textos y decide en qué sección (A–F) aparece cada afirmación. Una sección puede ser la respuesta de más de una pregunta, pero todas se usan.",
+  "type": "rue.p7",
+  "intro": "Six readers describe what they found when they spent a few days in a European or North African city.",
+  "sections": [
+    {
+      "label": "A",
+      "title": "Dan in Lisbon",
+      "text": [
+        "The hills are no joke. By the end of the second day my legs felt as if I had climbed a mountain, and I began to understand why the locals look so relaxed on the trams. The most famous tram, the 28, is packed from nine o'clock onwards, with passengers photographing each other and nobody actually looking at the city. My advice is to join the queue at the terminus at seven in the morning, when the carriages are half empty and the light on the river is the colour of honey. Then spend the rest of the day somewhere else entirely, preferably sitting down."
+      ]
+    },
+    {
+      "label": "B",
+      "title": "Rosa in Kraków",
+      "text": [
+        "I had read that Kraków was cheap, but I did not believe it until the waiter brought me soup, dumplings and a pancake the size of a pillow, and the bill came to six pounds. I ate like that for four days. The old town is beautiful, but the place that stayed with me was Schindler's factory, now a museum. I walked round it in near silence, and afterwards I sat on a bench outside for half an hour, unable to speak to the friend I was travelling with. It is not an easy visit, but I would not advise anyone to skip it."
+      ]
+    },
+    {
+      "label": "C",
+      "title": "Fiona in Edinburgh",
+      "text": [
+        "I went in August for the festival, which turned out to be the most expensive month of the year. Rooms that cost eighty pounds a night in June were over two hundred in August, so I booked mine back in February and still paid more than I wanted to. My advice is to reserve as early as you possibly can. Then there was the weather: on my first afternoon I experienced bright sun, hailstones and a rainbow, in that order, in about twenty minutes. Locals say you should always carry a jumper, an umbrella and sunglasses at the same time, and having tried it, I agree."
+      ]
+    },
+    {
+      "label": "D",
+      "title": "Tom in Marrakech",
+      "text": [
+        "Nobody had warned me that I would spend half my time wondering whether I was being cheated. A man in the souk told me, kindly, that the street I wanted was closed, then offered to show me another route, and ten minutes later asked for money. A taxi driver 'forgot' to switch on the meter. After a day of this I started rehearsing prices in my head before I even entered a shop. Once I had learnt to smile, bargain and walk away, the city became wonderful: the food, the tiled courtyards, the mint tea. But for a while I was permanently on my guard."
+      ]
+    },
+    {
+      "label": "E",
+      "title": "Hana in Ljubljana",
+      "text": [
+        "I came expecting a capital city and found something closer to a friendly village. The centre is closed to cars, so everybody walks or cycles, and we could cover every sight in a single afternoon. We hired two bicycles for the rest of our stay and rode out to the lake, which took about forty minutes each way and was completely flat. There were almost no queues anywhere, and nobody ever seemed to be in a hurry. If you want shopping or nightlife, go elsewhere. If you want to remember what silence sounds like, this is the place."
+      ]
+    },
+    {
+      "label": "F",
+      "title": "Marcus in Valencia",
+      "text": [
+        "I booked a cheap flight without checking the date, and landed in the middle of Las Fallas, a festival in which the city spends a week building enormous paper sculptures and then sets fire to them. I had no idea. My hotel room was above a street where, at two in the morning, a brass band was playing next to a firework. I did not sleep for four nights and I have never enjoyed a holiday more. On the last night I stood in the crowd watching a sculpture three storeys high burn, with a stranger's child on my shoulders, and I thought: this is what happens when you don't plan."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "prompt": "was surprised by how little a meal cost",
+      "answer": 1,
+      "evidence": "the bill came to six pounds",
+      "explanationEs": "Rosa (B) había leído que Cracovia era barata, pero no lo creyó hasta que la cuenta de una comida enorme fue de seis libras."
+    },
+    {
+      "n": 2,
+      "prompt": "was worried about being overcharged",
+      "answer": 3,
+      "evidence": "wondering whether I was being cheated",
+      "explanationEs": "Tom (D) pasaba la mitad del tiempo preguntándose si lo estaban engañando, y ensayaba precios antes de entrar en las tiendas."
+    },
+    {
+      "n": 3,
+      "prompt": "suggests visiting a famous attraction at an unusual hour to avoid crowds",
+      "answer": 0,
+      "evidence": "join the queue at the terminus at seven in the morning",
+      "explanationEs": "Dan (A) recomienda subir al tranvía 28 a las siete de la mañana, cuando va medio vacío; a partir de las nueve va lleno."
+    },
+    {
+      "n": 4,
+      "prompt": "ended up in the middle of a festival without having planned it",
+      "answer": 5,
+      "evidence": "I booked a cheap flight without checking the date",
+      "explanationEs": "Marcus (F) reservó el vuelo sin mirar la fecha y aterrizó en plenas Fallas. Fiona (C) fue a Edimburgo a propósito por el festival."
+    },
+    {
+      "n": 5,
+      "prompt": "advises making a booking long before the trip because prices rise",
+      "answer": 2,
+      "evidence": "reserve as early as you possibly can",
+      "explanationEs": "Fiona (C) cuenta que en agosto las habitaciones costaban más del doble que en junio, y aconseja reservar con la máxima antelación."
+    },
+    {
+      "n": 6,
+      "prompt": "was struck by how compact the city was",
+      "answer": 4,
+      "evidence": "we could cover every sight in a single afternoon",
+      "explanationEs": "Hana (E) esperaba una capital y encontró algo parecido a un pueblo: vieron todo en una tarde."
+    },
+    {
+      "n": 7,
+      "prompt": "found the ground physically tiring to walk on",
+      "answer": 0,
+      "evidence": "By the end of the second day my legs felt as if I had climbed a mountain",
+      "explanationEs": "Dan (A) acabó el segundo día con las piernas agotadas por las cuestas de Lisboa. En Liubliana (E), en cambio, todo es llano."
+    },
+    {
+      "n": 8,
+      "prompt": "describes weather that changed very quickly",
+      "answer": 2,
+      "evidence": "bright sun, hailstones and a rainbow, in that order, in about twenty minutes",
+      "explanationEs": "Fiona (C) vivió sol, granizo y arcoíris en unos veinte minutos."
+    },
+    {
+      "n": 9,
+      "prompt": "was deeply affected by a visit to a museum",
+      "answer": 1,
+      "evidence": "the place that stayed with me was Schindler's factory",
+      "explanationEs": "Rosa (B) salió del museo de la fábrica de Schindler en silencio y se quedó media hora sentada sin poder hablar."
+    },
+    {
+      "n": 10,
+      "prompt": "hired a bicycle to get around",
+      "answer": 4,
+      "evidence": "We hired two bicycles",
+      "explanationEs": "Hana (E) y su acompañante alquilaron dos bicicletas y fueron hasta el lago. Dan (A) y Marcus (F) no mencionan bicicletas."
+    }
+  ]
+}

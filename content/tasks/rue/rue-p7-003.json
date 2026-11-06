@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "rue-p7-003",
+  "pool": "practice",
+  "title": "Five people who live on boats",
+  "difficulty": 2,
+  "tags": [
+    "home",
+    "travel"
+  ],
+  "instructions": "You are going to read a magazine feature in which five people describe living on a boat. For questions 1–10, choose from the sections (A–E). The sections may be chosen more than once.",
+  "instructionsEs": "Lee los textos y decide en qué sección (A–E) aparece cada afirmación. Una sección puede ser la respuesta de más de una pregunta, pero todas se usan.",
+  "type": "rue.p7",
+  "intro": "Five people explain what it is like to make their home on the water.",
+  "sections": [
+    {
+      "label": "A",
+      "title": "Kit, on the canal",
+      "text": [
+        "Our licence says we cannot stay in the same place for more than fourteen days, which means we spend roughly half our lives untying ropes. Friends assume this must be a nuisance, but I have come to like the rule: it has taken us through three counties, and we have never had the same view for a month. The real enemy is the weather. In January the insides of the windows run with water, because the warm air from our stove meets the cold steel walls, and I mop the ceiling most mornings. We have fitted solar panels, so electricity is no longer a worry, but I would swap them tomorrow for a dry bedroom and a warm floor."
+      ]
+    },
+    {
+      "label": "B",
+      "title": "Lorna, in the marina",
+      "text": [
+        "I run a small translation business, and my office is the saloon table, with a cable to the marina's wi-fi and a view of masts instead of a wall. Clients never guess, except when a gull lands on the cabin roof during a video call, which has happened twice. The thing I resent is the berth fee: nearly four thousand pounds a year to keep the boat in the same spot, which is almost the price of a small car. I know I am paying for security and a power supply, but every spring, when the bill arrives, I wonder what else I could have done with the money, and whether a berth with a view of the harbour is worth quite that much."
+      ]
+    },
+    {
+      "label": "C",
+      "title": "Samir, on a Thames barge",
+      "text": [
+        "After forty years designing pumps, I assumed I would know how to look after a boat. I did not. In the first month the engine overheated, the toilet leaked and a loose pipe flooded the cabin, and I spent my evenings with a manual and a torch, learning what I had never needed to know. Now other owners knock on my cabin door most weekends: someone needs a spare hose, someone wants a second opinion on a strange noise. I never say no. Last Sunday I spent four hours helping a young couple whose generator would not start, and they thanked me with a cake that was, frankly, terrible. I ate every crumb."
+      ]
+    },
+    {
+      "label": "D",
+      "title": "Petra, on a houseboat",
+      "text": [
+        "People ask if I worry about the children falling in. Of course I do. Every child on our pontoon wears a lifejacket from the moment they step off the gangway, and Ollie, who is eight, swims better than I do. The three of us share a bedroom the size of a wardrobe, which sounds terrible, but we spend most of our time outdoors: crabbing from the pontoon, rowing the dinghy and learning the names of the birds. Their school friends are jealous. My daughter Nell, who is five, has told her class that she lives 'in the sea', which is not quite true, but I have not had the heart to correct her yet."
+      ]
+    },
+    {
+      "label": "E",
+      "title": "Joss, on a rusty twenty-footer",
+      "text": [
+        "My flat cost eight hundred pounds a month, for a room with a view of the bins. Then I found this boat, a rusting twenty-footer, for nine thousand pounds, and did the sums on the back of an envelope. I have lived aboard for two years and have spent about eleven thousand pounds in total, including the boat itself, against nearly twenty thousand that I would have paid in rent. The only real chore is water: there is no tap on board, so every other day I carry two heavy cans from the standpipe at the end of the towpath, which gets old very quickly when it is raining. I would not go back."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "prompt": "is required to move the boat to a different place at regular intervals",
+      "answer": 0,
+      "evidence": "cannot stay in the same place for more than fourteen days",
+      "explanationEs": "En la sección A, la licencia les prohíbe quedarse más de catorce días en el mismo sitio. En B pasa lo contrario: la barca está siempre en el mismo amarre."
+    },
+    {
+      "n": 2,
+      "prompt": "carries on working while living on the boat",
+      "answer": 1,
+      "evidence": "my office is the saloon table",
+      "explanationEs": "Lorna (B) dirige un pequeño negocio de traducción desde la mesa del salón. Samir (C) es un ingeniero ya jubilado."
+    },
+    {
+      "n": 3,
+      "prompt": "has had to learn practical skills that were completely new to them",
+      "answer": 2,
+      "evidence": "learning what I had never needed to know",
+      "explanationEs": "Samir (C) creía saber cuidar una barca por ser ingeniero, pero tuvo que aprender con un manual y una linterna lo que nunca había necesitado saber."
+    },
+    {
+      "n": 4,
+      "prompt": "admits to being anxious about the safety of family members",
+      "answer": 3,
+      "evidence": "Of course I do",
+      "explanationEs": "Petra (D) responde 'Of course I do' a si le preocupa que los niños se caigan al agua, y por eso todos llevan chaleco salvavidas."
+    },
+    {
+      "n": 5,
+      "prompt": "decided to live on a boat after working out that it would cost less than renting",
+      "answer": 4,
+      "evidence": "did the sums on the back of an envelope",
+      "explanationEs": "Joss (E) hizo las cuentas y compara lo gastado (unos 11 000 libras) con casi 20 000 de alquiler. Lorna (B) paga un amarre caro, no compara con ningún alquiler."
+    },
+    {
+      "n": 6,
+      "prompt": "has found that cold weather causes problems inside the boat",
+      "answer": 0,
+      "evidence": "the insides of the windows run with water",
+      "explanationEs": "Kit (A) cuenta que en enero las ventanas chorrean por dentro por la condensación, y que seca el techo casi cada mañana."
+    },
+    {
+      "n": 7,
+      "prompt": "feels that the yearly cost of keeping the boat in a fixed place is too high",
+      "answer": 1,
+      "evidence": "The thing I resent is the berth fee",
+      "explanationEs": "Lorna (B) lo que más lamenta es la cuota anual del amarre: casi cuatro mil libras al año. Kit (A) también paga una licencia, pero no se queja de ello."
+    },
+    {
+      "n": 8,
+      "prompt": "is frequently approached by other boat owners for help",
+      "answer": 2,
+      "evidence": "other owners knock on my cabin door most weekends",
+      "explanationEs": "A Samir (C) otros dueños le llaman a la puerta casi cada fin de semana, y él nunca dice que no."
+    },
+    {
+      "n": 9,
+      "prompt": "says the family spends much of its time out of doors",
+      "answer": 3,
+      "evidence": "we spend most of our time outdoors",
+      "explanationEs": "Petra (D) explica que, aunque comparten un dormitorio diminuto, pasan casi todo el tiempo al aire libre: cangrejos, remo y pájaros."
+    },
+    {
+      "n": 10,
+      "prompt": "has to bring basic supplies to the boat by hand",
+      "answer": 4,
+      "evidence": "I carry two heavy cans from the standpipe",
+      "explanationEs": "Joss (E) no tiene grifo a bordo y carga dos bidones pesados desde la toma de agua. La luz de Kit (A) viene de paneles solares, no de transporte a mano."
+    }
+  ]
+}

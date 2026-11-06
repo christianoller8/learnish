@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "rue-p7-008",
+  "pool": "practice",
+  "title": "Six new lives after retirement",
+  "difficulty": 3,
+  "tags": [
+    "health",
+    "culture"
+  ],
+  "instructions": "You are going to read a magazine feature in which six retired people describe a new activity. For questions 1–10, choose from the people (A–F). The sections may be chosen more than once.",
+  "instructionsEs": "Lee los textos y decide en qué sección (A–F) aparece cada afirmación. Una sección puede ser la respuesta de más de una pregunta, pero todas se usan.",
+  "type": "rue.p7",
+  "intro": "Six readers tell us what they have taken up since they stopped working.",
+  "sections": [
+    {
+      "label": "A",
+      "title": "Walter, who watches birds",
+      "text": [
+        "Every morning at half past five I walk eight kilometres along the estuary with binoculars round my neck and a flask of coffee in my pocket. I have seen two hundred and twelve species since I retired, and I record each one in a battered notebook, with the date and a drawing that my wife describes, kindly, as abstract. What I had not expected was what it would do for my body. At my last check-up my doctor said my blood pressure was lower than it had been for twenty years and asked what I had been doing. I told her I had been looking at ducks."
+      ]
+    },
+    {
+      "label": "B",
+      "title": "Pauline, who sings",
+      "text": [
+        "When we moved to a new town after I retired, I knew nobody, and the first three months were very lonely. A neighbour took me to a rehearsal of the community choir, and I sat at the back with my arms folded. Six months later I was singing a solo line in Mozart's Requiem in front of nine hundred people in the cathedral, shaking like a leaf. The choir has become my family: we meet on Tuesday evenings, and afterwards half of us go to the pub, where the basses sing even more loudly than they do in rehearsal."
+      ]
+    },
+    {
+      "label": "C",
+      "title": "Ravi, who plays the piano",
+      "text": [
+        "I always wanted to play the piano, and at sixty-seven I finally bought one. My teacher is nineteen, studies at the music college and is called Imogen. She is extremely patient, which she needs to be. I practise for twenty minutes a day and I am still on the simplest pieces in the book, and I find it infuriating. In my working life I mastered everything quickly, and I do not like being beaten by something that a child can learn. Imogen says my left hand has a mind of its own. She is right, and I am beginning to suspect that it has a better sense of rhythm than the right."
+      ]
+    },
+    {
+      "label": "D",
+      "title": "Edna, who helps at the hospital",
+      "text": [
+        "Two mornings a week I stand behind the counter of the hospital shop, selling newspapers, grapes and cards to people who would rather be somewhere else. I am not paid, and I would not want to be. What I like is being needed. After forty years as a headteacher, retirement felt like being switched off, and for the first year I did not know what to do with my afternoons. Now patients' relatives tell me about their worries while I wrap a bar of chocolate, and I sometimes think I have been more use here than I ever was in a staff meeting."
+      ]
+    },
+    {
+      "label": "E",
+      "title": "Hugh, who traces his family",
+      "text": [
+        "I started tracing my family tree to settle an argument with my brother and ended up with a great-grandfather I never knew existed: a circus acrobat who left Dublin in 1887 and never told his family why. To follow his trail I flew to Ireland twice, and I have spent whole days in a records office where the archivist now greets me by name. My brother has conceded the argument, though he refuses to believe the circus story. So far I have found only one photograph of the man, in which he is standing on his hands, looking cross."
+      ]
+    },
+    {
+      "label": "F",
+      "title": "Marguerite, who paints",
+      "text": [
+        "I played tennis three times a week until arthritis in my wrist put an end to it when I was sixty-four, and for months I was bad-tempered with everybody. My daughter gave me a box of watercolours as a joke. I painted a dreadful jug and, to my surprise, enjoyed it. Ten years later I have held two small exhibitions, and last month a café in the village bought three of my landscapes for forty pounds each, which paid for the frames and a very good lunch. I would not say I have a career, but I now have an excuse to stare at clouds."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "prompt": "values the feeling that other people need them",
+      "answer": 3,
+      "evidence": "What I like is being needed",
+      "explanationEs": "Edna (D) dice que lo que le gusta es sentirse necesitada: tras ser directora durante cuarenta años, la jubilación le parecía estar 'apagada'."
+    },
+    {
+      "n": 2,
+      "prompt": "is taught by someone considerably younger than themselves",
+      "answer": 2,
+      "evidence": "My teacher is nineteen",
+      "explanationEs": "Ravi (C) tiene 67 años y su profesora, Imogen, tiene 19."
+    },
+    {
+      "n": 3,
+      "prompt": "has noticed a health benefit from the activity",
+      "answer": 0,
+      "evidence": "my blood pressure was lower than it had been for twenty years",
+      "explanationEs": "Walter (A) caminó cada mañana y su médica le dijo que tenía la tensión más baja en veinte años."
+    },
+    {
+      "n": 4,
+      "prompt": "learnt something surprising about one of their ancestors",
+      "answer": 4,
+      "evidence": "a great-grandfather I never knew existed",
+      "explanationEs": "Hugh (E) descubrió a un bisabuelo acróbata de circo que ni siquiera sabía que existía."
+    },
+    {
+      "n": 5,
+      "prompt": "took up the activity after having to give up a different one",
+      "answer": 5,
+      "evidence": "arthritis in my wrist put an end to it",
+      "explanationEs": "Marguerite (F) dejó el tenis por la artritis de la muñeca y después empezó a pintar con las acuarelas que le regaló su hija."
+    },
+    {
+      "n": 6,
+      "prompt": "joined a group after moving to a place where they knew no one",
+      "answer": 1,
+      "evidence": "When we moved to a new town after I retired, I knew nobody",
+      "explanationEs": "Pauline (B) se mudó a una ciudad nueva sin conocer a nadie y una vecina la llevó al coro."
+    },
+    {
+      "n": 7,
+      "prompt": "is annoyed by how slowly they are making progress",
+      "answer": 2,
+      "evidence": "I am still on the simplest pieces in the book, and I find it infuriating",
+      "explanationEs": "Ravi (C) practica veinte minutos diarios, sigue con las piezas más sencillas y le parece exasperante."
+    },
+    {
+      "n": 8,
+      "prompt": "has travelled abroad as part of the activity",
+      "answer": 4,
+      "evidence": "I flew to Ireland twice",
+      "explanationEs": "Hugh (E) viajó dos veces a Irlanda para seguir la pista de su bisabuelo."
+    },
+    {
+      "n": 9,
+      "prompt": "has performed in front of a large audience",
+      "answer": 1,
+      "evidence": "in front of nine hundred people in the cathedral",
+      "explanationEs": "Pauline (B) cantó una frase en solitario del Réquiem de Mozart ante novecientas personas en la catedral."
+    },
+    {
+      "n": 10,
+      "prompt": "has earned a small amount of money from the activity",
+      "answer": 5,
+      "evidence": "a café in the village bought three of my landscapes for forty pounds each",
+      "explanationEs": "Marguerite (F) vendió tres paisajes a un café por cuarenta libras cada uno. Edna (D) trabaja de voluntaria y dice que no cobra."
+    }
+  ]
+}

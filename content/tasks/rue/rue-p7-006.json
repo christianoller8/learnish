@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "rue-p7-006",
+  "pool": "practice",
+  "title": "The best advice I ever had",
+  "difficulty": 2,
+  "tags": [
+    "relationships",
+    "work"
+  ],
+  "instructions": "You are going to read a magazine feature in which five readers describe the best advice they have ever been given. For questions 1–10, choose from the readers (A–E). The sections may be chosen more than once.",
+  "instructionsEs": "Lee los textos y decide en qué sección (A–E) aparece cada afirmación. Una sección puede ser la respuesta de más de una pregunta, pero todas se usan.",
+  "type": "rue.p7",
+  "intro": "Five readers tell us about a piece of advice that changed the way they live.",
+  "sections": [
+    {
+      "label": "A",
+      "title": "Leila, a hockey player",
+      "text": [
+        "My first coach told me: 'Always try to be the worst player in the room.' I thought it was a joke until I moved to a club where everybody was better than me. For the first month I was embarrassed by every mistake, and I dreaded Thursday training, when the strongest group arrived. But I got better faster than I ever had before, because there was always someone to copy. Two years later I am captain of the second team, and I have noticed that I now look for the same thing at work: the colleague who knows something I do not, and who is willing to put up with my questions. These days I would never join a team in which I was the best player."
+      ]
+    },
+    {
+      "label": "B",
+      "title": "Joe, an engineer",
+      "text": [
+        "My first manager, a gruff woman called Gwen who left the company years ago, made me write down the reason for every important decision on the day I made it. I found it tedious, and I did it for years only because she checked. Now I do it voluntarily. Reading the old entries is humbling: many of the things I was certain about turned out to be wrong, and a few of the things I worried about never happened. The notebooks sit on a shelf behind my desk, forty-one of them, and they have taught me more about my own judgement than any course I have attended. I recommend the habit to anyone who suspects that they are cleverer than they really are."
+      ]
+    },
+    {
+      "label": "C",
+      "title": "Mariam, a pharmacist",
+      "text": [
+        "When I was a girl my mother used to say, 'You do not have to answer straight away.' It sounds trivial, but it has changed how I live. I used to say yes to everything, because saying no to someone's face was too difficult. Now, when a colleague asks me for a favour, I reply, 'Let me think about it and come back to you,' and I nearly always give a better answer the next morning. I taught the same sentence to my two sons when they were teenagers. My elder son uses it so often on his girlfriend that I am beginning to worry about their future."
+      ]
+    },
+    {
+      "label": "D",
+      "title": "Ben, a sales assistant",
+      "text": [
+        "A man on my street, whom I had only ever greeted with a good morning, asked me one day how my job was going. I mentioned that I was thinking of asking for a pay rise but did not expect to get one. 'Then ask for what you want, not for what you think they will give you,' he said, and went back indoors. It annoyed me for a whole evening. The next week I asked for twenty per cent more instead of the five I had planned. I did not get twenty, but I got twelve, and I am fairly certain that I would have got five. I never found out his name."
+      ]
+    },
+    {
+      "label": "E",
+      "title": "Priya, a student",
+      "text": [
+        "A friend told me, 'You are comparing your chapter three with everyone else's chapter twenty.' I was twenty-two, newly graduated and miserable, spending hours every evening looking at photographs of people who seemed to have bought houses, started companies or run marathons. Her sentence was so exact that I put the phone down. I deleted most of my social media accounts the following weekend, and now I spend about ten minutes a day on the one I kept, usually looking at pictures of dogs. I am not suddenly successful, but I am a good deal less unhappy, and I sleep better as well."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "prompt": "has learnt that it is acceptable to take time before giving a reply",
+      "answer": 2,
+      "evidence": "You do not have to answer straight away",
+      "explanationEs": "El consejo de la madre de Mariam (C) es que no hace falta responder enseguida, y ahora pide tiempo antes de contestar a sus compañeros."
+    },
+    {
+      "n": 2,
+      "prompt": "felt uncomfortable at first when putting the advice into practice",
+      "answer": 0,
+      "evidence": "For the first month I was embarrassed by every mistake",
+      "explanationEs": "Leila (A) se sintió avergonzada por cada error durante el primer mes en el club nuevo. Ben (D) se molestó con el consejo, pero no al ponerlo en práctica."
+    },
+    {
+      "n": 3,
+      "prompt": "was given the advice by someone they hardly knew",
+      "answer": 3,
+      "evidence": "whom I had only ever greeted with a good morning",
+      "explanationEs": "Ben (D) recibió el consejo de un vecino al que solo había saludado y cuyo nombre nunca llegó a saber."
+    },
+    {
+      "n": 4,
+      "prompt": "keeps a written record so that earlier decisions can be checked later",
+      "answer": 1,
+      "evidence": "write down the reason for every important decision on the day I made it",
+      "explanationEs": "Joe (B) anota el motivo de cada decisión importante y relee los cuadernos viejos para comprobar si se equivocó."
+    },
+    {
+      "n": 5,
+      "prompt": "now spends much less time doing something online than before",
+      "answer": 4,
+      "evidence": "I deleted most of my social media accounts",
+      "explanationEs": "Priya (E) borró casi todas sus cuentas de redes sociales y ahora dedica unos diez minutos al día a la que conservó."
+    },
+    {
+      "n": 6,
+      "prompt": "improved quickly by spending time with people who were more skilled",
+      "answer": 0,
+      "evidence": "I got better faster than I ever had before, because there was always someone to copy",
+      "explanationEs": "Leila (A) mejoró más rápido que nunca al jugar con personas mejores, porque siempre había alguien a quien imitar."
+    },
+    {
+      "n": 7,
+      "prompt": "has taught the advice to their own children",
+      "answer": 2,
+      "evidence": "I taught the same sentence to my two sons",
+      "explanationEs": "Mariam (C) enseñó la misma frase a sus dos hijos cuando eran adolescentes."
+    },
+    {
+      "n": 8,
+      "prompt": "achieved a better result by asking for more than they had expected to get",
+      "answer": 3,
+      "evidence": "I asked for twenty per cent more instead of the five I had planned",
+      "explanationEs": "Ben (D) pidió un 20 % en vez del 5 % que pensaba y consiguió un 12 %: más de lo que habría obtenido pidiendo menos."
+    },
+    {
+      "n": 9,
+      "prompt": "was given the advice by someone who was their manager",
+      "answer": 1,
+      "evidence": "My first manager, a gruff woman called Gwen",
+      "explanationEs": "Joe (B) recibió la costumbre de su primera jefa, Gwen, que comprobaba que lo hiciera. El entrenador de Leila (A) no es su jefe."
+    },
+    {
+      "n": 10,
+      "prompt": "felt that the advice described their situation very precisely",
+      "answer": 4,
+      "evidence": "Her sentence was so exact",
+      "explanationEs": "Priya (E) dice que la frase de su amiga fue tan exacta que dejó el teléfono en ese momento."
+    }
+  ]
+}
