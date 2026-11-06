@@ -189,6 +189,23 @@ describe('MigrationService', () => {
     expect(makeEnv().services.migration.status()).toEqual({ status: 'pending' });
   });
 
+  it('books the imported XP to a past day: today is not studied, no goal, no streak badges', () => {
+    const env = makeEnv();
+    const history = Array.from({ length: 100 }, (_, i) => ({ date: `2026-0${1 + Math.floor(i / 30)}-${String(1 + (i % 30)).padStart(2, '0')}`, correct: 1, total: 1 }));
+    const result = env.services.migration.importLegacy({ sourceKey: 'b2prep_state_v2', state: { history } });
+    expect(result.status).toBe('imported');
+    const imported = result.rewards.items.find((i) => i.source === 'legacy_import').amount;
+    expect(imported).toBeGreaterThan(100);
+    expect(env.adapters.xp.totalForDay('2026-11-05')).toBe(0);
+    expect(env.adapters.studyDays.listStudiedDays()).not.toContain('2026-11-05');
+    expect(env.adapters.studyDays.get('2026-11-05')?.goalMet ?? false).toBe(false);
+    expect(result.rewards.items.some((i) => i.source === 'daily_goal')).toBe(false);
+    expect(result.rewards.streak).toMatchObject({ current: 0, extendedToday: false });
+    expect(result.rewards.dailyGoal).toMatchObject({ todayXp: 0, met: false, justMet: false });
+    expect(env.adapters.badges.listUnlocked().map((b) => b.badgeId).filter((id) => /streak|goal/.test(id))).toEqual([]);
+    expect(env.adapters.xp.totalForDay('2026-11-05')).toBe(0);
+  });
+
   it('imports the exam date and study days, once, with XP', async () => {
     const env = makeEnv();
     const result = env.services.migration.importLegacy({ sourceKey: 'b2prep_state_v2', state: STATE });
@@ -196,7 +213,7 @@ describe('MigrationService', () => {
     expect(result.summary).toMatchObject({ examDateImported: true, studyDaysImported: 4, xpGranted: 40, ignoredFields: ['stats'] });
     expect(result.rewards.items.find((i) => i.source === 'legacy_import').amount).toBe(40);
     expect(env.adapters.profile.get().examDate).toBe('2027-02-10');
-    expect(env.adapters.studyDays.listStudiedDays()).toEqual(['2026-10-01', '2026-11-02', '2026-11-03', '2026-11-04', '2026-11-05']);
+    expect(env.adapters.studyDays.listStudiedDays()).toEqual(['2026-10-01', '2026-11-02', '2026-11-03', '2026-11-04']);
     expect(env.services.migration.status()).toMatchObject({ status: 'imported', importedAt: env.clock.now() });
     const again = env.services.migration.importLegacy({ sourceKey: 'b2prep_state_v2', state: STATE });
     expect(again).toMatchObject({ status: 'already_imported' });

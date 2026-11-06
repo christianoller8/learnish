@@ -49,7 +49,7 @@ export function createGamificationService({ adapters, clock }) {
    * Applies the XP items of a use case and builds the Rewards (order of §6.4).
    * Call it inside the transaction of the use case.
    *
-   * @param {{ now?: number, day?: string, firstScore?: number, firstMax?: number, reviews?: number, tasksCompleted?: number,
+   * @param {{ now?: number, day?: string, xpDay?: string, skipStreakBadges?: boolean, firstScore?: number, firstMax?: number, reviews?: number, tasksCompleted?: number,
    *   vocabReviews?: number, minutes?: number, perfectTaskEvent?: boolean,
    *   firstCompletion?: { taskId: string, score: number|null, maxScore: number|null } }} ctx
    * @param {{ source: string, amount: number, refType?: string|null, refId?: string|number|null, idempotencyKey?: string|null }[]} items
@@ -66,6 +66,8 @@ export function createGamificationService({ adapters, clock }) {
     const granted = [];
     const grant = (item, extra = {}) => {
       if (item.amount <= 0) return false;
+      // `ctx.xpDay` books every XP of this call to another day (legacy import): today stays untouched.
+      const bookedDay = ctx.xpDay ?? day;
       const inserted = xp.insert({
         source: item.source,
         amount: item.amount,
@@ -73,11 +75,11 @@ export function createGamificationService({ adapters, clock }) {
         refId: item.refId === undefined || item.refId === null ? null : String(item.refId),
         idempotencyKey: item.idempotencyKey ?? null,
         occurredAt: now,
-        dayKey: day,
+        dayKey: bookedDay,
       });
       if (inserted) {
         granted.push({ ...xpItem(item.source, item.amount), ...extra });
-        studyDays.addToDay(day, { xp: item.amount });
+        studyDays.addToDay(bookedDay, { xp: item.amount });
       }
       return inserted;
     };
@@ -118,7 +120,8 @@ export function createGamificationService({ adapters, clock }) {
       const unlocked = [];
       for (let round = 0; round < 3; round += 1) {
         const total = xp.total();
-        const stats = collectStats(day, levelInfo(total).level, Boolean(ctx.perfectTaskEvent), currentStreak(day).current);
+        // Imported days are not a streak earned by studying: streak badges wait for real study.
+        const stats = collectStats(day, levelInfo(total).level, Boolean(ctx.perfectTaskEvent), ctx.skipStreakBadges ? 0 : currentStreak(day).current);
         const fresh = evaluateBadges(stats, badges.listUnlocked().map((b) => b.badgeId));
         if (fresh.length === 0) break;
         for (const id of fresh) {
