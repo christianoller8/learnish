@@ -76,7 +76,7 @@
       "stem": "What is special about the new gym?",
       "options": [
         "It has facilities other gyms do not have.",
-        "It gives a discount to students.",
+        "It is cheaper than other gyms.",
         "It is open all day and night."
       ],
       "answer": 2,
@@ -84,10 +84,10 @@
         {
           "speaker": "Announcer",
           "voice": "female",
-          "text": "Are you tired of gyms that close just when you finish work? Welcome to Energy Zone, the new fitness centre on Station Road. Whether you finish at six or at midnight, our doors are open day and night, every day of the year. Yes, you heard correctly. We never close. We have a swimming pool, a climbing wall and over a hundred machines, but you'll find those at other gyms, too. Students get ten per cent off, and everyone can try us out free for a week. Come in, meet our trainers, and join today. Energy Zone. Your fitness, your time."
+          "text": "Are you tired of gyms that close just when you finish work? Welcome to Energy Zone, the new fitness centre on Station Road. Whether you finish at six or at midnight, our doors are open day and night, every day of the year. Yes, you heard correctly. We never close. We have a swimming pool, a climbing wall and over a hundred machines, but you'll find those at other gyms, too. Our prices are the same as at other gyms, but we never close, and everyone can try us out free for a week. Come in, meet our trainers, and join today. Energy Zone. Your fitness, your time."
         }
       ],
-      "explanationEs": "La piscina y el rocódromo están en otros gimnasios ('you'll find those at other gyms, too') y el descuento a estudiantes es un extra. Lo especial es que nunca cierra."
+      "explanationEs": "La piscina y el rocódromo están en otros gimnasios ('you'll find those at other gyms, too') y los precios son iguales que en otros gimnasios. Lo especial es que nunca cierra."
     },
     {
       "n": 4,
