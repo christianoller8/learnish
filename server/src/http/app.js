@@ -62,6 +62,7 @@ export async function buildApp({ services, config, logger = false }) {
 
   app.setNotFoundHandler((request, reply) => {
     if (request.url.startsWith('/api')) return reply.code(404).send(errorBody('NOT_FOUND', 'No existe ese recurso.'));
+    if ((request.method === 'GET' || request.method === 'HEAD') && app.hasDecorator('serveIndex')) return app.serveIndex(reply);
     return reply.code(404).type('text/plain; charset=utf-8').send('No encontrado');
   });
   return app;
