@@ -98,7 +98,7 @@ export function productionRoutes(app, services) {
     },
   }, async (request) => exam.saveAnswers(request.params.id, request.body.answers));
   app.post('/api/exam-sessions/:id/timer', {
-    schema: { params: params({ id: intId }), body: object({ action: { enum: ['heartbeat', 'pause', 'resume'] } }, ['action']) },
+    schema: { params: params({ id: intId }), body: object({ action: { enum: ['heartbeat', 'pause', 'resume', 'settle'] } }, ['action']) },
   }, async (request) => exam.timer(request.params.id, request.body.action));
   app.post('/api/exam-sessions/:id/papers/:paper/submit', {
     schema: { params: params({ id: intId, paper: paperName }) },

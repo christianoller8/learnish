@@ -310,7 +310,8 @@ export function createExamService({ adapters, clock, gamification, writingServic
       if ((action === 'pause' || action === 'resume') && !session.allowPause) throw conflict('Este simulacro está en modo examen: no se puede pausar.');
       const now = clock.now();
       const state = session.papers[paper];
-      const next = action === 'heartbeat' ? heartbeat(state.timer, now) : action === 'pause' ? pause(state.timer, now) : resume(state.timer, now);
+      // settle: a freshly mounted runner pauses a still-running paper, charged only up to its last heartbeat. It never submits.
+      const next = action === 'heartbeat' ? heartbeat(state.timer, now) : action === 'settle' ? settleOnLoad(state.timer) : action === 'pause' ? pause(state.timer, now) : resume(state.timer, now);
       setPaper(session, paper, { timer: next });
       return { timer: { remainingMs: remainingMs(next, now), running: isRunning(next), endsAt: next.endsAt } };
     });
