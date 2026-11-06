@@ -5,7 +5,8 @@ import { defineConfig } from '@playwright/test';
 // integrated yet (or with LEARNISH_E2E_MOCK=1) it falls back to e2e/support/mock-server.mjs, which serves
 // client/dist and a small subset of the REST contract.
 const useMock = process.env.LEARNISH_E2E_MOCK === '1' || !existsSync('server/src/main.js');
-const port = 5399;
+// Each parallel agent/worktree sets its own LEARNISH_E2E_PORT so it never reuses another tree's server.
+const port = Number(process.env.LEARNISH_E2E_PORT ?? 5399);
 
 export default defineConfig({
   testDir: 'e2e',
