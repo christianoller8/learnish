@@ -46,7 +46,7 @@
       "label": "E",
       "title": "Hana in Ljubljana",
       "text": [
-        "I came expecting a capital city and found something closer to a friendly village. The centre is closed to cars, so everybody walks or cycles, and we could cover every sight in a single afternoon. We hired two bicycles for the rest of our stay and rode out to the lake, which took about forty minutes each way and was completely flat. There were almost no queues anywhere, and nobody ever seemed to be in a hurry. If you want shopping or nightlife, go elsewhere. If you want to remember what silence sounds like, this is the place."
+        "I came expecting a capital city and found something closer to a friendly village. The centre is closed to cars, so everybody walks or cycles, and we could cover every sight in a single afternoon. We hired two bicycles for the rest of our stay and rode out to the park and the woods beyond it, which took about forty minutes each way and was completely flat. There were almost no queues anywhere, and nobody ever seemed to be in a hurry. If you want shopping or nightlife, go elsewhere. If you want to remember what silence sounds like, this is the place."
       ]
     },
     {
@@ -102,9 +102,9 @@
     },
     {
       "n": 7,
-      "prompt": "found the ground physically tiring to walk on",
+      "prompt": "found the terrain physically tiring to get around",
       "answer": 0,
-      "evidence": "By the end of the second day my legs felt as if I had climbed a mountain",
+      "evidence": "The hills are no joke. By the end of the second day my legs felt as if I had climbed a mountain",
       "explanationEs": "Dan (A) acabó el segundo día con las piernas agotadas por las cuestas de Lisboa. En Liubliana (E), en cambio, todo es llano."
     },
     {
@@ -126,7 +126,7 @@
       "prompt": "hired a bicycle to get around",
       "answer": 4,
       "evidence": "We hired two bicycles",
-      "explanationEs": "Hana (E) y su acompañante alquilaron dos bicicletas y fueron hasta el lago. Dan (A) y Marcus (F) no mencionan bicicletas."
+      "explanationEs": "Hana (E) y su acompañante alquilaron dos bicicletas y fueron hasta el parque y el bosque. Dan (A) y Marcus (F) no mencionan bicicletas."
     }
   ]
 }

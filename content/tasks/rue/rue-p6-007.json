@@ -34,7 +34,7 @@
     {
       "n": 1,
       "answer": 6,
-      "explanationEs": "La frase anuncia que encontrar un curso fue difícil y la siguiente lo ilustra con detalles (curso lejano, lista de espera, horario imposible). No encaja en el hueco 3, que trata de construir la aplicación."
+      "explanationEs": "La frase anuncia que encontrar un curso fue difícil y la siguiente lo ilustra con detalles (curso lejano, lista de espera, horario imposible)."
     },
     {
       "n": 2,
@@ -49,7 +49,7 @@
     {
       "n": 4,
       "answer": 1,
-      "explanationEs": "'Their feedback' retoma lo que dijeron los tres signantes sordos al probar el programa, y prepara 'The hardest thing was facial expression': las manos no eran toda la historia."
+      "explanationEs": "'Their feedback' retoma los comentarios de quienes probaron las primeras versiones, y prepara 'The hardest thing was facial expression': las manos no eran toda la historia."
     },
     {
       "n": 5,

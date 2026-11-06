@@ -44,7 +44,7 @@
     },
     {
       "label": "E",
-      "title": "Priya, a student",
+      "title": "Priya, a graduate",
       "text": [
         "A friend told me, 'You are comparing your chapter three with everyone else's chapter twenty.' I was twenty-two, newly graduated and miserable, spending hours every evening looking at photographs of people who seemed to have bought houses, started companies or run marathons. Her sentence was so exact that I put the phone down. I deleted most of my social media accounts the following weekend, and now I spend about ten minutes a day on the one I kept, usually looking at pictures of dogs. I am not suddenly successful, but I am a good deal less unhappy, and I sleep better as well."
       ]
@@ -109,7 +109,7 @@
     },
     {
       "n": 9,
-      "prompt": "was given the advice by someone who was their manager",
+      "prompt": "was given the advice by a person in charge of them at work",
       "answer": 1,
       "evidence": "My first manager, a gruff woman called Gwen",
       "explanationEs": "Joe (B) recibió la costumbre de su primera jefa, Gwen, que comprobaba que lo hiciera. El entrenador de Leila (A) no es su jefe."
