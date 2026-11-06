@@ -121,6 +121,51 @@ describe('useRecorder', () => {
     expect(track.stop).toHaveBeenCalled();
   });
 
+  it('stops the microphone when the component unmounts while the permission is pending', async () => {
+    let grant;
+    navigator.mediaDevices.getUserMedia.mockImplementation(() => new Promise((resolve) => (grant = resolve)));
+    const created = vi.fn();
+    vi.stubGlobal('MediaRecorder', class extends FakeRecorder {
+      constructor(...args) {
+        super(...args);
+        created();
+      }
+    });
+    const { result, unmount } = renderHook(() => useRecorder({}));
+    let started;
+    act(() => {
+      started = result.current.start();
+    });
+    unmount();
+    await act(async () => {
+      grant(stream);
+      await started;
+    });
+    expect(track.stop).toHaveBeenCalled();
+    expect(created).not.toHaveBeenCalled();
+  });
+
+  it('ignores a second start while the first one is still asking for the microphone or recording', async () => {
+    let grant;
+    navigator.mediaDevices.getUserMedia.mockImplementation(() => new Promise((resolve) => (grant = resolve)));
+    const { result } = renderHook(() => useRecorder({}));
+    let first;
+    let second;
+    act(() => {
+      first = result.current.start();
+      second = result.current.start();
+    });
+    await act(async () => {
+      grant(stream);
+      await first;
+    });
+    expect(await second).toBe(false);
+    expect(navigator.mediaDevices.getUserMedia).toHaveBeenCalledTimes(1);
+    expect(await act(async () => result.current.start())).toBe(false);
+    expect(navigator.mediaDevices.getUserMedia).toHaveBeenCalledTimes(1);
+    expect(result.current.state.status).toBe('recording');
+  });
+
   it('reports a denied permission', async () => {
     navigator.mediaDevices.getUserMedia.mockRejectedValue({ name: 'NotAllowedError' });
     const { result } = renderHook(() => useRecorder({}));
