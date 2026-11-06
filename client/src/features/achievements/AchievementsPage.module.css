@@ -1,0 +1,22 @@
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+.tabs {
+  margin-top: calc(var(--space-2) * -1);
+}
+.panel {
+  animation: panelIn 220ms var(--ease-out) both;
+}
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+:global(.rm) .panel {
+  animation: none;
+}
