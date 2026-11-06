@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "rue-p2-006",
+  "type": "rue.p2",
+  "pool": "practice",
+  "title": "Sharing the office",
+  "difficulty": 2,
+  "tags": [
+    "relative-clauses",
+    "prepositions",
+    "work"
+  ],
+  "instructions": "For questions 1–8, read the text below and think of the word which best fits each gap. Use only one word in each gap.",
+  "instructionsEs": "Lee el texto y escribe una sola palabra en cada hueco.",
+  "text": [
+    "Coworking spaces, where people from different companies share desks, meeting rooms and a kitchen, {{1}} become increasingly popular in recent years. They appeal in particular to freelancers, {{2}} often feel isolated when they work alone at home. Many users say that the biggest benefit is not the low cost {{3}} the sense of community.",
+    "Of course, not everyone is convinced. Noise can be a problem, particularly when someone takes a long phone call {{4}} others are trying to concentrate. Some people also find it hard to discuss sensitive matters, {{5}} as contracts or salaries, in such an open space. To deal {{6}} these complaints, many managers have introduced quiet rooms where phone calls are not allowed.",
+    "Despite these drawbacks, the trend shows no sign of slowing {{7}}. Some experts predict that, by the end of the decade, one in ten office workers will be based in a shared space, and that this will change the {{8}} we think about working life."
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "answers": [
+        "have"
+      ],
+      "tags": [
+        "present-perfect"
+      ],
+      "explanationEs": "Present perfect con 'in recent years': 'have become'. El sujeto es plural ('Coworking spaces')."
+    },
+    {
+      "n": 2,
+      "answers": [
+        "who"
+      ],
+      "tags": [
+        "relative-clauses"
+      ],
+      "explanationEs": "Relativo no especificativo (entre comas) con antecedente de persona ('freelancers'): 'who'. No se usa 'that' tras coma."
+    },
+    {
+      "n": 3,
+      "answers": [
+        "but"
+      ],
+      "tags": [
+        "linkers"
+      ],
+      "explanationEs": "Estructura 'not X but Y' (no es X sino Y): 'not the low cost but the sense of community'."
+    },
+    {
+      "n": 4,
+      "answers": [
+        "while",
+        "whilst",
+        "when",
+        "as",
+        "and"
+      ],
+      "tags": [
+        "linkers"
+      ],
+      "explanationEs": "Une dos acciones simultáneas: alguien habla por teléfono mientras otros intentan concentrarse. Valen while, whilst, when, as y también 'and'."
+    },
+    {
+      "n": 5,
+      "answers": [
+        "such"
+      ],
+      "tags": [
+        "fixed-phrases"
+      ],
+      "explanationEs": "'Such as' = como, para dar ejemplos ('sensitive matters such as contracts')."
+    },
+    {
+      "n": 6,
+      "answers": [
+        "with"
+      ],
+      "tags": [
+        "prepositions"
+      ],
+      "explanationEs": "'Deal with' = hacer frente a, ocuparse de."
+    },
+    {
+      "n": 7,
+      "answers": [
+        "down",
+        "up"
+      ],
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "explanationEs": "'Slow down' = ir más despacio, perder ritmo. También existe 'slow up', menos frecuente."
+    },
+    {
+      "n": 8,
+      "answers": [
+        "way"
+      ],
+      "tags": [
+        "fixed-phrases"
+      ],
+      "explanationEs": "'The way we think' = la forma en que pensamos. Con 'way' no hace falta ningún relativo."
+    }
+  ]
+}
