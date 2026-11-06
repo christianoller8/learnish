@@ -4,12 +4,12 @@ import { errorMessage } from '../../lib/api/errors.js';
 import { useSkeletonGate } from '../../lib/utils/useSkeletonGate.js';
 import { useAlbum } from '../practice/hooks.js';
 import { estimatedMinutes } from '../practice/taskMeta.js';
-import { useWritingTasks } from './hooks.js';
+import { useAllSubmissions, useWritingTasks } from './hooks.js';
 import styles from './WritingHomePage.module.css';
 
 const GENRE_LABEL = { essay: 'Essay', article: 'Article', email: 'Email', letter: 'Letter', report: 'Report', review: 'Review' };
 
-function Row({ task, number }) {
+function Row({ task, number, deliveries }) {
   return (
     <li className={styles.row}>
       <Link href={`/writing/task/${task.id}`} className={styles.link}>
@@ -39,6 +39,11 @@ function Row({ task, number }) {
           Ver mi entrega
         </Button>
       )}
+      {deliveries > 0 && (
+        <Button variant="ghost" size="sm" href={`/writing/task/${task.id}/history`} className={styles.secondary}>
+          Historial ({deliveries})
+        </Button>
+      )}
     </li>
   );
 }
@@ -47,6 +52,8 @@ function Row({ task, number }) {
 export default function WritingHomePage() {
   const tasks = useWritingTasks();
   const album = useAlbum();
+  const all = useAllSubmissions();
+  const deliveriesOf = (taskId) => (all.data?.items ?? []).filter((s) => s.taskId === taskId && s.status === 'submitted' && s.examSessionId == null).length;
   const showSkeleton = useSkeletonGate(tasks.isPending);
   const numberOf = (taskId) => album.data?.pages.flatMap((p) => p.stickers).find((s) => s.taskId === taskId)?.number ?? null;
   const items = tasks.data?.items ?? [];
@@ -86,7 +93,7 @@ export default function WritingHomePage() {
                 <p className={styles.sectionLead}>{lead}</p>
                 <ul className={styles.list}>
                   {list.map((task) => (
-                    <Row key={task.id} task={task} number={numberOf(task.id)} />
+                    <Row key={task.id} task={task} number={numberOf(task.id)} deliveries={deliveriesOf(task.id)} />
                   ))}
                 </ul>
               </section>
