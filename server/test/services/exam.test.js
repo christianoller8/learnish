@@ -195,6 +195,20 @@ describe('ExamService.submitPaper', () => {
     expect(env.adapters.srs.get('error', 'mock1-rue-p1.1')).not.toBeNull();
   });
 
+  it('unanswered questions are recorded but pay no question XP', () => {
+    const env = makeEnv();
+    const session = open(env);
+    const { rewards } = submitRue(env, session, [{ questionId: 'mock1-rue-p2.1', response: { text: 'at' } }]);
+    expect(env.adapters.attempts.hasAnyAttempt('mock1-rue-p1.1')).toBe(true);
+    expect(env.adapters.attempts.hasAnyAttempt('mock1-rue-p2.2')).toBe(true);
+    const questionItems = rewards.items.filter((i) => i.source.startsWith('question_'));
+    expect(questionItems).toHaveLength(1);
+    expect(env.adapters.xp.total()).toBe(rewards.xpTotal);
+    const other = makeEnv();
+    const empty = submitRue(other, open(other), []);
+    expect(empty.rewards.items.some((i) => i.source.startsWith('question_'))).toBe(false);
+  });
+
   it('a repeated session of the same exam pays less XP', () => {
     const env = makeEnv();
     const first = open(env);

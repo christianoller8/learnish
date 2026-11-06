@@ -154,7 +154,9 @@ export function createExamService({ adapters, clock, gamification, writingServic
       for (const question of content.listQuestions(taskId)) {
         const response = stored[question.id] ?? blankResponse(question.format);
         const recorded = recordAnswer(adapters, when, { sessionId, mode: 'mock', task, question, response });
-        items.push(recorded.item);
+        // A question left blank is still recorded (it is a first attempt that failed) but pays nothing.
+        const unanswered = stored[question.id] === undefined || recorded.grade.reason === 'blank';
+        items.push(unanswered ? { ...recorded.item, amount: 0 } : recorded.item);
         score += recorded.grade.score;
         max += recorded.grade.maxScore;
         const bucket = (totals[question.component] ??= { raw: 0, max: 0 });
