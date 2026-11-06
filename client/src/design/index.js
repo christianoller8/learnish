@@ -17,3 +17,4 @@ export { Tooltip } from './ui/Tooltip.jsx';
 export { TimerChip, timerTone } from './ui/TimerChip.jsx';
 export { Menu } from './ui/Menu.jsx';
 export { Sheet } from './ui/Sheet.jsx';
+export { SCENE_CATEGORIES, SCENE_ICON, SCENE_KEYWORDS, layoutScene, sceneCategory } from './icons/scenes.js';

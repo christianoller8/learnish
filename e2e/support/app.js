@@ -1,3 +1,4 @@
+/* global window -- used inside page.evaluate, which runs in the browser */
 import { expect } from '@playwright/test';
 
 /**

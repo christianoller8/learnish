@@ -161,3 +161,13 @@
 :global(.rm) .avatar:active {
   transform: none;
 }
+
+/* On very narrow phones the page title would be squeezed to an initial: the h1 of the page says it anyway. */
+@media (max-width: 440px) {
+  .mobileTitle {
+    display: none;
+  }
+  .search {
+    margin-left: auto;
+  }
+}

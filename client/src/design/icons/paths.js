@@ -1,3 +1,5 @@
+import { SCENE_ICONS } from './sceneIcons.js';
+
 /**
  * Learnish icon set (DESIGN.md §5.1): 24 x 24 grid, 1.75 stroke, round caps and joins,
  * `currentColor`. Entries with `fill: true` are solid glyphs. Markup is trusted static SVG.
@@ -102,6 +104,9 @@ export const ICONS = {
   'graduation-cap': { body: '<path d="M2.500 9.500 12 5l9.500 4.500L12 14z"/><path d="M6.500 11.500V16c1.500 1.700 3.400 2.500 5.500 2.500s4-.8 5.500-2.500v-4.500"/><path d="M21.500 9.500V15"/>' },
   mountain: { body: '<path d="m2.500 19.500 6.500-12 4 7 2.500-4 6 9z"/>' },
   crown: { body: '<path d="m3.500 8 4.500 4 4-6.500 4 6.500 4.500-4-1.500 11h-14z"/>' },
+
+  // Speaking scene pictograms
+  ...SCENE_ICONS,
 };
 
 /**
