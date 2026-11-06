@@ -14,6 +14,7 @@ import { AlbumStrip } from './AlbumStrip.jsx';
 import { GoalCard } from './GoalCard.jsx';
 import { Hero } from './Hero.jsx';
 import { PlanSection } from './PlanSection.jsx';
+import { ReadinessChip } from './ReadinessChip.jsx';
 import { Skills } from './Skills.jsx';
 import { WeakSpot } from './WeakSpot.jsx';
 import styles from './DashboardPage.module.css';
@@ -88,7 +89,10 @@ export default function DashboardPage() {
         ) : (
           <Hero profile={profile.data} plan={plan.data} errorsDue={review.data?.errors.due ?? 0} loading={profile.isPending || plan.isPending} />
         )}
-        <GoalCard today={today} />
+        <div className={styles.side}>
+          <GoalCard today={today} />
+          <ReadinessChip />
+        </div>
       </div>
 
       <div className={styles.grid}>

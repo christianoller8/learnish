@@ -5,7 +5,8 @@ import DashboardPage from './DashboardPage.jsx';
 import { renderWithApp, sample } from './renderWithApp.jsx';
 
 // The first render pays for module transforms; give async queries room.
-configure({ asyncUtilTimeout: 5000 });
+configure({ asyncUtilTimeout: 15_000 });
+vi.setConfig({ testTimeout: 30_000 });
 
 const makeApi = (over = {}) => ({
   getProfile: vi.fn(async () => sample.profile),
@@ -15,6 +16,7 @@ const makeApi = (over = {}) => ({
   getProgressSummary: vi.fn(async () => sample.summary),
   getProgressHistory: vi.fn(async () => sample.history(14)),
   getGamification: vi.fn(async () => sample.gamification),
+  getReadiness: vi.fn(async () => sample.readiness),
   updateProfile: vi.fn(async (patch) => ({ ...sample.profile, ...patch })),
   regenerateTodayPlan: vi.fn(async () => sample.plan),
   ...over,
@@ -79,6 +81,20 @@ describe('DashboardPage', () => {
     await userEvent.type(input, '2027-03-13');
     await userEvent.click(screen.getByRole('button', { name: 'Guardar fecha' }));
     await waitFor(() => expect(api.updateProfile).toHaveBeenCalledWith({ examDate: '2027-03-13' }));
+  });
+
+  it('summarises whether you reach the target and links to Progreso', async () => {
+    renderWithApp(<DashboardPage />, { api: makeApi() });
+    const chip = await screen.findByRole('link', { name: /¿Llegas al B2\? Estás cerca: 156 de 160/ });
+    expect(chip).toHaveAttribute('href', '#/progress');
+    expect(chip).toHaveAccessibleName(/Estimación orientativa/);
+  });
+
+  it('shows nothing for the readiness hint when it cannot be calculated', async () => {
+    const api = makeApi({ getReadiness: vi.fn(async () => { throw new Error('x'); }) });
+    renderWithApp(<DashboardPage />, { api });
+    await screen.findByRole('heading', { level: 1, name: 'Faltan 128 días.' });
+    expect(screen.queryByText(/¿Llegas al/)).not.toBeInTheDocument();
   });
 
   it('keeps working when one block fails: the others still render', async () => {

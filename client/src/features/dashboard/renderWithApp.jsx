@@ -26,7 +26,7 @@ export function renderWithApp(ui, { api = {}, route } = {}) {
 
 /** Realistic API payloads shared by the study tests (shapes copied from the real server). */
 export const sample = {
-  profile: { name: 'Ana', examDate: '2027-03-13', dailyGoalXp: 50, theme: 'system', motion: 'system', confetti: true, onboardingDone: true, aiConsent: false, createdAt: 1 },
+  profile: { name: 'Ana', examDate: '2027-03-13', dailyGoalXp: 50, theme: 'system', motion: 'system', confetti: true, onboardingDone: true, aiConsent: false, createdAt: 1, targetScale: 160, weeklySeenWeek: null, tourDone: true, readingSize: 'm', contrast: 'system', sounds: false },
   plan: {
     date: '2026-11-05',
     phase: 'foundation',
@@ -110,4 +110,77 @@ export const sample = {
     };
   },
   review: { errors: { due: 6, active: 9, retired: 2 }, vocab: { due: 5, newAvailable: 10, learning: 12, total: 40 } },
+  componentSeries: {
+    windowDays: 30,
+    weeks: ['2026-10-12', '2026-10-19', '2026-10-26', '2026-11-02'],
+    series: [
+      { component: 'reading', labelEs: 'Reading', points: [{ week: '2026-10-12', accuracy: 0.6, count: 20 }, { week: '2026-10-19', accuracy: null, count: 0 }, { week: '2026-10-26', accuracy: 0.66, count: 30 }, { week: '2026-11-02', accuracy: 0.72, count: 25 }] },
+      { component: 'use-of-english', labelEs: 'Use of English', points: [{ week: '2026-10-12', accuracy: 0.5, count: 12 }, { week: '2026-10-19', accuracy: 0.45, count: 10 }, { week: '2026-10-26', accuracy: 0.5, count: 14 }, { week: '2026-11-02', accuracy: 0.52, count: 9 }] },
+      { component: 'writing', labelEs: 'Writing', points: [{ week: '2026-11-02', accuracy: 0.62, count: 2 }] },
+      { component: 'listening', labelEs: 'Listening', points: [] },
+      { component: 'speaking', labelEs: 'Speaking', points: [] },
+    ],
+  },
+  answers: {
+    items: [
+      { attemptId: 1, questionId: 'rue-p2-001-q1', taskId: 'rue-p2-001', taskTitle: 'The night shift', n: 1, component: 'use-of-english', isCorrect: true, partial: false, answeredAt: Date.UTC(2026, 10, 3, 12) },
+      { attemptId: 2, questionId: 'rue-p2-001-q2', taskId: 'rue-p2-001', taskTitle: 'The night shift', n: 2, component: 'use-of-english', isCorrect: false, partial: false, answeredAt: Date.UTC(2026, 10, 3, 12) },
+      { attemptId: 3, questionId: 'rue-p4-001-q1', taskId: 'rue-p4-001', taskTitle: 'Reported speech', n: 1, component: 'use-of-english', isCorrect: false, partial: true, answeredAt: Date.UTC(2026, 10, 4, 12) },
+    ],
+  },
+  readiness: {
+    status: 'close',
+    target: 160,
+    estimate: 156,
+    estimateSource: 'mixed',
+    practiceEstimate: 154,
+    mockEstimate: 158,
+    trendPerWeek: 1.5,
+    projectedAtExam: 161,
+    daysToExam: 128,
+    examDate: '2027-03-13',
+    gap: 4,
+    components: [
+      { id: 'reading', estimatedScale: 171, gap: -11 },
+      { id: 'use-of-english', estimatedScale: 150, gap: 10 },
+      { id: 'writing', estimatedScale: null, gap: null },
+    ],
+    weakest: 'use-of-english',
+    messageEs: 'Estás cerca: 156 de 160. A este ritmo llegarías a 161 el día del examen.',
+  },
+  weekly: {
+    weekStart: '2026-10-26',
+    weekEnd: '2026-11-01',
+    studiedDays: 5,
+    frozenDays: 1,
+    goalMetDays: 3,
+    xp: 1240,
+    minutes: 130,
+    tasksCompleted: 7,
+    vocabReviews: 40,
+    errorReviews: 12,
+    firstAttempts: { count: 90, accuracy: 0.72 },
+    components: [{ id: 'reading', count: 50, accuracy: 0.8 }],
+    stickers: 2,
+    badges: [{ id: 'streak-7', name: 'Semana redonda', tier: 'silver' }],
+    challenges: { completed: 2, total: 3 },
+    previous: { xp: 900, minutes: 100, firstAttempts: 70, accuracy: 0.68 },
+    headlineEs: 'Semana del 26 de octubre al 1 de noviembre: 5 días de estudio, 1240 XP y 72 % de acierto (+4 puntos).',
+  },
+  challenges: {
+    weekStart: '2026-11-02',
+    weekEnd: '2026-11-08',
+    daysLeft: 3,
+    items: [
+      { weekStart: '2026-11-02', slot: 1, kind: 'answers', titleEs: 'Responde 60 preguntas', descriptionEs: 'Cuentan todas las preguntas.', component: null, target: 60, progress: 25, xp: 60, completedAt: null },
+      { weekStart: '2026-11-02', slot: 2, kind: 'component_answers', titleEs: 'Responde 30 preguntas de Use of English', descriptionEs: 'En práctica y simulacros.', component: 'use-of-english', target: 30, progress: 30, xp: 60, completedAt: 1700000000000 },
+      { weekStart: '2026-11-02', slot: 3, kind: 'goal_days', titleEs: 'Cumple el objetivo diario 4 días', descriptionEs: 'Con 50 XP al día.', component: null, target: 4, progress: 1, xp: 60, completedAt: null },
+    ],
+  },
+  challengeHistory: {
+    items: [
+      { weekStart: '2026-10-26', completed: 2, total: 3, xp: 120 },
+      { weekStart: '2026-10-19', completed: 3, total: 3, xp: 180 },
+    ],
+  },
 };

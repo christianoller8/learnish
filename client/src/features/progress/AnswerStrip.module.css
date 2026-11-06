@@ -1,0 +1,125 @@
+.wrap {
+  margin-top: var(--space-4);
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.sum {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin: var(--space-4) 0 var(--space-3);
+  font-size: 14px;
+  color: var(--color-text-2);
+}
+.sum b {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--color-text);
+}
+.stage {
+  position: relative;
+}
+.strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 0;
+  padding: 10px 8px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-2);
+}
+.strip:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.cell {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 4px;
+  height: 20px;
+}
+.bar {
+  display: block;
+  width: 2px;
+  border-radius: 1px;
+  transform-origin: 50% 100%;
+  animation: rise 360ms var(--ease-out) both;
+}
+.correct {
+  background: var(--color-text);
+}
+.partial,
+.wrong {
+  background: var(--color-error-strong);
+}
+.cellOn .bar {
+  width: 4px;
+  outline: 2px solid var(--color-focus);
+  outline-offset: 1px;
+}
+.tip {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-size: 13px;
+  line-height: 18px;
+  box-shadow: var(--shadow-pop);
+  opacity: 0;
+  transform: translate(-50%, calc(-100% - 4px)) scale(0.97);
+  transition: opacity 125ms ease-out, transform 125ms ease-out;
+  white-space: nowrap;
+  max-width: 90vw;
+}
+.tipOn {
+  opacity: 1;
+  transform: translate(-50%, calc(-100% - 8px)) scale(1);
+}
+.foot {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--space-2);
+}
+.tableWrap {
+  max-height: 320px;
+  overflow: auto;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.table th,
+.table td {
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--color-line);
+  text-align: left;
+  font-weight: 500;
+}
+.table thead th {
+  font-size: 12px;
+  color: var(--color-text-3);
+  font-weight: 600;
+}
+.more {
+  margin-top: var(--space-2);
+  font-size: 13px;
+  color: var(--color-text-3);
+}
+@keyframes rise {
+  from {
+    transform: scaleY(0.2);
+    opacity: 0;
+  }
+}
+:global(.rm) .bar {
+  animation: none;
+}
