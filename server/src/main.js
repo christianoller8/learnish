@@ -12,6 +12,7 @@ import { AiError, DomainError } from './domain/errors.js';
 import { buildApp, loggerOptions } from './http/app.js';
 import { startLegacyBridge } from './legacy-bridge/index.js';
 import { createServices } from './services/index.js';
+import { installShutdown } from './shutdown.js';
 
 /**
  * Starts LEARNISH: database, content, services, HTTP server and (when it applies) the migration bridge.
@@ -79,9 +80,7 @@ if (invokedDirectly) {
   startServer({ log, logger: loggerOptions() })
     .then(({ url, close }) => {
       console.log(`LEARNISH escuchando en ${url}`);
-      const stop = () => close().then(() => process.exit(0));
-      process.on('SIGINT', stop);
-      process.on('SIGTERM', stop);
+      installShutdown({ close });
     })
     .catch((error) => {
       console.error(error.code === 'EADDRINUSE' ? `El puerto ${process.env.LEARNISH_PORT ?? 5317} ya está en uso.` : error);

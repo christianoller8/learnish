@@ -21,6 +21,11 @@ export const MESSAGES = {
   bye: 'Hasta pronto. Tu progreso está guardado.',
 };
 
+/** Port from LEARNISH_PORT; an empty value means the default (same rule as server/src/config.js). */
+export function portFromEnv(env) {
+  return env.LEARNISH_PORT ? Number(env.LEARNISH_PORT) : DEFAULT_PORT;
+}
+
 /** True when `version` ('24.16.0' or 'v24.16.0') is at least `minimum`. */
 export function checkNodeVersion(version, minimum = MIN_NODE) {
   const [major, minor] = String(version).replace(/^v/, '').split('.').map(Number);
@@ -104,7 +109,7 @@ export async function main(env = process.env) {
     console.error(MESSAGES.nodeTooOld(process.versions.node));
     return 1;
   }
-  const port = Number(env.LEARNISH_PORT ?? DEFAULT_PORT);
+  const port = portFromEnv(env);
   const noBrowser = env.LEARNISH_NO_BROWSER === '1';
 
   if (await isLearnishRunning(port)) {
@@ -140,12 +145,8 @@ export async function main(env = process.env) {
   if (!noBrowser) openBrowser(url);
   console.log(`\n${MESSAGES.ready(server.url, server.config.dataDir)}\n`);
 
-  const stop = () => {
-    console.log(`\n${MESSAGES.bye}`);
-    server.close().finally(() => process.exit(0));
-  };
-  process.on('SIGINT', stop);
-  process.on('SIGTERM', stop);
+  const { installShutdown } = await import(pathToFileURL(join(root, 'server', 'src', 'shutdown.js')).href);
+  installShutdown({ close: () => server.close(), onStop: () => console.log(`\n${MESSAGES.bye}`) });
   return null;
 }
 
