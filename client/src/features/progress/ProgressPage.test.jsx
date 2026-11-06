@@ -130,6 +130,32 @@ describe('ProgressPage', () => {
     await waitFor(() => expect(screen.getByText('Te faltan 17 puntos.')).toBeInTheDocument());
   });
 
+  it('charts the estimated scale of the mocks and says how it changed since the first one', async () => {
+    const mocks = [
+      { sessionId: 1, examId: 'mock-1', examTitle: 'Mock 1', finishedAt: Date.UTC(2026, 9, 20, 12), overall: 150, partialScale: null, grade: null, components: { reading: { raw: 20, max: 30, scale: 152 } } },
+      { sessionId: 2, examId: 'mock-2', examTitle: 'Mock 2', finishedAt: Date.UTC(2026, 10, 1, 12), overall: 156, partialScale: null, grade: null, components: { reading: { raw: 24, max: 30, scale: 160 } } },
+    ];
+    renderWithApp(<ProgressPage />, { api: makeApi({ getProgressSummary: vi.fn(async () => ({ ...sample.summary, mocks })) }), route: '/progress' });
+    expect(await screen.findByRole('heading', { name: 'Tu nota estimada sube 6 puntos desde el primer simulacro' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /Nota estimada de cada simulacro: .*150.*156/ })).toBeInTheDocument();
+    expect(screen.getByText('Estimación')).toBeInTheDocument();
+    expect(screen.getByText('B2 grado B')).toBeInTheDocument();
+    const section = screen.getByRole('region', { name: 'Simulacros' });
+    await userEvent.click(within(section).getByRole('button', { name: 'Ver como tabla' }));
+    const table = screen.getByRole('table', { name: 'Nota estimada por simulacro' });
+    expect(within(table).getByRole('rowheader', { name: 'Mock 2' })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('switch', { name: 'Ver por componente' }));
+    expect(screen.getByRole('list', { name: 'Componentes' })).toBeInTheDocument();
+  });
+
+  it('flags a partial mock and asks for another one when there is a single point', async () => {
+    const mocks = [{ sessionId: 1, examId: 'mock-1', examTitle: 'Mock 1', finishedAt: Date.UTC(2026, 10, 1, 12), overall: null, partialScale: 148, grade: null, components: {} }];
+    renderWithApp(<ProgressPage />, { api: makeApi({ getProgressSummary: vi.fn(async () => ({ ...sample.summary, mocks })) }), route: '/progress' });
+    expect(await screen.findByRole('heading', { name: 'Haz otro simulacro para ver tu tendencia' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /148 \(parcial\)/ })).toBeInTheDocument();
+    expect(screen.getByText(/Punto hueco: simulacro parcial/)).toBeInTheDocument();
+  });
+
   it('shows an error banner for the summary', async () => {
     renderWithApp(<ProgressPage />, { api: makeApi({ getProgressSummary: vi.fn(async () => { throw new Error('x'); }) }), route: '/progress' });
     expect(await screen.findByText('No he podido cargar tu progreso')).toBeInTheDocument();

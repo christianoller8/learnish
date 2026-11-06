@@ -21,6 +21,7 @@ import { AccuracyLine } from './AccuracyLine.jsx';
 import { AnswerStrip } from './AnswerStrip.jsx';
 import { Heatmap } from './Heatmap.jsx';
 import { MockScale } from './MockScale.jsx';
+import { MockTrend } from './MockTrend.jsx';
 import { ReadinessCard } from './ReadinessCard.jsx';
 import { SkillSmallMultiples } from './SkillSmallMultiples.jsx';
 import { cambridgeBand, rangeToDays, sortTypes, trendSummary } from './progressUtils.js';
@@ -288,7 +289,10 @@ export default function ProgressPage() {
                   action={<Button href="/exams">Ver simulacros</Button>}
                 />
               ) : (
-                <MockScale mocks={summary.data.mocks} />
+                <>
+                  <MockTrend mocks={summary.data.mocks} />
+                  <MockScale mocks={summary.data.mocks} />
+                </>
               )
             ) : null}
           </Block>
