@@ -1,0 +1,533 @@
+// In-memory implementations of the synchronous ports (ARCHITECTURE §3.2). Everything lives in one
+// plain `state` object so a transaction can snapshot and restore it.
+import { DomainError } from '../../src/domain/errors.js';
+import { countWords, normalize } from '../../src/domain/text.js';
+
+const PRACTICE_TARGET_TYPES = ['rue.p1', 'rue.p2', 'rue.p3', 'rue.p4', 'rue.p5', 'rue.p6', 'rue.p7', 'listening.p1', 'listening.p2', 'listening.p3', 'listening.p4'];
+const EXT_BY_MIME = { 'audio/webm': 'webm', 'audio/ogg': 'ogg', 'audio/mp4': 'm4a' };
+
+export function createState() {
+  return {
+    kv: {},
+    contentMeta: null,
+    bundle: { tasks: [], questions: [], theory: [], decks: [], cards: [], exams: [], searchDocs: [] },
+    profile: null,
+    secret: null,
+    sessions: [],
+    attempts: [],
+    acceptedAnswers: [],
+    theoryRead: [],
+    studyDays: [],
+    xp: [],
+    badges: [],
+    srsCards: [],
+    srsReviews: [],
+    plans: {},
+    writing: [],
+    aiRequests: [],
+    recordings: [],
+    assessments: [],
+    examSessions: [],
+    examAnswers: [],
+    paperResults: [],
+    imports: {},
+    flags: [],
+    nextId: {},
+  };
+}
+
+const clone = (value) => structuredClone(value);
+const byString = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+
+export function createRepositories(state, clock) {
+  const nextId = (key) => {
+    state.nextId[key] = (state.nextId[key] ?? 0) + 1;
+    return state.nextId[key];
+  };
+  const taskById = (id) => state.bundle.tasks.find((t) => t.id === id);
+
+  const uow = {
+    transaction(fn) {
+      const snapshot = clone(state);
+      try {
+        return fn();
+      } catch (error) {
+        for (const key of Object.keys(state)) delete state[key];
+        Object.assign(state, snapshot);
+        throw error;
+      }
+    },
+  };
+
+  const kv = {
+    get: (key) => state.kv[key] ?? null,
+    set(key, value) {
+      state.kv[key] = value;
+    },
+  };
+
+  const searchTokens = (q) => (normalize(q).match(/[a-z0-9]+/g) ?? []).slice(0, 8);
+  const content = {
+    replaceAll(bundle, meta) {
+      state.bundle = clone(bundle);
+      state.contentMeta = {
+        hash: meta.hash,
+        loadedAt: meta.loadedAt,
+        counts: { tasks: bundle.tasks.length, questions: bundle.questions.length, theory: bundle.theory.length, decks: bundle.decks.length, cards: bundle.cards.length, exams: bundle.exams.length },
+      };
+    },
+    getMeta: () => (state.contentMeta ? clone(state.contentMeta) : null),
+    getTask: (id) => clone(taskById(id) ?? null),
+    listTasks(filter = {}) {
+      return clone(state.bundle.tasks
+        .filter((t) => (!filter.type || t.type === filter.type) && (!filter.paper || t.paper === filter.paper) && (!filter.pool || t.pool === filter.pool) && (!filter.topicId || t.topicId === filter.topicId))
+        .sort((a, b) => a.sortOrder - b.sortOrder || byString(a.id, b.id)));
+    },
+    getQuestion: (id) => clone(state.bundle.questions.find((q) => q.id === id) ?? null),
+    listQuestions: (taskId) => clone(state.bundle.questions.filter((q) => q.taskId === taskId).sort((a, b) => a.n - b.n)),
+    getTheory: (id) => clone(state.bundle.theory.find((t) => t.id === id) ?? null),
+    listTheory: () => clone([...state.bundle.theory].sort((a, b) => a.sortOrder - b.sortOrder)),
+    listDecks: () => clone([...state.bundle.decks].sort((a, b) => a.sortOrder - b.sortOrder)),
+    listVocabCards(deck) {
+      const order = new Map(state.bundle.decks.map((d) => [d.id, d.sortOrder]));
+      return clone(state.bundle.cards
+        .filter((c) => !deck || c.deck === deck)
+        .sort((a, b) => (order.get(a.deck) ?? 0) - (order.get(b.deck) ?? 0) || a.sortOrder - b.sortOrder));
+    },
+    getVocabCard: (id) => clone(state.bundle.cards.find((c) => c.id === id) ?? null),
+    getExam: (id) => clone(state.bundle.exams.find((e) => e.id === id) ?? null),
+    listExams: () => clone([...state.bundle.exams].sort((a, b) => a.sortOrder - b.sortOrder)),
+    search(q, { limit, kinds }) {
+      const tokens = searchTokens(q);
+      if (tokens.length === 0) return [];
+      const hits = [];
+      for (const doc of state.bundle.searchDocs) {
+        if (kinds && !kinds.includes(doc.kind)) continue;
+        const haystack = normalize(`${doc.title} ${doc.body} ${doc.tags}`).split(' ');
+        if (!tokens.every((t) => haystack.some((word) => word.startsWith(t)))) continue;
+        const bodyWords = doc.body.split(/\s+/);
+        const at = bodyWords.findIndex((w) => normalize(w).startsWith(tokens[0]));
+        const snippet = at === -1 ? doc.body.slice(0, 80) : bodyWords.slice(Math.max(0, at - 4), at + 8).map((w, i) => (i === Math.min(at, 4) ? `⟦${w}⟧` : w)).join(' ');
+        const inTitle = tokens.filter((t) => normalize(doc.title).split(' ').some((w) => w.startsWith(t))).length;
+        hits.push({ kind: doc.kind, refId: doc.refId, title: doc.title, snippet, rank: -inTitle });
+      }
+      return hits.sort((a, b) => a.rank - b.rank || byString(a.refId, b.refId)).slice(0, limit);
+    },
+  };
+
+  const profile = {
+    get() {
+      state.profile ??= {
+        name: '', examDate: null, dailyGoalXp: 50, theme: 'system', motion: 'system', confetti: true, albumSeenAt: null,
+        onboardingDone: false, aiConsentAt: null, createdAt: clock.now(), updatedAt: clock.now(),
+      };
+      return clone(state.profile);
+    },
+    update(patch, at) {
+      profile.get();
+      Object.assign(state.profile, clone(patch), { updatedAt: at });
+      return clone(state.profile);
+    },
+  };
+
+  const secrets = {
+    getApiKey: () => state.secret?.value ?? null,
+    setApiKey(key, at) {
+      state.secret = { value: key, updatedAt: at, lastTestedAt: null, lastTestOk: null };
+    },
+    clearApiKey() {
+      state.secret = null;
+    },
+    getApiKeyMeta: () => ({
+      configured: Boolean(state.secret),
+      last4: state.secret ? state.secret.value.slice(-4) : null,
+      updatedAt: state.secret?.updatedAt ?? null,
+      lastTestedAt: state.secret?.lastTestedAt ?? null,
+      lastTestOk: state.secret?.lastTestOk ?? null,
+    }),
+    recordKeyTest(ok, at) {
+      if (!state.secret) return;
+      state.secret.lastTestedAt = at;
+      state.secret.lastTestOk = ok;
+    },
+  };
+
+  const firstAttempts = () => state.attempts.filter((a) => a.isFirstAttempt);
+  const isComplete = (s) => s.finishedAt !== null && s.answeredCount >= s.questionCount && s.questionCount > 0;
+  const attempts = {
+    createSession(s) {
+      const id = nextId('session');
+      state.sessions.push({ id, ...clone(s), answeredCount: 0, score: null, maxScore: null, finishedAt: null });
+      return id;
+    },
+    getSession: (id) => clone(state.sessions.find((s) => s.id === id) ?? null),
+    finishSession(id, s) {
+      Object.assign(state.sessions.find((x) => x.id === id), { finishedAt: s.finishedAt, score: s.score, maxScore: s.maxScore, answeredCount: s.answeredCount });
+    },
+    hasAnyAttempt: (questionId) => state.attempts.some((a) => a.questionId === questionId),
+    getSessionAttempt: (sessionId, questionId) => clone(state.attempts.find((a) => a.sessionId === sessionId && a.questionId === questionId) ?? null),
+    insertAttempt(a) {
+      if (a.isFirstAttempt && firstAttempts().some((x) => x.questionId === a.questionId)) {
+        throw new Error('UNIQUE constraint failed: question_attempt.question_id (ux_attempt_first)');
+      }
+      if (state.attempts.some((x) => x.sessionId === a.sessionId && x.questionId === a.questionId)) {
+        throw new Error('UNIQUE constraint failed: question_attempt.session_id, question_attempt.question_id');
+      }
+      const id = nextId('attempt');
+      state.attempts.push({ id, ...clone(a), acceptedByUser: false });
+      return id;
+    },
+    getAttempt: (id) => clone(state.attempts.find((a) => a.id === id) ?? null),
+    listSessionAttempts: (sessionId) => clone(state.attempts.filter((a) => a.sessionId === sessionId)),
+    acceptAttempt(id, score) {
+      Object.assign(state.attempts.find((a) => a.id === id), { acceptedByUser: true, isCorrect: true, score });
+    },
+    addUserAcceptedAnswer(questionId, answerNorm, at) {
+      if (!state.acceptedAnswers.some((x) => x.questionId === questionId && x.answerNorm === answerNorm)) {
+        state.acceptedAnswers.push({ questionId, answerNorm, createdAt: at });
+      }
+    },
+    listUserAcceptedAnswers: (questionId) => state.acceptedAnswers.filter((x) => x.questionId === questionId).map((x) => x.answerNorm),
+    aggregateFirstAttempts({ by, sinceDay }) {
+      const groups = new Map();
+      for (const a of firstAttempts()) {
+        if (sinceDay && a.dayKey < sinceDay) continue;
+        const key = by === 'component' ? a.component : a.taskType;
+        const g = groups.get(key) ?? { key, score: 0, maxScore: 0, count: 0, fullCount: 0 };
+        g.score += a.score;
+        g.maxScore += a.maxScore;
+        g.count += 1;
+        if (a.score === a.maxScore) g.fullCount += 1;
+        groups.set(key, g);
+      }
+      return [...groups.values()];
+    },
+    recentFirstAttempts: (limit) => firstAttempts().sort((a, b) => b.answeredAt - a.answeredAt || b.id - a.id).slice(0, limit).map((a) => ({ questionId: a.questionId, isCorrect: a.score === a.maxScore, answeredAt: a.answeredAt })),
+    countFirstAttempts({ type, fullOnly } = {}) {
+      return firstAttempts().filter((a) => (!type || a.taskType === type) && (!fullOnly || a.score === a.maxScore)).length;
+    },
+    taskProgress(taskIds) {
+      return taskIds.map((taskId) => {
+        const sessions = state.sessions.filter((s) => s.taskId === taskId);
+        const complete = sessions.filter(isComplete);
+        const best = complete.reduce((b, s) => (!b || s.score / s.maxScore > b.score / b.maxScore ? s : b), null);
+        const times = sessions.map((s) => s.finishedAt ?? s.startedAt);
+        return {
+          taskId,
+          sessions: sessions.length,
+          completedSessions: complete.length,
+          bestScore: best?.score ?? null,
+          bestMax: best?.maxScore ?? null,
+          lastAt: times.length ? Math.max(...times) : null,
+          firstCompletedAt: complete.length ? Math.min(...complete.map((s) => s.finishedAt)) : null,
+        };
+      });
+    },
+    recentTypeAccuracy(type, limit) {
+      const rows = firstAttempts().filter((a) => a.taskType === type).sort((a, b) => b.answeredAt - a.answeredAt || b.id - a.id).slice(0, limit);
+      return { score: rows.reduce((t, a) => t + a.score, 0), maxScore: rows.reduce((t, a) => t + a.maxScore, 0), count: rows.length };
+    },
+    practiceTypeStats() {
+      return PRACTICE_TARGET_TYPES.map((type) => {
+        const tasks = state.bundle.tasks.filter((t) => t.type === type && t.pool === 'practice');
+        const rows = firstAttempts().filter((a) => a.taskType === type);
+        const seen = new Set(state.sessions.filter((s) => tasks.some((t) => t.id === s.taskId)).map((s) => s.taskId));
+        return {
+          type,
+          score: rows.reduce((t, a) => t + a.score, 0),
+          maxScore: rows.reduce((t, a) => t + a.maxScore, 0),
+          count: rows.length,
+          unseenTasks: tasks.filter((t) => !seen.has(t.id)).length,
+          totalTasks: tasks.length,
+          lastDay: rows.length ? rows.map((a) => a.dayKey).sort().at(-1) : null,
+        };
+      });
+    },
+    nextPracticeTask(type) {
+      const tasks = state.bundle.tasks.filter((t) => t.type === type && t.pool === 'practice').sort((a, b) => a.sortOrder - b.sortOrder);
+      if (tasks.length === 0) return null;
+      const last = (id) => Math.max(0, ...state.sessions.filter((s) => s.taskId === id).map((s) => s.startedAt));
+      const unseen = tasks.find((t) => !state.sessions.some((s) => s.taskId === t.id));
+      if (unseen) return unseen.id;
+      return [...tasks].sort((a, b) => last(a.id) - last(b.id))[0].id;
+    },
+    completedTaskTypes(paper) {
+      const types = new Set();
+      for (const s of state.sessions.filter(isComplete)) {
+        const task = taskById(s.taskId);
+        if (task && task.paper === paper && task.type !== 'drill') types.add(task.type);
+      }
+      return [...types].sort();
+    },
+    countPassedMinitests(threshold) {
+      return new Set(state.sessions.filter((s) => isComplete(s) && s.mode === 'minitest' && s.score / s.maxScore >= threshold).map((s) => s.taskId)).size;
+    },
+    topWrongTags({ sinceDay, limit }) {
+      const counts = new Map();
+      for (const a of firstAttempts()) {
+        if (a.dayKey < sinceDay || a.score === a.maxScore) continue;
+        const question = state.bundle.questions.find((q) => q.id === a.questionId);
+        const tags = [...(question?.tags ?? []), ...(taskById(a.taskId)?.tags ?? [])];
+        for (const tag of new Set(tags)) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+      }
+      return [...counts].map(([tag, count]) => ({ tag, count })).sort((a, b) => b.count - a.count || byString(a.tag, b.tag)).slice(0, limit);
+    },
+  };
+
+  const theory = {
+    markRead(topicId, at) {
+      if (state.theoryRead.some((r) => r.topicId === topicId)) return false;
+      state.theoryRead.push({ topicId, readAt: at });
+      return true;
+    },
+    listRead: () => clone(state.theoryRead),
+  };
+
+  const dayRow = (day) => state.studyDays.find((d) => d.day === day);
+  const studyDays = {
+    addToDay(day, delta) {
+      let row = dayRow(day);
+      if (!row) {
+        row = { day, xp: 0, firstScore: 0, firstMax: 0, reviewCount: 0, activityCount: 0, tasksCompleted: 0, vocabReviews: 0, minutes: 0, goalMet: false, legacy: false };
+        state.studyDays.push(row);
+      }
+      row.xp += delta.xp ?? 0;
+      row.firstScore += delta.firstScore ?? 0;
+      row.firstMax += delta.firstMax ?? 0;
+      row.reviewCount += delta.reviews ?? 0;
+      row.activityCount += delta.activities ?? 0;
+      row.tasksCompleted += delta.tasksCompleted ?? 0;
+      row.vocabReviews += delta.vocabReviews ?? 0;
+      row.minutes += delta.minutes ?? 0;
+    },
+    get: (day) => clone(dayRow(day) ?? null),
+    listRange: (from, to) => clone(state.studyDays.filter((d) => d.day >= from && d.day <= to).sort((a, b) => byString(a.day, b.day))),
+    listStudiedDays: () => state.studyDays.filter((d) => d.xp > 0 || d.legacy).map((d) => d.day).sort(),
+    setGoalMet(day) {
+      studyDays.addToDay(day, {});
+      const row = dayRow(day);
+      if (row.goalMet) return false;
+      row.goalMet = true;
+      return true;
+    },
+    countGoalMetDays: () => state.studyDays.filter((d) => d.goalMet).length,
+    markLegacyDays(days) {
+      let created = 0;
+      for (const day of days) {
+        const row = dayRow(day);
+        if (row) row.legacy = true;
+        else {
+          studyDays.addToDay(day, {});
+          dayRow(day).legacy = true;
+          created += 1;
+        }
+      }
+      return created;
+    },
+  };
+
+  const xp = {
+    insert(e) {
+      if (e.idempotencyKey && state.xp.some((x) => x.idempotencyKey === e.idempotencyKey)) return false;
+      state.xp.push({ id: nextId('xp'), ...clone(e) });
+      return true;
+    },
+    total: () => state.xp.reduce((t, e) => t + e.amount, 0),
+    totalForDay: (day) => state.xp.filter((e) => e.dayKey === day).reduce((t, e) => t + e.amount, 0),
+    listRecent: (limit) => clone([...state.xp].sort((a, b) => b.id - a.id).slice(0, limit)),
+  };
+
+  const badges = {
+    listUnlocked: () => state.badges.map((b) => ({ badgeId: b.badgeId, unlockedAt: b.unlockedAt })),
+    unlock(badgeId, at, context) {
+      if (state.badges.some((b) => b.badgeId === badgeId)) return false;
+      state.badges.push({ badgeId, unlockedAt: at, context: clone(context) });
+      return true;
+    },
+  };
+
+  const srs = {
+    get: (kind, refId) => clone(state.srsCards.find((c) => c.kind === kind && c.refId === refId) ?? null),
+    getById: (id) => clone(state.srsCards.find((c) => c.id === id) ?? null),
+    upsert(card) {
+      let row = state.srsCards.find((c) => c.kind === card.kind && c.refId === card.refId);
+      if (!row) {
+        row = { id: nextId('srs'), kind: card.kind, refId: card.refId, lapses: 0, reviews: 0, retired: false, lastReviewedAt: null, createdAt: card.createdAt, createdDay: card.createdDay };
+        state.srsCards.push(row);
+      }
+      for (const key of ['box', 'dueDay', 'retired', 'lapses', 'reviews', 'lastReviewedAt']) if (card[key] !== undefined) row[key] = card[key];
+      return clone(row);
+    },
+    listDue: (kind, today, limit) => clone(state.srsCards
+      .filter((c) => c.kind === kind && !c.retired && c.dueDay <= today)
+      .sort((a, b) => byString(a.dueDay, b.dueDay) || a.box - b.box || a.id - b.id)
+      .slice(0, limit)),
+    summary: (kind, today) => {
+      const cards = state.srsCards.filter((c) => c.kind === kind);
+      return { total: cards.length, due: cards.filter((c) => !c.retired && c.dueDay <= today).length, retired: cards.filter((c) => c.retired).length };
+    },
+    countCreatedOn: (kind, day) => state.srsCards.filter((c) => c.kind === kind && c.createdDay === day).length,
+    insertReview(r) {
+      const id = nextId('srsReview');
+      state.srsReviews.push({ id, ...clone(r) });
+      return id;
+    },
+    countReviews: ({ kind, day }) => state.srsReviews.filter((r) => r.kind === kind && (!day || r.dayKey === day)).length,
+    listRefIds: (kind) => state.srsCards.filter((c) => c.kind === kind).map((c) => c.refId),
+  };
+
+  const plans = {
+    get: (day) => clone(state.plans[day] ?? null),
+    save(plan) {
+      state.plans[plan.day] = clone(plan);
+    },
+  };
+
+  const writingRow = (id) => state.writing.find((w) => w.id === id);
+  const writing = {
+    create(s) {
+      const row = {
+        id: nextId('writing'), taskId: s.taskId, genre: s.genre, examSessionId: s.examSessionId ?? null, status: s.status ?? 'draft', text: s.text ?? '',
+        wordCount: countWords(s.text ?? ''), version: 1, isFirstSubmission: false, selfScores: null, selfTotal: null, aiStatus: 'none', aiFeedback: null,
+        aiModel: null, aiErrorCode: null, createdAt: s.createdAt, updatedAt: s.createdAt, submittedAt: null, submittedDay: null,
+      };
+      state.writing.push(row);
+      return clone(row);
+    },
+    get: (id) => clone(writingRow(id) ?? null),
+    findDraft: (taskId, examSessionId) => clone(state.writing.find((w) => w.taskId === taskId && w.status === 'draft' && w.examSessionId === (examSessionId ?? null)) ?? null),
+    update(id, patch, expectedVersion) {
+      const row = writingRow(id);
+      if (!row) throw new DomainError('NOT_FOUND', 'No existe esa entrega.');
+      if (expectedVersion !== undefined && expectedVersion !== row.version) throw new DomainError('STALE_DRAFT', 'El borrador ha cambiado en otra pestaña.');
+      if (patch.isFirstSubmission && state.writing.some((w) => w.id !== id && w.taskId === row.taskId && w.isFirstSubmission)) {
+        throw new Error('UNIQUE constraint failed: writing_submission.task_id (ux_writing_first)');
+      }
+      Object.assign(row, clone(patch));
+      if (patch.text !== undefined) row.wordCount = countWords(patch.text);
+      row.version += 1;
+      return clone(row);
+    },
+    listByTask: (taskId) => clone(state.writing.filter((w) => w.taskId === taskId).sort((a, b) => b.createdAt - a.createdAt || b.id - a.id)),
+    listRecent: (limit) => clone([...state.writing].sort((a, b) => b.updatedAt - a.updatedAt || b.id - a.id).slice(0, limit)),
+    listByExamSession: (examSessionId) => clone(state.writing.filter((w) => w.examSessionId === examSessionId)),
+    hasSubmitted: (taskId) => state.writing.some((w) => w.taskId === taskId && w.status === 'submitted'),
+    countSubmitted: () => state.writing.filter((w) => w.status === 'submitted').length,
+    submittedGenres: () => [...new Set(state.writing.filter((w) => w.status === 'submitted').map((w) => w.genre))],
+    lastSubmittedDay: () => state.writing.filter((w) => w.status === 'submitted').map((w) => w.submittedDay).sort().at(-1) ?? null,
+    listFirstSubmissions: ({ sinceDay } = {}) => state.writing
+      .filter((w) => w.isFirstSubmission && (!sinceDay || w.submittedDay >= sinceDay))
+      .map((w) => ({ taskId: w.taskId, genre: w.genre, submittedAt: w.submittedAt, submittedDay: w.submittedDay, selfScores: clone(w.selfScores), selfTotal: w.selfTotal })),
+    insertAiRequest(r) {
+      const id = nextId('aiRequest');
+      state.aiRequests.push({ id, ...clone(r), errorCode: null, inputTokens: null, outputTokens: null, finishedAt: null });
+      return id;
+    },
+    finishAiRequest(id, patch) {
+      Object.assign(state.aiRequests.find((r) => r.id === id), clone(patch));
+    },
+    countAiRequestsForDay: (day) => state.aiRequests.filter((r) => r.dayKey === day).length,
+  };
+
+  const speaking = {
+    insertRecording(r) {
+      const id = nextId('recording');
+      const row = { id, ...clone(r), fileName: `${id}.${EXT_BY_MIME[r.mimeType] ?? 'webm'}` };
+      state.recordings.push(row);
+      return clone(row);
+    },
+    getRecording: (id) => clone(state.recordings.find((r) => r.id === id) ?? null),
+    listRecordings: ({ taskId, examSessionId } = {}) => clone(state.recordings.filter((r) => (taskId === undefined || r.taskId === taskId) && (examSessionId === undefined || r.examSessionId === examSessionId)).sort((a, b) => b.createdAt - a.createdAt || b.id - a.id)),
+    deleteRecording(id) {
+      const index = state.recordings.findIndex((r) => r.id === id);
+      if (index === -1) return false;
+      state.recordings.splice(index, 1);
+      return true;
+    },
+    countRecordings: () => state.recordings.length,
+    totalRecordingBytes: () => state.recordings.reduce((t, r) => t + r.sizeBytes, 0),
+    insertAssessment(a) {
+      if (a.isFirst && a.scope === 'task' && state.assessments.some((x) => x.scope === 'task' && x.taskId === a.taskId && x.isFirst)) {
+        throw new Error('UNIQUE constraint failed: speaking_assessment.task_id (ux_speaking_first)');
+      }
+      const row = { id: nextId('assessment'), ...clone(a) };
+      state.assessments.push(row);
+      return clone(row);
+    },
+    listAssessments: ({ taskId, examSessionId } = {}) => clone(state.assessments.filter((a) => (taskId === undefined || a.taskId === taskId) && (examSessionId === undefined || a.examSessionId === examSessionId)).sort((a, b) => b.createdAt - a.createdAt || b.id - a.id)),
+    hasFirstAssessment: (taskId) => state.assessments.some((a) => a.scope === 'task' && a.taskId === taskId && a.isFirst),
+    assessedParts: () => [...new Set(state.assessments.filter((a) => a.scope === 'task' && a.part).map((a) => a.part))].sort(),
+    lastAssessmentDay: () => state.assessments.map((a) => a.dayKey).sort().at(-1) ?? null,
+    listFirstAssessments: ({ sinceDay } = {}) => state.assessments
+      .filter((a) => a.isFirst && (!sinceDay || a.dayKey >= sinceDay))
+      .map((a) => ({ scope: a.scope, taskId: a.taskId, examSessionId: a.examSessionId, createdAt: a.createdAt, dayKey: a.dayKey, scores: clone(a.scores), rawTotal: a.rawTotal })),
+  };
+
+  const examRow = (id) => state.examSessions.find((s) => s.id === id);
+  const exams = {
+    createSession(s) {
+      if (state.examSessions.some((x) => x.examId === s.examId && x.status === 'in_progress')) throw new Error('UNIQUE constraint failed: exam_session.exam_id (ux_exam_in_progress)');
+      const row = { id: nextId('examSession'), ...clone(s), status: 'in_progress', finishedAt: null, overallScale: null, grade: null };
+      state.examSessions.push(row);
+      return clone(row);
+    },
+    getSession: (id) => clone(examRow(id) ?? null),
+    updateSession(id, patch) {
+      Object.assign(examRow(id), clone(patch));
+      return clone(examRow(id));
+    },
+    findInProgress: (examId) => clone(state.examSessions.find((s) => s.examId === examId && s.status === 'in_progress') ?? null),
+    listSessions: ({ examId, status } = {}) => clone(state.examSessions.filter((s) => (!examId || s.examId === examId) && (!status || s.status === status)).sort((a, b) => b.startedAt - a.startedAt || b.id - a.id)),
+    upsertAnswers(sessionId, answers, at) {
+      for (const { questionId, response } of answers) {
+        const row = state.examAnswers.find((a) => a.sessionId === sessionId && a.questionId === questionId);
+        if (row) Object.assign(row, { response: clone(response), updatedAt: at });
+        else state.examAnswers.push({ sessionId, questionId, response: clone(response), updatedAt: at });
+      }
+      return answers.length;
+    },
+    getAnswers: (sessionId) => Object.fromEntries(state.examAnswers.filter((a) => a.sessionId === sessionId).map((a) => [a.questionId, clone(a.response)])),
+    savePaperResult(r) {
+      const index = state.paperResults.findIndex((x) => x.sessionId === r.sessionId && x.paper === r.paper);
+      if (index === -1) state.paperResults.push(clone(r));
+      else state.paperResults[index] = clone(r);
+    },
+    listPaperResults: (sessionId) => clone(state.paperResults.filter((r) => r.sessionId === sessionId)),
+    countCompleted: () => state.examSessions.filter((s) => s.status === 'completed').length,
+    bestOverall: () => {
+      const values = state.examSessions.filter((s) => s.status === 'completed' && s.overallScale !== null).map((s) => s.overallScale);
+      return values.length ? Math.max(...values) : null;
+    },
+    lastCompletedDay: () => {
+      const times = state.examSessions.filter((s) => s.status === 'completed').map((s) => s.finishedAt);
+      if (!times.length) return null;
+      const d = new Date(Math.max(...times));
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    },
+    firstCompletedByExam() {
+      const first = new Map();
+      for (const s of state.examSessions.filter((x) => x.status === 'completed').sort((a, b) => a.finishedAt - b.finishedAt)) {
+        if (!first.has(s.examId)) first.set(s.examId, { examId: s.examId, finishedAt: s.finishedAt, overall: s.overallScale });
+      }
+      return [...first.values()];
+    },
+  };
+
+  const migration = {
+    getImport: (sourceKey) => clone(state.imports[sourceKey] ?? null),
+    saveImport(r) {
+      state.imports[r.sourceKey] = clone(r);
+    },
+  };
+
+  const flags = {
+    create(f) {
+      const id = nextId('flag');
+      state.flags.push({ id, taskId: f.taskId, questionId: f.questionId, response: f.response, note: f.note, createdAt: f.at });
+      return id;
+    },
+    list: (limit) => clone([...state.flags].sort((a, b) => b.id - a.id).slice(0, limit)),
+  };
+
+  return { uow, kv, content, profile, secrets, attempts, theory, studyDays, xp, badges, srs, plans, writing, speaking, exams, migration, flags };
+}
