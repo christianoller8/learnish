@@ -177,6 +177,7 @@ export function createRepositories(state, clock) {
       return id;
     },
     getSession: (id) => clone(state.sessions.find((s) => s.id === id) ?? null),
+    latestReviewSession: () => clone([...state.sessions].reverse().find((s) => s.mode === 'review') ?? null),
     finishSession(id, s) {
       Object.assign(state.sessions.find((x) => x.id === id), { finishedAt: s.finishedAt, score: s.score, maxScore: s.maxScore, answeredCount: s.answeredCount });
     },
@@ -227,7 +228,7 @@ export function createRepositories(state, clock) {
     },
     taskProgress(taskIds) {
       return taskIds.map((taskId) => {
-        const sessions = state.sessions.filter((s) => s.taskId === taskId);
+        const sessions = state.sessions.filter((s) => s.taskId === taskId && s.mode !== 'review');
         const complete = sessions.filter(isComplete);
         const best = complete.reduce((b, s) => (!b || s.score / s.maxScore > b.score / b.maxScore ? s : b), null);
         const times = sessions.map((s) => s.finishedAt ?? s.startedAt);
@@ -250,7 +251,7 @@ export function createRepositories(state, clock) {
       return PRACTICE_TARGET_TYPES.map((type) => {
         const tasks = state.bundle.tasks.filter((t) => t.type === type && t.pool === 'practice');
         const rows = firstAttempts().filter((a) => a.taskType === type);
-        const seen = new Set(state.sessions.filter((s) => tasks.some((t) => t.id === s.taskId)).map((s) => s.taskId));
+        const seen = new Set(state.sessions.filter((s) => s.mode !== 'review' && tasks.some((t) => t.id === s.taskId)).map((s) => s.taskId));
         return {
           type,
           score: rows.reduce((t, a) => t + a.score, 0),
@@ -265,8 +266,8 @@ export function createRepositories(state, clock) {
     nextPracticeTask(type) {
       const tasks = state.bundle.tasks.filter((t) => t.type === type && t.pool === 'practice').sort((a, b) => a.sortOrder - b.sortOrder);
       if (tasks.length === 0) return null;
-      const last = (id) => Math.max(0, ...state.sessions.filter((s) => s.taskId === id).map((s) => s.startedAt));
-      const unseen = tasks.find((t) => !state.sessions.some((s) => s.taskId === t.id));
+      const last = (id) => Math.max(0, ...state.sessions.filter((s) => s.taskId === id && s.mode !== 'review').map((s) => s.startedAt));
+      const unseen = tasks.find((t) => !state.sessions.some((s) => s.taskId === t.id && s.mode !== 'review'));
       if (unseen) return unseen.id;
       return [...tasks].sort((a, b) => last(a.id) - last(b.id))[0].id;
     },

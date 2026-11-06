@@ -12,7 +12,7 @@ describe('ports', () => {
 
   it('has the shape agreed with the DB agent', () => {
     expect(PORT_METHODS.attempts).toContain('hasAnyAttempt');
-    expect(PORT_METHODS.attempts).toHaveLength(21);
+    expect(PORT_METHODS.attempts).toHaveLength(22);
     expect(PORT_METHODS.profile).toEqual(['get', 'update']);
     expect(PORT_METHODS.uow).toEqual(['transaction']);
     expect(PORT_METHODS.ai).toEqual(['reviewWriting', 'testKey']);

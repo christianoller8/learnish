@@ -15,6 +15,34 @@ function failQuestion(env, n = 2) {
   env.services.practice.submitAnswers(session.id, [{ questionId: `rue-p2-001.${n}`, response: { text: 'wrong' } }]);
 }
 
+describe('ReviewService: review sessions', () => {
+  it('reuses one session for many answers and leaves the task unseen', () => {
+    const env = makeEnv();
+    // Fail two questions of a task that has no practice session of its own: seed via cards.
+    const { session } = env.services.practice.createSession({ taskId: 'rue-p2-001', mode: 'practice' });
+    env.services.practice.submitAnswers(session.id, [{ questionId: 'rue-p2-001.2', response: { text: 'wrong' } }, { questionId: 'rue-p2-001.3', response: { text: 'wrong' } }]);
+    env.clock.advanceDays(1);
+    const sessionsBefore = env.adapters.attempts.practiceTypeStats().find((r) => r.type === 'rue.p2');
+    for (const item of env.services.review.errorQueue(20).items) env.services.review.answerError(item.cardId, { text: 'wrong' });
+    const reviewSessions = [1, 2, 3, 4].map((id) => env.adapters.attempts.getSession(id)).filter((s) => s?.mode === 'review');
+    expect(reviewSessions).toHaveLength(1);
+    expect(reviewSessions[0].finishedAt).toBeNull();
+    expect(env.adapters.attempts.practiceTypeStats().find((r) => r.type === 'rue.p2').unseenTasks).toBe(sessionsBefore.unseenTasks);
+    expect(env.adapters.attempts.taskProgress(['rue-p2-001'])[0].sessions).toBe(1);
+  });
+
+  it('opens a new session only when the question was already answered in the current one', () => {
+    const env = makeEnv();
+    failQuestion(env);
+    env.clock.advanceDays(1);
+    const [first] = env.services.review.errorQueue(20).items;
+    env.services.review.answerError(first.cardId, { text: 'wrong' });
+    env.clock.advanceDays(1);
+    env.services.review.answerError(first.cardId, { text: 'wrong' });
+    expect([1, 2, 3].map((id) => env.adapters.attempts.getSession(id)).filter((s) => s?.mode === 'review')).toHaveLength(2);
+  });
+});
+
 describe('ReviewService: error cards', () => {
   it('has nothing to review at the start', () => {
     const env = makeEnv();
