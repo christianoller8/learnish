@@ -30,3 +30,9 @@ npm-debug.log*
 # OS
 Thumbs.db
 .DS_Store
+
+# User data, coverage and test output
+data/
+coverage/
+test-results/
+playwright-report/

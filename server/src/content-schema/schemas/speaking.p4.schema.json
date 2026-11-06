@@ -1,0 +1,69 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "speaking.p4.json",
+  "title": "Speaking Part 4",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "examFormat": {
+      "const": "fce-2015"
+    },
+    "id": {
+      "$ref": "common.json#/definitions/id"
+    },
+    "type": {
+      "const": "speaking.p4"
+    },
+    "pool": {
+      "enum": [
+        "practice",
+        "mock"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 80
+    },
+    "difficulty": {
+      "$ref": "common.json#/definitions/difficulty"
+    },
+    "tags": {
+      "$ref": "common.json#/definitions/tags"
+    },
+    "instructions": {
+      "$ref": "common.json#/definitions/nonEmpty"
+    },
+    "instructionsEs": {
+      "$ref": "common.json#/definitions/nonEmpty"
+    },
+    "relatedTaskId": {
+      "$ref": "common.json#/definitions/id"
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "$ref": "common.json#/definitions/nonEmpty"
+      },
+      "minItems": 4,
+      "maxItems": 6
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "examFormat",
+    "id",
+    "type",
+    "pool",
+    "title",
+    "difficulty",
+    "tags",
+    "instructions",
+    "instructionsEs",
+    "relatedTaskId",
+    "questions"
+  ],
+  "additionalProperties": false
+}

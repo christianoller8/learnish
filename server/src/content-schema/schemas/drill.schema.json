@@ -1,0 +1,233 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "drill.json",
+  "title": "Grammar mini-test",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "examFormat": {
+      "const": "fce-2015"
+    },
+    "id": {
+      "$ref": "common.json#/definitions/id"
+    },
+    "type": {
+      "const": "drill"
+    },
+    "pool": {
+      "const": "minitest"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 80
+    },
+    "difficulty": {
+      "$ref": "common.json#/definitions/difficulty"
+    },
+    "tags": {
+      "$ref": "common.json#/definitions/tags"
+    },
+    "instructions": {
+      "$ref": "common.json#/definitions/nonEmpty"
+    },
+    "instructionsEs": {
+      "$ref": "common.json#/definitions/nonEmpty"
+    },
+    "topicId": {
+      "$ref": "common.json#/definitions/id"
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "n": {
+                "$ref": "common.json#/definitions/questionNumber"
+              },
+              "format": {
+                "const": "mcq"
+              },
+              "prompt": {
+                "$ref": "common.json#/definitions/nonEmpty"
+              },
+              "options": {
+                "type": "array",
+                "items": {
+                  "$ref": "common.json#/definitions/nonEmpty"
+                },
+                "minItems": 3,
+                "maxItems": 4
+              },
+              "answer": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3
+              },
+              "explanationEs": {
+                "$ref": "common.json#/definitions/explanationEs"
+              },
+              "tags": {
+                "$ref": "common.json#/definitions/tags"
+              }
+            },
+            "required": [
+              "n",
+              "format",
+              "prompt",
+              "options",
+              "answer",
+              "explanationEs"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "n": {
+                "$ref": "common.json#/definitions/questionNumber"
+              },
+              "format": {
+                "const": "gap"
+              },
+              "prompt": {
+                "$ref": "common.json#/definitions/nonEmpty"
+              },
+              "answers": {
+                "$ref": "common.json#/definitions/answers"
+              },
+              "explanationEs": {
+                "$ref": "common.json#/definitions/explanationEs"
+              },
+              "tags": {
+                "$ref": "common.json#/definitions/tags"
+              }
+            },
+            "required": [
+              "n",
+              "format",
+              "prompt",
+              "answers",
+              "explanationEs"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "n": {
+                "$ref": "common.json#/definitions/questionNumber"
+              },
+              "format": {
+                "const": "wordform"
+              },
+              "prompt": {
+                "$ref": "common.json#/definitions/nonEmpty"
+              },
+              "stem": {
+                "$ref": "common.json#/definitions/stem"
+              },
+              "answers": {
+                "$ref": "common.json#/definitions/answers"
+              },
+              "explanationEs": {
+                "$ref": "common.json#/definitions/explanationEs"
+              },
+              "tags": {
+                "$ref": "common.json#/definitions/tags"
+              }
+            },
+            "required": [
+              "n",
+              "format",
+              "prompt",
+              "stem",
+              "answers",
+              "explanationEs"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "n": {
+                "$ref": "common.json#/definitions/questionNumber"
+              },
+              "format": {
+                "const": "kwt"
+              },
+              "sentence": {
+                "$ref": "common.json#/definitions/nonEmpty"
+              },
+              "keyword": {
+                "$ref": "common.json#/definitions/keyword"
+              },
+              "before": {
+                "type": "string"
+              },
+              "after": {
+                "type": "string"
+              },
+              "answers": {
+                "$ref": "common.json#/definitions/answers"
+              },
+              "chunks": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "common.json#/definitions/nonEmpty"
+                  },
+                  "minItems": 1
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "explanationEs": {
+                "$ref": "common.json#/definitions/explanationEs"
+              },
+              "tags": {
+                "$ref": "common.json#/definitions/tags"
+              }
+            },
+            "required": [
+              "n",
+              "format",
+              "sentence",
+              "keyword",
+              "before",
+              "after",
+              "answers",
+              "explanationEs"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "discriminator": {
+          "propertyName": "format"
+        }
+      },
+      "minItems": 6,
+      "maxItems": 10
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "examFormat",
+    "id",
+    "type",
+    "pool",
+    "title",
+    "difficulty",
+    "tags",
+    "instructions",
+    "instructionsEs",
+    "topicId",
+    "questions"
+  ],
+  "additionalProperties": false
+}

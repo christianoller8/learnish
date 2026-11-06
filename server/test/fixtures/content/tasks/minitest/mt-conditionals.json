@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mt-conditionals",
+  "type": "drill",
+  "pool": "minitest",
+  "title": "Conditionals mini-test",
+  "difficulty": 2,
+  "tags": [
+    "conditionals"
+  ],
+  "instructions": "Choose the correct answer or complete the sentence.",
+  "instructionsEs": "Elige la opción correcta o completa la frase.",
+  "topicId": "grammar-conditionals",
+  "questions": [
+    {
+      "n": 1,
+      "format": "mcq",
+      "prompt": "If I ___ you, I would apologise.",
+      "options": [
+        "am",
+        "were",
+        "will be"
+      ],
+      "answer": 1,
+      "explanationEs": "En el segundo condicional se usa 'were' para consejos hipotéticos con 'if I were you'."
+    },
+    {
+      "n": 2,
+      "format": "mcq",
+      "prompt": "She would have come if she ___ about the party.",
+      "options": [
+        "knew",
+        "had known",
+        "has known",
+        "would know"
+      ],
+      "answer": 1,
+      "explanationEs": "El tercer condicional lleva past perfect en la cláusula con 'if'."
+    },
+    {
+      "n": 3,
+      "format": "mcq",
+      "prompt": "I wish I ___ more free time.",
+      "options": [
+        "have",
+        "had",
+        "would have"
+      ],
+      "answer": 1,
+      "explanationEs": "Después de 'wish' para situaciones presentes irreales se usa el pasado simple."
+    },
+    {
+      "n": 4,
+      "format": "mcq",
+      "prompt": "If he ___ the train, he will be late.",
+      "options": [
+        "misses",
+        "missed",
+        "will miss"
+      ],
+      "answer": 0,
+      "explanationEs": "El primer condicional usa presente simple en la cláusula con 'if'."
+    },
+    {
+      "n": 5,
+      "format": "gap",
+      "prompt": "Unless it ___ tomorrow, we will go to the beach.",
+      "answers": [
+        "rains"
+      ],
+      "explanationEs": "Con 'unless' se usa presente simple, nunca 'will'."
+    },
+    {
+      "n": 6,
+      "format": "gap",
+      "prompt": "If I ___ you, I'd leave early.",
+      "answers": [
+        "were",
+        "was"
+      ],
+      "explanationEs": "En lenguaje informal también se acepta 'was' en el segundo condicional."
+    },
+    {
+      "n": 7,
+      "format": "wordform",
+      "prompt": "If the weather had been better, the ___ would have gone ahead.",
+      "stem": "CELEBRATE",
+      "answers": [
+        "celebration"
+      ],
+      "explanationEs": "Tras 'the' hace falta un sustantivo: celebrate + -ion."
+    },
+    {
+      "n": 8,
+      "format": "kwt",
+      "sentence": "I didn't go to the concert because I didn't have enough money.",
+      "keyword": "ENOUGH",
+      "before": "If I",
+      "after": "money, I would have gone to the concert.",
+      "answers": [
+        "had had enough"
+      ],
+      "explanationEs": "Para el tercer condicional se usa 'if + had had enough' en la cláusula condicional."
+    }
+  ]
+}

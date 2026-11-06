@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mock1-listening-p4",
+  "type": "listening.p4",
+  "pool": "mock",
+  "title": "An interview with a chef",
+  "difficulty": 2,
+  "tags": [
+    "work",
+    "food"
+  ],
+  "instructions": "You will hear an interview with a chef. For questions 24–30, choose the best answer (A, B or C).",
+  "instructionsEs": "Escucha la entrevista y elige la mejor respuesta (A, B o C).",
+  "intro": "You will hear an interview with a chef called Tom Hill.",
+  "playCount": 2,
+  "script": [
+    {
+      "speaker": "Interviewer",
+      "voice": "female",
+      "text": "Today I am talking to Tom Hill, who runs a successful restaurant. Tom, did you always want to be a chef?"
+    },
+    {
+      "speaker": "Tom",
+      "voice": "male",
+      "text": "Not really. I studied engineering, but I spent every evening cooking for friends, and eventually I realised that was what I enjoyed."
+    },
+    {
+      "speaker": "Interviewer",
+      "voice": "female",
+      "text": "Was it difficult to open your own place?"
+    },
+    {
+      "speaker": "Tom",
+      "voice": "male",
+      "text": "Very. The bank refused to lend me money, so I borrowed from my uncle. The first year was exhausting because I did everything myself."
+    },
+    {
+      "speaker": "Interviewer",
+      "voice": "female",
+      "text": "What is the secret of a good menu?"
+    },
+    {
+      "speaker": "Tom",
+      "voice": "male",
+      "text": "Keep it short. Customers are happier when they have fewer choices, and the kitchen can concentrate on quality."
+    },
+    {
+      "speaker": "Interviewer",
+      "voice": "female",
+      "text": "Do you have any advice for young cooks?"
+    },
+    {
+      "speaker": "Tom",
+      "voice": "male",
+      "text": "Be patient. Work in different kitchens, listen to everybody, and never stop tasting your own food."
+    },
+    {
+      "speaker": "Interviewer",
+      "voice": "female",
+      "text": "And what are your plans for the future?"
+    },
+    {
+      "speaker": "Tom",
+      "voice": "male",
+      "text": "I would like to write a book about local ingredients. Opening a second restaurant is tempting, but I prefer to stay small."
+    }
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "stem": "What did Tom do before becoming a chef?",
+      "options": [
+        "He was a teacher.",
+        "He worked in a bank.",
+        "He studied engineering."
+      ],
+      "answer": 2,
+      "explanationEs": "Tom lo dice de forma explícita en la entrevista; las otras opciones no coinciden con sus palabras."
+    },
+    {
+      "n": 2,
+      "stem": "How did Tom pay for his restaurant?",
+      "options": [
+        "With money from a relative",
+        "With a bank loan",
+        "With his savings"
+      ],
+      "answer": 0,
+      "explanationEs": "Tom lo dice de forma explícita en la entrevista; las otras opciones no coinciden con sus palabras."
+    },
+    {
+      "n": 3,
+      "stem": "What was difficult in the first year?",
+      "options": [
+        "Finding customers",
+        "Paying his uncle",
+        "Doing all the work alone"
+      ],
+      "answer": 2,
+      "explanationEs": "Tom lo dice de forma explícita en la entrevista; las otras opciones no coinciden con sus palabras."
+    },
+    {
+      "n": 4,
+      "stem": "What does Tom say about menus?",
+      "options": [
+        "They should be long.",
+        "They should be short.",
+        "They should change daily."
+      ],
+      "answer": 1,
+      "explanationEs": "Tom lo dice de forma explícita en la entrevista; las otras opciones no coinciden con sus palabras."
+    },
+    {
+      "n": 5,
+      "stem": "What advice does Tom give to young cooks?",
+      "options": [
+        "Be patient.",
+        "Work in one kitchen only.",
+        "Study engineering."
+      ],
+      "answer": 0,
+      "explanationEs": "Tom lo dice de forma explícita en la entrevista; las otras opciones no coinciden con sus palabras."
+    },
+    {
+      "n": 6,
+      "stem": "What would Tom like to do next?",
+      "options": [
+        "Open a second restaurant",
+        "Write a book",
+        "Close his restaurant"
+      ],
+      "answer": 1,
+      "explanationEs": "Tom lo dice de forma explícita en la entrevista; las otras opciones no coinciden con sus palabras."
+    },
+    {
+      "n": 7,
+      "stem": "How does Tom feel about expanding?",
+      "options": [
+        "He prefers to stay small.",
+        "He is planning it now.",
+        "He has already done it."
+      ],
+      "answer": 0,
+      "explanationEs": "Tom lo dice de forma explícita en la entrevista; las otras opciones no coinciden con sus palabras."
+    }
+  ]
+}
