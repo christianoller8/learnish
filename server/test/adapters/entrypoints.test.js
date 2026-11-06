@@ -50,7 +50,7 @@ describe.each(drivers)('startup sequence on a database file (%s)', (driver) => {
     dbs.push(db);
     expect(db.driverName).toBe(driver);
     expect(hasPendingMigrations(db)).toBe(true);
-    expect(migrate(db).applied).toEqual(['001_initial.sql']);
+    expect(migrate(db).applied).toEqual(['001_initial.sql', '002_v21.sql']);
     let adapters = createSqliteAdapters(db, { clock });
     expect(loadContent({ contentDir: FIXTURE_CONTENT_DIR, adapters, clock }).reloaded).toBe(true);
     adapters.profile.update({ name: 'Chris' }, clock.now());
