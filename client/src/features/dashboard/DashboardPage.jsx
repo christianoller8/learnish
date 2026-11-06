@@ -3,6 +3,8 @@ import { Banner, EmptyState, Skeleton } from '../../design/ui/Feedback.jsx';
 import { Button } from '../../design/ui/Button.jsx';
 import { errorMessage } from '../../lib/api/errors.js';
 import { useGamification, useProfile } from '../../lib/query/hooks.js';
+import { TOUR_TARGETS, tourAttr } from '../../lib/tour/targets.js';
+import { cx } from '../../lib/utils/cx.js';
 import { dayKey } from '../../lib/utils/dates.js';
 import { useSkeletonGate } from '../../lib/utils/useSkeletonGate.js';
 import { useAlbum } from '../achievements/queries.js';
@@ -15,6 +17,8 @@ import { GoalCard } from './GoalCard.jsx';
 import { Hero } from './Hero.jsx';
 import { PlanSection } from './PlanSection.jsx';
 import { ReadinessChip } from './ReadinessChip.jsx';
+import { ChallengesCard } from './ChallengesCard.jsx';
+import { WeeklySummaryCard } from './WeeklySummaryCard.jsx';
 import { Skills } from './Skills.jsx';
 import { WeakSpot } from './WeakSpot.jsx';
 import styles from './DashboardPage.module.css';
@@ -96,11 +100,17 @@ export default function DashboardPage() {
       </div>
 
       <div className={styles.grid}>
-        <div className={styles.col8}>
+        <div className={cx(styles.col12, styles.weekly)}>
+          <WeeklySummaryCard />
+        </div>
+        <div className={styles.col8} {...tourAttr(TOUR_TARGETS.homePlan)}>
           <PlanSection query={plan} album={album.data} />
         </div>
         <div className={styles.col4}>
-          <AlbumStrip album={album} plan={plan.data} />
+          <div className={styles.stack}>
+            <AlbumStrip album={album} plan={plan.data} />
+            <ChallengesCard />
+          </div>
         </div>
         <div className={styles.col12}>
           <Skills query={summary} focusComponent={plan.data?.focusComponent} />

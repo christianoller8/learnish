@@ -8,7 +8,7 @@ import { errorMessage } from '../../lib/api/errors.js';
 import { useGamification } from '../../lib/query/hooks.js';
 import { cx } from '../../lib/utils/cx.js';
 import { useSkeletonGate } from '../../lib/utils/useSkeletonGate.js';
-import { goalHint, streakLine, weekDots } from './dashboardUtils.js';
+import { freezeLine, goalHint, streakLine, weekDots } from './dashboardUtils.js';
 import styles from './GoalCard.module.css';
 
 /**
@@ -100,18 +100,34 @@ export function GoalCard({ today }) {
         {dots.map((dot) => (
           <li
             key={dot.date}
-            className={cx(styles.day, dot.studied && styles.done, dot.isToday && styles.today, dot.future && styles.future)}
+            className={cx(styles.day, dot.studied && styles.done, dot.frozen && styles.frozen, dot.isToday && styles.today, dot.future && styles.future)}
             aria-current={dot.isToday ? 'date' : undefined}
           >
-            <span className={styles.dot}>{dot.studied ? <Icon name="check" size={16} /> : null}</span>
+            <span className={styles.dot} title={dot.frozen ? 'Protegido' : undefined}>
+              {dot.studied ? <Icon name="check" size={16} /> : dot.frozen ? <Icon name="shield-check" size={16} /> : null}
+            </span>
             <span aria-hidden="true">{dot.letter}</span>
             <span className="sr-only">
-              {dot.studied ? (dot.goalMet ? 'estudiaste y cumpliste el objetivo' : 'estudiaste') : dot.future ? 'por llegar' : 'sin estudio'}
+              {dot.studied
+                ? dot.goalMet
+                  ? 'estudiaste y cumpliste el objetivo'
+                  : 'estudiaste'
+                : dot.frozen
+                  ? 'Protegido: un protector de racha cubrió este día'
+                  : dot.future
+                    ? 'por llegar'
+                    : 'sin estudio'}
             </span>
           </li>
         ))}
       </ol>
       <p className={styles.hint}>{streakText.hint}</p>
+      {streak.freezes ? (
+        <p className={styles.freezes}>
+          <Icon name="shield-check" size={16} />
+          <span>{freezeLine(streak.freezes)}</span>
+        </p>
+      ) : null}
     </Card>
   );
 }

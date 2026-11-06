@@ -44,9 +44,21 @@ export function weekDots(week, today) {
     letter: weekdayLetter(day.date),
     studied: Boolean(day.studied),
     goalMet: Boolean(day.goalMet),
+    frozen: Boolean(day.frozen),
     isToday: day.date === today,
     future: daysBetween(today, day.date) > 0,
   }));
+}
+
+/**
+ * "Protectores: 1 de 2. El siguiente, al llegar a 14 días." (MEJORAS R11).
+ * @param {{ available: number, max: number, nextAtStreak: number|null }|undefined} freezes
+ */
+export function freezeLine(freezes) {
+  if (!freezes) return '';
+  const base = `Protectores: ${freezes.available} de ${freezes.max}.`;
+  if (freezes.available >= freezes.max) return `${base} Tienes el máximo.`;
+  return freezes.nextAtStreak != null ? `${base} El siguiente, al llegar a ${plural(freezes.nextAtStreak, 'día', 'días')}.` : base;
 }
 
 /** One sentence under the daily-goal bar. */

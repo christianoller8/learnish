@@ -87,6 +87,26 @@
   animation: stick 360ms var(--ease-snap) both;
   animation-delay: calc(var(--n, 0) * 40ms);
 }
+.frozen .dot {
+  border: 1.5px solid var(--color-focus);
+  background: var(--color-selection);
+  color: var(--color-text);
+  animation: stick 360ms var(--ease-snap) both;
+  animation-delay: calc(var(--n, 0) * 40ms);
+}
+.freezes {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-2);
+}
+.freezes :global(svg) {
+  flex: none;
+  color: var(--color-text);
+}
 .today {
   color: var(--color-text);
 }
@@ -117,6 +137,7 @@
   }
 }
 :global(.rm) .flameLit,
+:global(.rm) .frozen .dot,
 :global(.rm) .done .dot {
   animation: none;
 }

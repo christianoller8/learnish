@@ -9,6 +9,14 @@
   align-items: start;
   padding: 20px 0 8px;
 }
+.weekly:empty {
+  display: none;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
 .side {
   display: flex;
   flex-direction: column;
