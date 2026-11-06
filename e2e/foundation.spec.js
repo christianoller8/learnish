@@ -2,6 +2,13 @@ import { expect, test } from '@playwright/test';
 import { AppPage } from './support/app.js';
 
 test.describe('Foundation', () => {
+  // The real server starts with a fresh profile, which the app sends to /welcome; these tests are about the
+  // shell, so finish the onboarding first (the onboarding itself is covered by the client tests).
+  test.beforeAll(async ({ request }) => {
+    const response = await request.patch('/api/profile', { data: { onboardingDone: true }, headers: { 'X-Learnish-Client': '1' } });
+    expect(response.ok()).toBe(true);
+  });
+
   test('loads the shell with its landmarks and the skip link', { tag: ['@critical', '@e2e', '@foundation'] }, async ({ page }) => {
     const app = new AppPage(page);
     await app.goto('/');
@@ -99,9 +106,10 @@ test.describe('Foundation', () => {
     const app = new AppPage(page);
     await app.goto('/');
     await app.searchInPalette('cond');
-    const option = page.getByRole('option', { name: /Condicionales/ });
+    // Theory topics are listed by their English title ("Conditionals"); the Spanish summary is the snippet.
+    const option = page.getByRole('option', { name: /Conditionals/ }).first();
     await expect(option).toBeVisible();
-    await expect(page.getByRole('option', { name: /Condicionales/ })).toHaveAttribute('aria-selected', 'true');
+    await expect(option).toHaveAttribute('aria-selected', 'true');
     await page.keyboard.press('Enter');
     await expect(app.palette).toBeHidden();
     await expect.poll(() => app.hash()).toBe('/theory/grammar-conditionals');
