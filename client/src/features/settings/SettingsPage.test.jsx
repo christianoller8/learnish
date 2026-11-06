@@ -53,6 +53,22 @@ afterEach(() => {
   mockMedia([]);
 });
 
+vi.mock('../../lib/sound/instance.js', () => ({ soundEngine: { play: vi.fn(() => true), unlock: vi.fn(), close: vi.fn() } }));
+
+describe('Settings > Sonidos (R14)', () => {
+  it('starts off, saves the switch and tests the sound even while it is off', async () => {
+    const { soundEngine } = await import('../../lib/sound/instance.js');
+    const { updateProfile } = renderSettings();
+    const toggle = await screen.findByRole('switch', { name: 'Sonidos' });
+    expect(toggle).toHaveAttribute('aria-checked', 'false');
+    await userEvent.click(screen.getByRole('button', { name: 'Probar' }));
+    expect(soundEngine.unlock).toHaveBeenCalled();
+    expect(soundEngine.play).toHaveBeenCalledWith('correct', expect.any(Object));
+    await userEvent.click(toggle);
+    expect(updateProfile).toHaveBeenCalledWith({ sounds: true });
+  });
+});
+
 describe('Settings > Apariencia (R3, R5)', () => {
   it('saves the English reading size, applies it and mirrors it to localStorage', async () => {
     const { updateProfile } = renderSettings();

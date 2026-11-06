@@ -11,6 +11,8 @@ import { useApi } from '../../lib/api/ApiProvider.jsx';
 import { errorMessage } from '../../lib/api/errors.js';
 import { useAiSettings } from '../../lib/query/hooks.js';
 import { qk } from '../../lib/query/keys.js';
+import { soundEngine } from '../../lib/sound/instance.js';
+import { isReducedMotion } from '../../lib/theme/preferences.js';
 import { toast } from '../../lib/toast/store.js';
 import { dayKey, addDays, formatLongDate, isValidDayKey } from '../../lib/utils/dates.js';
 import { formatNumber } from '../../lib/utils/format.js';
@@ -181,6 +183,27 @@ export function AppearanceSection({ profile }) {
           <p className={styles.hint}>Celebraciones con confeti al subir de nivel o ganar una insignia. Con animaciones reducidas nunca aparece.</p>
         </div>
         <Switch label="Confeti" checked={profile.confetti} onChange={(checked) => update.mutate({ confetti: checked })} />
+      </div>
+      <div className={styles.switchRow}>
+        <div>
+          <span className={styles.label}>Sonidos</span>
+          <p className={styles.hint}>Sonidos breves al acertar o fallar y al celebrar. Vienen apagados: nunca suenan en un simulacro ni con la pestaña oculta.</p>
+          <Button
+            size="sm"
+            variant="secondary"
+            icon="volume"
+            className={styles.testSound}
+            onClick={() => {
+              // A click is a gesture, so the audio context can start here even before the first answer.
+              soundEngine.unlock();
+              soundEngine.play('correct', { reduced: isReducedMotion() });
+              setTimeout(() => soundEngine.play('goal', { reduced: isReducedMotion() }), 260);
+            }}
+          >
+            Probar
+          </Button>
+        </div>
+        <Switch label="Sonidos" checked={Boolean(profile.sounds)} onChange={(checked) => update.mutate({ sounds: checked })} />
       </div>
     </Section>
   );

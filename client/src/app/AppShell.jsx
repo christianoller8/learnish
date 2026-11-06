@@ -4,6 +4,7 @@ import { useLocation } from 'wouter';
 import { ToastRegion } from '../design/ui/Toast.jsx';
 import { dur, ease } from '../lib/motion.js';
 import { applyRail, readRailCollapsed, writeRailCollapsed } from '../lib/theme/preferences.js';
+import { useSoundUnlock } from '../lib/sound/useSoundUnlock.js';
 import { runWithViewTransition } from '../lib/viewTransition.js';
 import { useMediaQuery } from '../lib/utils/useMediaQuery.js';
 import { cx } from '../lib/utils/cx.js';
@@ -14,6 +15,7 @@ import { TopBar } from './TopBar.jsx';
 import { PaletteContext, isEditable } from './palette.js';
 import { shouldHandleRailShortcut } from './railShortcut.js';
 import { useReducedMotion } from './ThemeProvider.jsx';
+import { useFreezeNotice } from './useFreezeNotice.js';
 import styles from './AppShell.module.css';
 
 const MotionDiv = motion.div;
@@ -34,6 +36,8 @@ export function AppShell({ layout = 'default', title, palette, children }) {
   const reduced = useReducedMotion();
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
+  useSoundUnlock();
+  useFreezeNotice();
   const wide = useMediaQuery('(min-width: 1280px)');
   const [railCollapsed, setRailCollapsed] = useState(readRailCollapsed);
   const railRef = useRef(railCollapsed);

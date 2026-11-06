@@ -9,7 +9,7 @@ export const TOAST_MAX = 4;
 
 /**
  * @typedef {object} ToastInput
- * @property {'success'|'error'|'info'|'badge'|'streak'|'goal'} [kind]  default "info"
+ * @property {'success'|'error'|'info'|'badge'|'streak'|'goal'|'challenge'|'freeze'} [kind]  default "info"
  * @property {string} title
  * @property {string} [body]
  * @property {{ label: string, onClick: () => void }} [action]  e.g. "Reintentar"

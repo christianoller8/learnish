@@ -45,6 +45,22 @@
   align-items: center;
   gap: 10px;
 }
+.chips {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.shield {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 2px;
+  padding-left: 8px;
+  border-left: 1px solid var(--color-line);
+  color: var(--skill-listening);
+  font-weight: 700;
+  font-size: 14px;
+}
 .streak,
 .xp {
   display: inline-flex;
@@ -140,6 +156,9 @@
     margin-left: 0;
     gap: 6px;
     order: 2;
+  }
+  .chips {
+    gap: 6px;
   }
   .mini,
   .streakUnit {

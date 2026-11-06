@@ -12,6 +12,8 @@ const KIND_ICON = {
   badge: 'album',
   streak: 'flame',
   goal: 'target',
+  challenge: 'trophy',
+  freeze: 'shield-check',
 };
 
 function ToastItem({ toast: item }) {

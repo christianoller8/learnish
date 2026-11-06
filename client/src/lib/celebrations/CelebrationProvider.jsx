@@ -7,6 +7,7 @@ import { Coin } from '../../design/ui/Tags.jsx';
 import { toast } from '../toast/store.js';
 import { useProfile } from '../query/hooks.js';
 import { qk } from '../query/keys.js';
+import { useSound } from '../sound/useSound.js';
 import { plural } from '../utils/plural.js';
 import { formatStickerNumber } from '../utils/format.js';
 import { XP_FLIGHT_MS, STICKER_STICK_MS, centerOf, popFlame, pulse, runAnimation, stickerFadeKeyframes, stickerStickKeyframes, xpFadeKeyframes, xpFlightKeyframes } from './animations.js';
@@ -20,13 +21,16 @@ const CelebrationContext = createContext({ playing: false });
 /** `{ playing }`: true while a celebration is on screen (e.g. to avoid stacking other effects). */
 export const useCelebrationState = () => useContext(CelebrationContext);
 
+/** Streak protectors one can keep (MEJORAS R11). */
+const FREEZE_MAX = 2;
 const SIZE_OF = { 'level-up': 'L', badge: 'M', perfect: 'P', goal: 'S' };
 const tierName = { bronze: 'Bronce', silver: 'Plata', gold: 'Oro', holo: 'Holo' };
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /**
  * Plays celebrations one after another (ARCHITECTURE §8.7): `xp` -> `sticker` -> `badge` -> `perfect` ->
- * `goal` -> `streak` -> `level-up`. Subscribes to the celebration bus; features never render it.
+ * `challenge` -> `goal` -> `streak` -> `freeze` -> `level-up`. Each one also plays its optional sound (R14,
+ * silent unless the profile turned sounds on; the XP flight never makes a sound). Subscribes to the celebration bus; features never render it.
  *
  * - xp: the "+N XP" chip flies to the XP chip in the top bar (`[data-xp-target]`).
  * - sticker: the sticker appears on `[data-sticker-stage]` (or the screen centre), holds and flies to its slot
@@ -41,10 +45,12 @@ export function CelebrationProvider({ children }) {
   const queryClient = useQueryClient();
   const reduced = useReducedMotion();
   const confettiEnabled = profile.data?.confetti !== false;
-  const settings = useRef({ confettiEnabled, reduced });
+  const { play: playSound } = useSound();
+  const settings = useRef({ confettiEnabled, reduced, playSound });
   useEffect(() => {
-    settings.current = { confettiEnabled, reduced };
+    settings.current = { confettiEnabled, reduced, playSound };
   });
+  const sound = useCallback((name) => settings.current.playSound(name), []);
 
   const [overlays, setOverlays] = useState([]);
   const [levelUp, setLevelUp] = useState(null);
@@ -105,6 +111,7 @@ export function CelebrationProvider({ children }) {
       const slot = centerOf(slotEl);
       if (!slot) {
         toast({ kind: 'success', title: `Cromo ${formatStickerNumber(sticker.number)} pegado`, body: `En la página de ${sticker.pageTitleEs}.` });
+        sound('sticker');
         return;
       }
       const stage = centerOf(stageEl) ?? { x: window.innerWidth / 2, y: window.innerHeight / 2 };
@@ -115,11 +122,12 @@ export function CelebrationProvider({ children }) {
       if (el) {
         if (isReduced) await runAnimation(el, stickerFadeKeyframes(slot, tilt), { duration: 200, fill: 'forwards' });
         else await runAnimation(el, stickerStickKeyframes(stage, slot, tilt), { duration: STICKER_STICK_MS, fill: 'forwards' });
+        sound('sticker'); // on the slap, when the sticker lands
         slotEl.animate?.([{ opacity: 0.6 }, { opacity: 1 }], { duration: 160 });
       }
       removeOverlay(id);
     },
-    [addOverlay, overlayEl, removeOverlay],
+    [addOverlay, overlayEl, removeOverlay, sound],
   );
 
   const playLevelUp = useCallback(
@@ -127,8 +135,9 @@ export function CelebrationProvider({ children }) {
       new Promise((resolve) => {
         levelResolver.current = resolve;
         setLevelUp(event);
+        sound('levelUp');
       }),
-    [],
+    [sound],
   );
   const closeLevelUp = useCallback(() => {
     setLevelUp(null);
@@ -165,6 +174,7 @@ export function CelebrationProvider({ children }) {
                 icon: badge.icon,
                 key: `badge-${badge.id}`,
               });
+              sound('badge');
               if (takeConfetti('M')) burst('M', { x: window.innerWidth - 180, y: window.innerHeight - 90 });
               await wait(settings.current.reduced ? 120 : 450);
               break;
@@ -172,16 +182,34 @@ export function CelebrationProvider({ children }) {
             case 'perfect':
               if (takeConfetti('P')) burst('P', { x: window.innerWidth / 2, y: window.innerHeight * 0.45 });
               break;
+            case 'challenge':
+              toast({
+                kind: 'challenge',
+                title: 'Reto semanal superado',
+                body: `${event.challenge.titleEs}. +${event.challenge.xp} XP.`,
+                key: `challenge-${event.challenge.weekStart}-${event.challenge.slot}`,
+              });
+              sound('challenge');
+              await wait(settings.current.reduced ? 100 : 300);
+              break;
             case 'goal':
               toast({ kind: 'goal', title: 'Objetivo de hoy cumplido', body: `Has llegado a ${event.goal.todayXp} de ${event.goal.goalXp} XP.`, key: 'goal' });
+              sound('goal');
               if (takeConfetti('S')) burst('S', { x: window.innerWidth / 2, y: window.innerHeight * 0.4 });
               await wait(settings.current.reduced ? 100 : 300);
               break;
             case 'streak': {
               const days = event.streak.current;
               toast({ kind: 'streak', title: `Racha de ${plural(days, 'día', 'días')}`, body: `Vuelve mañana para llegar a ${days + 1}.`, key: 'streak' });
+              sound('streak');
               if (!settings.current.reduced) popFlame(document.querySelector('[data-streak-target] svg'));
               await wait(settings.current.reduced ? 100 : 350);
+              break;
+            }
+            case 'freeze': {
+              toast({ kind: 'freeze', title: 'Has ganado un protector de racha', body: `Tienes ${event.freezes} de ${FREEZE_MAX}.`, key: 'freeze' });
+              sound('freeze');
+              await wait(settings.current.reduced ? 100 : 300);
               break;
             }
             case 'level-up': {
@@ -198,7 +226,7 @@ export function CelebrationProvider({ children }) {
         }
       }
     },
-    [burst, playLevelUp, playSticker, playXp, queryClient],
+    [burst, playLevelUp, playSticker, playXp, queryClient, sound],
   );
 
   const drain = useCallback(async () => {
