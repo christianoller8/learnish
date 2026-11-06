@@ -118,6 +118,27 @@ describe('ExamRunnerPage', () => {
     expect(api.getExamSession).toHaveBeenCalledTimes(1);
   });
 
+  it('ignores the question shortcuts while the paper is paused', { timeout: 30000 }, async () => {
+    const mcq = { task: { id: 'mock1-rue-p1', type: 'rue.p1', title: 'Mock MCQ', instructions: 'Choose.', text: ['People {{1}} a break.'], questions: [{ id: 'mock1-rue-p1.1', n: 1, options: ['take', 'make', 'spend', 'pass'] }] }, progress: {} };
+    const running = sessionWith([paper('rue', 'pending'), paper('writing', 'pending'), paper('listening', 'pending'), paper('speaking', 'pending')], { allowPause: true });
+    const api = makeApi({
+      getExamSession: vi.fn(async () => ({ session: running })),
+      getTask: vi.fn(async () => mcq),
+      startExamPaper: vi.fn(async () => ({ session: sessionWith([paper('rue', 'in_progress', { timer: { remainingMs: 75 * 60_000, running: true, endsAt: Date.now() + 75 * 60_000 } }), paper('writing', 'pending'), paper('listening', 'pending'), paper('speaking', 'pending')], { allowPause: true }) })),
+    });
+    renderWithApp(<ExamRunnerPage />, { api, path: '/exams/session/5' });
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole('button', { name: 'Empezar el paper' }));
+    await user.click(await screen.findByRole('button', { name: 'Pausar' }));
+    await screen.findByText('Paper en pausa');
+    await user.keyboard('1');
+    await user.click(screen.getAllByRole('button', { name: 'Reanudar' })[0]);
+    const group = await screen.findByRole('radiogroup', { name: 'Opciones del hueco 1' });
+    expect(within(group).getByRole('radio', { name: /^A\. take/ })).toHaveAttribute('aria-checked', 'false');
+    await user.keyboard('1');
+    expect(within(group).getByRole('radio', { name: /^A\. take/ })).toHaveAttribute('aria-checked', 'true');
+  });
+
   it('releases the celebration hold when the runner closes without going to the report', async () => {
     const api = makeApi();
     const { unmount } = renderWithApp(<ExamRunnerPage />, { api, path: '/exams/session/5' });
