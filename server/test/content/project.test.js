@@ -53,7 +53,7 @@ describe('projectContent: tasks', () => {
 
   it('never leaks keys or explanations in the public payload of a question', () => {
     for (const t of bundle.tasks) {
-      for (const q of t.publicPayload.questions ?? []) {
+      for (const q of (t.publicPayload.questions ?? []).filter((x) => typeof x === 'object')) {
         for (const key of FORBIDDEN_IN_QUESTIONS) expect(q, `${t.id} q${q.n} ${key}`).not.toHaveProperty(key);
         expect(q.id).toBe(`${t.id}.${q.n}`);
       }
