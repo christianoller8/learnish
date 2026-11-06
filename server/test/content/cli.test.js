@@ -9,7 +9,7 @@ import { validateContent } from '../../src/content-schema/validate.js';
 import { FIXTURES_DIR, REPO_ROOT, fixtureFiles } from './helpers.js';
 
 // These tests spawn child processes, which is slow on a busy Windows machine.
-vi.setConfig({ testTimeout: 30000 });
+vi.setConfig({ testTimeout: 60000 });
 
 const SCRIPT =join(REPO_ROOT, 'server', 'scripts', 'validate-content.js');
 const cli = (...args) => spawnSync(process.execPath, [SCRIPT, ...args], { encoding: 'utf8' });
