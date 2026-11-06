@@ -1,5 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { makeEnv } from './helpers.js';
+import { createHealthService } from '../../src/services/system.js';
+import { CONFIG, makeEnv } from './helpers.js';
+
+/** The error a call throws (or null), for checks on its code and message. */
+const codeOfError = async (fn) => {
+  try {
+    await fn();
+  } catch (error) {
+    return error;
+  }
+  return null;
+};
 
 const codeOf = async (fn) => {
   try {
@@ -124,6 +135,68 @@ describe('ProfileService', () => {
     expect(env.services.profile.update({ aiConsent: false }).aiConsent).toBe(false);
   });
 
+  it('has the v2.1 defaults', () => {
+    const env = makeEnv();
+    expect(env.services.profile.get()).toMatchObject({
+      readingSize: 'm', contrast: 'system', sounds: false, reminderEnabled: false, reminderTime: '19:00', speechConsent: false, tourDone: false,
+      targetScale: 160, weeklySeenWeek: null,
+    });
+  });
+
+  it('updates the v2.1 preferences', () => {
+    const env = makeEnv();
+    const updated = env.services.profile.update({
+      readingSize: 'xl', contrast: 'more', sounds: true, reminderEnabled: true, reminderTime: '07:45', targetScale: 180, weeklySeenWeek: '2026-11-02',
+    });
+    expect(updated).toMatchObject({ readingSize: 'xl', contrast: 'more', sounds: true, reminderEnabled: true, reminderTime: '07:45', targetScale: 180, weeklySeenWeek: '2026-11-02' });
+    expect(env.services.profile.update({ weeklySeenWeek: null }).weeklySeenWeek).toBeNull();
+  });
+
+  it('turns the speech consent and the tour into timestamps that keep their first moment', () => {
+    const env = makeEnv();
+    const first = env.clock.now();
+    expect(env.services.profile.update({ speechConsent: true, tourDone: true })).toMatchObject({ speechConsent: true, tourDone: true });
+    expect(env.adapters.profile.get()).toMatchObject({ speechConsentAt: first, tourDoneAt: first });
+    env.clock.advanceMinutes(5);
+    env.services.profile.update({ speechConsent: true, tourDone: true });
+    expect(env.adapters.profile.get()).toMatchObject({ speechConsentAt: first, tourDoneAt: first });
+    expect(env.services.profile.update({ speechConsent: false })).toMatchObject({ speechConsent: false, tourDone: true });
+    expect(env.adapters.profile.get().speechConsentAt).toBeNull();
+    expect(env.services.profile.update({ tourDone: false }).tourDone).toBe(false);
+  });
+
+  it('accepts the current Monday for the weekly summary and rejects any other day or a later week', async () => {
+    const env = makeEnv(); // 2026-11-05 is a Thursday: its Monday is 2026-11-02
+    expect(env.services.profile.update({ weeklySeenWeek: '2026-11-02' }).weeklySeenWeek).toBe('2026-11-02');
+    expect(env.services.profile.update({ weeklySeenWeek: '2026-10-26' }).weeklySeenWeek).toBe('2026-10-26');
+    for (const week of ['2026-11-03', '2026-11-09', '2026-02-30', 'monday']) {
+      const error = await codeOfError(() => env.services.profile.update({ weeklySeenWeek: week }));
+      expect(error.code, week).toBe('VALIDATION_ERROR');
+      expect(error.message, week).toBe('La semana debe empezar en lunes.');
+    }
+  });
+
+  it('rejects invalid v2.1 values with their own messages', async () => {
+    const env = makeEnv();
+    const cases = [
+      [{ readingSize: 'xxl' }, 'Tamaño de texto no válido.'],
+      [{ contrast: 'low' }, 'Preferencia de contraste no válida.'],
+      [{ reminderTime: '24:00' }, 'La hora debe tener el formato HH:MM.'],
+      [{ reminderTime: '7:00' }, 'La hora debe tener el formato HH:MM.'],
+      [{ reminderTime: '19:60' }, 'La hora debe tener el formato HH:MM.'],
+      [{ targetScale: 170 }, 'Objetivo no válido.'],
+      [{ sounds: 'yes' }, 'Valor no válido.'],
+      [{ reminderEnabled: 1 }, 'Valor no válido.'],
+      [{ speechConsent: 'yes' }, 'Valor no válido.'],
+      [{ tourDone: 0 }, 'Valor no válido.'],
+    ];
+    for (const [patch, message] of cases) {
+      const error = await codeOfError(() => env.services.profile.update(patch));
+      expect(error.code, JSON.stringify(patch)).toBe('VALIDATION_ERROR');
+      expect(error.message, JSON.stringify(patch)).toBe(message);
+    }
+  });
+
   it('rejects invalid values', async () => {
     const env = makeEnv();
     for (const patch of [{ name: 'x'.repeat(61) }, { examDate: '2027-02-30' }, { dailyGoalXp: 55 }, { dailyGoalXp: 5 }, { theme: 'blue' }, { motion: 'fast' }, { confetti: 'yes' }, { aiConsent: 1 }]) {
@@ -143,6 +216,40 @@ describe('SettingsService', () => {
     expect(JSON.stringify(saved)).not.toContain(KEY);
     env.services.settings.deleteKey();
     expect(env.services.settings.aiSettings().configured).toBe(false);
+  });
+
+  it('lists the four AI features with their model, limit, use and cost', () => {
+    const env = makeEnv();
+    const settings = env.services.settings.aiSettings();
+    expect(settings.features).toEqual([
+      { id: 'writing', labelEs: 'Corrección de Writing', model: 'claude-opus-5-5', dailyLimit: 20, usedToday: 0, costEstimateUsd: '0,07–0,17' },
+      { id: 'explain', labelEs: 'Explicación de errores', model: 'claude-haiku-5-5', dailyLimit: 30, usedToday: 0, costEstimateUsd: '< 0,01' },
+      { id: 'generate', labelEs: 'Ejercicios generados', model: 'claude-opus-5-5', dailyLimit: 5, usedToday: 0, costEstimateUsd: '0,05–0,30' },
+      { id: 'speaking', labelEs: 'Feedback de Speaking', model: 'claude-opus-5-5', dailyLimit: 10, usedToday: 0, costEstimateUsd: '0,05–0,15' },
+    ]);
+    expect(settings).toMatchObject({ dailyLimit: 20, usedToday: 0, costEstimateUsd: '0,07–0,17', keyStorage: null, keyReadable: null, spentTodayUsd: 0 });
+  });
+
+  it('counts the use of each feature from the AI log and prices the tokens of the day', () => {
+    const env = makeEnv();
+    const { aiUsage } = env.adapters;
+    const call = (feature, over = {}) => {
+      const id = aiUsage.insertCall({ feature, dayKey: env.clock.today(), model: 'x', requestedAt: env.clock.now() });
+      aiUsage.finishCall(id, { status: 'ok', finishedAt: env.clock.now(), ...over });
+    };
+    call('explain', { inputTokens: 1_000_000, outputTokens: 1_000_000 }); // haiku: 0.1 + 0.5
+    call('generate', { inputTokens: 500_000, cacheReadTokens: 1_000_000 }); // opus: 2 + 0.2
+    call('generate_repair', { outputTokens: 100_000 }); // opus: 2
+    call('speaking');
+    const features = Object.fromEntries(env.services.settings.aiSettings().features.map((f) => [f.id, f.usedToday]));
+    expect(features).toEqual({ writing: 0, explain: 1, generate: 1, speaking: 1 });
+    expect(env.services.settings.aiSettings().spentTodayUsd).toBe(4.8);
+  });
+
+  it('reports where the key is kept and whether it can be read', () => {
+    const env = makeEnv();
+    env.services.settings.saveKey(KEY);
+    expect(env.services.settings.aiSettings()).toMatchObject({ keyStorage: 'plain', keyReadable: true });
   });
 
   it('validates the key format', async () => {
@@ -168,9 +275,21 @@ describe('HealthService', () => {
   it('reports the app, the driver and the content', () => {
     const env = makeEnv();
     expect(env.services.health.health()).toEqual({
-      status: 'ok', app: 'learnish', version: '2.0.0', time: env.clock.now(), today: '2026-11-05', sqliteDriver: 'fake',
+      status: 'ok', app: 'learnish', version: '2.1.0', time: env.clock.now(), today: '2026-11-05', sqliteDriver: 'fake', lastBackupDay: null, aiFake: false,
       content: { ok: true, errorCount: 0, hash: 'fixtures', loadedAt: env.clock.now(), counts: { tasks: 37, questions: env.adapters.content.getMeta().counts.questions, theory: 2, cards: 5, exams: 1 } },
     });
+  });
+
+  it('reports the day of the last daily backup', () => {
+    const env = makeEnv();
+    env.adapters.kv.set('last_backup_day', '2026-11-04');
+    expect(env.services.health.health().lastBackupDay).toBe('2026-11-04');
+  });
+
+  it('reports a simulated AI', () => {
+    const env = makeEnv();
+    const health = createHealthService({ adapters: env.adapters, clock: env.clock, config: { ...CONFIG, aiFake: true }, contentReport: { ok: true, errorCount: 0 } });
+    expect(health.health().aiFake).toBe(true);
   });
 
   it('flags content errors and empty content', () => {
