@@ -37,16 +37,16 @@
     },
     {
       "n": 2,
-      "stem": "What does 'He knew it too' in the second paragraph show?",
+      "stem": "Why does the grandfather give Nell the errand in the second paragraph?",
       "options": [
-        "The Hendersons' watch was not really ready.",
-        "The errand was not really necessary.",
-        "The Hendersons would not be at home.",
-        "Nell was not telling the truth about her plans."
+        "To make sure that the Hendersons get their watch on time.",
+        "To stop her noticing how slowly his day is passing.",
+        "To get her out of the shop while he works.",
+        "To test whether she has remembered the Hendersons' address."
       ],
       "answer": 1,
-      "evidence": "she would not be going home by way of the Hendersons",
-      "explanationEs": "Ella sabe que los Henderson no le caen de camino y él también lo sabe: el encargo es una excusa, un 'juego'. Nell no miente; simplemente no lo dice en voz alta."
+      "evidence": "he invented small errands so that she would not see how slowly the day was passing for him",
+      "explanationEs": "Nell sabe que los Henderson no le caen de camino y él también lo sabe: es un 'juego' de años. El texto dice que inventa recados para que ella no vea lo despacio que pasa el día para él. Que el reloj esté listo es solo la excusa."
     },
     {
       "n": 3,
@@ -80,12 +80,12 @@
       "options": [
         "Because her grandfather has asked her to.",
         "To give her grandfather a chance to rest.",
-        "To avoid answering a question she finds upsetting.",
-        "Because it is a job she can do confidently when she has no reply."
+        "Because she wants to show him that she can work without being corrected.",
+        "Because she cannot think of anything to say in reply."
       ],
       "answer": 3,
-      "evidence": "She did not know what to say, so she made the tea. It was the one task in the shop that she could do without being corrected.",
-      "explanationEs": "No sabe qué decir y hace lo único que sabe hacer sin que la corrijan. Es una salida a la incomodidad, pero el texto no dice que la pregunta la angustie ni que él se lo pida."
+      "evidence": "She did not know what to say, so she made the tea.",
+      "explanationEs": "La causa está en la propia frase: 'no sabía qué decir, así que hizo el té'. La siguiente frase solo explica por qué eligió esa tarea (la única que hace sin que la corrijan), no por qué la hizo."
     },
     {
       "n": 6,
