@@ -87,4 +87,22 @@ describe('useExamAudio', () => {
     expect(mocks.player.play).toHaveBeenCalledTimes(2);
     expect(result.current.status).toBe('done');
   });
+
+  it('notifies a segment once: restarting it after a pause does not notify again, the next one does', async () => {
+    const plan = makePlan();
+    const onSegment = vi.fn();
+    const { rerender } = renderHook(({ enabled }) => useExamAudio({ plan, enabled, onSegment }), { initialProps: { enabled: true } });
+    await flush();
+    expect(onSegment).toHaveBeenCalledTimes(1);
+    rerender({ enabled: false });
+    await flush();
+    rerender({ enabled: true });
+    await flush();
+    expect(mocks.player.play).toHaveBeenCalledTimes(2);
+    expect(onSegment).toHaveBeenCalledTimes(1);
+    await act(async () => mocks.player.resolvers.shift()('ended'));
+    await flush();
+    expect(onSegment).toHaveBeenCalledTimes(2);
+    expect(onSegment.mock.calls[1][1]).toBe(1);
+  });
 });

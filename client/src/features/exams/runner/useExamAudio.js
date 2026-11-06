@@ -25,6 +25,7 @@ export function useExamAudio({ plan, enabled, onSegment }) {
   const voices = useVoices();
   const [state, setState] = useState({ status: 'waiting', index: 0 });
   const position = useRef(0);
+  const notified = useRef(-1);
   const callback = useRef(onSegment);
   const latest = useRef({ plan, picked: voices.picked, rate: voices.rate });
   useEffect(() => {
@@ -45,7 +46,11 @@ export function useExamAudio({ plan, enabled, onSegment }) {
         if (controller.signal.aborted) return;
         position.current = i;
         setState({ status: 'playing', index: i });
-        callback.current?.(segments[i], i);
+        // Only a segment that starts for the first time is announced: restarting it after a pause is not news.
+        if (notified.current !== i) {
+          notified.current = i;
+          callback.current?.(segments[i], i);
+        }
         const result = await player.play(buildQueue(segments[i].turns, latest.current.picked, { rate: latest.current.rate }));
         if (controller.signal.aborted || result === 'stopped') return;
         if (result === 'error') {
