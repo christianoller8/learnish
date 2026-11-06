@@ -34,11 +34,11 @@
         {
           "speaker": "Speaker One",
           "voice": "male",
-          "text": "I spent a fortnight on a conservation project, building paths in a national park. I had imagined a pleasant walk in beautiful scenery with a bit of light digging, but we were carrying heavy stones from seven in the morning until five. By the third day, my hands were covered in blisters, and I could hardly lift my arms to wash my hair. The organisers were friendly and well prepared, so I have no complaints about that. And yes, I'm proud of the path, but I'm not sure that one path changes very much. What I remember most is how exhausted I was every evening."
+          "text": "I spent a fortnight on a conservation project, building paths in a national park. I had imagined a pleasant walk in beautiful scenery with a bit of light digging, but we were carrying heavy stones from seven in the morning until five. By the third day, my hands were covered in blisters, and I could hardly lift my arms to wash my hair. The organisers were friendly and well prepared, so I have no complaints about that. And yes, I'm proud of the path, though a ranger told me the first big storm would probably wash most of it away. What I remember most is how exhausted I was every evening."
         }
       ],
       "answer": 3,
-      "explanationEs": "Esperaba algo ligero y acabó agotado, con ampollas (D). Los organizadores estaban bien preparados (E no) y duda de que su camino cambie mucho (F no)."
+      "explanationEs": "Esperaba algo ligero y acabó agotado, con ampollas (D). Los organizadores estaban bien preparados (E no) y un guarda le dijo que la primera gran tormenta probablemente se llevaría gran parte del camino (F no)."
     },
     {
       "n": 2,
@@ -60,11 +60,11 @@
         {
           "speaker": "Speaker Three",
           "voice": "male",
-          "text": "My brother and I are very different. He's older than me and lives in another city, and for years we only spoke at Christmas. Then he suggested we work together on a charity weekend, painting a community centre. Honestly, I was reluctant. But after two days on ladders, laughing about his terrible taste in colours, we were talking as we hadn't done since we were boys. We now do a project every summer. The painting itself was easy work, and I can't say the job taught us anything about working as a group."
+          "text": "My brother and I are very different. He's older than me and lives in another city, and for years we only spoke at Christmas. Then he suggested we work together on a charity weekend, painting a community centre. Honestly, I was reluctant. But after two days on ladders, laughing about his terrible taste in colours, we were talking as we hadn't done since we were boys. We now do a project every summer. The painting itself was easy work, and, as we each painted a separate wall, we never really had to rely on one another."
         }
       ],
       "answer": 7,
-      "explanationEs": "Pintar el centro les acercó como hermanos (H). El trabajo era fácil (D no) y no aprendieron nada sobre trabajar en equipo (A no)."
+      "explanationEs": "Pintar el centro les acercó como hermanos (H). El trabajo era fácil (D no) y cada uno pintó su propia pared, sin depender del otro (A no)."
     },
     {
       "n": 4,

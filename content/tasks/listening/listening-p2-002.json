@@ -19,7 +19,7 @@
     {
       "speaker": "Paul Hendry",
       "voice": "male",
-      "text": "Good evening, everyone. My name's Paul Hendry, and I've been asked to tell you how I learned to sail, because the answer is: very late, and rather badly at first. I'm forty-one, and until last year I had never even been in a small boat. Several people gave me presents that year. My wife bought me a watch, and my colleagues gave me a cookery book, but the one that changed my life came from my sister. It was a voucher for a five-day beginners' course at a sailing school, and I suspect she gave it to me partly as a joke."
+      "text": "Good evening, everyone. My name's Paul Hendry, and I've been asked to tell you how I learned to sail, because the answer is: very late, and rather badly at first. I'm forty-one, and until last year I had never even been in a small boat. Last year, for my birthday, several people gave me presents. My wife bought me a watch, and my colleagues gave me a cookery book, but the one that changed my life came from my sister. It was a voucher for a five-day beginners' course at a sailing school, and I suspect she gave it to me partly as a joke."
     },
     {
       "speaker": "Paul Hendry",
@@ -86,7 +86,8 @@
       "before": "Before becoming a sailor, the instructor Kirsty worked as a",
       "after": ".",
       "answers": [
-        "lifeguard"
+        "lifeguard",
+        "life guard"
       ],
       "explanationEs": "'Who used to work as a lifeguard before she became a sailor'."
     },
@@ -114,7 +115,8 @@
       "before": "Paul was wearing a borrowed",
       "after": "when he fell in.",
       "answers": [
-        "wetsuit"
+        "wetsuit",
+        "wet suit"
       ],
       "explanationEs": "Llevaba un traje de neopreno prestado. La chaqueta impermeable que había comprado no era lo bastante buena."
     },

@@ -95,7 +95,7 @@
     },
     {
       "n": 7,
-      "prompt": "was helped by a teacher who paid for something the family could not afford",
+      "prompt": "suspects that a teacher secretly paid for something the family could not afford",
       "answer": 2,
       "evidence": "an envelope appeared in my bag containing the money",
       "explanationEs": "Alguien dejó en su mochila un sobre con el dinero de la excursión, y sospechó de Mrs Lindqvist."

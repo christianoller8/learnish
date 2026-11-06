@@ -113,7 +113,8 @@
       "before": "The most successful fundraising event was a",
       "after": ".",
       "answers": [
-        "quiz night"
+        "quiz night",
+        "quiz"
       ],
       "explanationEs": "Organizaron una noche de preguntas, una marcha benéfica y una venta de pasteles: 'the quiz night was the most successful'."
     },

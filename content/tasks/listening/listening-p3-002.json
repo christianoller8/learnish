@@ -4,17 +4,17 @@
   "id": "listening-p3-002",
   "type": "listening.p3",
   "pool": "practice",
-  "title": "When travelling goes wrong",
+  "title": "Things that happen when we travel",
   "difficulty": 2,
   "tags": [
     "listening",
     "travel"
   ],
-  "instructions": "You will hear five short extracts in which people are talking about a problem they had while travelling. For questions 1–5, choose from the list (A–H) what each speaker says. Use the letters only once. There are three extra letters which you do not need to use.",
+  "instructions": "You will hear five short extracts in which people are talking about something that happened while they were travelling. For questions 1–5, choose from the list (A–H) what each speaker says. Use the letters only once. There are three extra letters which you do not need to use.",
   "instructionsEs": "Escucharás 5 hablantes sobre un mismo tema y tienes 8 opciones (A–H); sobran 3. Cada letra se usa una sola vez. Lee las 8 opciones antes de empezar y marca palabras clave. En cada audio se mencionan ideas de otras opciones, pero solo una expresa lo que el hablante dice de verdad.",
-  "intro": "Part 3. You will hear five short extracts in which people are talking about a problem they had while travelling. For questions 1 to 5, choose from the list, A to H, what each speaker says. Use the letters only once. There are three extra letters which you do not need to use. You will hear the recording twice.",
+  "intro": "Part 3. You will hear five short extracts in which people are talking about something that happened while they were travelling. For questions 1 to 5, choose from the list, A to H, what each speaker says. Use the letters only once. There are three extra letters which you do not need to use. You will hear the recording twice.",
   "playCount": 2,
-  "theme": "a problem they had while travelling",
+  "theme": "something that happened while they were travelling",
   "options": [
     "I had to ask a stranger for help.",
     "I lost something valuable.",
@@ -23,7 +23,7 @@
     "I felt I had been cheated.",
     "I could not make myself understood.",
     "I became ill.",
-    "I made a new friend as a result."
+    "I made a new friend while I was away."
   ],
   "questions": [
     {
@@ -46,7 +46,7 @@
         {
           "speaker": "Speaker Two",
           "voice": "female",
-          "text": "It was the third day of my trip round Vietnam when I woke up with a terrible fever. I couldn't eat, and I could barely stand. The hotel owner called a doctor, who spoke excellent English, so explaining my symptoms was no problem at all, and I had medicine within the hour. I had planned to visit three temples that week, and I missed all of them, lying in bed with a wet towel on my head. But the worst part was feeling so weak and so far from home. I was well enough to fly home on the following Monday."
+          "text": "It was the third day of my trip round Vietnam when I woke up with a terrible fever. I couldn't eat, and I could barely stand. The hotel owner called a doctor, who spoke excellent English, so explaining my symptoms was no problem at all, and I had medicine within the hour. I had planned to visit three temples that week, and I missed all of them, lying in bed with a wet towel on my head. But the worst part was feeling so weak and so far from home. My flight home was on time, and I was well enough to travel on the following Monday."
         }
       ],
       "answer": 6,
@@ -89,7 +89,7 @@
         }
       ],
       "answer": 7,
-      "explanationEs": "Conoció a un hombre en el café y siguen en contacto (H). Dice que nunca necesitó ayuda (A) y que nada salió mal (B y C no encajan)."
+      "explanationEs": "Conoció a un hombre en el café y siguen en contacto (H, 'made a new friend'). Dice que nunca necesitó ayuda (A) y que nada salió mal (B y C no encajan)."
     }
   ]
 }

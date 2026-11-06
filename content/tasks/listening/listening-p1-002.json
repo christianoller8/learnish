@@ -162,7 +162,7 @@
     },
     {
       "n": 7,
-      "context": "You hear two sisters discussing a present for their father.",
+      "context": "You hear a brother and sister discussing a present for their father.",
       "stem": "What do they decide to do?",
       "options": [
         "Give him a voucher for a garden centre.",
@@ -177,7 +177,7 @@
           "text": "Dad's birthday is on Saturday, and I still haven't bought anything. I saw a lovely cookbook, but he never cooks."
         },
         {
-          "speaker": "Laura",
+          "speaker": "Luke",
           "voice": "male",
           "text": "What about a gift voucher for the garden centre? He's always there."
         },
@@ -187,7 +187,7 @@
           "text": "He'd probably enjoy that, but it feels a bit impersonal. A restaurant would be nice, though he says he hates fuss on his birthday."
         },
         {
-          "speaker": "Laura",
+          "speaker": "Luke",
           "voice": "male",
           "text": "Exactly. I think a book is better. There's a new one on roses, with photographs of famous gardens. He's been talking about his roses all summer."
         },
