@@ -7,6 +7,10 @@ import { defineConfig } from '@playwright/test';
 const useMock = process.env.LEARNISH_E2E_MOCK === '1' || !existsSync('server/src/main.js');
 // Each parallel agent/worktree sets its own LEARNISH_E2E_PORT so it never reuses another tree's server.
 const port = Number(process.env.LEARNISH_E2E_PORT ?? 5399);
+// A fresh data folder per run: Playwright starts the server (which opens SQLite) before globalSetup, so the
+// folder cannot be emptied in place on Windows (EPERM). Workers inherit the variable, so every process agrees.
+process.env.LEARNISH_E2E_DATA_DIR ??= `test-results/e2e-data-${Date.now()}`;
+const dataDir = process.env.LEARNISH_E2E_DATA_DIR;
 
 export default defineConfig({
   testDir: 'e2e',
@@ -33,7 +37,7 @@ export default defineConfig({
     env: {
       PORT: String(port),
       LEARNISH_PORT: String(port),
-      LEARNISH_DATA_DIR: 'test-results/e2e-data',
+      LEARNISH_DATA_DIR: dataDir,
       LEARNISH_CONTENT_DIR: 'server/test/fixtures/content',
       LEARNISH_NO_BROWSER: '1',
     },
