@@ -143,6 +143,10 @@
   background: linear-gradient(to top, var(--color-bg) 70%, transparent);
 }
 
+.phoneFooter {
+  padding: 0 var(--space-4) var(--space-6);
+}
+
 @media (max-width: 1023px) {
   .split {
     grid-template-columns: minmax(0, 1fr);
