@@ -247,6 +247,55 @@ describe('ExamRunnerPage', () => {
     expect(screen.getByText('Paper en pausa')).toBeInTheDocument();
   });
 
+  it('still shows the resume screen with the last known time when settling the timer fails', async () => {
+    const running = sessionWith([paper('rue', 'in_progress', { timer: { remainingMs: 31 * 60_000, running: true, endsAt: Date.now() + 31 * 60_000 } }), paper('writing', 'pending'), paper('listening', 'pending'), paper('speaking', 'pending')]);
+    const api = makeApi({
+      getExamSession: vi.fn(async () => ({ session: running })),
+      examTimer: vi.fn(async () => {
+        throw new Error('offline');
+      }),
+    });
+    renderWithApp(<ExamRunnerPage />, { api, path: '/exams/session/5' });
+    expect(await screen.findByText(/Estaba en marcha: te quedan 31:00/)).toBeInTheDocument();
+    expect(api.examTimer).toHaveBeenCalledWith(5, 'settle');
+    expect(screen.getByRole('button', { name: 'Reanudar el paper' })).toBeInTheDocument();
+  });
+
+  it('ignores a heartbeat answer that arrives after a local pause and resume', { timeout: 30000 }, async () => {
+    const practice = sessionWith([paper('rue', 'pending'), paper('writing', 'pending'), paper('listening', 'pending'), paper('speaking', 'pending')], { allowPause: true });
+    let answerHeartbeat = () => {};
+    const api = makeApi({
+      getExamSession: vi.fn(async () => ({ session: practice })),
+      startExamPaper: vi.fn(async () => ({ session: sessionWith([paper('rue', 'in_progress', { timer: { remainingMs: 75 * 60_000, running: true, endsAt: Date.now() + 75 * 60_000 } }), paper('writing', 'pending'), paper('listening', 'pending'), paper('speaking', 'pending')], { allowPause: true }) })),
+      examTimer: vi.fn((_id, action) =>
+        action === 'heartbeat'
+          ? new Promise((resolve) => {
+              answerHeartbeat = () => resolve({ timer: { remainingMs: 20 * 60_000, running: false, endsAt: null } });
+            })
+          : Promise.resolve({ timer: { remainingMs: 75 * 60_000, running: action === 'resume', endsAt: null } }),
+      ),
+    });
+    renderWithApp(<ExamRunnerPage />, { api, path: '/exams/session/5' });
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole('button', { name: 'Empezar el paper' }));
+    await screen.findByRole('timer');
+    const state = vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('hidden');
+    await act(async () => {
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+    state.mockRestore();
+    await waitFor(() => expect(api.examTimer).toHaveBeenCalledWith(5, 'heartbeat', { keepalive: true }));
+
+    await user.click(screen.getByRole('button', { name: 'Pausar' }));
+    await screen.findByText('Paper en pausa');
+    await user.click(screen.getAllByRole('button', { name: 'Reanudar' })[0]);
+    await waitFor(() => expect(screen.queryByText('Paper en pausa')).not.toBeInTheDocument());
+
+    await act(async () => answerHeartbeat());
+    expect(screen.queryByText('Paper en pausa')).not.toBeInTheDocument();
+    expect(screen.getByRole('timer')).not.toHaveAccessibleName(/Tiempo del paper: 20:00/);
+  });
+
   it('makes you choose the Part 2 task before Writing starts', async () => {
     const writing = sessionWith([paper('rue', 'submitted'), paper('writing', 'pending'), paper('listening', 'pending'), paper('speaking', 'pending')]);
     const api = makeApi({
