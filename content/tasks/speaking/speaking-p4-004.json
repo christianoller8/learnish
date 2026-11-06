@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "speaking-p4-004",
+  "type": "speaking.p4",
+  "pool": "practice",
+  "title": "Friendship",
+  "difficulty": 2,
+  "tags": [
+    "speaking",
+    "relationships"
+  ],
+  "instructions": "The examiner asks you and your partner some questions related to the topic in Part 3. Give your own opinion and react to your partner.",
+  "instructionsEs": "Parte 4 (discusión, unos 4 minutos): el examinador os hace preguntas más generales sobre el tema anterior. Da tu opinión con razones y ejemplos, y reacciona a lo que dice tu compañero (\"I agree up to a point, but...\"). Si no estás de acuerdo, dilo con educación.",
+  "relatedTaskId": "speaking-p3-004",
+  "questions": [
+    "How easy is it to make friends as an adult?",
+    "Some people say that friends made at school are the best. Do you agree?",
+    "Is it better to have a few close friends or a lot of friends?",
+    "How has social media changed friendship?",
+    "What qualities do you look for in a good friend?"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "speaking-p3-005",
+  "type": "speaking.p3",
+  "pool": "practice",
+  "title": "Reducing waste in the community",
+  "difficulty": 2,
+  "tags": [
+    "speaking",
+    "environment",
+    "shopping"
+  ],
+  "instructions": "Talk with your partner about the ideas on the card for about two minutes. Then decide together which one you would choose.",
+  "instructionsEs": "Parte 3 (tarea colaborativa): comenta con tu compañero las cinco ideas durante unos 2 minutos, sin acaparar la conversación. Pregúntale su opinión, reacciona a lo que dice y, al final, tomad una decisión conjunta (1 minuto). No hace falta comentar las cinco ideas por orden.",
+  "examinerPrompt": "Now I'd like you to talk about something together for about two minutes. A town council wants people to throw away less rubbish. Here are some ideas, and a question for you to discuss.",
+  "centralQuestion": "How could each of these ideas help to reduce waste?",
+  "prompts": [
+    "charging for plastic bags",
+    "more recycling bins in the street",
+    "a free repair café",
+    "school projects about waste",
+    "a monthly swap market for clothes"
+  ],
+  "decisionQuestion": "Now decide which idea would have the biggest effect.",
+  "partnerLines": [
+    "Charging for bags would work, but wouldn't some people simply complain?",
+    "A repair café sounds interesting. Who would do the repairs?",
+    "Maybe the children will teach their parents, what do you think?"
+  ],
+  "usefulLanguage": [
+    "What do you think about this idea?",
+    "I see your point, but...",
+    "That could work because...",
+    "Shall we move on to the next one?",
+    "So, which one shall we choose?",
+    "I think we agree that..."
+  ]
+}

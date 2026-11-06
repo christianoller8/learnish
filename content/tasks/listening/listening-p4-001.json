@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "listening-p4-001",
+  "type": "listening.p4",
+  "pool": "practice",
+  "title": "A wildlife photographer",
+  "difficulty": 2,
+  "tags": [
+    "listening",
+    "work",
+    "nature"
+  ],
+  "instructions": "You will hear an interview. For questions 1–7, choose the best answer (A, B or C).",
+  "instructionsEs": "Escucharás una entrevista larga. Las 7 preguntas siguen el orden del audio. Lee las preguntas antes de empezar y marca la palabra clave de cada una. Las tres opciones suelen estar mencionadas en el audio: elige la que responde exactamente a lo que se pregunta.",
+  "intro": "Part 4. You will hear an interview with a wildlife photographer called Mark Dunn. For questions 1 to 7, choose the best answer, A, B or C. You will hear the recording twice.",
+  "playCount": 2,
+  "script": [
+    {
+      "speaker": "Helen",
+      "voice": "female",
+      "text": "Today I'm talking to Mark Dunn, whose photographs of wild animals have won several international prizes. Mark, welcome. Tell us how it all started."
+    },
+    {
+      "speaker": "Mark",
+      "voice": "male",
+      "text": "Thank you, Helen. Well, it began almost by accident. My grandfather gave me his old camera when I was eleven, and I assumed I'd take a few holiday pictures and forget about it. What really got me hooked was a school project about birds. I had to find and photograph ten species in my local area, and I became completely obsessed. I would get up at five o'clock to sit in a hedge, waiting for a robin."
+    },
+    {
+      "speaker": "Helen",
+      "voice": "female",
+      "text": "Did your parents approve?"
+    },
+    {
+      "speaker": "Mark",
+      "voice": "male",
+      "text": "They were very supportive, although my mother worried about the hedge. But they didn't want me to do it for a living. They hoped I'd become an accountant, like my father, because it seemed a safe and sensible choice. So I studied economics and took photographs at weekends. It was only at twenty-six that I was brave enough to leave my job in a bank."
+    },
+    {
+      "speaker": "Helen",
+      "voice": "female",
+      "text": "Your best-known project is about snow leopards. Why them?"
+    },
+    {
+      "speaker": "Mark",
+      "voice": "male",
+      "text": "Because almost nobody had managed to photograph them properly. They're so rare, and they live in some of the most remote mountains on Earth. The first time I went to the Himalayas, I spent six weeks there and didn't see a single one. I came home with pictures of rocks, frankly. The weather was terrible, and the cold damaged one of my lenses, but that wasn't the real problem. I simply didn't know where to look."
+    },
+    {
+      "speaker": "Helen",
+      "voice": "female",
+      "text": "So what was different the second time?"
+    },
+    {
+      "speaker": "Mark",
+      "voice": "male",
+      "text": "I hired a local guide called Tenzin, who had grown up in a village at the foot of those mountains. He knew exactly where the animals walked, and he taught me to read the tracks in the snow. But the most important thing he told me was that I should stop looking and start waiting. So I sat in one place for eleven days, in twenty degrees below zero, and on the twelfth morning a female walked out of the mist about thirty metres from me."
+    },
+    {
+      "speaker": "Helen",
+      "voice": "female",
+      "text": "People look at your pictures and see beauty, but I know you also want them to have an effect on the viewer."
+    },
+    {
+      "speaker": "Mark",
+      "voice": "male",
+      "text": "I do. Everybody loves a beautiful picture, but I want people to ask: what happens if this animal disappears? Snow leopards are threatened by climate change and by hunting. After my exhibition in London last year, a fund was set up, and visitors gave enough money to pay for twelve rangers in the region. I've won some prizes, which is nice, and the pictures have been very successful, but that, to me, is far more satisfying."
+    },
+    {
+      "speaker": "Helen",
+      "voice": "female",
+      "text": "Is it a dangerous job?"
+    },
+    {
+      "speaker": "Mark",
+      "voice": "male",
+      "text": "People assume the animals are the danger, but in my experience it's the weather and the loneliness. I've been caught in a snowstorm in Mongolia, and once I fell ill in the middle of the Amazon, but those things are rare. I think the hardest part is being away from my family for months at a time. My daughter is seven, and I missed her first day at school. Technology helps, but a video call isn't the same as being there."
+    },
+    {
+      "speaker": "Helen",
+      "voice": "female",
+      "text": "What advice would you give to someone starting out?"
+    },
+    {
+      "speaker": "Mark",
+      "voice": "male",
+      "text": "Don't buy the most expensive equipment. A cheap camera and a lot of time will teach you more than the best lens in the world. And choose a subject close to home. You don't need a snow leopard. You can learn everything from the birds in your own garden, just as I did. Travelling comes later, if you want it. Most importantly, be ready to fail. Most of my photographs are bad. Out of a thousand pictures, I may keep two."
+    },
+    {
+      "speaker": "Helen",
+      "voice": "female",
+      "text": "Mark Dunn, thank you very much."
+    },
+    {
+      "speaker": "Mark",
+      "voice": "male",
+      "text": "Thank you, Helen. It was a pleasure."
+    }
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "stem": "How did Mark first become interested in photography?",
+      "options": [
+        "He was given a camera as a present.",
+        "He had to complete a school project.",
+        "He wanted to record his holidays."
+      ],
+      "answer": 1,
+      "explanationEs": "Recibió la cámara de su abuelo, pero 'what really got me hooked' fue un trabajo escolar sobre aves. Las fotos de vacaciones eran lo que él pensaba hacer."
+    },
+    {
+      "n": 2,
+      "stem": "What did Mark's parents think about photography as a career?",
+      "options": [
+        "They hoped he would choose a safer job.",
+        "They were proud of his early photographs.",
+        "They thought he should study art."
+      ],
+      "answer": 0,
+      "explanationEs": "Eran comprensivos con la afición, pero querían que fuera contable, una opción 'safe and sensible'."
+    },
+    {
+      "n": 3,
+      "stem": "Why did Mark fail to photograph a snow leopard on his first trip?",
+      "options": [
+        "The weather was too bad for photography.",
+        "His equipment was damaged.",
+        "He didn't know where to look for them."
+      ],
+      "answer": 2,
+      "explanationEs": "El tiempo y la lente dañada se mencionan, pero él dice 'that wasn't the real problem': no sabía dónde buscar."
+    },
+    {
+      "n": 4,
+      "stem": "What was the most important thing Mark learned from Tenzin?",
+      "options": [
+        "How to follow tracks in the snow.",
+        "He should wait patiently in one place.",
+        "How to survive in extreme cold."
+      ],
+      "answer": 1,
+      "explanationEs": "Aprendió a leer huellas, pero lo más importante ('the most important thing') fue dejar de buscar y esperar."
+    },
+    {
+      "n": 5,
+      "stem": "What does Mark find most satisfying about his work?",
+      "options": [
+        "Helping to pay for rangers to protect animals.",
+        "Winning international prizes.",
+        "Producing beautiful pictures."
+      ],
+      "answer": 0,
+      "explanationEs": "Los premios y la belleza de las fotos son agradables, pero lo que le satisface 'far more' es que su exposición financió a doce guardas."
+    },
+    {
+      "n": 6,
+      "stem": "What does Mark find most difficult about his job?",
+      "options": [
+        "Meeting dangerous animals.",
+        "Working in bad weather.",
+        "Spending so much time away from his family."
+      ],
+      "answer": 2,
+      "explanationEs": "Los animales no son el peligro y los problemas del clima son raros; lo más duro es estar meses lejos de su familia."
+    },
+    {
+      "n": 7,
+      "stem": "What advice does Mark give to beginners?",
+      "options": [
+        "Buy the best equipment available.",
+        "Practise on subjects near home.",
+        "Travel to remote places early."
+      ],
+      "answer": 1,
+      "explanationEs": "Recomienda equipo barato y un sujeto cercano (como las aves de su jardín). Viajar viene 'later'."
+    }
+  ]
+}

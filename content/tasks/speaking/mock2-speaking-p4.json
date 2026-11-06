@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mock2-speaking-p4",
+  "type": "speaking.p4",
+  "pool": "mock",
+  "title": "Mock 2 Speaking Part 4: Museums and history",
+  "difficulty": 2,
+  "tags": [
+    "speaking",
+    "culture",
+    "education"
+  ],
+  "instructions": "The examiner asks you and your partner some questions related to the topic in Part 3. Give your own opinion and react to your partner.",
+  "instructionsEs": "Parte 4 (discusión, unos 4 minutos): el examinador os hace preguntas más generales sobre el tema anterior. Da tu opinión con razones y ejemplos, y reacciona a lo que dice tu compañero (\"I agree up to a point, but...\"). Si no estás de acuerdo, dilo con educación.",
+  "relatedTaskId": "mock2-speaking-p3",
+  "questions": [
+    "Why do you think some young people find museums boring?",
+    "Should museums be free for everyone? Why, or why not?",
+    "Is it better to learn about history from a book or by visiting places? Why?",
+    "How important is it to preserve old objects and buildings?",
+    "Do you think technology will make museums unnecessary in the future?"
+  ]
+}

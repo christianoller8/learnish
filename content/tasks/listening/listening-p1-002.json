@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "listening-p1-002",
+  "type": "listening.p1",
+  "pool": "practice",
+  "title": "Eight everyday situations 2",
+  "difficulty": 2,
+  "tags": [
+    "listening",
+    "work",
+    "leisure"
+  ],
+  "instructions": "You will hear people talking in eight different situations. For questions 1–8, choose the best answer (A, B or C).",
+  "instructionsEs": "Escucharás 8 extractos cortos e independientes. Lee la pregunta antes de oír el audio: los distractores suelen mencionarse, pero no responden a lo que se pregunta. Elige solo una opción (A, B o C).",
+  "intro": "Part 1. You will hear people talking in eight different situations. For questions 1 to 8, choose the best answer, A, B or C. You will hear each recording twice.",
+  "playCount": 2,
+  "questions": [
+    {
+      "n": 1,
+      "context": "You hear two friends planning a surprise party for their colleague.",
+      "stem": "What does the woman suggest?",
+      "options": [
+        "Asking his wife to keep him out of the house.",
+        "Booking a table at a restaurant.",
+        "Holding the party at the office."
+      ],
+      "answer": 0,
+      "script": [
+        {
+          "speaker": "Ben",
+          "voice": "male",
+          "text": "Right, Carla, where shall we have Jim's party? A restaurant would be easy, but he'd guess something was up if we all booked the same evening."
+        },
+        {
+          "speaker": "Carla",
+          "voice": "female",
+          "text": "I thought of the office, but it's so gloomy after six o'clock. What about his own house? His wife would love it. We could ask her to take him out for the afternoon, then bring him back at seven."
+        },
+        {
+          "speaker": "Ben",
+          "voice": "male",
+          "text": "He'd never suspect anything. Will she agree?"
+        },
+        {
+          "speaker": "Carla",
+          "voice": "female",
+          "text": "I spoke to her this morning, and she's keen. She'll tell him they're going to see her parents, and we'll all be waiting in the living room when they get home. I'll bring the cake."
+        }
+      ],
+      "explanationEs": "Carla descarta la oficina ('so gloomy') y no propone el restaurante (lo sugiere Ben). Su idea es hacerlo en casa de Jim y pedirle a su mujer que lo saque de casa por la tarde."
+    },
+    {
+      "n": 2,
+      "context": "You hear a man phoning a hotel to complain.",
+      "stem": "What is he unhappy about?",
+      "options": [
+        "The size of the room.",
+        "The noise from the street.",
+        "The quality of the breakfast."
+      ],
+      "answer": 1,
+      "script": [
+        {
+          "speaker": "Mr Clarke",
+          "voice": "male",
+          "text": "Good morning. I'm in room two-oh-six, and I'd like to speak to someone about last night. Let me say at once that the room is lovely. It's much bigger than I expected, and the bed is very comfortable. I came down for breakfast, too, and I have no complaints about that. The coffee was excellent. No, the problem is that I hardly slept. Some kind of building work started under my window at six this morning, and there was loud music from the bar across the road until two. I'd like to be moved to a room at the back of the hotel, please, if you have one available."
+        }
+      ],
+      "explanationEs": "La habitación es grande y cómoda y el desayuno le parece bien. Se queja del ruido: obras bajo la ventana y música del bar de enfrente; por eso pide una habitación en la parte trasera."
+    },
+    {
+      "n": 3,
+      "context": "You hear a woman talking about learning to play the guitar.",
+      "stem": "How did she learn?",
+      "options": [
+        "With the help of a private teacher.",
+        "By taking lessons from a friend.",
+        "By following video lessons online."
+      ],
+      "answer": 2,
+      "script": [
+        {
+          "speaker": "Emma",
+          "voice": "female",
+          "text": "People are always surprised when I tell them I taught myself. I did try having proper lessons at first. A teacher came to the house every Tuesday, but she wanted me to start with scales and music theory, and I got bored very quickly. My brother plays in a band, and he showed me a few chords one weekend, which was fun, though he has no patience at all, so that didn't last either. What finally worked was a website with short video lessons. I could stop and start whenever I liked, and I practised for twenty minutes every evening after supper. Within six months I could play my favourite songs."
+        }
+      ],
+      "explanationEs": "Probó un profesor particular (se aburrió) y las clases informales de su hermano (no tuvo paciencia). Lo que le funcionó fueron las lecciones en vídeo de una web."
+    },
+    {
+      "n": 4,
+      "context": "You hear two colleagues talking about some new software.",
+      "stem": "What does the woman think about the new software?",
+      "options": [
+        "It will save her time once she is used to it.",
+        "It is too expensive for the company.",
+        "It is not much different from the old system."
+      ],
+      "answer": 0,
+      "script": [
+        {
+          "speaker": "Raj",
+          "voice": "male",
+          "text": "Have you tried the new booking software yet? I'm still trying to find where they've hidden the reports."
+        },
+        {
+          "speaker": "Sophie",
+          "voice": "female",
+          "text": "I know what you mean, it took me an hour just to log a single order. Some people say it's no better than the old system, but I disagree. Everything is laid out quite differently, and once you've found your way around, you can do in a minute what used to take ten."
+        },
+        {
+          "speaker": "Raj",
+          "voice": "male",
+          "text": "I heard it cost the company a fortune, though."
+        },
+        {
+          "speaker": "Sophie",
+          "voice": "female",
+          "text": "Maybe, but that's not my department. I'd say it's worth it as long as we all get proper training."
+        }
+      ],
+      "explanationEs": "Sophie reconoce que al principio cuesta, pero cree que, una vez dominado, ahorra mucho tiempo. Rechaza que sea igual que el sistema antiguo y el precio no es asunto suyo."
+    },
+    {
+      "n": 5,
+      "context": "You hear a teacher making an announcement to a class.",
+      "stem": "What is the purpose of the announcement?",
+      "options": [
+        "To tell students about a change to the trip.",
+        "To ask students to pay for the trip.",
+        "To explain how to get ready for the trip."
+      ],
+      "answer": 0,
+      "script": [
+        {
+          "speaker": "Mrs Bell",
+          "voice": "female",
+          "text": "Good morning, everyone, and thank you for returning your permission forms so promptly. Most of you have already paid, and anyone who hasn't should see the school office by Friday. You'll receive a list of what to bring, including sensible shoes and a packed lunch, in your tutor groups this afternoon. But I want to tell you something important now. Because of the storm damage at the castle, we can't visit it next Wednesday as planned. Instead, we're going to the science museum in the city, which many of you said you'd like to see. We'll leave at the same time, so please don't be late."
+        }
+      ],
+      "explanationEs": "Menciona el pago y la lista de cosas que llevar solo como recordatorios. Lo importante ('I want to tell you something important') es que el castillo no se puede visitar y se cambia por el museo."
+    },
+    {
+      "n": 6,
+      "context": "You hear a man talking about his job as a tour guide.",
+      "stem": "What does he find most difficult about the job?",
+      "options": [
+        "Learning facts about the city.",
+        "Working long hours in the summer.",
+        "Keeping a large group together."
+      ],
+      "answer": 2,
+      "script": [
+        {
+          "speaker": "Oliver",
+          "voice": "male",
+          "text": "A lot of people think the hard part of this job is memorising all the dates and stories, but after six years I could do that in my sleep. And yes, July and August are exhausting because we start at eight and finish after dark, but I'm used to that, and the extra money is nice. What really tests my patience is the crowd. Last week I had forty people on a walking tour, and every time I turned a corner someone had stopped to take photographs or buy ice cream. I spent half the morning counting heads and going back for the stragglers."
+        }
+      ],
+      "explanationEs": "Memorizar datos y los horarios largos de verano no le suponen problema. Lo más difícil es mantener unido a un grupo grande: siempre hay rezagados."
+    },
+    {
+      "n": 7,
+      "context": "You hear two sisters discussing a present for their father.",
+      "stem": "What do they decide to do?",
+      "options": [
+        "Give him a voucher for a garden centre.",
+        "Buy him a book about gardening.",
+        "Take him out for a meal."
+      ],
+      "answer": 1,
+      "script": [
+        {
+          "speaker": "Anna",
+          "voice": "female",
+          "text": "Dad's birthday is on Saturday, and I still haven't bought anything. I saw a lovely cookbook, but he never cooks."
+        },
+        {
+          "speaker": "Laura",
+          "voice": "male",
+          "text": "What about a gift voucher for the garden centre? He's always there."
+        },
+        {
+          "speaker": "Anna",
+          "voice": "female",
+          "text": "He'd probably enjoy that, but it feels a bit impersonal. A restaurant would be nice, though he says he hates fuss on his birthday."
+        },
+        {
+          "speaker": "Laura",
+          "voice": "male",
+          "text": "Exactly. I think a book is better. There's a new one on roses, with photographs of famous gardens. He's been talking about his roses all summer."
+        },
+        {
+          "speaker": "Anna",
+          "voice": "female",
+          "text": "Perfect. Let's order it online tonight."
+        }
+      ],
+      "explanationEs": "El vale lo descartan por impersonal y la cena no encaja porque su padre odia las fiestas. Acuerdan comprar el libro sobre rosas."
+    },
+    {
+      "n": 8,
+      "context": "You hear a woman talking about running.",
+      "stem": "Why did she start running?",
+      "options": [
+        "She was training for a charity race.",
+        "A friend persuaded her to join a club.",
+        "She needed to recover from an injury."
+      ],
+      "answer": 2,
+      "script": [
+        {
+          "speaker": "Marta",
+          "voice": "female",
+          "text": "I know it's what everyone says, but I really never thought of myself as a runner. Two years ago I was recovering from a bad back injury, and the doctor told me that gentle exercise would help me get my strength back. Walking got boring quickly, so I tried jogging round the park. Some friends have since persuaded me to join their running club, and I've even entered a charity race next month, but when I began, I was simply on my own, trying to feel well again. It's strange to think that something I started for medical reasons has become the best part of my week."
+        }
+      ],
+      "explanationEs": "El club y la carrera benéfica vinieron después. Empezó a correr para recuperarse de una lesión de espalda, siguiendo el consejo del médico."
+    }
+  ]
+}

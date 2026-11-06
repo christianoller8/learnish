@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "listening-p3-001",
+  "type": "listening.p3",
+  "pool": "practice",
+  "title": "Learning something new as an adult",
+  "difficulty": 2,
+  "tags": [
+    "listening",
+    "education",
+    "leisure"
+  ],
+  "instructions": "You will hear five short extracts in which people are talking about learning a new skill as an adult. For questions 1–5, choose from the list (A–H) what each speaker says. Use the letters only once. There are three extra letters which you do not need to use.",
+  "instructionsEs": "Escucharás 5 hablantes sobre un mismo tema y tienes 8 opciones (A–H); sobran 3. Cada letra se usa una sola vez. Lee las 8 opciones antes de empezar y marca palabras clave. En cada audio se mencionan ideas de otras opciones, pero solo una expresa lo que el hablante dice de verdad.",
+  "intro": "Part 3. You will hear five short extracts in which people are talking about learning a new skill as an adult. For questions 1 to 5, choose from the list, A to H, what each speaker says. Use the letters only once. There are three extra letters which you do not need to use. You will hear the recording twice.",
+  "playCount": 2,
+  "theme": "learning a new skill as an adult",
+  "options": [
+    "I was surprised by how quickly I improved.",
+    "I stopped for a while because of the cost.",
+    "I wanted to prove something to myself.",
+    "Someone I met encouraged me to begin.",
+    "A change at my workplace made it necessary.",
+    "I felt embarrassed about being a beginner.",
+    "It helps me relax after a stressful day.",
+    "I am planning to teach other people."
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "speakerLabel": "Speaker 1",
+      "script": [
+        {
+          "speaker": "Speaker One",
+          "voice": "female",
+          "text": "I'd always wanted to learn the piano, but I thought forty-five was far too old. Then, at a neighbour's party, I got talking to an elderly man who had only started playing at seventy. He told me that age doesn't matter, only patience. I went home and booked a teacher the next morning. Of course, lessons aren't cheap, but I'd never let money stop me now. And no, I haven't noticed rapid progress. I still play like a beginner after a year. But I keep going because of what that gentleman said to me."
+        }
+      ],
+      "answer": 3,
+      "explanationEs": "Empezó tras hablar con un anciano que aprendió a los setenta (D). El coste no la detuvo ('I'd never let money stop me') y dice que no progresa rápido, así que B y A quedan descartadas."
+    },
+    {
+      "n": 2,
+      "speakerLabel": "Speaker 2",
+      "script": [
+        {
+          "speaker": "Speaker Two",
+          "voice": "male",
+          "text": "I work in a hospital, so my days are long and, frankly, pretty exhausting. A colleague suggested pottery, and I thought: why not? I wasn't looking for a new career, and I've no desire to teach anyone anything. I'm hopeless. But when I sit at the wheel, I forget all about work. My phone goes in a locker, my hands are covered in clay, and for two hours my head is completely empty. It's the best cure for a bad shift I've ever found. I even feel calmer when I drive home afterwards."
+        }
+      ],
+      "answer": 6,
+      "explanationEs": "La cerámica le sirve para desconectar tras turnos agotadores (G). Descarta enseñar a otros ('no desire to teach anyone anything'), así que H no es."
+    },
+    {
+      "n": 3,
+      "speakerLabel": "Speaker 3",
+      "script": [
+        {
+          "speaker": "Speaker Three",
+          "voice": "female",
+          "text": "My sister dragged me along to the evening salsa class, and when we got there I nearly turned round at the door. Everyone else seemed to know what they were doing, and I felt like a clumsy giant among them. I didn't have anything to prove, and I wasn't there for the exercise. I just kept hoping that nobody was looking at my feet. After a few weeks, the teacher made us change partners all the time, and the embarrassment gradually disappeared. Now I'm one of the people who don't even notice the beginners at the back."
+        }
+      ],
+      "answer": 5,
+      "explanationEs": "Se sintió ridícula y torpe como principiante (F). Rechaza que tuviera algo que demostrar ('nothing to prove'), así que C no encaja."
+    },
+    {
+      "n": 4,
+      "speakerLabel": "Speaker 4",
+      "script": [
+        {
+          "speaker": "Speaker Four",
+          "voice": "male",
+          "text": "My company opened an office in Berlin last year, and suddenly everyone in my department had to be able to hold a meeting in German. I'd studied it at school, but I'd forgotten nearly everything, so I started evening classes. It's been hard work, but I never felt silly, because the group is friendly and we're all in the same boat. I can't claim to be a quick learner, either. I still make the same mistakes every week! But my boss was pleased, and I may even be transferred there next year."
+        }
+      ],
+      "answer": 4,
+      "explanationEs": "Aprende alemán porque su empresa abrió una oficina en Berlín (E). No se avergüenza (F) ni dice que mejore rápido (A: 'I can't claim to be a quick learner')."
+    },
+    {
+      "n": 5,
+      "speakerLabel": "Speaker 5",
+      "script": [
+        {
+          "speaker": "Speaker Five",
+          "voice": "female",
+          "text": "Everybody told me I was too old to take up climbing at fifty. Even my doctor looked doubtful. I'd never been sporty, not even at school. But something in me wanted to show that I wasn't finished yet. Nobody persuaded me, I should say. I did it entirely for myself, and I've kept it up for two years. The equipment is expensive, but I save for it gladly. When I reached the top of my first proper wall, I cried a little, I admit, and I've never felt prouder. My husband still can't believe it."
+        }
+      ],
+      "answer": 2,
+      "explanationEs": "Lo hizo para demostrarse algo a sí misma (C). Dice 'Nobody persuaded me' (descarta D) y que el equipo es caro pero lo paga con gusto (B no encaja)."
+    }
+  ]
+}

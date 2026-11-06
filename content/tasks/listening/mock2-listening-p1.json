@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mock2-listening-p1",
+  "type": "listening.p1",
+  "pool": "mock",
+  "title": "Mock 2 Listening Part 1",
+  "difficulty": 2,
+  "tags": [
+    "listening",
+    "home",
+    "leisure",
+    "transport"
+  ],
+  "instructions": "You will hear people talking in eight different situations. For questions 1–8, choose the best answer (A, B or C).",
+  "instructionsEs": "Escucharás 8 extractos cortos e independientes. Lee la pregunta antes de oír el audio: los distractores suelen mencionarse, pero no responden a lo que se pregunta. Elige solo una opción (A, B o C).",
+  "intro": "Part 1. You will hear people talking in eight different situations. For questions 1 to 8, choose the best answer, A, B or C. You will hear each recording twice.",
+  "playCount": 2,
+  "questions": [
+    {
+      "n": 1,
+      "context": "You hear a man leaving a message for his landlord.",
+      "stem": "Why is the man phoning his landlord?",
+      "options": [
+        "To ask for a lower rent.",
+        "To say that he is leaving the flat.",
+        "To report a problem with the heating."
+      ],
+      "answer": 2,
+      "script": [
+        {
+          "speaker": "Peter",
+          "voice": "male",
+          "text": "Hello, it's Peter Ellis from flat nine. I'm ringing about the heating. It stopped working on Sunday night, and I've been using a small electric fire, which isn't enough. I know you said last month that the whole system would be replaced in the spring, so I'm not asking you to hurry that up. I'm also not asking for any money back off the rent. I just want somebody to come and look at it, please. And before you worry, I'm not thinking of moving out. I like the flat very much. Could you call me back when you get this message? Thanks."
+        }
+      ],
+      "explanationEs": "No pide rebaja de alquiler ni se va del piso. Llama para avisar de que la calefacción no funciona y pedir que alguien la revise."
+    },
+    {
+      "n": 2,
+      "context": "You hear a woman talking about her grandmother's garden.",
+      "stem": "What does she remember most about the garden?",
+      "options": [
+        "The smell of the roses.",
+        "The sound of a wind chime.",
+        "The taste of the plum jam."
+      ],
+      "answer": 1,
+      "script": [
+        {
+          "speaker": "Sarah",
+          "voice": "female",
+          "text": "My grandmother's garden was tiny, only a few square metres behind a terraced house, but to me it was the whole world. Of course I remember the smell of her roses, and the fruit trees, which gave us enough plums for jam all winter. But what stays with me most is the sound. She kept a little wind chime on the back door, and whenever I hear one now, I'm six years old again, sitting on the step with a sandwich. It's strange how a sound can bring a place back more strongly than a photograph ever could."
+        }
+      ],
+      "explanationEs": "Menciona el olor de las rosas y la mermelada de ciruelas, pero 'what stays with me most is the sound': el carillón de la puerta."
+    },
+    {
+      "n": 3,
+      "context": "You hear two students discussing a group presentation.",
+      "stem": "What does the man suggest?",
+      "options": [
+        "Planning the whole presentation together first.",
+        "Writing separate sections straight away.",
+        "Leaving the final check until the last weekend."
+      ],
+      "answer": 0,
+      "script": [
+        {
+          "speaker": "Nora",
+          "voice": "female",
+          "text": "So, we've got three weeks for the presentation. Shall we divide it into sections and each write one?"
+        },
+        {
+          "speaker": "Leo",
+          "voice": "male",
+          "text": "I'd prefer not to. Last time we did that, the sections didn't match, and we spent the last weekend rewriting everything."
+        },
+        {
+          "speaker": "Nora",
+          "voice": "female",
+          "text": "That's true. What do you suggest?"
+        },
+        {
+          "speaker": "Leo",
+          "voice": "male",
+          "text": "Let's write an outline together first, with the main points on one page. Then we split it up. And let's meet again on Wednesday to check the draft, well before the deadline."
+        },
+        {
+          "speaker": "Nora",
+          "voice": "female",
+          "text": "Fine. I'll book a room in the library."
+        }
+      ],
+      "explanationEs": "Nora propone dividir las secciones; Leo lo rechaza porque la última vez no encajaron y tuvieron que reescribir el último fin de semana. Su propuesta es hacer primero un esquema conjunto."
+    },
+    {
+      "n": 4,
+      "context": "You hear a radio presenter talking about a new bus service.",
+      "stem": "What does the council say is the biggest improvement?",
+      "options": [
+        "Tickets are cheaper than before.",
+        "Buses run later at night.",
+        "Buses go directly to important places."
+      ],
+      "answer": 2,
+      "script": [
+        {
+          "speaker": "Presenter",
+          "voice": "female",
+          "text": "Good news for commuters. From Monday, the number forty-two bus will run every ten minutes instead of every twenty, and the last bus will leave the city centre at midnight rather than at eleven. The council says the new buses are quieter and have free internet, which is useful. But the real improvement, in the council's own words, is that the route now goes straight to the hospital and the university, so passengers no longer have to change at the station. Tickets will cost the same as before, but you can now pay by card on the bus. Let's hope the buses arrive on time."
+        }
+      ],
+      "explanationEs": "El horario nocturno es una mejora, pero la 'real improvement' según el ayuntamiento es la ruta directa al hospital y la universidad. Los billetes cuestan lo mismo, no menos."
+    },
+    {
+      "n": 5,
+      "context": "You hear a footballer being interviewed after a match.",
+      "stem": "How does he feel about the result?",
+      "options": [
+        "Pleased with the team's effort.",
+        "Angry about the referee.",
+        "Embarrassed by the first half."
+      ],
+      "answer": 0,
+      "script": [
+        {
+          "speaker": "Interviewer",
+          "voice": "female",
+          "text": "You lost today, but it was close. How do you feel?"
+        },
+        {
+          "speaker": "Footballer",
+          "voice": "male",
+          "text": "Well, obviously we're disappointed not to win, but I'm honestly quite proud of the team. We were two goals down at half-time, and a lot of teams would have given up. We didn't, and we nearly got a draw. The referee made some decisions I didn't agree with, but I'm not going to complain about that. It's not an excuse. I think we played better than the score suggests, and if we keep playing like that, the results will come."
+        }
+      ],
+      "explanationEs": "Perdieron, pero está orgulloso porque el equipo no se rindió tras ir 2-0 abajo. No se queja del árbitro ('I'm not going to complain') ni se avergüenza de la primera parte."
+    },
+    {
+      "n": 6,
+      "context": "You hear a woman talking about learning to drive.",
+      "stem": "What does she find most difficult?",
+      "options": [
+        "Parking the car.",
+        "Driving in heavy traffic.",
+        "Remembering the rules of the road."
+      ],
+      "answer": 1,
+      "script": [
+        {
+          "speaker": "Jade",
+          "voice": "female",
+          "text": "I thought passing the test would be the hard part, but I haven't even got that far. Changing gear is fine now, and parking is getting better. My instructor says I'm good at remembering the rules of the road. What I find hard is the traffic itself. When there are lots of cars and cyclists and buses all around me, I get flustered and forget what to do. Last week, at a big roundabout, I stopped completely, and the driver behind me blew his horn. I nearly cried. I think it just needs more practice."
+        }
+      ],
+      "explanationEs": "Aparcar mejora y se acuerda de las normas. Lo que le cuesta es el tráfico intenso, que la pone nerviosa (la rotonda de la semana pasada)."
+    },
+    {
+      "n": 7,
+      "context": "You hear a man complaining in a restaurant.",
+      "stem": "What is the man's problem?",
+      "options": [
+        "His table is in a bad position.",
+        "The music is too loud.",
+        "His meal is taking too long to arrive."
+      ],
+      "answer": 2,
+      "script": [
+        {
+          "speaker": "Customer",
+          "voice": "male",
+          "text": "Excuse me, I ordered the fish about forty minutes ago. The couple at the next table ordered after us, and they're already on their desserts."
+        },
+        {
+          "speaker": "Waiter",
+          "voice": "female",
+          "text": "I do apologise, sir. I'll find out what has happened."
+        },
+        {
+          "speaker": "Customer",
+          "voice": "male",
+          "text": "I don't mind waiting a little. The table's lovely, and the music is fine. But I have a train to catch at nine, and it's already ten past eight."
+        },
+        {
+          "speaker": "Waiter",
+          "voice": "female",
+          "text": "I'll speak to the chef at once."
+        },
+        {
+          "speaker": "Customer",
+          "voice": "male",
+          "text": "Thank you. If it's not ready in five minutes, I'll cancel it and just have a salad."
+        }
+      ],
+      "explanationEs": "Dice que la mesa es agradable y la música está bien. Su queja es que el pescado tarda cuarenta minutos y tiene que coger un tren."
+    },
+    {
+      "n": 8,
+      "context": "You hear two friends talking about buying a flat.",
+      "stem": "What does the woman advise the man to do?",
+      "options": [
+        "Get an expert to inspect the flat.",
+        "Look for a flat on a quieter street.",
+        "Wait until prices come down."
+      ],
+      "answer": 0,
+      "script": [
+        {
+          "speaker": "Rob",
+          "voice": "male",
+          "text": "I've seen a flat I love, but it's right on a busy road."
+        },
+        {
+          "speaker": "Gina",
+          "voice": "female",
+          "text": "Is it noisy?"
+        },
+        {
+          "speaker": "Rob",
+          "voice": "male",
+          "text": "Not inside, because it has double windows. The price is good, and it's close to work. My only worry is whether I can afford the repairs, as the kitchen is a mess."
+        },
+        {
+          "speaker": "Gina",
+          "voice": "female",
+          "text": "My advice is to get a surveyor to look at it before you decide. It will cost a few hundred pounds, but it could save you thousands."
+        },
+        {
+          "speaker": "Rob",
+          "voice": "male",
+          "text": "You think so?"
+        },
+        {
+          "speaker": "Gina",
+          "voice": "female",
+          "text": "Definitely. Everyone I know who skipped that regretted it."
+        }
+      ],
+      "explanationEs": "El ruido no es problema (ventanas dobles) y el precio le parece bueno. Gina le aconseja contratar a un perito que revise el piso antes de decidir."
+    }
+  ]
+}

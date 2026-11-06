@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "speaking-p4-003",
+  "type": "speaking.p4",
+  "pool": "practice",
+  "title": "Energy and the environment",
+  "difficulty": 2,
+  "tags": [
+    "speaking",
+    "environment"
+  ],
+  "instructions": "The examiner asks you and your partner some questions related to the topic in Part 3. Give your own opinion and react to your partner.",
+  "instructionsEs": "Parte 4 (discusión, unos 4 minutos): el examinador os hace preguntas más generales sobre el tema anterior. Da tu opinión con razones y ejemplos, y reacciona a lo que dice tu compañero (\"I agree up to a point, but...\"). Si no estás de acuerdo, dilo con educación.",
+  "relatedTaskId": "speaking-p3-003",
+  "questions": [
+    "Do you think people are doing enough to protect the environment?",
+    "Who should be more responsible for saving energy: individuals or governments?",
+    "Would you pay more for products that are better for the environment?",
+    "How can schools teach children to look after the planet?",
+    "Do you think technology will solve environmental problems?"
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "listening-p4-002",
+  "type": "listening.p4",
+  "pool": "practice",
+  "title": "Bags from fishing nets",
+  "difficulty": 2,
+  "tags": [
+    "listening",
+    "work",
+    "environment"
+  ],
+  "instructions": "You will hear an interview. For questions 1–7, choose the best answer (A, B or C).",
+  "instructionsEs": "Escucharás una entrevista larga. Las 7 preguntas siguen el orden del audio. Lee las preguntas antes de empezar y marca la palabra clave de cada una. Las tres opciones suelen estar mencionadas en el audio: elige la que responde exactamente a lo que se pregunta.",
+  "intro": "Part 4. You will hear an interview with a young businesswoman called Anita Rao. For questions 1 to 7, choose the best answer, A, B or C. You will hear the recording twice.",
+  "playCount": 2,
+  "script": [
+    {
+      "speaker": "Jack",
+      "voice": "male",
+      "text": "My guest this morning is Anita Rao, who at twenty-three runs a company that makes backpacks out of old fishing nets. Anita, how did you come up with the idea?"
+    },
+    {
+      "speaker": "Anita",
+      "voice": "female",
+      "text": "I was on a beach in Portugal, taking part in a clean-up day, and we pulled out this huge, tangled pile of nets. Everyone was complaining that nobody knew what to do with them. I had just finished a degree in textiles, so I took a piece home, mostly out of curiosity, and spent a weekend trying to cut and sew it. It was horribly stiff, but by Sunday night I had a small bag."
+    },
+    {
+      "speaker": "Jack",
+      "voice": "male",
+      "text": "So you decided to start a business then and there?"
+    },
+    {
+      "speaker": "Anita",
+      "voice": "female",
+      "text": "Not quite. I thought of it as a hobby. A friend asked to buy the bag, and then her sister did. The moment I realised it might be more than that was when a shop in London contacted me, having seen a photo of the bag online. I still had a part-time job in a café, though, and for a year I worked on the bags in the evenings."
+    },
+    {
+      "speaker": "Jack",
+      "voice": "male",
+      "text": "What was the biggest obstacle at the start?"
+    },
+    {
+      "speaker": "Anita",
+      "voice": "female",
+      "text": "You would expect me to say money, and it was a worry, but the bank lent me a small amount because my uncle agreed to guarantee it. The real difficulty was the nets themselves. You can't just wash them and sew. They need cleaning, sorting by colour and cutting, and no factory in my country wanted to do it. Learning to sew industrial material was hard, too, but I got better. Eventually I found a small family workshop in Portugal, which now employs eight people."
+    },
+    {
+      "speaker": "Jack",
+      "voice": "male",
+      "text": "Did you make mistakes along the way?"
+    },
+    {
+      "speaker": "Anita",
+      "voice": "female",
+      "text": "Plenty. My first big order was for two hundred bags for a hiking shop, and I promised delivery within a month. I hadn't realised how long the cleaning would take, so we delivered six weeks late. The shop could have cancelled, but the manager was very understanding, and she is still one of our best customers. Even so, I learned my lesson. Since then, I never give a date unless I'm certain I can keep to it."
+    },
+    {
+      "speaker": "Jack",
+      "voice": "male",
+      "text": "Your customers are mostly young. Is that deliberate?"
+    },
+    {
+      "speaker": "Anita",
+      "voice": "female",
+      "text": "Not at all. I assumed that students would love the idea, and they do, but surprisingly, a lot of our buyers are over fifty. Their children give them a bag for their birthday, and then they come back for more. Our best-seller is actually a small shoulder bag, which was a design I nearly dropped."
+    },
+    {
+      "speaker": "Jack",
+      "voice": "male",
+      "text": "Is it true that you turned down an offer from a big company?"
+    },
+    {
+      "speaker": "Anita",
+      "voice": "female",
+      "text": "Yes. A large sportswear brand offered to buy the business last year, and the price was tempting. I admire their products, too. But they planned to move production to a huge factory on the other side of the world, and the whole point for me is to support small communities near the sea. I sleep better knowing that the nets are still collected by local fishermen, who earn a little extra."
+    },
+    {
+      "speaker": "Jack",
+      "voice": "male",
+      "text": "What are you planning next?"
+    },
+    {
+      "speaker": "Anita",
+      "voice": "female",
+      "text": "We're launching a range of suitcases in the spring, which will be a challenge, because they need a hard shell. I'm also thinking about opening a small shop with a workshop at the back, so customers can watch the bags being made, though that's for later. Selling abroad isn't a priority at the moment. There's so much to do here."
+    },
+    {
+      "speaker": "Jack",
+      "voice": "male",
+      "text": "Finally, what's your advice for other young entrepreneurs?"
+    },
+    {
+      "speaker": "Anita",
+      "voice": "female",
+      "text": "Start before you feel ready. I waited a year because I was afraid my bags weren't good enough, and when I look at them now, they weren't. It doesn't matter. People forgive an imperfect product if they believe in the story. And talk to everyone, because the right person is usually one conversation away. The man who introduced me to the workshop was someone I met at a bus stop."
+    },
+    {
+      "speaker": "Jack",
+      "voice": "male",
+      "text": "Anita Rao, thank you."
+    }
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "stem": "What persuaded Anita that her idea could become a business?",
+      "options": [
+        "A shop contacted her after seeing a photo.",
+        "A friend wanted to buy her first bag.",
+        "She finished her degree in textiles."
+      ],
+      "answer": 0,
+      "explanationEs": "El amigo que quiso comprar el bolso aún era 'un hobby'. El momento clave ('the moment I realised') fue el contacto de una tienda de Londres."
+    },
+    {
+      "n": 2,
+      "stem": "What was Anita's biggest difficulty at the beginning?",
+      "options": [
+        "Getting a loan from the bank.",
+        "Finding someone to prepare the nets.",
+        "Learning how to sew the material."
+      ],
+      "answer": 1,
+      "explanationEs": "Dinero y coser fueron preocupaciones, pero 'the real difficulty' era limpiar y cortar las redes: ninguna fábrica quería hacerlo."
+    },
+    {
+      "n": 3,
+      "stem": "What did Anita learn from her first big order?",
+      "options": [
+        "That shop managers are usually understanding.",
+        "That she needed to hire more workers.",
+        "To avoid promising a delivery date she is unsure of."
+      ],
+      "answer": 2,
+      "explanationEs": "Entregaron seis semanas tarde; la directora fue comprensiva, pero la lección de Anita fue no dar fecha si no está segura."
+    },
+    {
+      "n": 4,
+      "stem": "What has surprised Anita about her customers?",
+      "options": [
+        "Most of them are students.",
+        "Many of them are over fifty.",
+        "They prefer small bags to large ones."
+      ],
+      "answer": 1,
+      "explanationEs": "Esperaba estudiantes, pero 'a lot of our buyers are over fifty'. El bolso pequeño es lo más vendido, pero eso no es la sorpresa."
+    },
+    {
+      "n": 5,
+      "stem": "Why did Anita turn down the sportswear company?",
+      "options": [
+        "It would have changed the way her business works.",
+        "The price they offered was too low.",
+        "She did not admire their products."
+      ],
+      "answer": 0,
+      "explanationEs": "El precio era tentador y admira sus productos. Rechazó porque trasladarían la producción lejos y su objetivo es ayudar a comunidades pequeñas."
+    },
+    {
+      "n": 6,
+      "stem": "What is Anita planning to do in the spring?",
+      "options": [
+        "Open a shop with a workshop.",
+        "Launch a range of suitcases.",
+        "Start selling in other countries."
+      ],
+      "answer": 1,
+      "explanationEs": "La tienda con taller es 'for later' y vender fuera no es prioridad. En primavera lanzan maletas."
+    },
+    {
+      "n": 7,
+      "stem": "What is Anita's main piece of advice?",
+      "options": [
+        "Wait until your product is good enough.",
+        "Keep your plans secret from other people.",
+        "Begin even if you feel unprepared."
+      ],
+      "answer": 2,
+      "explanationEs": "'Start before you feel ready': esperó un año y no hacía falta. Además aconseja hablar con todo el mundo, lo contrario de guardar secreto."
+    }
+  ]
+}

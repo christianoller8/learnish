@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mock1-listening-p2",
+  "type": "listening.p2",
+  "pool": "mock",
+  "title": "Mock 1 Listening Part 2: A year on an island",
+  "difficulty": 2,
+  "tags": [
+    "listening",
+    "education",
+    "travel"
+  ],
+  "instructions": "You will hear a person giving a talk. For questions 1–10, complete the sentences with a word or short phrase.",
+  "instructionsEs": "Escucharás una charla. Completa cada frase con una palabra o una expresión corta (1 a 3 palabras). Lo que escribas aparece literalmente en el audio, así que no cambies la forma de la palabra. Lee las frases antes de oír el audio y fíjate en qué tipo de palabra falta.",
+  "intro": "Part 2. You will hear a young woman called Lucy Grant talking about a year she spent teaching on a small island. For questions 1 to 10, complete the sentences with a word or short phrase. You will hear the recording twice.",
+  "playCount": 2,
+  "script": [
+    {
+      "speaker": "Lucy Grant",
+      "voice": "female",
+      "text": "Hello, everyone. I'm Lucy Grant, and I'd like to tell you about the year I spent teaching on a very small island off the north coast. When I saw the advert, I almost laughed. The school had just seven pupils, aged between five and twelve, and I was supposed to teach all of them in one room. I'd trained to teach in a large city school with hundreds of children, so I was a little nervous, to put it mildly."
+    },
+    {
+      "speaker": "Lucy Grant",
+      "voice": "female",
+      "text": "Getting there was an adventure in itself. The ferry leaves from a tiny harbour, and the crossing takes three hours if the sea is calm. In my case, it was not calm, and I spent most of the journey holding a paper bag. When we arrived, the whole village was waiting on the quay. Somebody gave me a basket of eggs, and I was told that my home for the year would be the old lighthouse keeper's cottage, right at the end of the island. It was cold and a bit damp, but it had the most amazing view of the sea."
+    },
+    {
+      "speaker": "Lucy Grant",
+      "voice": "female",
+      "text": "The children were wonderful. Because there were so few of them, I could plan lessons around what they were interested in. Their favourite thing was making a radio programme, which they recorded every Friday and played to the whole village in the community hall. They interviewed the baker, the postman and even the vicar, and I was amazed at how confident they became."
+    },
+    {
+      "speaker": "Lucy Grant",
+      "voice": "female",
+      "text": "I had expected to learn about the weather and the wildlife, and I certainly did. But I also picked up skills I never imagined I would need. By March I could drive a tractor, which I did to help a neighbour carry hay, and I could recognise a dozen kinds of seabird. I even learned to bake bread, because the shop only had a delivery twice a week."
+    },
+    {
+      "speaker": "Lucy Grant",
+      "voice": "female",
+      "text": "It wasn't always easy. The biggest problem for me was the internet connection, which was extremely slow and disappeared completely whenever there was a storm. It made it hard to prepare lessons, and I had to download everything on the mainland. I also missed my friends, and I missed shopping. But the thing I missed most was the cinema. I'd never realised how much I enjoyed a trip to the pictures until I couldn't go."
+    },
+    {
+      "speaker": "Lucy Grant",
+      "voice": "female",
+      "text": "The islanders organised a lot of events. In the summer, they held an annual boat race, and, in spite of my total lack of experience, they persuaded me to take part. I rowed with two fishermen, and we finished last. Everyone cheered anyway, and the fishermen insisted we were the best crew they had ever had."
+    },
+    {
+      "speaker": "Lucy Grant",
+      "voice": "female",
+      "text": "Now I'm back on the mainland, working in a school in a town not far from here. I think about the island every day. I'm even writing a children's book about it, which is based on my pupils' radio programmes. A publisher has shown interest, so who knows? Perhaps one day I'll go back. Thank you for listening."
+    }
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "before": "Lucy's school on the island had only",
+      "after": "pupils.",
+      "answers": [
+        "seven"
+      ],
+      "explanationEs": "'The school had just seven pupils, aged between five and twelve'. Cinco y doce son las edades, no el número de alumnos."
+    },
+    {
+      "n": 2,
+      "before": "The ferry crossing takes",
+      "after": "when the sea is calm.",
+      "answers": [
+        "three hours"
+      ],
+      "explanationEs": "'The crossing takes three hours if the sea is calm'."
+    },
+    {
+      "n": 3,
+      "before": "During her year on the island, Lucy lived in an old",
+      "after": "cottage.",
+      "answers": [
+        "lighthouse keeper's",
+        "lighthouse"
+      ],
+      "explanationEs": "'The old lighthouse keeper's cottage'. Es la casa del farero (el guardián del faro)."
+    },
+    {
+      "n": 4,
+      "before": "On arrival, somebody gave Lucy a basket of",
+      "after": ".",
+      "answers": [
+        "eggs"
+      ],
+      "explanationEs": "'Somebody gave me a basket of eggs'."
+    },
+    {
+      "n": 5,
+      "before": "The children's favourite activity was making a",
+      "after": "every Friday.",
+      "answers": [
+        "radio programme"
+      ],
+      "explanationEs": "'Their favourite thing was making a radio programme, which they recorded every Friday'."
+    },
+    {
+      "n": 6,
+      "before": "By March, Lucy had learned to drive a",
+      "after": ".",
+      "answers": [
+        "tractor"
+      ],
+      "explanationEs": "'By March I could drive a tractor'. También aprendió a reconocer aves y a hacer pan, pero lo que conducía era un tractor."
+    },
+    {
+      "n": 7,
+      "before": "Lucy found it difficult to work because the",
+      "after": "was very slow.",
+      "answers": [
+        "internet connection",
+        "internet"
+      ],
+      "explanationEs": "'The biggest problem for me was the internet connection, which was extremely slow'."
+    },
+    {
+      "n": 8,
+      "before": "Lucy says that she missed the",
+      "after": "most of all.",
+      "answers": [
+        "cinema",
+        "pictures"
+      ],
+      "explanationEs": "Echaba de menos a sus amigos y las compras, pero 'the thing I missed most was the cinema'."
+    },
+    {
+      "n": 9,
+      "before": "In the summer, Lucy took part in an annual",
+      "after": "and her team finished last.",
+      "answers": [
+        "boat race"
+      ],
+      "explanationEs": "'They held an annual boat race' y 'we finished last'."
+    },
+    {
+      "n": 10,
+      "before": "Lucy is now writing a",
+      "after": "about her time on the island.",
+      "answers": [
+        "children's book"
+      ],
+      "explanationEs": "'I'm even writing a children's book about it'."
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mock2-speaking-p2",
+  "type": "speaking.p2",
+  "pool": "mock",
+  "title": "Mock 2 Speaking Part 2: Saturdays",
+  "difficulty": 2,
+  "tags": [
+    "speaking",
+    "leisure",
+    "community"
+  ],
+  "instructions": "You will each be given two scenes to compare. Talk on your own for about one minute, then listen to your partner and answer a short question.",
+  "instructionsEs": "Parte 2 (turno largo): hablas 1 minuto comparando las dos escenas y respondiendo a la pregunta de la tarjeta; no basta con describir. Tu compañero responde después a otra pregunta en unos 30 segundos. Compara, especula con \"might\" y \"perhaps\", y no te quedes callado si no sabes una palabra: explícala con otras.",
+  "examinerPrompt": "Here are two scenes showing people spending a Saturday in different ways.",
+  "scenes": [
+    {
+      "caption": "Planting trees",
+      "description": "On a cool, cloudy Saturday morning, about fifteen volunteers in gloves and boots are planting young trees on a hillside. Some dig holes with spades, while others carry small trees in wheelbarrows. A woman with a clipboard is explaining something to a group of teenagers. Everyone is muddy, but they are chatting and laughing together.",
+      "keywords": [
+        "volunteering",
+        "forest",
+        "teenagers",
+        "working",
+        "people"
+      ]
+    },
+    {
+      "caption": "Watching a football match",
+      "description": "Thousands of fans are packed into a football stadium on a Saturday afternoon, many wearing red scarves and shirts. They are on their feet, waving flags and shouting as a player prepares to take a penalty. Some children sit on their fathers' shoulders to see better, and a man in the front row has his hands over his face.",
+      "keywords": [
+        "stadium",
+        "football",
+        "crowd",
+        "children"
+      ]
+    }
+  ],
+  "question": "Compare the two scenes, and say why the people have chosen to spend their Saturday in these ways.",
+  "followUp": "Which would you prefer to do on a Saturday?",
+  "usefulLanguage": [
+    "Both scenes show people who...",
+    "In the first scene..., whereas in the second...",
+    "The main difference is that...",
+    "They might be feeling... because...",
+    "Perhaps they have chosen this because...",
+    "It looks as if..."
+  ]
+}

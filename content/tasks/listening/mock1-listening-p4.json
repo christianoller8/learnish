@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mock1-listening-p4",
+  "type": "listening.p4",
+  "pool": "mock",
+  "title": "Mock 1 Listening Part 4: Restoring antique furniture",
+  "difficulty": 2,
+  "tags": [
+    "listening",
+    "work",
+    "culture"
+  ],
+  "instructions": "You will hear an interview. For questions 1–7, choose the best answer (A, B or C).",
+  "instructionsEs": "Escucharás una entrevista larga. Las 7 preguntas siguen el orden del audio. Lee las preguntas antes de empezar y marca la palabra clave de cada una. Las tres opciones suelen estar mencionadas en el audio: elige la que responde exactamente a lo que se pregunta.",
+  "intro": "Part 4. You will hear an interview with a woman called Fiona Walsh, who restores antique furniture. For questions 1 to 7, choose the best answer, A, B or C. You will hear the recording twice.",
+  "playCount": 2,
+  "script": [
+    {
+      "speaker": "Greg",
+      "voice": "male",
+      "text": "Fiona Walsh restores antique furniture in a workshop in an old mill, and her work has been featured in magazines around the world. Fiona, how did you get into this?"
+    },
+    {
+      "speaker": "Fiona",
+      "voice": "female",
+      "text": "By accident, really. My grandmother left me a small oak table when she died, and it was in a terrible state, covered in scratches and ink stains. I could have taken it to a professional, but they wanted more than the table was worth, so I decided to try fixing it myself. I borrowed books from the library, watched a few videos, and spent about three months on it. I'd had no training at all, and I had never held a chisel before."
+    },
+    {
+      "speaker": "Greg",
+      "voice": "male",
+      "text": "And did it go well?"
+    },
+    {
+      "speaker": "Fiona",
+      "voice": "female",
+      "text": "No, it was a catastrophe at first. I used a varnish that was completely wrong for old wood, and it turned the surface a horrible orange colour. I had to strip it all off and start again, which took weeks. But that mistake taught me more than any course could have done. Now I always test a product on a hidden corner first, and I tell my students to do the same."
+    },
+    {
+      "speaker": "Greg",
+      "voice": "male",
+      "text": "What do you enjoy most about the work?"
+    },
+    {
+      "speaker": "Fiona",
+      "voice": "female",
+      "text": "The secrets. Furniture hides things. I once found a handwritten letter under a drawer, written in the nineteen-twenties by a carpenter to his girlfriend, apologising for being late for a dance. I've found coins, buttons, and even a wedding ring. Each piece carries its history, and when I clean it, I feel like a detective. Of course it's satisfying to see a chair look beautiful again, but it's the discoveries that keep me excited."
+    },
+    {
+      "speaker": "Greg",
+      "voice": "male",
+      "text": "Do customers ever ask you to make things look brand new?"
+    },
+    {
+      "speaker": "Fiona",
+      "voice": "female",
+      "text": "All the time. People often come in wanting a table to look as if it came out of a shop yesterday. I understand, because they've spent money, but I try to talk them out of it. Scratches and marks are part of an object's story. If I remove everything, I'm destroying the very thing that makes it special and valuable. Most people agree once they've heard me out. A few go elsewhere, and that's their choice."
+    },
+    {
+      "speaker": "Greg",
+      "voice": "male",
+      "text": "Is it a difficult way to earn a living?"
+    },
+    {
+      "speaker": "Fiona",
+      "voice": "female",
+      "text": "It can be. I thought it would be hard to find customers, but word of mouth has been wonderful, and I'm booked up for a year. The real challenge is time. Each piece takes weeks, because you can't hurry glue or varnish, and I can't take on more work without hiring someone, which I'm reluctant to do. Materials aren't a problem either, since there are specialist suppliers who find the right wood for me."
+    },
+    {
+      "speaker": "Greg",
+      "voice": "male",
+      "text": "You also teach an evening class, I believe."
+    },
+    {
+      "speaker": "Fiona",
+      "voice": "female",
+      "text": "Yes, once a week. I expected to be teaching hobbyists, but half of my students are young people who want a career in a craft. I've learned that I'm much more patient than I thought. When somebody cuts the wrong piece of wood, I used to want to take over, but now I let them find the solution themselves. It's slower, though far better for them, and for me."
+    },
+    {
+      "speaker": "Greg",
+      "voice": "male",
+      "text": "What's next?"
+    },
+    {
+      "speaker": "Fiona",
+      "voice": "female",
+      "text": "I'm writing a book, which is harder than sanding a table, believe me. It's for beginners, with photographs of every stage, and my publisher wants it by next spring. After that, I'd love to open the workshop to school groups, but one thing at a time."
+    },
+    {
+      "speaker": "Greg",
+      "voice": "male",
+      "text": "Fiona Walsh, thank you very much."
+    }
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "stem": "Why did Fiona begin restoring furniture?",
+      "options": [
+        "She wanted to repair a table that belonged to her grandmother.",
+        "She had enrolled on a course.",
+        "She had lost her previous job."
+      ],
+      "answer": 0,
+      "explanationEs": "Heredó una mesa dañada y quiso arreglarla ella misma. No tenía formación ('no training at all') y no menciona ningún despido."
+    },
+    {
+      "n": 2,
+      "stem": "What did Fiona learn from her first mistake?",
+      "options": [
+        "To avoid working on very old wood.",
+        "To try a product on a small hidden area first.",
+        "To take a course before starting a project."
+      ],
+      "answer": 1,
+      "explanationEs": "El barniz equivocado arruinó la superficie; desde entonces prueba cada producto en una esquina oculta. Sigue trabajando con madera antigua y no hizo ningún curso."
+    },
+    {
+      "n": 3,
+      "stem": "What does Fiona enjoy most about her work?",
+      "options": [
+        "Making a chair look beautiful again.",
+        "Reading old letters and documents.",
+        "Discovering objects hidden in the furniture."
+      ],
+      "answer": 2,
+      "explanationEs": "Lo satisfactorio es ver una silla bella, pero lo que 'keeps me excited' son los descubrimientos (carta, monedas, anillo)."
+    },
+    {
+      "n": 4,
+      "stem": "How does Fiona react to customers who want furniture to look new?",
+      "options": [
+        "She tries to change their minds.",
+        "She does what they ask.",
+        "She refuses to work for them."
+      ],
+      "answer": 0,
+      "explanationEs": "Intenta convencerles de que los arañazos son parte de la historia. Algunos se van a otro sitio, pero ella no rechaza el trabajo."
+    },
+    {
+      "n": 5,
+      "stem": "What is the main difficulty in running her business?",
+      "options": [
+        "Finding enough customers.",
+        "Finding enough time to complete each piece.",
+        "Finding the right materials."
+      ],
+      "answer": 1,
+      "explanationEs": "Tiene clientes de sobra ('booked up for a year') y proveedores especializados. El problema es el tiempo: no puede apresurar el pegamento ni el barniz."
+    },
+    {
+      "n": 6,
+      "stem": "What has Fiona learned from teaching her class?",
+      "options": [
+        "That most students want a hobby.",
+        "That she is not very patient.",
+        "To let students solve problems for themselves."
+      ],
+      "answer": 2,
+      "explanationEs": "La mitad de los alumnos quiere una carrera, no un hobby, y ella descubrió que tiene más paciencia de la que creía; ahora les deja encontrar la solución."
+    },
+    {
+      "n": 7,
+      "stem": "What is Fiona doing at the moment?",
+      "options": [
+        "Opening her workshop to school groups.",
+        "Writing a book for beginners.",
+        "Looking for someone to help her."
+      ],
+      "answer": 1,
+      "explanationEs": "Escribe un libro. Abrir el taller a colegios es para 'after that' y no quiere contratar a nadie todavía."
+    }
+  ]
+}

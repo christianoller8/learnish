@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "listening-p1-001",
+  "type": "listening.p1",
+  "pool": "practice",
+  "title": "Eight everyday situations 1",
+  "difficulty": 2,
+  "tags": [
+    "listening",
+    "work",
+    "home"
+  ],
+  "instructions": "You will hear people talking in eight different situations. For questions 1–8, choose the best answer (A, B or C).",
+  "instructionsEs": "Escucharás 8 extractos cortos e independientes. Lee la pregunta antes de oír el audio: los distractores suelen mencionarse, pero no responden a lo que se pregunta. Elige solo una opción (A, B o C).",
+  "intro": "Part 1. You will hear people talking in eight different situations. For questions 1 to 8, choose the best answer, A, B or C. You will hear each recording twice.",
+  "playCount": 2,
+  "questions": [
+    {
+      "n": 1,
+      "context": "You hear two colleagues talking about a train journey.",
+      "stem": "Why was the woman late for work?",
+      "options": [
+        "Her train was cancelled.",
+        "She stayed on the train past her station.",
+        "She had to wait for a replacement bus."
+      ],
+      "answer": 1,
+      "script": [
+        {
+          "speaker": "Mark",
+          "voice": "male",
+          "text": "You look exhausted, Priya. Did the trains go wrong again?"
+        },
+        {
+          "speaker": "Priya",
+          "voice": "female",
+          "text": "Not exactly. My train actually ran on time, which was a miracle. The problem was me. I was so absorbed in my book that I didn't notice my station until we were two stops further down the line. Then I had to wait twenty minutes for a train going back."
+        },
+        {
+          "speaker": "Mark",
+          "voice": "male",
+          "text": "Well, that's better than last week, when the whole line was closed and everyone was queuing for buses."
+        },
+        {
+          "speaker": "Priya",
+          "voice": "female",
+          "text": "True. At least this time nobody cancelled anything. I'm only annoyed with myself. I think I'll stop reading on the way to work."
+        }
+      ],
+      "explanationEs": "Priya dice que el tren iba a su hora y que se pasó de estación por ir absorta en el libro. La cancelación y el autobús sustitutivo se refieren a la semana pasada, así que A y C son distractores."
+    },
+    {
+      "n": 2,
+      "context": "You hear a woman leaving a voicemail message for a plumber.",
+      "stem": "Why is she phoning?",
+      "options": [
+        "To cancel the repair altogether.",
+        "To complain about the price she was quoted.",
+        "To ask for her appointment to be changed."
+      ],
+      "answer": 2,
+      "script": [
+        {
+          "speaker": "Hannah",
+          "voice": "female",
+          "text": "Hello, this is Hannah Doyle, fourteen Orchard Lane. You're booked to come on Thursday morning to look at my boiler, but I've just been told I have to be at work early that day, so there will be nobody at home. Now, I'm not cancelling, because the boiler is still making that terrible noise. And I'm certainly not unhappy about the quote. It was very reasonable. I just wondered whether you could come on Friday afternoon instead? Any time after one o'clock would suit me. Could you ring me back on my mobile as soon as you can? Thanks very much. Goodbye."
+        }
+      ],
+      "explanationEs": "Quiere mover la cita del jueves al viernes. Dice expresamente que no cancela (la caldera sigue haciendo ruido) y que el presupuesto le parece razonable."
+    },
+    {
+      "n": 3,
+      "context": "You hear two friends discussing a film they have just seen.",
+      "stem": "What does the man think about the ending of the film?",
+      "options": [
+        "It didn't fit with the rest of the story.",
+        "It was too predictable.",
+        "It was too sad."
+      ],
+      "answer": 0,
+      "script": [
+        {
+          "speaker": "Chloe",
+          "voice": "female",
+          "text": "So, what did you make of it?"
+        },
+        {
+          "speaker": "Dan",
+          "voice": "male",
+          "text": "I loved the first two hours. The acting was superb, and the shots of the mountains were breathtaking. But the ending? It felt like it belonged in a different film altogether. After all that slow, thoughtful build-up, suddenly there's a car chase and an explosion."
+        },
+        {
+          "speaker": "Chloe",
+          "voice": "female",
+          "text": "I thought it was rather sad, to be honest."
+        },
+        {
+          "speaker": "Dan",
+          "voice": "male",
+          "text": "Sad, perhaps, but that wasn't my complaint. And I certainly didn't see it coming, so nobody could call it predictable. It just seemed completely out of place."
+        }
+      ],
+      "explanationEs": "El hombre critica que el final parece de otra película (una persecución tras un ritmo lento). Rechaza explícitamente que fuera predecible ('I didn't see it coming'); la tristeza la menciona ella, no es su queja."
+    },
+    {
+      "n": 4,
+      "context": "You hear a man talking about a swimming club he has joined.",
+      "stem": "What does he like most about the club?",
+      "options": [
+        "The quality of the coaching.",
+        "The low membership fee.",
+        "The friendly atmosphere."
+      ],
+      "answer": 2,
+      "script": [
+        {
+          "speaker": "Tom",
+          "voice": "male",
+          "text": "I'd been thinking of joining a gym for ages, but I'm glad I chose this swimming club instead. The coaches are excellent, of course. A couple of them used to compete nationally, but that's what you'd expect from a good club. And it costs a lot less than I'd feared, which was a pleasant surprise. What I really didn't expect was how welcoming everybody is. On my very first evening, three people I'd never met came over to introduce themselves and offered to swim in the next lane so I wouldn't feel lost. I've been to places where nobody even says hello. Here it feels like a big family, and that's why I keep going back every week."
+        }
+      ],
+      "explanationEs": "Los entrenadores y el precio bajo se mencionan como cosas esperables o agradables, pero lo que realmente valora ('what I really didn't expect') es el ambiente acogedor."
+    },
+    {
+      "n": 5,
+      "context": "You hear a woman talking about moving into a new flat.",
+      "stem": "How does she feel about the move?",
+      "options": [
+        "Excited about having more room.",
+        "Sad to be leaving her neighbourhood.",
+        "Nervous about living alone."
+      ],
+      "answer": 0,
+      "script": [
+        {
+          "speaker": "Alicia",
+          "voice": "female",
+          "text": "Everyone says I'll miss the old neighbourhood, and they're probably right. I'll miss the market and the little café on the corner. But I can always go back and visit, so I'm not losing sleep over that. And yes, I've never lived by myself before, and my mum keeps asking whether I'll get lonely. Honestly, I think I'll cope perfectly well. What's really making me smile is the second bedroom. For the first time I'll have a proper study, with a desk by the window and enough shelves for all my books, which are currently in boxes under my bed."
+        }
+      ],
+      "explanationEs": "Echará de menos el barrio y vivir sola es nuevo, pero ninguna de las dos cosas la preocupa. Lo que le hace ilusión es el segundo dormitorio y el espacio para su estudio."
+    },
+    {
+      "n": 6,
+      "context": "You hear a lecturer giving advice to a student about a presentation.",
+      "stem": "What does he advise her to do before the presentation?",
+      "options": [
+        "Learn the whole talk by heart.",
+        "Practise in front of some friends.",
+        "Cut down the number of slides."
+      ],
+      "answer": 1,
+      "script": [
+        {
+          "speaker": "Dr Hughes",
+          "voice": "male",
+          "text": "Your content is strong, Elena, so don't worry about that. Some people will tell you to learn the whole thing by heart, but I wouldn't. You'll sound stiff, and if you lose your place you'll panic. Keep a few cards with key words on them instead. And although twenty slides is rather a lot for ten minutes, I think you can keep them all, as long as the images are simple. What I would really do is run through the whole talk with two or three friends before Friday. They'll tell you where you rush and where you're hard to follow."
+        }
+      ],
+      "explanationEs": "Desaconseja memorizar y no pide recortar diapositivas (puede mantenerlas si son sencillas). Su consejo principal es ensayar con dos o tres amigos antes del viernes."
+    },
+    {
+      "n": 7,
+      "context": "You hear a radio announcement about a local food festival.",
+      "stem": "What is different about the festival this year?",
+      "options": [
+        "It lasts for fewer days.",
+        "It is free to enter.",
+        "It is being held in a different place."
+      ],
+      "answer": 2,
+      "script": [
+        {
+          "speaker": "Announcer",
+          "voice": "female",
+          "text": "And now a reminder for everyone planning to go to the Riverside Food Festival this weekend. As usual, it starts on Friday evening and finishes on Sunday night, so there's no change there. Tickets will again cost five pounds, although children go in free. The big news this year is the venue. The park by the old bridge is still being repaired after the floods, so the stalls and the music will be in the grounds of the town hall instead. There is no parking at the town hall itself, but you can leave your car behind the library and walk for five minutes. Do bring a bag for all the delicious things you'll want to take home."
+        }
+      ],
+      "explanationEs": "La duración (viernes a domingo) y el precio (cinco libras) no cambian. La novedad es el lugar: el parque está en obras y el festival pasa a los jardines del ayuntamiento."
+    },
+    {
+      "n": 8,
+      "context": "You hear two students talking about a part-time job.",
+      "stem": "What is the woman's main problem with her job at the café?",
+      "options": [
+        "It is making it hard for her to study.",
+        "The pay is too low.",
+        "The work is boring."
+      ],
+      "answer": 0,
+      "script": [
+        {
+          "speaker": "Jake",
+          "voice": "male",
+          "text": "How's the job at the café going?"
+        },
+        {
+          "speaker": "Nina",
+          "voice": "female",
+          "text": "Fine, I suppose. The pay's decent, and my manager is lovely. The work itself is never dull, either, because there's always something to do. But lately they've been giving me shifts that finish at midnight, and I have a lab report due on Monday. I'm so tired in the mornings that I can't concentrate in lectures."
+        },
+        {
+          "speaker": "Jake",
+          "voice": "male",
+          "text": "Have you told her?"
+        },
+        {
+          "speaker": "Nina",
+          "voice": "female",
+          "text": "Not yet. I'm going to speak to her tomorrow. I need the money, but I can't let my marks slip."
+        }
+      ],
+      "explanationEs": "El sueldo es decente y el trabajo no es aburrido; el problema son los turnos hasta medianoche, que le impiden concentrarse y estudiar."
+    }
+  ]
+}

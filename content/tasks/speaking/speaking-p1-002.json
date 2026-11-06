@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "speaking-p1-002",
+  "type": "speaking.p1",
+  "pool": "practice",
+  "title": "Free time and interests",
+  "difficulty": 1,
+  "tags": [
+    "speaking",
+    "leisure",
+    "technology"
+  ],
+  "instructions": "The examiner asks each candidate some questions about themselves. Answer clearly and give reasons and examples.",
+  "instructionsEs": "Parte 1 (unos 2 minutos en el examen): el examinador te hace preguntas personales. Responde con 2 o 3 frases, da un motivo y un ejemplo; evita contestar solo \"yes\" o \"no\". Habla de forma natural, sin recitar respuestas aprendidas.",
+  "topic": "Free time and interests",
+  "examinerIntro": "Good morning. My name is Ms Clarke, and this is my colleague, who will just be listening. First, I'd like to ask you some questions about yourself.",
+  "questions": [
+    "What do you enjoy doing in your free time?",
+    "How much time do you spend on your phone or computer each day, and what do you use it for?",
+    "Tell me about a hobby or sport you have tried and then stopped. Why did you stop?",
+    "Do you prefer spending time with friends or on your own? Why?",
+    "What did you do last weekend?",
+    "Is there a new activity you would like to try in the future?"
+  ]
+}

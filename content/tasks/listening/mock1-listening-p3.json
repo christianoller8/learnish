@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mock1-listening-p3",
+  "type": "listening.p3",
+  "pool": "mock",
+  "title": "Mock 1 Listening Part 3: The best present",
+  "difficulty": 2,
+  "tags": [
+    "listening",
+    "family",
+    "culture"
+  ],
+  "instructions": "You will hear five short extracts in which people are talking about the best present they ever received. For questions 1–5, choose from the list (A–H) what each speaker says. Use the letters only once. There are three extra letters which you do not need to use.",
+  "instructionsEs": "Escucharás 5 hablantes sobre un mismo tema y tienes 8 opciones (A–H); sobran 3. Cada letra se usa una sola vez. Lee las 8 opciones antes de empezar y marca palabras clave. En cada audio se mencionan ideas de otras opciones, pero solo una expresa lo que el hablante dice de verdad.",
+  "intro": "Part 3. You will hear five short extracts in which people are talking about the best present they ever received. For questions 1 to 5, choose from the list, A to H, what each speaker says. Use the letters only once. There are three extra letters which you do not need to use. You will hear the recording twice.",
+  "playCount": 2,
+  "theme": "the best present they ever received",
+  "options": [
+    "It was something I had wanted for years.",
+    "It was made by the person who gave it to me.",
+    "It reminded me of a happy holiday.",
+    "It taught me something that changed my plans.",
+    "It was a complete surprise.",
+    "I still use it today.",
+    "It was given to me by someone I hardly knew.",
+    "It helped me through a difficult time."
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "speakerLabel": "Speaker 1",
+      "script": [
+        {
+          "speaker": "Speaker One",
+          "voice": "female",
+          "text": "My uncle gave me a set of woodworking tools for my sixteenth birthday, and I remember being slightly disappointed, because I'd asked for a games console. But he came every weekend that summer and showed me how to make a bookshelf. By September I had made it myself, and I decided to study carpentry instead of business. It wasn't a surprise. I'd seen him carrying the box into the house. I still have the tools, but they're in a cupboard at my parents' house. What matters is that they changed what I chose to do with my life."
+        }
+      ],
+      "answer": 3,
+      "explanationEs": "Los útiles de carpintería le enseñaron un oficio y cambiaron sus estudios (D). Había visto la caja (E no) y ya no los usa (F no)."
+    },
+    {
+      "n": 2,
+      "speakerLabel": "Speaker 2",
+      "script": [
+        {
+          "speaker": "Speaker Two",
+          "voice": "male",
+          "text": "When my grandmother was eighty, she knitted me a scarf in the colours of my favourite football team. The stripes weren't quite straight, because her hands were stiff, but the moment I unwrapped it, I understood that she had made every stitch for me. I didn't ask for it, and I'd never wanted anything like it. I didn't wear it very often, to be honest, and I lost it on a train years later. But I think it's the only present I've been given that came directly from the hands of the person who loved me."
+        }
+      ],
+      "answer": 1,
+      "explanationEs": "Lo hizo su abuela con sus propias manos (B). No lo había pedido (A) y lo perdió hace años (F)."
+    },
+    {
+      "n": 3,
+      "speakerLabel": "Speaker 3",
+      "script": [
+        {
+          "speaker": "Speaker Three",
+          "voice": "female",
+          "text": "I was in hospital for two weeks after an operation, feeling miserable and bored, when my best friend turned up with a book of short stories. She told me not to read it all at once. I read one story every night, and somehow it made the days shorter. I'm not usually a reader, so I would never have bought it for myself. It wasn't a souvenir from a holiday or anything like that, just a paperback from a charity shop. I haven't opened it for years, but I will never forget what it did for me at that time."
+        }
+      ],
+      "answer": 7,
+      "explanationEs": "El libro la ayudó durante los días en el hospital (H). No era un recuerdo de viaje (C) y hace años que no lo abre (F)."
+    },
+    {
+      "n": 4,
+      "speakerLabel": "Speaker 4",
+      "script": [
+        {
+          "speaker": "Speaker Four",
+          "voice": "male",
+          "text": "I was at work on a normal Thursday when my partner phoned and told me to look out of the window. She was standing in the car park with two suitcases and a pair of plane tickets for Lisbon. I'd had no idea at all, and she had arranged everything with my boss weeks earlier. I had never been to Portugal and had never thought of going. What I remember most is the shock. I stood there with my mouth open, and my colleagues were laughing at me. It was the best surprise of my life."
+        }
+      ],
+      "answer": 4,
+      "explanationEs": "No sabía nada y ella lo organizó todo con su jefe (E, sorpresa total). No era algo que deseara desde hacía años, porque nunca había pensado en ir (A no)."
+    },
+    {
+      "n": 5,
+      "speakerLabel": "Speaker 5",
+      "script": [
+        {
+          "speaker": "Speaker Five",
+          "voice": "female",
+          "text": "From the age of nine, I'd begged my parents for a proper racing bike, but they always said it was too expensive. Then, on my fourteenth birthday, there it was in the hall, with a red ribbon on the handlebars. I had been dreaming about it for five years, so I don't think I've ever been happier. It wasn't really a surprise, as I'd guessed from the way my father kept disappearing into the garage. Sadly, it was stolen when I went to university, so I can't say I still ride it. But I'd wanted it so badly, and for so long."
+        }
+      ],
+      "answer": 0,
+      "explanationEs": "Llevaba cinco años soñando con esa bici (A). Ya lo sospechaba (E no) y se la robaron, así que ya no la usa (F no)."
+    }
+  ]
+}

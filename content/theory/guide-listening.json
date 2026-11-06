@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "id": "guide-listening",
+  "kind": "guide",
+  "title": "Listening paper guide",
+  "titleEs": "Guía del Listening",
+  "summaryEs": "Las cuatro partes del Listening (30 preguntas, unos 40 minutos), qué evalúa cada una y cómo evitar los distractores. Todos los audios suenan dos veces.",
+  "level": "B2",
+  "tags": ["listening", "exam-guide"],
+  "examRelevance": ["listening.p1", "listening.p2", "listening.p3", "listening.p4"],
+  "sections": [
+    {
+      "heading": "The paper at a glance",
+      "headingEs": "El paper de un vistazo",
+      "paragraphsEs": [
+        "El Listening dura unos **40 minutos** e incluye **30 preguntas** en cuatro partes. Cada pregunta vale 1 punto y el paper supone el **20 %** de la nota final. Los acentos pueden ser británicos, estadounidenses o australianos, y en la versión en papel tienes un par de minutos al final para pasar tus respuestas a la hoja."
+      ],
+      "table": {
+        "columns": ["Parte", "Qué oyes", "Preguntas", "Qué piden"],
+        "rows": [
+          ["1", "8 extractos cortos e independientes", "8 (A, B o C)", "Función, opinión, actitud, propósito, acuerdo, sentimiento"],
+          ["2", "Un monólogo de 3 a 4 minutos", "10 huecos", "Completar frases con 1 a 3 palabras que oyes literalmente"],
+          ["3", "5 monólogos breves sobre un mismo tema", "5 (8 opciones, A a H)", "Emparejar cada hablante con lo que dice; sobran 3 opciones"],
+          ["4", "Una entrevista o conversación larga", "7 (A, B o C)", "Opinión, actitud, detalle y significado en el conjunto del audio"]
+        ]
+      }
+    },
+    {
+      "heading": "Everything is played twice",
+      "headingEs": "Todo suena dos veces",
+      "paragraphsEs": [
+        "En el examen real **cada audio se oye dos veces**. Úsalo con método: en la **primera escucha** contesta lo que tengas claro y marca lo dudoso; en la **segunda**, comprueba tus respuestas y resuelve las que faltan. No cambies una respuesta segura solo por dudar.",
+        "En el modo examen de LEARNISH el audio es automático: sin pausa y sin transcripción, con unos 5 segundos entre las dos pasadas. En el modo práctica puedes parar, repetir, bajar la velocidad a 0,85 y leer la transcripción cuando hayas respondido."
+      ]
+    },
+    {
+      "heading": "Part 1: short extracts",
+      "headingEs": "Parte 1: extractos cortos",
+      "paragraphsEs": [
+        "Oyes ocho conversaciones o monólogos de unos 30 segundos. Antes de cada uno se lee una frase de situación (*You hear a woman talking about...*): úsala para adivinar el vocabulario que va a salir. Cada extracto tiene una sola pregunta de tres opciones."
+      ],
+      "bullets": [
+        "Lee la pregunta y las tres opciones en cuanto aparezcan; subraya mentalmente la palabra clave de la pregunta (*why*, *how does she feel*, *what is the purpose*).",
+        "Fíjate en **qué se pregunta**: no es lo mismo el tema que la opinión o el sentimiento. A menudo la respuesta está en el tono y en palabras como *but*, *actually* o *however*.",
+        "Las tres opciones suelen mencionarse en el audio. La correcta es la que responde a la pregunta, no la que contiene la palabra que has oído.",
+        "Si dudas, elige algo y sigue: no hay penalización por fallar."
+      ]
+    },
+    {
+      "heading": "Part 2: sentence completion",
+      "headingEs": "Parte 2: completar frases",
+      "paragraphsEs": [
+        "Es la parte con más riesgo de perder puntos por detalles. Tienes que escribir **1 a 3 palabras** que se oyen en el audio. No hace falta cambiar ni reformular nada: si tienes que modificar la palabra, lo estás haciendo mal."
+      ],
+      "bullets": [
+        "Antes de oír el audio, lee cada frase y decide **qué tipo de palabra falta**: un lugar, un número, un oficio, un adjetivo, un objeto.",
+        "Las preguntas siguen el **orden del audio**. Si te pierdes una, no te quedes bloqueado: pasa a la siguiente.",
+        "Escribe las palabras **bien deletreadas**. La ortografía británica y la americana valen, pero una falta de ortografía puede costarte el punto.",
+        "No repitas las palabras que ya están en la frase (si la frase dice *a ___ course*, no escribas *a course*).",
+        "Los números, los días y los nombres propios suelen aparecer: practica oírlos y escribirlos con rapidez."
+      ]
+    },
+    {
+      "heading": "Part 3: multiple matching",
+      "headingEs": "Parte 3: emparejar",
+      "paragraphsEs": [
+        "Cinco personas hablan del mismo tema, y tú tienes una lista de ocho afirmaciones (A–H). Cada letra se usa una sola vez y **tres sobran**. Por eso, casi todos los hablantes mencionan ideas de varias opciones, aunque solo una expresa lo que de verdad dicen."
+      ],
+      "bullets": [
+        "Lee las ocho opciones antes de empezar y piensa en sinónimos: el audio nunca usa las mismas palabras.",
+        "Escucha la **idea principal** de cada hablante, no una palabra suelta. Un *but* o un *although* suele cambiar el sentido.",
+        "En la primera escucha, marca la opción que crees correcta para cada hablante. En la segunda, usa la eliminación: si una letra encaja claramente con otro hablante, descártala.",
+        "Como las respuestas no se repiten, resolver una ayuda a resolver las demás."
+      ]
+    },
+    {
+      "heading": "Part 4: the long interview",
+      "headingEs": "Parte 4: entrevista larga",
+      "paragraphsEs": [
+        "Es una conversación de tres o cuatro minutos entre dos hablantes y siete preguntas de tres opciones, **en el orden del audio**. Las preguntas piden más que detalles: opiniones, actitudes, razones y el significado de lo que se dice."
+      ],
+      "bullets": [
+        "Lee las siete preguntas con calma antes de empezar. Así sabrás qué escuchar mientras tanto.",
+        "No te quedes atascado en una pregunta: el audio sigue y la siguiente puede estar a punto de salir.",
+        "Cuida los verbos de opinión y de sentimiento (*I was relieved*, *I'd rather not*, *it came as a surprise*).",
+        "Una pregunta como *What does he say about...?* se responde con lo que afirma, no con lo que niega o con lo que dicen de él."
+      ]
+    },
+    {
+      "heading": "Distractors: the exam's favourite trap",
+      "headingEs": "Distractores: la trampa favorita del examen",
+      "paragraphsEs": [
+        "En Cambridge, las opciones incorrectas casi siempre **aparecen en el audio**. El oyente descuidado oye una palabra conocida y marca esa opción. Aprende a reconocer el patrón: se menciona algo, pero luego se rechaza, se cambia o se refiere a otra cosa."
+      ],
+      "examples": [
+        {
+          "en": "I thought about going by train, but in the end I drove.",
+          "es": "Pensé en ir en tren, pero al final fui en coche.",
+          "note": "El tren se menciona pero se descarta: la respuesta es el coche."
+        },
+        {
+          "en": "The food was fine, and the prices were fair. My only complaint was the size of the portions.",
+          "es": "La comida estaba bien y los precios eran justos. Mi única queja era el tamaño de las raciones.",
+          "note": "Comida y precios son distractores; lo que decepciona es el tamaño."
+        },
+        {
+          "en": "I'm not cancelling the appointment. I just need to change the day.",
+          "es": "No cancelo la cita. Solo necesito cambiar el día.",
+          "note": "'Cancelar' aparece, pero precedido de una negación."
+        }
+      ]
+    },
+    {
+      "heading": "How to practise with LEARNISH",
+      "headingEs": "Cómo practicar con LEARNISH",
+      "paragraphsEs": [
+        "Los audios se leen con la voz sintética de tu navegador, así que son una práctica realista del formato, aunque no reproducen la variedad de acentos del examen. Para mejorar de verdad, combina estos pasos:"
+      ],
+      "bullets": [
+        "Haz primero un set en **modo examen** (dos escuchas, sin pausa) y mira tu puntuación.",
+        "Repítelo en **modo práctica**: escucha a 0,85 de velocidad, lee la transcripción y busca por qué fallaste (distractor, palabra desconocida, velocidad).",
+        "Anota las palabras nuevas y las expresiones que no entendiste; es la mejor forma de ampliar vocabulario.",
+        "Si oyes tu respuesta correcta en la transcripción pero no la reconociste, haz **dictados cortos** de frases difíciles: repite el audio y escribe lo que oyes.",
+        "Instala una voz inglesa de calidad en tu sistema (Configuración de Windows → Hora e idioma → Voz) y elige una voz en inglés británico si puedes."
+      ]
+    }
+  ],
+  "commonMistakes": [
+    {
+      "wrong": "Choosing option B because you heard the word 'train' in the recording.",
+      "right": "Choosing the option that answers the question, even if its key word is never said.",
+      "whyEs": "Los distractores usan las palabras del audio. Lo importante es el significado y la respuesta a la pregunta, no una coincidencia de palabras."
+    },
+    {
+      "wrong": "Writing 'He works in a car parks' in a gap after 'in a ___'.",
+      "right": "Writing 'car park'.",
+      "whyEs": "En la Parte 2 escribes lo que oyes, sin cambiarlo ni ampliarlo. Tienes que respetar la forma de la palabra y la gramática de la frase."
+    },
+    {
+      "wrong": "Spending a minute on a hard question in Part 4 and missing the next two.",
+      "right": "Marking your best guess and moving on to the next question straight away.",
+      "whyEs": "El audio no se detiene. La segunda escucha te da otra oportunidad de volver sobre la duda."
+    },
+    {
+      "wrong": "Leaving a gap blank because you were not sure of the spelling.",
+      "right": "Writing your best attempt at the word.",
+      "whyEs": "No se resta por fallar, y un intento razonable de deletreo puede sumar el punto. Una respuesta en blanco nunca suma."
+    }
+  ],
+  "examTipsEs": [
+    "Usa los segundos antes de cada audio para leer las preguntas: es lo más rentable de todo el paper.",
+    "En la primera escucha, responde; en la segunda, comprueba. No dejes nada en blanco.",
+    "Parte 2: palabras exactas del audio, bien escritas y sin cambiar de forma.",
+    "Parte 3: pasa de buscar la palabra clave a buscar la idea; sobran tres opciones.",
+    "Parte 4: las preguntas siguen el orden del audio. Si pierdes una, pasa a la siguiente."
+  ],
+  "miniTestTaskId": null
+}

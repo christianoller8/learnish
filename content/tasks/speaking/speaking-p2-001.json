@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "speaking-p2-001",
+  "type": "speaking.p2",
+  "pool": "practice",
+  "title": "Learning in different places",
+  "difficulty": 2,
+  "tags": [
+    "speaking",
+    "education"
+  ],
+  "instructions": "You will each be given two scenes to compare. Talk on your own for about one minute, then listen to your partner and answer a short question.",
+  "instructionsEs": "Parte 2 (turno largo): hablas 1 minuto comparando las dos escenas y respondiendo a la pregunta de la tarjeta; no basta con describir. Tu compañero responde después a otra pregunta en unos 30 segundos. Compara, especula con \"might\" y \"perhaps\", y no te quedes callado si no sabes una palabra: explícala con otras.",
+  "examinerPrompt": "Here are two scenes showing people learning in different places.",
+  "scenes": [
+    {
+      "caption": "A lesson in a classroom",
+      "description": "A teacher stands at a whiteboard in a bright classroom while about twenty teenagers sit at desks with notebooks and laptops. Some students are raising their hands, and a few are whispering to their neighbours. The room is tidy, with posters on the walls, and rain is running down the window.",
+      "keywords": [
+        "classroom",
+        "teenagers",
+        "studying",
+        "computer",
+        "rain"
+      ]
+    },
+    {
+      "caption": "A lesson outdoors",
+      "description": "A small group of children sit in a circle on the grass in a park, listening to a young woman who is holding a plant. It is a sunny day, and some children are drawing in sketchbooks while others look at the soil through a magnifying glass. A dog is lying nearby, half asleep.",
+      "keywords": [
+        "park",
+        "children",
+        "studying",
+        "sun",
+        "dog"
+      ]
+    }
+  ],
+  "question": "Compare the two scenes, and say why the people might enjoy learning in these places.",
+  "followUp": "Which of these two places would you prefer to learn in?",
+  "usefulLanguage": [
+    "Both scenes show people who...",
+    "In the first scene..., whereas in the second...",
+    "The main difference is that...",
+    "One thing they have in common is...",
+    "They might be feeling... because...",
+    "I would imagine that...",
+    "This setting would be better for... because..."
+  ]
+}
