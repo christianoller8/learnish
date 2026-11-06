@@ -28,6 +28,7 @@ export function ItemCard({ ctx, index, optionTexts, children }) {
           accepting={ctx.acceptingId === result?.attemptId}
           onAccept={ctx.onAccept}
           onFlag={ctx.onFlag}
+          explain={ctx.canExplain}
         />
       )}
     </article>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Button, Icon, XpTag } from '../../../design/index.js';
 import { cx } from '../../../lib/utils/cx.js';
+import { ExplainButton } from '../ExplainButton.jsx';
 import { RichText } from '../RichText.jsx';
 import { optionLetter } from '../answerState.js';
 import styles from './Feedback.module.css';
@@ -41,9 +42,9 @@ export function feedbackTitle(result) {
  * Explanation panel after grading (DESIGN.md §7.4): opens with `grid-template-rows` 0fr → 1fr, announced
  * through `aria-live="polite"`. Offers "Marcar mi respuesta como válida" for written answers and "Reportar error".
  *
- * @param {{ result?: any, optionTexts?: string[], xp?: number, accepting?: boolean, onAccept?: (result: any) => void, onFlag?: (result: any) => void, hideAnswer?: boolean, className?: string }} props
+ * @param {{ result?: any, optionTexts?: string[], xp?: number, accepting?: boolean, onAccept?: (result: any) => void, onFlag?: (result: any) => void, hideAnswer?: boolean, explain?: boolean, className?: string }} props
  */
-export function Feedback({ result, optionTexts, xp, accepting = false, onAccept, onFlag, hideAnswer = false, className }) {
+export function Feedback({ result, optionTexts, xp, accepting = false, onAccept, onFlag, hideAnswer = false, explain = false, className }) {
   // Opens one frame after the result mounts so the grid-rows transition 0fr -> 1fr actually runs.
   const [openedFor, setOpenedFor] = useState(null);
   useEffect(() => {
@@ -59,6 +60,7 @@ export function Feedback({ result, optionTexts, xp, accepting = false, onAccept,
   const first = result && !result.isFirstAttempt;
 
   return (
+    <>
     <div className={cx(styles.feedback, open && styles.open, className)} data-state={state} aria-live="polite" aria-atomic="true">
       <div className={styles.inner}>
         {result && (
@@ -104,5 +106,7 @@ export function Feedback({ result, optionTexts, xp, accepting = false, onAccept,
         )}
       </div>
     </div>
+    {explain && open && result && !result.correct && result.attemptId != null && <ExplainButton attemptId={result.attemptId} />}
+    </>
   );
 }

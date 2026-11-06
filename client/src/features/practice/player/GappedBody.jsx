@@ -111,6 +111,7 @@ export function GappedBody({ ctx }) {
           accepting={ctx.acceptingId === currentResult?.attemptId}
           onAccept={ctx.onAccept}
           onFlag={ctx.onFlag}
+          explain={ctx.canExplain}
         />
       )}
       {ctx.footer}

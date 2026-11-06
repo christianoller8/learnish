@@ -13,6 +13,7 @@
  * @property {(questionId: string, response: any) => void} setAnswer  stores a draft; choice answers are graded at once by the practice container
  * @property {() => void} [requestCheck]  asks for "Comprobar" (written answers)
  * @property {boolean} readOnly  fields disabled (saving, graded or locked)
+ * @property {boolean} [canExplain]  offer "Explícame este error" after a wrong answer (practice and review, never in exams)
  * @property {boolean} showFeedback  show explanations (practice) or not (exam)
  * @property {string} [component]  component id of the task, for chips
  * @property {number|null} [acceptingId]  attempt being accepted right now

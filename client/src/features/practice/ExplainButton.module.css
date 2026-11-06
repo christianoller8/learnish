@@ -1,0 +1,92 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+.wrap > :global(*) {
+  max-width: 100%;
+}
+.note {
+  font-size: 13px;
+  color: var(--color-text-3);
+}
+.loading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+}
+.thinking {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-2);
+}
+.spin {
+  animation: spin 900ms linear infinite;
+}
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-2);
+  box-shadow: inset 3px 0 0 var(--color-focus);
+  animation: rise var(--dur-base) var(--ease-out) both;
+}
+.part {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.partTitle {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-3);
+}
+.partText {
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--color-text);
+}
+.partText em {
+  font-family: var(--font-en);
+  font-style: italic;
+}
+.footer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--color-text-3);
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+:global(.rm) .card {
+  animation: none;
+}
+:global(.rm) .spin {
+  animation-duration: 2400ms;
+}

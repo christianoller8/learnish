@@ -171,6 +171,7 @@ function Session({ items, returnTo }) {
               result={outcome?.result}
               optionTexts={item.context.options}
               xp={outcome?.xp}
+              explain
               onFlag={(result) => setFlagTarget({ taskId: item.taskId, questionId: result.questionId, response: value?.text })}
             />
             {outcome && (

@@ -148,6 +148,7 @@ export function ClozeBody({ ctx }) {
                 accepting={ctx.acceptingId === results[currentQ.id]?.attemptId}
                 onAccept={ctx.onAccept}
                 onFlag={ctx.onFlag}
+          explain={ctx.canExplain}
               />
             )}
           </>

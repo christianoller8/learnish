@@ -103,6 +103,7 @@ function Player({ task, progress, mode, returnTo }) {
     requestCheck: check,
     readOnly: play.submitting,
     showFeedback: true,
+    canExplain: true,
     component: componentId,
     acceptingId: play.acceptingId,
     onAccept: play.accept,

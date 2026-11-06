@@ -10,6 +10,7 @@ import { formatMinutes } from '../../lib/utils/format.js';
 import { plural } from '../../lib/utils/plural.js';
 import { useSkeletonGate } from '../../lib/utils/useSkeletonGate.js';
 import { useAlbum } from '../practice/hooks.js';
+import { ExplainButton } from '../practice/ExplainButton.jsx';
 import { RichText } from '../practice/RichText.jsx';
 import { typeLabel } from '../practice/taskMeta.js';
 import { AssessmentForm } from '../speaking/AssessmentForm.jsx';
@@ -133,6 +134,7 @@ function WrongItem({ item }) {
             En el texto: <q lang="en">{item.evidence}</q>
           </p>
         )}
+        {item.attemptId != null && <ExplainButton attemptId={item.attemptId} />}
       </details>
     </li>
   );
