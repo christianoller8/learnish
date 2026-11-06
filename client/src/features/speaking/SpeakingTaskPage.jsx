@@ -4,9 +4,11 @@ import { useRoute } from 'wouter';
 import { AnimatedNumber, Banner, Button, ComponentChip, EmptyState, Icon, Skeleton } from '../../design/index.js';
 import { useApi } from '../../lib/api/ApiProvider.jsx';
 import { ApiError, errorMessage } from '../../lib/api/errors.js';
+import { useProfile } from '../../lib/query/hooks.js';
 import { qk } from '../../lib/query/keys.js';
 import { useRewardingMutation } from '../../lib/query/useRewardingMutation.js';
 import { navigate } from '../../lib/router/hashLocation.js';
+import { toast } from '../../lib/toast/store.js';
 import { useSkeletonGate } from '../../lib/utils/useSkeletonGate.js';
 import { useTask } from '../practice/hooks.js';
 import { PlayerHeader } from '../practice/player/PlayerHeader.jsx';
@@ -15,11 +17,23 @@ import { Materials } from './Materials.jsx';
 import { ExaminerVoice } from './ExaminerVoice.jsx';
 import { PhaseRun } from './PhaseRun.jsx';
 import { RecordingList } from './RecordingList.jsx';
+import { SpeakingFeedbackPanel } from './SpeakingFeedbackPanel.jsx';
+import { SpeechConsentDialog } from './SpeechConsentDialog.jsx';
+import { useRecognition } from './recognition.js';
 import { buildPhases, formatPhaseSeconds, partTitle, totalSeconds } from './phases.js';
 import { useRecorder } from './recorder.js';
 import styles from './SpeakingTaskPage.module.css';
 
 const partOf = (type) => Number(type.split('.p')[1]);
+
+/** Said when the browser cannot transcribe (no API, no consent or an error): the learner can type the text instead. */
+function ManualNotice() {
+  return (
+    <Banner kind="info" className={styles.manual}>
+      La transcripción automática no está disponible. Puedes grabar y autoevaluarte como siempre, o escribir tú lo que has dicho para pedir feedback.
+    </Banner>
+  );
+}
 
 /** Self assessment after a part: five criteria, then back to Speaking or repeat the part. */
 function Assessment({ task }) {
@@ -57,13 +71,36 @@ function Session({ task }) {
     previews.current.delete(promptIndex);
   }, []);
   const recorder = useRecorder({ maxMs: 180_000 });
+  const recognition = useRecognition();
+  const profile = useProfile();
+  const consent = profile.data?.speechConsent === true;
+  const [declined, setDeclined] = useState(false);
+  const [consentOpen, setConsentOpen] = useState(false);
+  const [consenting, setConsenting] = useState(false);
+  // Automatic transcription needs the browser API, the learner's own consent and a recorded take.
+  const transcribe = recognition.supported && consent && !declined && !noRecording;
+  const manualMode = !noRecording && (!transcribe || recognition.state.status === 'manual');
   const labels = useMemo(() => Object.fromEntries(phases.filter((p) => p.promptIndex != null).map((p) => [p.promptIndex, p.label])), [phases]);
 
   const recordings = useQuery({ queryKey: qk.speaking.recordings({ taskId: task.id }), queryFn: ({ signal }) => api.listRecordings({ taskId: task.id }, { signal }) });
   const refreshRecordings = useCallback(() => queryClient.invalidateQueries({ queryKey: qk.speaking.all }), [queryClient]);
 
+  const saveTranscript = useCallback(
+    async (recordingId, transcript) => {
+      try {
+        await api.saveRecordingTranscript(recordingId, { text: transcript.text, lang: 'en-GB', engine: 'web-speech', edited: false, confidence: transcript.confidence });
+      } catch (error) {
+        toast({ kind: 'error', title: 'No he podido guardar la transcripción', body: `${errorMessage(error)} Puedes escribirla debajo de la grabación.`, key: 'transcript-save' });
+      } finally {
+        queryClient.invalidateQueries({ queryKey: qk.speaking.all });
+      }
+    },
+    [api, queryClient],
+  );
+
   const upload = useRewardingMutation(({ blob, durationMs, promptIndex }) => api.uploadRecording({ taskId: task.id, part, promptIndex, durationMs: Math.min(durationMs, 300_000) }, blob), {
-    onSuccess: (_data, { promptIndex }) => {
+    onSuccess: (data, { promptIndex, transcript }) => {
+      if (transcript?.text && data?.recording?.id != null) saveTranscript(data.recording.id, transcript);
       dropPreview(promptIndex);
       setFailed((prev) => {
         const next = { ...prev };
@@ -72,18 +109,18 @@ function Session({ task }) {
       });
       refreshRecordings();
     },
-    onError: (error, { blob, durationMs, promptIndex }) => {
+    onError: (error, { blob, durationMs, promptIndex, transcript }) => {
       dropPreview(promptIndex);
       const localUrl = URL.createObjectURL(blob);
       previews.current.set(promptIndex, localUrl);
-      setFailed((prev) => ({ ...prev, [promptIndex]: { promptIndex, blob, durationMs, localUrl, error: errorMessage(error) } }));
+      setFailed((prev) => ({ ...prev, [promptIndex]: { promptIndex, blob, durationMs, transcript, localUrl, error: errorMessage(error) } }));
     },
   });
 
   const onTake = useCallback((take) => upload.mutate(take), [upload]);
   const retry = (promptIndex) => {
     const take = failed[promptIndex];
-    if (take) upload.mutate({ blob: take.blob, durationMs: take.durationMs, promptIndex });
+    if (take) upload.mutate({ blob: take.blob, durationMs: take.durationMs, promptIndex, transcript: take.transcript });
   };
 
   useEffect(() => {
@@ -94,10 +131,33 @@ function Session({ task }) {
     };
   }, []);
 
-  const start = () => {
+  const begin = () => {
     setIndex(0);
     setStage('phases');
     window.scrollTo(0, 0);
+  };
+  // The first take with transcription asks for its own consent (it is not the AI consent).
+  const start = () => {
+    if (recognition.supported && !consent && !declined && !noRecording) setConsentOpen(true);
+    else begin();
+  };
+  const acceptConsent = async () => {
+    setConsenting(true);
+    try {
+      await api.updateProfile({ speechConsent: true });
+      await queryClient.invalidateQueries({ queryKey: qk.profile });
+      setConsentOpen(false);
+      begin();
+    } catch (error) {
+      toast({ kind: 'error', title: 'No he podido guardar tu consentimiento', body: errorMessage(error), key: 'speech-consent' });
+    } finally {
+      setConsenting(false);
+    }
+  };
+  const declineConsent = () => {
+    setDeclined(true);
+    setConsentOpen(false);
+    begin();
   };
   const next = () => (index < phases.length - 1 ? setIndex(index + 1) : setStage('review'));
   const phase = phases[index];
@@ -161,7 +221,8 @@ function Session({ task }) {
               </div>
               {noRecording && <Banner kind="info">Esta vez no se grabará nada. Al terminar te autoevalúas igual.</Banner>}
             </section>
-            <RecordingList recordings={saved} labels={labels} onDeleted={refreshRecordings} title="Tus grabaciones anteriores" />
+            <RecordingList recordings={saved} labels={labels} onDeleted={refreshRecordings} onTranscriptSaved={refreshRecordings} title="Tus grabaciones anteriores" />
+            {saved.length > 0 && <SpeakingFeedbackPanel taskId={task.id} recordings={saved} />}
           </>
         )}
 
@@ -180,7 +241,10 @@ function Session({ task }) {
               onTake={onTake}
               isLast={index === phases.length - 1}
               onNext={next}
+              recognition={recognition}
+              transcribe={transcribe}
             />
+            {manualMode && phase.recordable && <ManualNotice />}
             {upload.isPending && <p className={styles.note}>Subiendo la toma…</p>}
             {task.usefulLanguage?.length > 0 && (
               <details className={styles.useful}>
@@ -197,14 +261,17 @@ function Session({ task }) {
 
         {stage === 'review' && (
           <>
+            {manualMode && <ManualNotice />}
             <RecordingList
               recordings={saved}
               labels={labels}
               failed={Object.values(failed)}
               onRetry={retry}
               onDeleted={refreshRecordings}
+              onTranscriptSaved={refreshRecordings}
               title={noRecording && saved.length === 0 ? 'Sin grabaciones' : 'Escúchate'}
             />
+            {saved.length > 0 && <SpeakingFeedbackPanel taskId={task.id} recordings={saved} />}
             {noRecording && saved.length === 0 && <p className={styles.note}>Has hecho la parte sin grabar. Puntúate con lo que recuerdes.</p>}
             <Assessment task={task} />
             <div className={styles.actions}>
@@ -215,6 +282,7 @@ function Session({ task }) {
           </>
         )}
       </main>
+      <SpeechConsentDialog open={consentOpen} busy={consenting} onAccept={acceptConsent} onDecline={declineConsent} />
     </div>
   );
 }
