@@ -50,6 +50,11 @@ export function createAttemptRepository(db) {
       ).run({ taskId: s.taskId, mode: s.mode, examSessionId: s.examSessionId ?? null, questionCount: s.questionCount, startedAt: s.startedAt }).lastInsertRowid;
     },
 
+    latestReviewSession() {
+      const row = db.prepare("SELECT * FROM practice_session WHERE mode = 'review' ORDER BY id DESC LIMIT 1").get();
+      return row ? sessionFromRow(row) : null;
+    },
+
     getSession(id) {
       const row = db.prepare('SELECT * FROM practice_session WHERE id = @id').get({ id });
       return row ? sessionFromRow(row) : null;
@@ -135,7 +140,7 @@ export function createAttemptRepository(db) {
     taskProgress(taskIds) {
       if (taskIds.length === 0) return [];
       const sessions = db.prepare(
-        'SELECT * FROM practice_session s WHERE s.task_id IN (SELECT value FROM json_each(@ids)) ORDER BY s.id',
+        "SELECT * FROM practice_session s WHERE s.mode <> 'review' AND s.task_id IN (SELECT value FROM json_each(@ids)) ORDER BY s.id",
       ).all({ ids: JSON.stringify(taskIds) });
       return taskIds.map((taskId) => {
         const own = sessions.filter((s) => s.task_id === taskId);
@@ -171,7 +176,7 @@ export function createAttemptRepository(db) {
       const lastDay = new Map(db.prepare('SELECT task_type, MAX(day_key) AS lastDay FROM question_attempt GROUP BY task_type').all().map((r) => [r.task_type, r.lastDay]));
       const tasks = new Map(db.prepare(
         `SELECT type, COUNT(*) AS total,
-           SUM(CASE WHEN EXISTS (SELECT 1 FROM practice_session s WHERE s.task_id = content_task.id) THEN 0 ELSE 1 END) AS unseen
+           SUM(CASE WHEN EXISTS (SELECT 1 FROM practice_session s WHERE s.task_id = content_task.id AND s.mode <> 'review') THEN 0 ELSE 1 END) AS unseen
          FROM content_task WHERE pool = 'practice' GROUP BY type`,
       ).all().map((r) => [r.type, r]));
       return PRACTICE_TYPES.map((type) => ({
@@ -188,7 +193,7 @@ export function createAttemptRepository(db) {
     nextPracticeTask(type) {
       const row = db.prepare(
         `SELECT t.id FROM content_task t
-         LEFT JOIN (SELECT task_id, MAX(started_at) AS last FROM practice_session GROUP BY task_id) s ON s.task_id = t.id
+         LEFT JOIN (SELECT task_id, MAX(started_at) AS last FROM practice_session WHERE mode <> 'review' GROUP BY task_id) s ON s.task_id = t.id
          WHERE t.type = @type AND t.pool = 'practice'
          ORDER BY (s.last IS NOT NULL), s.last, t.sort_order, t.rowid LIMIT 1`,
       ).get({ type });

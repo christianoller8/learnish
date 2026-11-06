@@ -52,6 +52,8 @@ const submissionFromRow = (row) => ({
 export function createWritingRepository(db, { clock, DomainError = DefaultDomainError }) {
   const row = (id) => db.prepare('SELECT * FROM writing_submission WHERE id = @id').get({ id });
   const SUBMITTED = "status = 'submitted'";
+  // Real work only: a mock paper left blank is stored as submitted with no words and counts for nothing.
+  const WRITTEN = `${SUBMITTED} AND word_count > 0`;
   return {
     create(s) {
       const text = s.text ?? '';
@@ -116,21 +118,21 @@ export function createWritingRepository(db, { clock, DomainError = DefaultDomain
     },
 
     hasSubmitted(taskId) {
-      return db.prepare(`SELECT 1 AS found FROM writing_submission WHERE task_id = @taskId AND ${SUBMITTED} LIMIT 1`).get({ taskId }) !== undefined;
+      return db.prepare(`SELECT 1 AS found FROM writing_submission WHERE task_id = @taskId AND ${WRITTEN} LIMIT 1`).get({ taskId }) !== undefined;
     },
 
     countSubmitted() {
-      return db.prepare(`SELECT COUNT(*) AS n FROM writing_submission WHERE ${SUBMITTED}`).get().n;
+      return db.prepare(`SELECT COUNT(*) AS n FROM writing_submission WHERE ${WRITTEN}`).get().n;
     },
 
     submittedGenres() {
       return db.prepare(
-        `SELECT genre FROM writing_submission WHERE ${SUBMITTED} AND is_first_submission = 1 ORDER BY submitted_at, id`,
+        `SELECT genre FROM writing_submission WHERE ${WRITTEN} AND is_first_submission = 1 ORDER BY submitted_at, id`,
       ).all().map((r) => r.genre);
     },
 
     lastSubmittedDay() {
-      return db.prepare(`SELECT MAX(submitted_day) AS day FROM writing_submission WHERE ${SUBMITTED}`).get().day ?? null;
+      return db.prepare(`SELECT MAX(submitted_day) AS day FROM writing_submission WHERE ${WRITTEN}`).get().day ?? null;
     },
 
     listFirstSubmissions({ sinceDay } = {}) {
@@ -157,6 +159,17 @@ export function createWritingRepository(db, { clock, DomainError = DefaultDomain
         id, status: patch.status, errorCode: patch.errorCode ?? null, inputTokens: patch.inputTokens ?? null,
         outputTokens: patch.outputTokens ?? null, finishedAt: patch.finishedAt,
       });
+    },
+
+    expirePendingAi({ olderThan, errorCode, finishedAt }) {
+      db.prepare(
+        `UPDATE ai_request SET status = 'error', error_code = @errorCode, finished_at = @finishedAt
+         WHERE status = 'pending' AND requested_at < @olderThan`,
+      ).run({ olderThan, errorCode, finishedAt });
+      return db.prepare(
+        `UPDATE writing_submission SET ai_status = 'error', ai_error_code = @errorCode
+         WHERE ai_status = 'pending' AND updated_at < @olderThan`,
+      ).run({ olderThan, errorCode }).changes;
     },
 
     countAiRequestsForDay(day) {

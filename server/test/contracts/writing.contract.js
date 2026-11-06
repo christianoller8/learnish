@@ -200,6 +200,23 @@ export function runWritingContract(label, makeAdapters) {
         expect(writing.countAiRequestsForDay(day(2))).toBe(1);
       });
 
+      it('expires pending AI work older than the cutoff', () => {
+        const { writing } = use().adapters;
+        const old = writing.create(draft());
+        const fresh = writing.create(draft({ taskId: 'writing-p2-001', genre: 'article' }));
+        const oldRequest = writing.insertAiRequest({ submissionId: old.id, requestedAt: 100, dayKey: day(1), model: 'm', status: 'pending' });
+        writing.insertAiRequest({ submissionId: fresh.id, requestedAt: 900, dayKey: day(1), model: 'm', status: 'pending' });
+        writing.update(old.id, { aiStatus: 'pending', updatedAt: 100 });
+        writing.update(fresh.id, { aiStatus: 'pending', updatedAt: 900 });
+        expect(writing.expirePendingAi({ olderThan: 500, errorCode: 'AI_UNAVAILABLE', finishedAt: 1000 })).toBe(1);
+        expect(writing.get(old.id)).toMatchObject({ aiStatus: 'error', aiErrorCode: 'AI_UNAVAILABLE' });
+        expect(writing.get(fresh.id).aiStatus).toBe('pending');
+        expect(() => writing.finishAiRequest(oldRequest, { status: 'error', finishedAt: 1 })).not.toThrow();
+        expect(writing.expirePendingAi({ olderThan: Number.MAX_SAFE_INTEGER, errorCode: 'AI_UNAVAILABLE', finishedAt: 2000 })).toBe(1);
+        expect(writing.get(fresh.id).aiStatus).toBe('error');
+        expect(writing.expirePendingAi({ olderThan: Number.MAX_SAFE_INTEGER, errorCode: 'AI_UNAVAILABLE', finishedAt: 3000 })).toBe(0);
+      });
+
       it('refuses a request for a submission that does not exist', () => {
         expect(() => use().adapters.writing.insertAiRequest({ submissionId: 999, requestedAt: 1, dayKey: day(1), model: 'm', status: 'pending' })).toThrow();
       });

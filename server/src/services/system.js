@@ -52,11 +52,14 @@ export function createMigrationService({ adapters, clock, gamification }) {
 
       if (plan.examDate) profile.update({ examDate: plan.examDate }, now);
       const created = studyDays.markLegacyDays(plan.studyDays);
-      const xpGranted = xpFor('legacy_import', { days: created }).amount;
+      // The XP is booked to the oldest imported day, never to today: it must not fake a studied day,
+      // extend the streak or meet today's goal. With no day before today there is nothing to book it to.
+      const bookedDay = plan.studyDays.find((d) => d < day) ?? null;
+      const xpGranted = bookedDay ? xpFor('legacy_import', { days: created }).amount : 0;
       const summary = { ...plan.summary, studyDaysImported: created, xpGranted, ignoredFields: ignored };
       migration.saveImport({ sourceKey, importedAt: now, summary, rawSnapshot: JSON.stringify(clean) });
       if (plan.nothingToImport) return { status: 'nothing_to_import', summary };
-      const rewards = gamification.apply({ now, day }, [{ source: 'legacy_import', amount: xpGranted, refType: 'legacy', refId: sourceKey, idempotencyKey: idempotencyKey('legacy_import') }]);
+      const rewards = gamification.apply({ now, day, xpDay: bookedDay ?? day, skipStreakBadges: true }, [{ source: 'legacy_import', amount: xpGranted, refType: 'legacy', refId: sourceKey, idempotencyKey: idempotencyKey('legacy_import') }]);
       return { status: 'imported', summary, rewards };
     });
   }

@@ -39,6 +39,14 @@ export function settleOnLoad(timer) {
   return { remainingMs: Math.max(0, timer.endsAt - timer.lastTickAt), endsAt: null, lastTickAt: timer.lastTickAt };
 }
 
+/** The client heartbeats every 5 s; a gap of three beats (never under 45 s) means the page is gone. */
+export const STALE_HEARTBEAT_MS = 45_000;
+
+/** True when a running timer has not been heard from for longer than STALE_HEARTBEAT_MS. */
+export function isStale(timer, now) {
+  return isRunning(timer) && now - timer.lastTickAt > STALE_HEARTBEAT_MS;
+}
+
 export function isExpired(timer, now) {
   return isRunning(timer) ? now >= timer.endsAt : timer.remainingMs === 0;
 }

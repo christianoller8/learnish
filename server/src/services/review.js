@@ -66,8 +66,12 @@ export function createReviewService({ adapters, clock, gamification }) {
       const question = content.getQuestion(card.refId);
       const task = question && content.getTask(question.taskId);
       if (!question || !task) throw notFound('La pregunta de esta tarjeta ya no existe.');
-      // The session is never finished: a review answer must not count as a completed task.
-      const sessionId = attempts.createSession({ taskId: task.id, mode: 'review', examSessionId: null, questionCount: task.questionIds.length, startedAt: when.now });
+      // Review answers hang from one shared session that is never finished: they must not count as a
+      // completed task nor mark it as seen. A new one is only needed when this question is already in it.
+      const latest = attempts.latestReviewSession();
+      const sessionId = latest && !attempts.getSessionAttempt(latest.id, question.id)
+        ? latest.id
+        : attempts.createSession({ taskId: task.id, mode: 'review', examSessionId: null, questionCount: 0, startedAt: when.now });
       const recorded = recordAnswer(adapters, when, { sessionId, mode: 'review', task, question, response });
       const rewards = gamification.apply({ ...when, reviews: 1, minutes: MINUTES.errorReview }, [recorded.item]);
       const after = srs.getById(cardId);

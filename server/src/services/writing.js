@@ -6,6 +6,8 @@ import { idempotencyKey, xpFor } from '../domain/xp.js';
 import { conflict, invalid, notFound } from './common.js';
 
 export const AI_DAILY_LIMIT = 20;
+/** A correction still pending after this long lost its request (server stopped mid-call). */
+export const AI_PENDING_TIMEOUT_MS = 10 * 60_000;
 const MAX_TEXT = 10_000;
 
 const AI_ERRORS = {
@@ -114,8 +116,12 @@ export function createWritingService({ adapters, clock, ai, gamification }) {
       if (row.status !== 'draft') throw conflict('Esta entrega ya está entregada.');
       if (!options.allowEmpty && row.text.trim() === '') throw conflict('No puedes entregar un texto vacío.');
       const { now, day } = stamp();
-      const first = !writing.hasSubmitted(row.taskId);
+      // A mock paper left blank is recorded (so its report works) but is not a real piece of work:
+      // no XP, no first submission, no sticker, and it does not unlock the model answer.
+      const blank = row.text.trim() === '';
+      const first = !blank && !writing.hasSubmitted(row.taskId);
       const updated = writing.update(id, { status: 'submitted', submittedAt: now, submittedDay: day, updatedAt: now, isFirstSubmission: first }, options.version);
+      if (blank) return { submission: view(updated), rewards: gamification.apply({ now, day }, []) };
       const items = [
         { ...xpFor('writing_submit', { first }), refType: 'writing', refId: id, idempotencyKey: idempotencyKey('writing_submit', id) },
         { ...xpFor('writing_in_range', { wordCount: updated.wordCount }), refType: 'writing', refId: id, idempotencyKey: idempotencyKey('writing_in_range', id) },
@@ -165,6 +171,7 @@ export function createWritingService({ adapters, clock, ai, gamification }) {
   }
 
   async function aiFeedback(id) {
+    writing.expirePendingAi({ olderThan: clock.now() - AI_PENDING_TIMEOUT_MS, errorCode: 'AI_UNAVAILABLE', finishedAt: clock.now() });
     const row = getRow(id);
     if (row.status !== 'submitted') throw conflict('Solo se pueden corregir las entregas, no los borradores.');
     const apiKey = secrets.getApiKey();

@@ -80,6 +80,30 @@ describe('ExamService flow and timers', () => {
     expect(resumed.papers[0].timer.remainingMs).toBe(72 * MIN);
   });
 
+  it('a read while heartbeats are fresh leaves the running timer alone', () => {
+    const env = makeEnv();
+    const session = open(env);
+    env.services.exam.startPaper(session.id, 'rue');
+    env.clock.advance(3 * MIN);
+    env.services.exam.timer(session.id, 'heartbeat');
+    env.clock.advance(10_000); // a second tab refetches between heartbeats
+    const read = env.services.exam.get(session.id).session;
+    expect(read.papers[0].timer).toEqual({ remainingMs: 72 * MIN - 10_000, running: true, endsAt: env.clock.now() + 72 * MIN - 10_000 });
+    env.clock.advance(5_000);
+    expect(env.services.exam.timer(session.id, 'heartbeat').timer.running).toBe(true);
+    expect(env.services.exam.get(session.id).session.papers[0].timer.remainingMs).toBe(72 * MIN - 15_000);
+  });
+
+  it('a read settles the paper once the last heartbeat is stale', () => {
+    const env = makeEnv();
+    const session = open(env);
+    env.services.exam.startPaper(session.id, 'rue');
+    env.clock.advance(3 * MIN);
+    env.services.exam.timer(session.id, 'heartbeat');
+    env.clock.advance(46_000);
+    expect(env.services.exam.get(session.id).session.papers[0].timer).toEqual({ remainingMs: 72 * MIN, running: false, endsAt: null });
+  });
+
   it('delivers a paper whose time ran out', () => {
     const env = makeEnv();
     const session = open(env);
@@ -171,6 +195,20 @@ describe('ExamService.submitPaper', () => {
     expect(env.adapters.srs.get('error', 'mock1-rue-p1.1')).not.toBeNull();
   });
 
+  it('unanswered questions are recorded but pay no question XP', () => {
+    const env = makeEnv();
+    const session = open(env);
+    const { rewards } = submitRue(env, session, [{ questionId: 'mock1-rue-p2.1', response: { text: 'at' } }]);
+    expect(env.adapters.attempts.hasAnyAttempt('mock1-rue-p1.1')).toBe(true);
+    expect(env.adapters.attempts.hasAnyAttempt('mock1-rue-p2.2')).toBe(true);
+    const questionItems = rewards.items.filter((i) => i.source.startsWith('question_'));
+    expect(questionItems).toHaveLength(1);
+    expect(env.adapters.xp.total()).toBe(rewards.xpTotal);
+    const other = makeEnv();
+    const empty = submitRue(other, open(other), []);
+    expect(empty.rewards.items.some((i) => i.source.startsWith('question_'))).toBe(false);
+  });
+
   it('a repeated session of the same exam pays less XP', () => {
     const env = makeEnv();
     const first = open(env);
@@ -245,6 +283,26 @@ describe('ExamService full mock exam', () => {
     const q1 = wrong.find((w) => w.questionId === 'mock1-rue-p2.1');
     expect(q1).toMatchObject({ taskId: 'mock1-rue-p2', n: 1, response: { text: 'at' }, correctAnswer: { text: 'to' } });
     expect(q1.explanationEs).toMatch(/\S/);
+  });
+
+  it('an empty Writing paper is recorded but earns nothing and unlocks nothing', async () => {
+    const env = makeEnv();
+    const session = open(env);
+    const { exam } = env.services;
+    exam.startPaper(session.id, 'rue');
+    exam.submitPaper(session.id, 'rue');
+    exam.startPaper(session.id, 'writing', { part2TaskId: 'mock1-writing-p2a' });
+    const done = exam.submitPaper(session.id, 'writing');
+    expect(done.paperResult.status).toBe('awaiting_self_assessment');
+    expect(done.rewards.items.filter((i) => i.source.startsWith('writing_'))).toEqual([]);
+    expect(done.rewards.sticker).toBeNull();
+    const subs = env.adapters.writing.listByExamSession(session.id);
+    expect(subs.map((r) => [r.status, r.isFirstSubmission])).toEqual([['submitted', false], ['submitted', false]]);
+    expect(env.adapters.writing.countSubmitted()).toBe(0);
+    expect(env.adapters.writing.submittedGenres()).toEqual([]);
+    expect(env.adapters.writing.hasSubmitted('mock1-writing-p1')).toBe(false);
+    expect(await codeOf(() => env.services.writing.modelAnswer('mock1-writing-p1'))).toBe('MODEL_ANSWER_LOCKED');
+    expect(exam.report(session.id).session.papers[1].status).toBe('submitted');
   });
 
   it('requires choosing a valid second writing task', async () => {

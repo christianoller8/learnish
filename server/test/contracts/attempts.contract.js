@@ -275,6 +275,34 @@ export function runAttemptsContract(label, makeAdapters) {
         expect(adapters.attempts.nextPracticeTask('rue.p1')).toBeNull();
       });
 
+      it('does not count review-mode sessions as seen, practiced or progress', () => {
+        const { adapters } = use();
+        const review = (taskId, startedAt) => adapters.attempts.createSession({ taskId, mode: 'review', examSessionId: null, questionCount: 0, startedAt });
+        review('rue-p1-001', T0);
+        expect(adapters.attempts.practiceTypeStats().find((r) => r.type === 'rue.p1').unseenTasks).toBe(1);
+        expect(adapters.attempts.taskProgress(['rue-p1-001'])[0]).toEqual({ taskId: 'rue-p1-001', sessions: 0, completedSessions: 0, bestScore: null, bestMax: null, lastAt: null, firstCompletedAt: null });
+        const bundle = emptyBundle();
+        bundle.tasks = ['a', 'b'].map((id, i) => ({
+          id: `rv-${id}`, type: 'rue.p3', paper: 'rue', part: 3, pool: 'practice', title: id, difficulty: 2, tags: [], topicId: null,
+          publicPayload: {}, privatePayload: {}, questionIds: [], sortOrder: i,
+        }));
+        adapters.content.replaceAll(bundle, { hash: 'h', loadedAt: 1 });
+        review('rv-a', T0);
+        expect(adapters.attempts.nextPracticeTask('rue.p3')).toBe('rv-a');
+        adapters.attempts.createSession({ taskId: 'rv-a', mode: 'practice', examSessionId: null, questionCount: 0, startedAt: T0 });
+        expect(adapters.attempts.nextPracticeTask('rue.p3')).toBe('rv-b');
+      });
+
+      it('finds the latest review session to reuse', () => {
+        const { adapters } = use();
+        expect(adapters.attempts.latestReviewSession()).toBeNull();
+        adapters.attempts.createSession({ taskId: 'rue-p1-001', mode: 'practice', examSessionId: null, questionCount: 8, startedAt: T0 });
+        const first = adapters.attempts.createSession({ taskId: 'rue-p1-001', mode: 'review', examSessionId: null, questionCount: 0, startedAt: T0 });
+        expect(adapters.attempts.latestReviewSession()).toMatchObject({ id: first, mode: 'review' });
+        const second = adapters.attempts.createSession({ taskId: 'rue-p2-001', mode: 'review', examSessionId: null, questionCount: 0, startedAt: T0 + MIN });
+        expect(adapters.attempts.latestReviewSession().id).toBe(second);
+      });
+
       it('lists the task types of a paper that have a finished, fully answered session', () => {
         const { adapters } = use();
         openSession(adapters, 'rue-p2-001'); // unfinished

@@ -1,7 +1,7 @@
 // ExamService: mock exam sessions, timers, paper submission and scoring (ARCHITECTURE §6.10, §7.10).
 import { blankResponse } from '../domain/attempt-rules.js';
 import { COMPONENT_IDS, COMPONENT_LABELS, COMPONENT_MAX } from '../domain/components.js';
-import { createTimer, heartbeat, isRunning, pause, remainingMs, resume, settleOnLoad, start } from '../domain/exam-timer.js';
+import { createTimer, heartbeat, isExpired, isRunning, isStale, pause, remainingMs, resume, settleOnLoad, start } from '../domain/exam-timer.js';
 import { gradeAnswer } from '../domain/grading.js';
 import { gradeOf, overallScale, rawToScale } from '../domain/scoring.js';
 import { mockPaperMinutes } from '../domain/week.js';
@@ -154,7 +154,9 @@ export function createExamService({ adapters, clock, gamification, writingServic
       for (const question of content.listQuestions(taskId)) {
         const response = stored[question.id] ?? blankResponse(question.format);
         const recorded = recordAnswer(adapters, when, { sessionId, mode: 'mock', task, question, response });
-        items.push(recorded.item);
+        // A question left blank is still recorded (it is a first attempt that failed) but pays nothing.
+        const unanswered = stored[question.id] === undefined || recorded.grade.reason === 'blank';
+        items.push(unanswered ? { ...recorded.item, amount: 0 } : recorded.item);
         score += recorded.grade.score;
         max += recorded.grade.maxScore;
         const bucket = (totals[question.component] ??= { raw: 0, max: 0 });
@@ -234,8 +236,9 @@ export function createExamService({ adapters, clock, gamification, writingServic
   }
 
   /**
-   * Reads a session. A running paper comes back paused, charged only up to its last heartbeat
-   * (settleOnLoad); a paper whose time had run out at that heartbeat is submitted.
+   * Reads a session. A running paper whose last heartbeat is stale comes back paused, charged only
+   * up to that heartbeat (settleOnLoad); a paper whose time had run out is submitted. A read while
+   * heartbeats are fresh never touches the timer.
    */
   function get(id) {
     return uow.transaction(() => {
@@ -244,6 +247,8 @@ export function createExamService({ adapters, clock, gamification, writingServic
         for (const paper of PAPERS) {
           const state = getSessionRow(id).papers[paper];
           if (state.status !== 'in_progress') continue;
+          // A live page keeps heartbeating: only settle when it went quiet or the time is up.
+          if (isRunning(state.timer) && !isStale(state.timer, clock.now()) && !isExpired(state.timer, clock.now())) continue;
           const settled = settleOnLoad(state.timer);
           if (settled.remainingMs === 0) {
             submitPaperInternal(id, paper);

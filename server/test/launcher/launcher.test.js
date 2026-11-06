@@ -3,8 +3,10 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { afterAll, describe, expect, it } from 'vitest';
-import { MESSAGES, browserCommand, checkNodeVersion, isLearnishRunning, needsBuild, needsInstall, newestMtime } from '../../../scripts/launch.mjs';
+import { afterAll, describe, expect, it, vi } from 'vitest';
+import { SHUTDOWN_SIGNALS, installShutdown } from '../../src/shutdown.js';
+import { EventEmitter } from 'node:events';
+import { DEFAULT_PORT, MESSAGES, browserCommand, checkNodeVersion, portFromEnv, isLearnishRunning, needsBuild, needsInstall, newestMtime } from '../../../scripts/launch.mjs';
 
 const root = mkdtempSync(join(tmpdir(), 'learnish-launcher-'));
 afterAll(() => rmSync(root, { recursive: true, force: true }));
@@ -27,6 +29,31 @@ const touch = (path, secondsAgo = 0) => {
 describe('checkNodeVersion', () => {
   it.each([['24.16.0', true], ['v22.12.0', true], ['22.11.9', false], ['22.12.1', true], ['20.19.0', false], ['23.0.0', true]])('%s -> %s', (version, ok) => {
     expect(checkNodeVersion(version)).toBe(ok);
+  });
+});
+
+describe('portFromEnv', () => {
+  it.each([[undefined, DEFAULT_PORT], ['', DEFAULT_PORT], ['5320', 5320]])('%j -> %s', (value, port) => {
+    expect(portFromEnv({ LEARNISH_PORT: value })).toBe(port);
+  });
+});
+
+describe('installShutdown', () => {
+  it('handles the console-close signals like Ctrl+C, closing once', async () => {
+    expect(SHUTDOWN_SIGNALS).toEqual(expect.arrayContaining(['SIGINT', 'SIGTERM', 'SIGHUP', 'SIGBREAK']));
+    const proc = new EventEmitter();
+    const close = vi.fn(() => Promise.resolve());
+    const exit = vi.fn();
+    const onStop = vi.fn();
+    installShutdown({ proc, close, exit, onStop });
+    for (const signal of SHUTDOWN_SIGNALS) expect(proc.listenerCount(signal)).toBe(1);
+    proc.emit('SIGHUP');
+    proc.emit('SIGINT');
+    proc.emit('SIGBREAK');
+    await vi.waitFor(() => expect(exit).toHaveBeenCalledWith(0));
+    expect(close).toHaveBeenCalledTimes(1);
+    expect(onStop).toHaveBeenCalledTimes(1);
+    expect(exit).toHaveBeenCalledTimes(1);
   });
 });
 
