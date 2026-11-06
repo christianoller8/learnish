@@ -54,12 +54,13 @@
       "answers": [
         "when",
         "if",
-        "whenever"
+        "whenever",
+        "while"
       ],
       "tags": [
         "linkers"
       ],
-      "explanationEs": "Tras 'particularly' se introduce la circunstancia en que ocurre el problema: 'particularly when / if / whenever someone takes a long phone call'."
+      "explanationEs": "Tras 'particularly' se introduce la circunstancia en que ocurre el problema: 'particularly when / if / whenever someone takes a long phone call'. 'While' también es posible porque marca el momento en que ocurre."
     },
     {
       "n": 5,
