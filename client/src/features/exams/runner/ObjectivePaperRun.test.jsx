@@ -5,11 +5,11 @@ import { renderWithApp } from '../../practice/testUtils.jsx';
 
 const mocks = vi.hoisted(() => ({ player: null, voices: null }));
 
-vi.mock('../../listening/tts.js', () => ({
+vi.mock('../../../lib/speech/tts.js', () => ({
   buildQueue: (turns, picked, options) => ({ turns, picked, rate: options.rate }),
   createSpeechPlayer: () => mocks.player,
 }));
-vi.mock('../../listening/useVoices.js', () => ({ useVoices: () => mocks.voices }));
+vi.mock('../../../lib/speech/useVoices.js', () => ({ useVoices: () => mocks.voices }));
 vi.mock('../../practice/player/TaskBody.jsx', () => ({ TaskBody: () => null }));
 
 const { ObjectivePaperRun } = await import('./ObjectivePaperRun.jsx');

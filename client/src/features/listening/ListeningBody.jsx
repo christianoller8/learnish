@@ -8,7 +8,7 @@ import styles from '../practice/player/Bodies.module.css';
 import local from './ListeningBody.module.css';
 import { AudioPlayer } from './AudioPlayer.jsx';
 import { Transcript } from './Transcript.jsx';
-import { useVoices } from './useVoices.js';
+import { useVoices } from '../../lib/speech/useVoices.js';
 
 /**
  * Listening Parts 1-4 as stacked cards. In practice every audio has its own controls and the transcript opens

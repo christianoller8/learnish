@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { buildQueue, createSpeechPlayer } from '../../listening/tts.js';
-import { useVoices } from '../../listening/useVoices.js';
+import { buildQueue, createSpeechPlayer } from '../../../lib/speech/tts.js';
+import { useVoices } from '../../../lib/speech/useVoices.js';
 
 const wait = (ms, signal) =>
   new Promise((resolve) => {
