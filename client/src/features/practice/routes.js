@@ -4,4 +4,5 @@ import { lazy } from 'react';
 export const routes = [
   { path: '/practice', component: lazy(() => import('./PracticeHomePage.jsx')), titleEs: 'Práctica' },
   { path: '/practice/type/:type', component: lazy(() => import('./TypePage.jsx')), titleEs: 'Práctica' },
+  { path: '/practice/task/:taskId', component: lazy(() => import('./TaskPlayerPage.jsx')), titleEs: 'Práctica', layout: 'focus' },
 ];

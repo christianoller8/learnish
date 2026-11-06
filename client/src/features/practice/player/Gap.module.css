@@ -1,0 +1,105 @@
+.gap {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 1px 8px 1px 3px;
+  margin: 0 1px;
+  border-radius: var(--radius-sm);
+  border: 0;
+  background: var(--color-surface-2);
+  box-shadow: inset 0 -2px 0 var(--color-line-strong);
+  font: 400 18px/28px var(--font-en);
+  color: var(--color-text);
+  vertical-align: baseline;
+  transition: background-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+}
+.gapButton {
+  cursor: pointer;
+}
+.gapButton:active {
+  transform: scale(0.97);
+}
+.n {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--color-line-strong);
+  font-family: var(--font-ui);
+  font-stretch: 75%;
+  font-weight: 800;
+  font-size: 12px;
+  color: var(--color-text-2);
+  transform: translateY(-1px);
+}
+.word {
+  min-width: 5.5ch;
+  text-align: center;
+}
+.word:empty::before {
+  content: '\00a0';
+}
+.input {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  text-align: center;
+  color: inherit;
+  min-width: 0;
+  outline: none;
+}
+.gap:focus-within,
+.gapButton:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.stem {
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--color-text-2);
+  margin-left: 2px;
+}
+.current {
+  background: color-mix(in srgb, var(--color-focus) 12%, var(--color-surface));
+  box-shadow: inset 0 0 0 2px var(--color-focus);
+}
+.correct {
+  background: var(--color-success-bg);
+  box-shadow: inset 0 -2px 0 var(--color-success-strong);
+}
+.correct .word {
+  color: var(--color-success);
+  font-weight: 600;
+}
+.partial {
+  background: var(--color-warning-bg);
+  box-shadow: inset 0 -2px 0 var(--color-warning-strong);
+}
+.incorrect {
+  background: var(--color-error-bg);
+  box-shadow: inset 0 -2px 0 var(--color-error-strong);
+}
+.incorrect s {
+  color: var(--color-error);
+  text-decoration-thickness: 1.5px;
+}
+.fix {
+  color: var(--color-success);
+  font-weight: 600;
+}
+.example {
+  background: transparent;
+  box-shadow: inset 0 -2px 0 var(--color-line);
+}
+.example .word {
+  color: var(--color-text-2);
+  font-style: italic;
+}
+:global(.rm) .gap {
+  transition-duration: 1ms;
+}

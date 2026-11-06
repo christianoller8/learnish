@@ -1,0 +1,73 @@
+.navigator {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.chip {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1.5px solid var(--color-line-strong);
+  background: var(--color-surface);
+  font-stretch: 75%;
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--color-text-2);
+  font-variant-numeric: tabular-nums;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, color var(--dur-fast) ease,
+    transform var(--dur-press) var(--ease-out), box-shadow var(--dur-fast) ease;
+}
+.chip:active {
+  transform: scale(0.95);
+}
+.groupStart {
+  margin-left: var(--space-3);
+}
+.answered {
+  background: var(--color-text);
+  border-color: var(--color-text);
+  color: var(--color-bg);
+}
+.correct {
+  background: var(--color-success-bg);
+  border-color: var(--color-success-line);
+  color: var(--color-success);
+}
+.partial {
+  background: var(--color-warning-bg);
+  border-color: var(--color-warning-strong);
+  color: var(--color-warning);
+}
+.incorrect {
+  background: var(--color-error-bg);
+  border-color: var(--color-error-line);
+  color: var(--color-error);
+}
+.chip[aria-current='step'] {
+  border-color: var(--color-focus);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-focus) 25%, transparent);
+}
+.flagged::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px 3px 3px 0;
+  background: var(--color-warning-strong);
+  box-shadow: 0 0 0 2px var(--color-bg);
+}
+@media (pointer: coarse) {
+  .chip {
+    width: 44px;
+    height: 44px;
+  }
+}
+:global(.rm) .chip {
+  transition-duration: 1ms;
+}
