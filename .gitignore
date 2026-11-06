@@ -4,8 +4,8 @@ node_modules/
 # Build output
 dist/
 
-# Leftover install folder (kept on disk, not tracked)
-app/
+# Leftover install folder at the repo root (kept on disk, not tracked)
+/app/
 
 # Local environment and secrets
 .env
@@ -31,8 +31,8 @@ npm-debug.log*
 Thumbs.db
 .DS_Store
 
-# User data, coverage and test output
-data/
+# User data (repo root), coverage and test output
+/data/
 coverage/
 test-results/
 playwright-report/

@@ -16,12 +16,6 @@ export default [
       'test-results/**',
       'playwright-report/**',
       '.claude/**',
-      // Old v1 code, deleted by FE-FOUNDATION.
-      'client/src/App.jsx',
-      'client/src/views/**',
-      'client/src/components/**',
-      'client/src/utils/**',
-      'client/src/data/**',
     ],
   },
   js.configs.recommended,
