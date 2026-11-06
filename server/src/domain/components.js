@@ -53,3 +53,29 @@ export function paperOfType(type) {
 export function isObjectiveType(type) {
   return OBJECTIVE_COMPONENTS.includes(componentOfType(type));
 }
+
+const TYPE_NAMES_ES = {
+  'rue.p1': 'Parte 1 · Cloze de opción múltiple',
+  'rue.p2': 'Parte 2 · Cloze abierto',
+  'rue.p3': 'Parte 3 · Formación de palabras',
+  'rue.p4': 'Parte 4 · Transformaciones con palabra clave',
+  'rue.p5': 'Parte 5 · Opción múltiple de texto largo',
+  'rue.p6': 'Parte 6 · Frases eliminadas',
+  'rue.p7': 'Parte 7 · Emparejamiento múltiple',
+  drill: 'Mini-test de gramática',
+  'writing.p1': 'Writing parte 1 · Ensayo',
+  'writing.p2': 'Writing parte 2 · Artículo, correo, carta, informe o reseña',
+  'listening.p1': 'Listening parte 1 · Extractos breves',
+  'listening.p2': 'Listening parte 2 · Completar frases',
+  'listening.p3': 'Listening parte 3 · Emparejar hablantes',
+  'listening.p4': 'Listening parte 4 · Entrevista',
+  'speaking.p1': 'Speaking parte 1 · Entrevista',
+  'speaking.p2': 'Speaking parte 2 · Describir y comparar',
+  'speaking.p3': 'Speaking parte 3 · Tarea colaborativa',
+  'speaking.p4': 'Speaking parte 4 · Discusión',
+};
+
+/** Spanish name of a task type. */
+export function typeNameEs(type) {
+  return TYPE_NAMES_ES[type] ?? type;
+}
