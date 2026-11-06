@@ -112,6 +112,7 @@
   cursor: pointer;
 }
 .tableWrap {
+  position: relative;
   overflow-x: auto;
   margin-top: var(--space-2);
 }
@@ -174,6 +175,12 @@
 }
 :global(.rm) .comp {
   animation: none;
+}
+@media (max-width: 767px) {
+  .block small {
+    white-space: normal;
+    text-align: right;
+  }
 }
 @media (max-width: 1023px) {
   .two {
