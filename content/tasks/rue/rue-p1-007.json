@@ -52,14 +52,14 @@
       "options": [
         "cure",
         "repair",
-        "mending",
+        "healing",
         "fixing"
       ],
       "answer": 1,
       "tags": [
         "collocations"
       ],
-      "explanationEs": "'Beyond repair' = sin posibilidad de arreglo. 'Cure' se usa para enfermedades, y 'mending' y 'fixing' no forman la expresión fija."
+      "explanationEs": "'Beyond repair' = sin posibilidad de arreglo, la colocación habitual para objetos. 'Cure' y 'healing' se refieren a enfermedades o heridas, y 'fixing' no forma la expresión."
     },
     {
       "n": 4,

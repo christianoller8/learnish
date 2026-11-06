@@ -15,7 +15,7 @@
   "instructionsEs": "Lee el texto y escribe una sola palabra en cada hueco.",
   "text": [
     "Coworking spaces, where people from different companies share desks, meeting rooms and a kitchen, {{1}} become increasingly popular in recent years. They appeal in particular to freelancers, {{2}} often feel isolated when they work alone at home. Many users say that the biggest benefit is not the low cost {{3}} the sense of community.",
-    "Of course, not everyone is convinced. Noise can be a problem, particularly when someone takes a long phone call {{4}} others are trying to concentrate. Some people also find it hard to discuss sensitive matters, {{5}} as contracts or salaries, in such an open space. To deal {{6}} these complaints, many managers have introduced quiet rooms where phone calls are not allowed.",
+    "Of course, not everyone is convinced. Noise can be a problem, particularly {{4}} someone takes a long phone call near colleagues who are trying to concentrate. Some people also find it hard to discuss sensitive matters, {{5}} as contracts or salaries, in such an open space. To deal {{6}} these complaints, many managers have introduced quiet rooms where phone calls are not allowed.",
     "Despite these drawbacks, the trend shows no sign of slowing {{7}}. Some experts predict that, by the end of the decade, one in ten office workers will be based in a shared space, and that this will change the {{8}} we think about working life."
   ],
   "questions": [
@@ -52,16 +52,14 @@
     {
       "n": 4,
       "answers": [
-        "while",
-        "whilst",
         "when",
-        "as",
-        "and"
+        "if",
+        "whenever"
       ],
       "tags": [
         "linkers"
       ],
-      "explanationEs": "Une dos acciones simultáneas: alguien habla por teléfono mientras otros intentan concentrarse. Valen while, whilst, when, as y también 'and'."
+      "explanationEs": "Tras 'particularly' se introduce la circunstancia en que ocurre el problema: 'particularly when / if / whenever someone takes a long phone call'."
     },
     {
       "n": 5,
@@ -97,12 +95,13 @@
     {
       "n": 8,
       "answers": [
-        "way"
+        "way",
+        "ways"
       ],
       "tags": [
         "fixed-phrases"
       ],
-      "explanationEs": "'The way we think' = la forma en que pensamos. Con 'way' no hace falta ningún relativo."
+      "explanationEs": "'The way we think' = la forma en que pensamos. Con 'way' no hace falta ningún relativo; el plural 'the ways we think' también es correcto."
     }
   ]
 }

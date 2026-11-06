@@ -14,7 +14,7 @@
   "instructionsEs": "Forma una palabra a partir de la palabra en mayúsculas para que encaje en el hueco.",
   "text": [
     "Months of preparation lie behind every evening at the theatre, and the audience never sees any of it. Most people see only the finished {{1}}, but the work begins months before the curtain rises. First, the director meets the actors and {{2}} to agree on the general look of the production. Rehearsals are often {{3}}, and actors must learn hundreds of lines with great {{4}}.",
-    "Behind the stage, there is just as much activity. An {{5}} member of the crew can make a serious mistake, so everyone relies on the stage manager, who calls each lighting and sound cue. A costume that is too tight is not only {{6}} but can also ruin a scene. Even the smallest props, such as a cup or a letter, are checked before every performance. Scenery must be moved in complete darkness and {{7}}, and a single error could be {{8}}. No wonder that many theatre workers say they rarely watch the play themselves."
+    "Behind the stage, there is just as much activity. An {{5}} member of the crew, who joined the company only last week, can make a serious mistake, so everyone relies on the stage manager, who calls each lighting and sound cue. A costume that is too tight is not only {{6}} but can also ruin a scene. Even the smallest props, such as a cup or a letter, are checked before every performance. Scenery must be moved in complete darkness and {{7}}, and a single error could be {{8}}. No wonder that many theatre workers say they rarely watch the play themselves."
   ],
   "questions": [
     {
@@ -72,7 +72,7 @@
       "tags": [
         "word-formation"
       ],
-      "explanationEs": "Se habla de un error grave, así que el adjetivo es negativo: in- + experience + -d = 'inexperienced'."
+      "explanationEs": "El miembro del equipo se incorporó la semana pasada, así que hace falta el adjetivo negativo: in- + experience + -d = 'inexperienced'. 'Experienced' contradiría el contexto."
     },
     {
       "n": 6,

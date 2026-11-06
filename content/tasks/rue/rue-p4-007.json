@@ -24,16 +24,20 @@
       "answers": [
         "is the tallest",
         "is the tallest person",
-        "is the tallest member"
+        "is the tallest member",
+        "is the tallest man",
+        "is by far the tallest"
       ],
       "chunks": [
         [
-          "is the"
+          "is the",
+          "is by far the"
         ],
         [
           "tallest",
           "tallest person",
-          "tallest member"
+          "tallest member",
+          "tallest man"
         ]
       ],
       "explanationEs": "Si nadie es tan alto como Marco, él es el más alto: superlativo 'the tallest'. Los superlativos llevan 'the'."
@@ -66,7 +70,8 @@
       "answers": [
         "offered to carry",
         "offered to take",
-        "offered to help me with"
+        "offered to help me with",
+        "offered to help me carry"
       ],
       "chunks": [
         [
@@ -75,7 +80,8 @@
         [
           "carry",
           "take",
-          "help me with"
+          "help me with",
+          "help me carry"
         ]
       ],
       "explanationEs": "'Offer' se construye con infinitivo con 'to': 'offered to carry my bag'. Un 'Shall I...?' es una oferta de ayuda."
@@ -124,23 +130,19 @@
     },
     {
       "n": 6,
-      "sentence": "My new flat is much cheaper than my old one.",
+      "sentence": "My new flat is cheaper than my old one.",
       "keyword": "EXPENSIVE",
       "before": "My new flat",
       "after": "my old one.",
       "answers": [
         "is not as expensive as",
         "is not so expensive as",
-        "is much less expensive than",
-        "is far less expensive than",
         "is less expensive than"
       ],
       "chunks": [
         [
           "is not as",
           "is not so",
-          "is much less",
-          "is far less",
           "is less"
         ],
         [

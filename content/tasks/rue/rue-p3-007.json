@@ -14,7 +14,7 @@
   "instructionsEs": "Forma una palabra a partir de la palabra en mayúsculas para que encaje en el hueco.",
   "text": [
     "Earthquakes remain among the most frightening natural events, partly because there is still no reliable {{1}} of when they will happen. However, scientists can identify regions that are especially {{2}}, and this knowledge saves lives. Cities such as Tokyo and San Francisco lie on major fault lines. Buildings that are {{3}} constructed are likely to collapse, whereas modern structures can be made far more {{4}} to violent shaking by using flexible steel frames.",
-    "In places such as Japan, schoolchildren take part in regular {{5}} drills, and everyone knows what to do when an alarm sounds. Experts say it is extremely {{6}} to run outside during the shaking, as falling glass and bricks cause many injuries. Every family should keep basic {{7}}, such as bottled water, tinned food and a torch, in a place that is easy to reach. Above all, people should avoid {{8}}, since a calm response is the best protection. Practising what to do really does make a difference."
+    "In places such as Japan, schoolchildren take part in regular {{5}} drills, and everyone knows what to do when an alarm sounds. Experts say it is extremely {{6}} to run outside during the shaking, as falling glass and bricks cause many injuries. Every family should keep basic {{7}}, such as bottled water, tinned food and a torch, in a place that is easy to reach. Above all, people should avoid becoming {{8}}, since a calm response is the best protection. Practising what to do really does make a difference."
   ],
   "questions": [
     {
@@ -22,12 +22,14 @@
       "stem": "PREDICT",
       "answers": [
         "prediction",
-        "predictions"
+        "predictions",
+        "predictor",
+        "predictors"
       ],
       "tags": [
         "word-formation"
       ],
-      "explanationEs": "Tras 'reliable' hace falta un sustantivo: PREDICT + -ion = 'prediction'. El plural 'predictions' también es correcto."
+      "explanationEs": "Tras 'reliable' hace falta un sustantivo: PREDICT + -ion = 'prediction' (también 'predictions'). 'Predictor(s)' (indicador) es posible, aunque menos habitual."
     },
     {
       "n": 2,
@@ -99,12 +101,13 @@
       "n": 8,
       "stem": "PANIC",
       "answers": [
-        "panicking"
+        "panicky",
+        "panicked"
       ],
       "tags": [
         "word-formation"
       ],
-      "explanationEs": "Tras 'avoid' va un gerundio: PANIC → 'panicking' (se añade k antes de -ing). La raíz 'panic' sola no es válida."
+      "explanationEs": "Tras 'avoid becoming' hace falta un adjetivo: PANIC → 'panicky' (se añade k y -y) o el participio 'panicked'."
     }
   ]
 }
