@@ -1,0 +1,92 @@
+.dialog {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--color-text);
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+  margin: auto;
+}
+.dialog::backdrop {
+  background: rgb(8 10 30 / 0.62);
+  backdrop-filter: blur(3px);
+  animation: fade-in 200ms ease both;
+}
+.dialog[open] .card {
+  animation: card-in var(--dur-base) var(--ease-out) both;
+}
+.closing::backdrop {
+  animation: backdrop-out 150ms ease both;
+}
+.closing .card {
+  animation: card-out 150ms ease both !important;
+}
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes card-out {
+  to {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+@keyframes backdrop-out {
+  to {
+    opacity: 0;
+  }
+}
+.card {
+  width: min(var(--dialog-w, 440px), calc(100vw - 32px));
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-modal);
+  padding: var(--space-6);
+}
+.sm {
+  --dialog-w: 400px;
+}
+.md {
+  --dialog-w: 480px;
+}
+.lg {
+  --dialog-w: 640px;
+}
+.text {
+  margin-top: var(--space-2);
+  color: var(--color-text-2);
+}
+.actions {
+  margin-top: var(--space-6);
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+:global(.rm) .dialog[open] .card {
+  animation: fade-in 150ms ease both;
+}
+:global(.rm) .closing .card {
+  animation: card-out-rm 80ms ease both !important;
+}
+@keyframes card-out-rm {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

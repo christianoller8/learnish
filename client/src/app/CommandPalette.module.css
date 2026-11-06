@@ -1,0 +1,153 @@
+.dialog {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--color-text);
+  max-width: none;
+  max-height: none;
+  margin: 12vh auto 0;
+  overflow: visible;
+}
+.dialog::backdrop {
+  background: rgb(8 10 30 / 0.62);
+  backdrop-filter: blur(3px);
+}
+.palette {
+  width: min(640px, calc(100vw - 32px));
+  border-radius: 16px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-modal);
+  overflow: hidden;
+}
+.inputRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  height: 56px;
+  border-bottom: 1px solid var(--color-line);
+}
+.searchIcon {
+  color: var(--color-text-3);
+}
+.input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font-size: 18px;
+  outline: none;
+  color: var(--color-text);
+}
+.input::placeholder {
+  color: var(--color-text-3);
+}
+.list {
+  max-height: min(380px, 52vh);
+  overflow: auto;
+  padding: 8px;
+}
+.group {
+  padding: 10px 10px 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-text-3);
+}
+.item {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  min-height: 48px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.selected {
+  background: var(--color-surface-2);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+}
+.tile {
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--color-surface-2);
+  color: var(--color-text-2);
+}
+.selected .tile {
+  background: var(--color-surface);
+}
+.text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.title {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.text small {
+  font-size: 13px;
+  color: var(--color-text-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hl {
+  background: var(--color-xp-tint);
+  color: inherit;
+  border-radius: 3px;
+}
+.skeletons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px;
+}
+.empty {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 12px;
+  text-align: center;
+  color: var(--color-text-2);
+}
+.empty b {
+  color: var(--color-text);
+}
+.foot {
+  display: flex;
+  gap: 16px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--color-line);
+  font-size: 13px;
+  color: var(--color-text-3);
+  flex-wrap: wrap;
+  align-items: center;
+}
+.foot span {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+.seeAll {
+  margin-right: auto;
+  border: 0;
+  background: none;
+  padding: 0;
+  font-weight: 650;
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.seeAll:hover {
+  text-decoration-thickness: 2px;
+}
+.hint {
+  margin-left: auto;
+}

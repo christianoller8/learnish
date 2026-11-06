@@ -1,0 +1,175 @@
+.page {
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding-top: var(--space-4);
+}
+.intro {
+  max-width: 40ch;
+  margin-top: calc(var(--space-3) * -1);
+}
+.section {
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-line);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.lead {
+  color: var(--color-text-2);
+  max-width: 52ch;
+}
+.body {
+  margin-top: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+.row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+.label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-2);
+}
+.hint {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--color-text-3);
+  margin-top: 2px;
+  max-width: 52ch;
+}
+.switchRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+.dateRow {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+.dateRow > :first-child {
+  flex: 1;
+}
+.voiceRow {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+.grow {
+  flex: 1;
+}
+.keyForm {
+  display: contents;
+}
+.keyBox {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.keyLine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-2);
+}
+.masked {
+  font-family: var(--font-code);
+  font-size: 15px;
+  letter-spacing: 0.02em;
+}
+.keyActions {
+  display: flex;
+  gap: var(--space-2);
+}
+.shortcuts {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0 var(--space-6);
+}
+.shortcut {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: center;
+  min-height: 36px;
+  font-size: 14px;
+  border-bottom: 1px solid var(--color-line);
+}
+.shortcut dt {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  color: var(--color-text-3);
+}
+.shortcut dd {
+  margin: 0;
+  color: var(--color-text-2);
+}
+.scope {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-3);
+}
+.facts {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+.facts > div {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-line);
+  font-size: 15px;
+}
+.facts dt {
+  color: var(--color-text-3);
+  font-weight: 600;
+}
+.facts dd {
+  margin: 0;
+}
+.facts code {
+  font-family: var(--font-code);
+  font-size: 13px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--color-surface-2);
+}
+.skeletons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+@media (max-width: 520px) {
+  .facts > div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .dateRow,
+  .voiceRow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+.dateRow {
+  align-items: flex-start;
+}
+.dateRow > :last-child {
+  margin-top: 25px;
+}

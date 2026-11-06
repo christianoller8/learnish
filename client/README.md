@@ -1,43 +1,40 @@
-# B2 First Study Coach
+# Cliente de LEARNISH
 
-React 18 + Vite study app for the Cambridge B2 First exam. Plain JS, inline styles, no backend.
+React 19 + Vite 8. Se compila a `client/dist` y lo sirve el servidor local (`http://127.0.0.1:5317`). Visual y movimiento: `docs/plan/DESIGN.md`. Contratos: `docs/plan/ARCHITECTURE.md` (§7 API, §8 cliente).
 
-## Run
+## Comandos (desde la raíz)
 
-```bash
-npm install
-npm run dev       # dev server
-npm run build     # production build (single inlined dist/index.html)
-npm run preview   # serve the build
-```
+| Comando | Para qué |
+|---|---|
+| `npm run dev` | API (5317) y Vite (`http://localhost:5173`, proxy `/api`) |
+| `npm run test:client` | Vitest + Testing Library (jsdom) |
+| `npm run coverage -w client` | Cobertura con umbrales para `src/lib` (80 % líneas, 70 % ramas) |
+| `npm run build` | Compila a `client/dist` |
+| `npm run e2e` | Compila y ejecuta Playwright (Edge del sistema). Sin servidor real usa `e2e/support/mock-server.mjs` |
 
-## Structure
+## Estructura
 
-```
+```text
 src/
-  App.jsx            all state + actions; renders the active view
-  data/content.js    exam date, SECTIONS, theory, exercises, exams (static content)
-  utils/state.js     defaultState, load/persist, streak, history, simulacro timer
-  utils/answers.js   typed-answer normalization and scoring
-  components/        Sidebar, Topbar, Icons, shared styles and widgets
-  views/             Dashboard, Teoria, Practica, Simulacros, Progreso, Pruebas
+├─ main.jsx          monta <App/>
+├─ app/              App, ThemeProvider, AppShell (raíl, barra superior, tabbar), router, paleta Ctrl+K, errores
+├─ design/           tokens.css, global.css, fonts.js, iconos (sprite), primitivas (design/index.js)
+├─ lib/              api/ (cliente REST), query/ (claves, mutaciones), celebrations/, toast/, router/, search/, utils/
+└─ features/         una carpeta por funcionalidad; cada una exporta sus rutas en routes.js
 ```
 
-`Pruebas` is a personal sandbox (not part of the study flow). Simulacros have timers only; real exam questions are still pending.
+Reglas: el servidor es la fuente de verdad (TanStack Query); estilos con CSS Modules y variables de `tokens.css` (sin colores, radios ni duraciones literales); español de España en la interfaz y `lang="en"` en el inglés del examen.
 
-## State
+## Añadir una pantalla
 
-Persisted to `localStorage` under `b2prep_state_v2` (older `v1` data is discarded).
+1. Crea `features/<nombre>/routes.js` con `export const routes = [{ path, component: lazy(...), titleEs, layout? }]`. `layout: 'focus'` oculta la navegación.
+2. Pide datos con las claves de `lib/query/keys.js` y el cliente de `useApi()`.
+3. Para mutaciones que dan XP usa `useRewardingMutation`: celebra `rewards` e invalida lo derivado.
 
-```
-activeSection, theoryOpenId
-stats:   { reading|writing|listening|speaking: { correct, total } }
-streak, lastStudyDate ('YYYY-MM-DD', local)   +1 per calendar day, resets to 1 after a gap
-history: [{ date, correct, total }]           one entry per day with graded answers
-practice: { currentType, mcqAnswers, mcqCounted, typedAnswers, typedChecked,
-            writingText, writingSavedAt, writingSavedText, writingCounted }
-simulacro: { activeExamId, sectionIndex, secondsLeft, running, endsAt, lastTickAt, examStatus }
-todayTasks
-```
+## Celebraciones
 
-Scoring rules: MCQ counts the first attempt per question only (Reiniciar never double-counts); typed exercises count answered items once per attempt cycle; writing counts once per distinct saved text. The simulacro timer uses `endsAt` timestamps and always reloads paused.
+`celebrate(rewards)` (o `useRewardingMutation`) encola XP, cromo, insignias, objetivo, racha y subida de nivel. Marca en el DOM el escenario del cromo con `data-sticker-stage` y deja que `<Slot number>` ponga `data-sticker-slot`. Durante un simulacro: `holdCelebrations()` al empezar y `releaseCelebrations()` al abrir el informe.
+
+## Datos antiguos
+
+`features/migration` importa una sola vez el `localStorage` de la versión 1 (`b2prep_state_v2`) cuando se abre la app en el origen `http://localhost:5173`. La clave antigua no se borra.
