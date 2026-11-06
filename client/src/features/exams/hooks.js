@@ -15,18 +15,22 @@ export function useExam(examId) {
 }
 
 /**
- * A session. The server settles the timers when it reads it (a running paper comes back paused), so it is
- * always read fresh and never refetched behind the runner's back.
+ * A session. The server settles the timers when it reads it, so it is read fresh on load and then never
+ * refetched behind the runner's back: no refetch on reconnect, focus or remount, and nothing is kept in the
+ * cache after the screen closes. Pass `enabled: false` once it is loaded so invalidations skip it too.
  */
 export function useExamSession(sessionId, options = {}) {
   const api = useApi();
   return useQuery({
     queryKey: qk.examSessions.detail(sessionId),
     queryFn: ({ signal }) => api.getExamSession(sessionId, { signal }),
-    enabled: Number.isInteger(sessionId),
     staleTime: 0,
+    gcTime: 0,
     refetchOnWindowFocus: false,
+    refetchOnReconnect: false,
+    refetchOnMount: false,
     ...options,
+    enabled: Number.isInteger(sessionId) && options.enabled !== false,
   });
 }
 

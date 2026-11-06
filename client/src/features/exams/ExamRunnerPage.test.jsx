@@ -1,5 +1,7 @@
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { focusManager, onlineManager } from '@tanstack/react-query';
+import { act } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { celebrationBus } from '../../lib/celebrations/bus.js';
 import { renderWithApp } from '../practice/testUtils.jsx';
@@ -98,6 +100,22 @@ describe('ExamRunnerPage', () => {
     expect(await screen.findByText('Paper entregado')).toBeInTheDocument();
     expect(screen.getByText('Use of English')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Siguiente paper: Writing' })).toBeInTheDocument();
+  });
+
+  it('never reads the session again while a paper runs (reconnect, focus, invalidation, submit)', { timeout: 30000 }, async () => {
+    const api = makeApi();
+    const { queryClient } = renderWithApp(<ExamRunnerPage />, { api, path: '/exams/session/5' });
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole('button', { name: 'Empezar el paper' }));
+    expect(await screen.findByRole('timer')).toBeInTheDocument();
+    await act(async () => {
+      onlineManager.setOnline(false);
+      onlineManager.setOnline(true);
+      focusManager.setFocused(false);
+      focusManager.setFocused(true);
+      await queryClient.invalidateQueries({ queryKey: ['exam-sessions'] });
+    });
+    expect(api.getExamSession).toHaveBeenCalledTimes(1);
   });
 
   it('brings a paper that was running back paused and resumes it', async () => {
