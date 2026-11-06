@@ -1,0 +1,77 @@
+.section {
+  min-width: 0;
+}
+.rings {
+  list-style: none;
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+.item {
+  animation: ringIn 360ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 50ms);
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 8px;
+  margin: -8px;
+  border-radius: var(--radius-lg);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color var(--dur-fast) ease, transform var(--dur-press) var(--ease-out);
+}
+a.card:active {
+  transform: scale(0.98);
+}
+@media (hover: hover) and (pointer: fine) {
+  a.card:hover {
+    background: var(--color-surface-2);
+  }
+}
+a.card:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.name {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 20px;
+}
+.shape {
+  display: inline-flex;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--color-text-3);
+  margin-top: -8px;
+}
+@keyframes ringIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+:global(.rm) .item {
+  animation: none;
+}
+@media (max-width: 1279px) {
+  .rings {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 479px) {
+  .rings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

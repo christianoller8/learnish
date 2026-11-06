@@ -1,0 +1,99 @@
+import { configure, screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it, vi } from 'vitest';
+import DashboardPage from './DashboardPage.jsx';
+import { renderWithApp, sample } from './renderWithApp.jsx';
+
+// The first render pays for module transforms; give async queries room.
+configure({ asyncUtilTimeout: 5000 });
+
+const makeApi = (over = {}) => ({
+  getProfile: vi.fn(async () => sample.profile),
+  getTodayPlan: vi.fn(async () => sample.plan),
+  getAlbum: vi.fn(async () => sample.album),
+  getReviewSummary: vi.fn(async () => sample.review),
+  getProgressSummary: vi.fn(async () => sample.summary),
+  getProgressHistory: vi.fn(async () => sample.history(14)),
+  getGamification: vi.fn(async () => sample.gamification),
+  updateProfile: vi.fn(async (patch) => ({ ...sample.profile, ...patch })),
+  regenerateTodayPlan: vi.fn(async () => sample.plan),
+  ...over,
+});
+
+describe('DashboardPage', () => {
+  it('shows the countdown, the lead, the date line and the two main actions', async () => {
+    renderWithApp(<DashboardPage />, { api: makeApi() });
+    expect(await screen.findByRole('heading', { level: 1, name: 'Faltan 128 días.' })).toBeInTheDocument();
+    expect(screen.getByText('Hoy toca reforzar Use of English. Tu plan dura 15 minutos.')).toBeInTheDocument();
+    expect(screen.getByText(/Examen el sábado, 13 de marzo de 2027/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Empezar el plan de hoy' })).toHaveAttribute('href', '#/practice/task/rue-p2-001');
+    expect(screen.getByRole('link', { name: 'Repasar 6 errores' })).toHaveAttribute('href', '#/review/errors/play?return=%2F');
+  });
+
+  it('renders the plan, the goal with its streak and the week dots', async () => {
+    renderWithApp(<DashboardPage />, { api: makeApi() });
+    const plan = await screen.findByRole('list', { name: 'Tareas de hoy' });
+    expect(within(plan).getAllByRole('listitem')).toHaveLength(3);
+    expect(within(plan).getByRole('link', { name: /Repasa vocabulario.*Hecho/ })).toBeInTheDocument();
+    const goal = await screen.findByRole('complementary', { name: 'Objetivo de hoy y racha' });
+    expect(within(goal).getByRole('progressbar', { name: 'Objetivo diario' })).toHaveAttribute('aria-valuenow', '70');
+    expect(within(goal).getByText('Racha de 3 días')).toBeInTheDocument();
+    expect(within(goal).getByText('Te faltan 15 XP para cumplir el objetivo.')).toBeInTheDocument();
+    expect(within(goal).getAllByRole('listitem')).toHaveLength(7);
+  });
+
+  it('lists the five component rings with the focus priority and empty rings without a fake zero', async () => {
+    renderWithApp(<DashboardPage />, { api: makeApi() });
+    expect(await screen.findByRole('img', { name: 'Reading: 72 por ciento' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'Listening: sin datos' })).toBeInTheDocument();
+    expect(screen.getByText('Rúbrica 3,1 de 5')).toBeInTheDocument();
+    expect(screen.getByText('Prioridad')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /^Reading/ })).toHaveAttribute('href', '#/progress?component=reading');
+  });
+
+  it('shows the album strip with the recent sticker and the slot of the plan task', async () => {
+    renderWithApp(<DashboardPage />, { api: makeApi() });
+    const strip = await screen.findByRole('list', { name: 'Últimos cromos y los siguientes del plan' });
+    expect(within(strip).getByRole('link', { name: /Cromo 1/ })).toHaveAttribute('href', '#/achievements?page=rue.p1');
+    expect(within(strip).getByRole('link', { name: 'Cromo 2, por conseguir: está en el plan de hoy' })).toBeInTheDocument();
+    expect(screen.getByText(/de 3 cromos/)).toBeInTheDocument();
+  });
+
+  it('points to the weakest task type', async () => {
+    renderWithApp(<DashboardPage />, { api: makeApi() });
+    const link = await screen.findByRole('link', { name: 'Practicar Parte 4' });
+    expect(link).toHaveAttribute('href', '#/practice/type/rue.p4');
+    expect(screen.getByText(/baja tu media: 38\s%/)).toBeInTheDocument();
+  });
+
+  it('asks for the exam date when there is none, and rejects a past date', async () => {
+    const api = makeApi({ getProfile: vi.fn(async () => ({ ...sample.profile, examDate: null })), getTodayPlan: vi.fn(async () => ({ ...sample.plan, phase: 'no-date', daysToExam: null })) });
+    renderWithApp(<DashboardPage />, { api });
+    expect(await screen.findByRole('heading', { level: 1, name: '¿Cuándo es tu examen?' })).toBeInTheDocument();
+    const input = screen.getByLabelText('Fecha del examen');
+    await userEvent.type(input, '2026-11-01');
+    await userEvent.click(screen.getByRole('button', { name: 'Guardar fecha' }));
+    expect(await screen.findByText('Esa fecha ya ha pasado. Elige una a partir de mañana.')).toBeInTheDocument();
+    expect(api.updateProfile).not.toHaveBeenCalled();
+    await userEvent.clear(input);
+    await userEvent.type(input, '2027-03-13');
+    await userEvent.click(screen.getByRole('button', { name: 'Guardar fecha' }));
+    await waitFor(() => expect(api.updateProfile).toHaveBeenCalledWith({ examDate: '2027-03-13' }));
+  });
+
+  it('keeps working when one block fails: the others still render', async () => {
+    const api = makeApi({ getAlbum: vi.fn(async () => { throw new Error('boom'); }) });
+    renderWithApp(<DashboardPage />, { api });
+    expect(await screen.findByText('No he podido cargar el álbum')).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Faltan 128 días.' })).toBeInTheDocument();
+  });
+
+  it('offers the activity chart as a table', async () => {
+    renderWithApp(<DashboardPage />, { api: makeApi() });
+    const toggle = await screen.findByRole('button', { name: 'Ver como tabla' });
+    await userEvent.click(toggle);
+    expect(screen.getByRole('table')).toBeInTheDocument();
+    expect(within(screen.getByRole('table')).getAllByRole('row')).toHaveLength(15);
+    expect(screen.getAllByText(/Has cumplido el objetivo/).length).toBeGreaterThan(0);
+  });
+});
