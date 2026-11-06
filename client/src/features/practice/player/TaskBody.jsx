@@ -1,3 +1,4 @@
+import { ListeningBody } from '../../listening/ListeningBody.jsx';
 import { ClozeBody } from './ClozeBody.jsx';
 import { GappedBody } from './GappedBody.jsx';
 import { ItemsBody } from './ItemsBody.jsx';
@@ -21,6 +22,11 @@ export function TaskBody({ ctx }) {
       return <ReadingBody ctx={ctx} />;
     case 'rue.p6':
       return <GappedBody ctx={ctx} />;
+    case 'listening.p1':
+    case 'listening.p2':
+    case 'listening.p3':
+    case 'listening.p4':
+      return <ListeningBody ctx={ctx} />;
     default:
       return null;
   }

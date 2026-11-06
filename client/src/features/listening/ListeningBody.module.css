@@ -1,0 +1,54 @@
+.rubric {
+  font: italic 400 15px/22px var(--font-en);
+  color: var(--color-text-2);
+  max-width: 60ch;
+}
+.intro {
+  font: 500 17px/26px var(--font-en);
+}
+.sticky {
+  position: sticky;
+  top: 72px;
+  z-index: 3;
+}
+.situation {
+  font: italic 400 16px/24px var(--font-en);
+  color: var(--color-text-2);
+}
+.speaker {
+  font: 700 15px/22px var(--font-en);
+}
+.options {
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-2);
+}
+.options ol {
+  list-style: none;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-2) var(--space-4);
+}
+.options li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  font: 400 17px/26px var(--font-en);
+}
+.options li b {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--color-line-strong);
+  font: 800 13px/1 var(--font-ui);
+  font-stretch: 75%;
+  color: var(--color-text-2);
+}
+.used {
+  opacity: 0.55;
+}
