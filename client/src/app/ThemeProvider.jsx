@@ -1,5 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
+import { useApi } from '../lib/api/ApiProvider.jsx';
 import { useProfile } from '../lib/query/hooks.js';
+import { qk } from '../lib/query/keys.js';
+import { toast } from '../lib/toast/store.js';
 import {
   MOTION_KEY,
   MOTION_VALUES,
@@ -24,6 +28,8 @@ const systemQuery = () => (typeof window !== 'undefined' && window.matchMedia ? 
  * Must sit inside `ApiProvider` and `QueryClientProvider`.
  */
 export function ThemeProvider({ children }) {
+  const api = useApi();
+  const queryClient = useQueryClient();
   const profile = useProfile({ retry: false });
   const [override, setOverride] = useState({});
   const [systemReduces, setSystemReduces] = useState(() => Boolean(systemQuery()?.matches));
@@ -50,8 +56,19 @@ export function ThemeProvider({ children }) {
     writeStoredPreference(MOTION_KEY, motion);
   }, [motion, systemReduces]);
 
-  const setTheme = useCallback((value) => setOverride((o) => ({ ...o, theme: value })), []);
-  const setMotion = useCallback((value) => setOverride((o) => ({ ...o, motion: value })), []);
+  // Applies at once, then persists to the profile; a failure keeps the local choice and says so.
+  const persist = useCallback(
+    (patch) => {
+      setOverride((o) => ({ ...o, ...patch }));
+      api
+        .updateProfile(patch)
+        .then((saved) => queryClient.setQueryData(qk.profile, saved))
+        .catch(() => toast({ kind: 'error', title: 'No se ha guardado el cambio', body: 'El servidor no responde. Se aplica solo en este navegador.', key: 'theme-save' }));
+    },
+    [api, queryClient],
+  );
+  const setTheme = useCallback((value) => persist({ theme: value }), [persist]);
+  const setMotion = useCallback((value) => persist({ motion: value }), [persist]);
 
   const value = useMemo(() => ({ theme, motion, reducedMotion, setTheme, setMotion }), [theme, motion, reducedMotion, setTheme, setMotion]);
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
@@ -59,7 +76,7 @@ export function ThemeProvider({ children }) {
 
 /**
  * Theme and motion state: `{ theme, motion, reducedMotion, setTheme, setMotion }`.
- * `setTheme`/`setMotion` apply immediately; persist with `updateProfile` from the caller.
+ * `setTheme`/`setMotion` apply immediately and persist to the profile (`PATCH /api/profile`).
  */
 export function useTheme() {
   const value = useContext(ThemeContext);

@@ -88,7 +88,7 @@ export function LevelUpDialog({ event, week, confettiEnabled, reduced, onClose }
             <span className={styles.slotDisc}>{String(level).padStart(2, '0')}</span>
           </div>
           <div ref={stickerRef} className={styles.sticker}>
-            <Sticker variant="gold-level" size="l" big={level} tilt={-3} sheen={sheen} ariaLabel={`Cromo de nivel ${level}`} />
+            <Sticker variant="gold-level" size="l" big={level} title={title} tilt={-3} sheen={sheen} ariaLabel={`Cromo de nivel ${level}, ${title}`} />
           </div>
         </div>
         <h2 id="levelup-title" className={styles.title}>
