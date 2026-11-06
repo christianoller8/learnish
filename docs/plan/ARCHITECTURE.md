@@ -57,6 +57,20 @@ La auditoría (`docs/auditoria/AUDITORIA.md`) llegó antes que este documento y 
 | `design-preview.html` | Álbum de cromos, sprite de iconos propio, Archivo + Literata, objetivo diario de 10 a 200 XP, preferencia de movimiento, paleta Ctrl+K, navegación de 10 entradas, cinco componentes con forma propia | Adoptado: §6.14 (álbum derivado), §8.4 (sprite, fuentes, cromos), §6.7 (objetivo), `profile.motion`, §8.12 (paleta, que pasa a FE-F), §8.3 (navegación). `lucide-react` no se instala. | El diseño manda en lo visual; este documento añade los datos y contratos que lo sostienen. |
 | `design-preview.html` | Precisión de los cinco componentes "últimos 30 días" y "tiempo de estudio" semanal | `GET /api/progress/summary?days=30` y tiempo **estimado** por actividad (§6.14) | No se mide tiempo real de pantalla: se estima por actividad para no depender de temporizadores en segundo plano. |
 
+### 0.2 Conciliación con DESIGN.md (orquestador, manda sobre el resto del documento)
+
+`DESIGN.md` llegó después de este documento. Estos puntos lo concilian; si algo de abajo choca con otra sección, **gana este apartado** (las secciones afectadas ya están corregidas).
+
+| Tema | Decisión | Afecta a |
+|---|---|---|
+| Variantes de cromo | Tareas de práctica → variante del **color de su componente** (`reading`, `use-of-english`, `writing`, `listening`, `speaking`); mini-tests → `paper`; simulacros → `ink`; insignias → lámina de su nivel (`bronze`/`silver`/`gold`/`holo`); subida de nivel → `gold`. Los colores de cromo son **iguales en claro y oscuro**. | §6.14, §7.6 (`variant`), §8.4, FE-F, FE-STUDY |
+| Confeti | Se mantiene `canvas-confetti` (DESIGN.md no pide confeti propio): formas de "recortes de sobre" con `confetti.shapeFromPath`/colores del diseño. Sobre un diálogo, el confeti se dibuja en un `<canvas>` **dentro del diálogo** (`confetti.create(canvas)`), porque la capa superior del modal tapa cualquier lienzo de página. | §8.4, §8.7, FE-F |
+| Preferencia de confeti | Nuevo ajuste de perfil `confetti` (booleano, por defecto `true`). Con `false` no hay confeti; el resto de la celebración se mantiene. Movimiento reducido sigue quitando confeti y vuelos. | §4.1 (`profile.confetti`), §7.7, §8.7, §8.8, DB, BE, FE-F |
+| Cromos nuevos | Cada cromo del álbum lleva `variant`, `component` e `isNew`. `isNew = obtainedAt > profile.album_seen_at` (o `true` si `album_seen_at` es `NULL` y el cromo existe). `POST /api/album/seen` fija `album_seen_at = now` al abrir la página del álbum. Método de cliente `markAlbumSeen`. | §4.1, §7.6, §8.5, DB, BE, FE-F, FE-STUDY |
+| Tira del álbum en Inicio | Cada elemento de `GET /api/plan/today` de tipo tarea lleva `albumNumber` (número del hueco o `null`) y `stickerObtained` (booleano). | §6.9, §7.6, BE, FE-STUDY |
+| Celebraciones en simulacros | Durante un simulacro en curso, las celebraciones se **retienen** (`holdCelebrations()`) y se reproducen al abrir el informe final (`releaseCelebrations()`), agrupadas: una sola subida de nivel aunque haya varias. | §8.7, FE-F (API del bus), FE-LEARN (uso) |
+| Gráficas | Las gráficas de una sola serie usan `--color-data`; las de componentes, `--skill-*`. | §8.4, FE-STUDY |
+
 ---
 
 ## 1. Estructura del repositorio
@@ -346,6 +360,7 @@ ContentRepository  (content)                      proyección de content/ (solo 
 ProfileRepository  (profile)
   get(): Profile                                  crea la fila por defecto si no existe
   update(patch: Partial<Profile>, at: number): Profile
+  (Profile incluye `confetti: boolean` y `albumSeenAt: number|null`, columnas `confetti` y `album_seen_at`; §0.2)
 
 SecretRepository  (secrets)
   getApiKey(): string | null
@@ -587,6 +602,8 @@ CREATE TABLE profile (
   daily_goal_xp    INTEGER NOT NULL DEFAULT 50 CHECK (daily_goal_xp BETWEEN 10 AND 200 AND daily_goal_xp % 10 = 0),
   theme            TEXT    NOT NULL DEFAULT 'system' CHECK (theme IN ('system','light','dark')),
   motion           TEXT    NOT NULL DEFAULT 'system' CHECK (motion IN ('system','reduce','full')),
+  confetti         INTEGER NOT NULL DEFAULT 1 CHECK (confetti IN (0,1)),         -- §0.2
+  album_seen_at    INTEGER,                                         -- §0.2; NULL = álbum nunca abierto
   onboarding_done  INTEGER NOT NULL DEFAULT 0 CHECK (onboarding_done IN (0,1)),
   ai_consent_at    INTEGER,                                         -- NULL = sin consentimiento
   created_at       INTEGER NOT NULL,
@@ -1889,17 +1906,18 @@ En `reviewMode: 'task'` (Reading 5–7, Listening 2–4) el cliente abre la tare
 | `GET /api/progress/summary?days=30` | `days` 1–3650, opcional (sin él, todo el historial). `{ windowDays, components: [{ id, labelEs, accuracy, count, estimatedScale, averageCriterion }], types: [{ type, component, titleEs, accuracy, count, tasksCompleted, tasksTotal }], totals: { firstAttempts, reviewAnswers, tasksCompleted, writingSubmitted, speakingAssessed, vocabReviews, mocksCompleted }, weakest: { component, type, recentAccuracy, recentCount } \| null, mocks: [{ sessionId, examId, finishedAt, overall, components }] }`. `averageCriterion` (0–5) solo en Writing y Speaking ("Rúbrica 3,1 de 5"). `weakest` usa los últimos 20 primeros intentos del tipo más débil del componente foco. |
 | `GET /api/progress/history?days=30` (1–365) | `{ days: [{ date, xp, firstScore, firstMax, accuracy, reviews, goalMet, studied, minutes }] }`, días contiguos rellenando con ceros |
 | `GET /api/gamification` | `{ xp: { total, today }, level: LevelInfo, levels: [{ level, title, xpToReach }], badges: [{ id, name, descriptionEs, icon, tier, xp, unlockedAt, progress: { current, target } \| null }], streak: { current, longest, studiedToday }, dailyGoal: { goalXp, todayXp, met, bonusXp: 15 }, week: { from, to, days: [{ date, studied, goalMet }], tasksCompleted, vocabReviews, studyMinutes } }` |
-| `GET /api/album` | `{ total, obtained, pages: [{ id, titleEs, component, stickers: [{ number, taskId, title, obtainedAt, score, maxScore }] }], badgePage: { total, obtained }, recent: [{ number, taskId, component, obtainedAt }] }` (`recent`: los 8 últimos) |
+| `GET /api/album` | `{ total, obtained, albumSeenAt, pages: [{ id, titleEs, component, stickers: [{ number, taskId, title, obtainedAt, score, maxScore, variant, component, isNew }] }], badgePage: { total, obtained }, recent: [{ number, taskId, component, variant, obtainedAt, isNew }] }` (`recent`: los 8 últimos; `variant` e `isNew` según §0.2) |
+| `POST /api/album/seen` | `{ albumSeenAt }`: fija `profile.album_seen_at = now` (§0.2). Lo llama la página del álbum al abrirse. |
 | `GET /api/xp/events?limit=30` (1–100) | `{ items: [{ id, occurredAt, source, labelEs, amount }] }` |
-| `GET /api/plan/today` | `{ date, phase, daysToExam, focusComponent, generatedAt, items: [{ id, kind, titleEs, subtitleEs, route, estMinutes, xpEstimate, target, progress, done }] }` |
+| `GET /api/plan/today` | `{ date, phase, daysToExam, focusComponent, generatedAt, items: [{ id, kind, titleEs, subtitleEs, route, estMinutes, xpEstimate, target, progress, done, albumNumber, stickerObtained }] }` (`albumNumber`: número del hueco del álbum si el elemento es una tarea, si no `null`; `stickerObtained`: booleano; §0.2) |
 | `POST /api/plan/today/regenerate` | igual que la anterior |
 
 ### 7.7 Perfil y ajustes
 
 | Método y ruta | Petición | Respuesta |
 |---|---|---|
-| `GET /api/profile` | — | `{ name, examDate, dailyGoalXp, theme, motion, onboardingDone, aiConsent, createdAt }` |
-| `PATCH /api/profile` | parcial: `name` (≤ 60), `examDate` (`YYYY-MM-DD` o `null`), `dailyGoalXp` (10–200, múltiplo de 10), `theme` (`system`/`light`/`dark`), `motion` (`system`/`reduce`/`full`), `onboardingDone`, `aiConsent` (boolean) | perfil completo |
+| `GET /api/profile` | — | `{ name, examDate, dailyGoalXp, theme, motion, confetti, onboardingDone, aiConsent, createdAt }` |
+| `PATCH /api/profile` | parcial: `name` (≤ 60), `examDate` (`YYYY-MM-DD` o `null`), `dailyGoalXp` (10–200, múltiplo de 10), `theme` (`system`/`light`/`dark`), `motion` (`system`/`reduce`/`full`), `confetti` (boolean, §0.2), `onboardingDone`, `aiConsent` (boolean) | perfil completo |
 | `GET /api/settings/ai` | — | `{ configured, maskedKey, updatedAt, lastTestedAt, lastTestOk, model, consent, dailyLimit: 20, usedToday, costEstimateUsd: '0,07–0,17' }` |
 | `PUT /api/settings/ai/key` | `{ apiKey }`: `^sk-ant-[A-Za-z0-9_-]{20,}$`, ≤ 300 | igual que el GET (nunca devuelve la clave) |
 | `DELETE /api/settings/ai/key` | — | 204 |
@@ -2068,8 +2086,8 @@ export const routes = [
 | Estilos | CSS Modules (`*.module.css`) por componente + `design/global.css`. Sin estilos en línea salvo variables dinámicas (`style={{ '--p': 0.62 }}`). |
 | Fuentes | `@fontsource-variable/archivo` (UI) y `@fontsource-variable/literata` (texto en inglés) importadas en `design/fonts.js`, con los CSS de ejes que el diseño necesita (anchura de Archivo; óptico y cursiva de Literata; comprobar los nombres de fichero que exporta cada paquete en `node_modules`). Código: monoespaciada del sistema. Cero peticiones externas. |
 | Iconos | Sprite SVG propio de DESIGN.md (rejilla 24×24, trazo 1,75) en `design/icons/`. Las cinco formas codifican los componentes: Reading = cuadrado, Use of English = rombo, Writing = triángulo, Listening = círculo, Speaking = cápsula. Las palabras clave de icono de las insignias (§6.6) y de las escenas de Speaking (§5.12) se traducen a símbolos del sprite; si falta uno, FE-F lo dibuja con las mismas reglas. Por eso `lucide-react` no se instala salvo que DESIGN.md lo pida. |
-| Cromos | El álbum (§8.7) usa las variantes de cromo del diseño: `paper` para tareas, `bronze`/`silver`/`gold`/`holo` para insignias, `gold-level` para la subida de nivel. |
-| Confeti | `lib/celebrations/confetti.js`. Si DESIGN.md define un confeti propio ("recortes de sobre"), se implementa en ese fichero sin dependencia y `canvas-confetti` se retira; si no, se usa `canvas-confetti` con las formas y colores del diseño. |
+| Cromos | El álbum (§8.7) usa las variantes de cromo de §0.2: color del componente para tareas, `paper` para mini-tests, `ink` para simulacros, `bronze`/`silver`/`gold`/`holo` para insignias y `gold` para la subida de nivel. Mismos colores en claro y oscuro. Las gráficas de una serie usan `--color-data`. |
+| Confeti | `lib/celebrations/confetti.js` con `canvas-confetti` (se mantiene, §0.2): formas de "recortes de sobre" y colores del diseño. En diálogos, `confetti.create(canvasDelDiálogo)`. Respeta `profile.confetti` y el movimiento reducido. |
 
 ### 8.5 Cliente de la API (`lib/api/client.js`)
 
@@ -2084,7 +2102,7 @@ export const routes = [
 | Latidos | `examTimer(id, action, { keepalive })` usa `fetch(..., { keepalive: true })` en `pagehide` (`sendBeacon` no puede llevar la cabecera obligatoria). |
 | Inyección | `ApiProvider` lo pone en contexto; `useApi()` lo lee. Los tests pasan un doble. |
 
-Nombres de métodos (contrato para la ola B): `getHealth`, `getCatalog`, `listTasks`, `getTask`, `listTheory`, `getTheory`, `markTheoryRead`, `listExams`, `getExam`, `search`, `createPracticeSession`, `submitAnswers`, `finishPracticeSession`, `acceptAttempt`, `flagContent`, `getReviewSummary`, `getErrorQueue`, `answerErrorCard`, `listDecks`, `listVocabCards`, `getVocabQueue`, `gradeVocabCard`, `getProgressSummary`, `getProgressHistory`, `getGamification`, `getAlbum`, `listXpEvents`, `getTodayPlan`, `regenerateTodayPlan`, `getProfile`, `updateProfile`, `getAiSettings`, `saveApiKey`, `deleteApiKey`, `testApiKey`, `listWritingTasks`, `createWritingSubmission`, `listWritingSubmissions`, `getWritingSubmission`, `saveWritingDraft`, `submitWriting`, `saveWritingSelfAssessment`, `getModelAnswer`, `requestAiFeedback`, `listSpeakingTasks`, `uploadRecording`, `listRecordings`, `deleteRecording`, `createSpeakingAssessment`, `listSpeakingAssessments`, `createExamSession`, `listExamSessions`, `getExamSession`, `startExamPaper`, `saveExamAnswers`, `examTimer`, `submitExamPaper`, `abandonExamSession`, `getExamReport`, `getLegacyStatus`, `importLegacyState`, `reportClientError`.
+Nombres de métodos (contrato para la ola B): `getHealth`, `getCatalog`, `listTasks`, `getTask`, `listTheory`, `getTheory`, `markTheoryRead`, `listExams`, `getExam`, `search`, `createPracticeSession`, `submitAnswers`, `finishPracticeSession`, `acceptAttempt`, `flagContent`, `getReviewSummary`, `getErrorQueue`, `answerErrorCard`, `listDecks`, `listVocabCards`, `getVocabQueue`, `gradeVocabCard`, `getProgressSummary`, `getProgressHistory`, `getGamification`, `getAlbum`, `markAlbumSeen`, `listXpEvents`, `getTodayPlan`, `regenerateTodayPlan`, `getProfile`, `updateProfile`, `getAiSettings`, `saveApiKey`, `deleteApiKey`, `testApiKey`, `listWritingTasks`, `createWritingSubmission`, `listWritingSubmissions`, `getWritingSubmission`, `saveWritingDraft`, `submitWriting`, `saveWritingSelfAssessment`, `getModelAnswer`, `requestAiFeedback`, `listSpeakingTasks`, `uploadRecording`, `listRecordings`, `deleteRecording`, `createSpeakingAssessment`, `listSpeakingAssessments`, `createExamSession`, `listExamSessions`, `getExamSession`, `startExamPaper`, `saveExamAnswers`, `examTimer`, `submitExamPaper`, `abandonExamSession`, `getExamReport`, `getLegacyStatus`, `importLegacyState`, `reportClientError`.
 
 ### 8.6 Caché y mutaciones
 
@@ -2106,7 +2124,9 @@ Nombres de métodos (contrato para la ola B): `getHealth`, `getCatalog`, `listTa
 | `streak` | `streak.extendedToday` | Toast "Racha de N días". |
 | `level-up` | `level.leveledUp` | Diálogo de subida de nivel (saltable con Esc, Intro o clic) con confeti grande. |
 
-Con movimiento reducido no hay confeti ni vuelos; los toasts aparecen con fundido. Los toasts viven en una región `aria-live="polite"`.
+Con movimiento reducido no hay confeti ni vuelos; los toasts aparecen con fundido. Con `profile.confetti = false` no hay confeti, pero sí el resto. Los toasts viven en una región `aria-live="polite"`.
+
+El bus expone además `holdCelebrations()` / `releaseCelebrations()` (§0.2): FE-LEARN retiene las celebraciones mientras un simulacro está en curso y las libera al abrir el informe final, agrupadas (una sola subida de nivel aunque haya varias).
 
 **Álbum de cromos** (modelo derivado, sin tablas propias). Cada tarea de práctica, cada mini-test y cada simulacro es un hueco del álbum, numerado de forma global (001, 002…) por paper, parte y orden. El cromo se consigue al **completar por primera vez**: sesión terminada con todo respondido (objetivos y mini-tests), primera entrega (Writing), primera autoevaluación (Speaking) o simulacro completado. El cromo muestra la mejor nota (`8/8`). Las páginas del álbum son los tipos de tarea. Las insignias son cromos de lámina (bronce, plata, oro, holo) en su propia página.
 
