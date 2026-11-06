@@ -90,7 +90,9 @@ function openBrowser(url) {
 }
 
 function runNpm(args, cwd) {
-  const result = spawnSync('npm', args, { cwd, stdio: 'inherit', shell: true });
+  // A single command string (the arguments are fixed and internal): passing an args array together with
+  // `shell: true` makes Node print the DEP0190 warning in the user's console.
+  const result = spawnSync(`npm ${args.join(' ')}`, { cwd, stdio: 'inherit', shell: true });
   if (result.status !== 0) throw new Error(`npm ${args.join(' ')} ha fallado.`);
 }
 
