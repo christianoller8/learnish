@@ -173,6 +173,27 @@ describe('ExamRunnerPage', () => {
     expect(api.examTimer).not.toHaveBeenCalledWith(5, 'settle', expect.anything());
   });
 
+  it('drops into the paused state with the server time when a heartbeat reports the timer stopped', { timeout: 30000 }, async () => {
+    const api = makeApi({
+      examTimer: vi.fn(async (_id, action) => ({ timer: { remainingMs: 20 * 60_000, running: action === 'resume', endsAt: null } })),
+    });
+    renderWithApp(<ExamRunnerPage />, { api, path: '/exams/session/5' });
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole('button', { name: 'Empezar el paper' }));
+    expect(await screen.findByRole('timer')).toHaveAccessibleName(/Tiempo del paper: 1:15:00/);
+    const state = vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('hidden');
+    await act(async () => {
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+    state.mockRestore();
+    expect(api.examTimer).toHaveBeenCalledWith(5, 'heartbeat', { keepalive: true });
+    expect(await screen.findByText('Paper en pausa')).toBeInTheDocument();
+    expect(screen.getByRole('timer')).toHaveAccessibleName(/Tiempo del paper: 20:00/);
+    await user.click(screen.getAllByRole('button', { name: 'Reanudar' })[0]);
+    await waitFor(() => expect(api.examTimer).toHaveBeenCalledWith(5, 'resume'));
+    await waitFor(() => expect(screen.queryByText('Paper en pausa')).not.toBeInTheDocument());
+  });
+
   it('makes you choose the Part 2 task before Writing starts', async () => {
     const writing = sessionWith([paper('rue', 'submitted'), paper('writing', 'pending'), paper('listening', 'pending'), paper('speaking', 'pending')]);
     const api = makeApi({

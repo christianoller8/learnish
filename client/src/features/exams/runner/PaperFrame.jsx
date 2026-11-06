@@ -28,12 +28,25 @@ export function PaperFrame({ session, paper, examTitle, label, navigator, extras
   const [confirmAbandon, setConfirmAbandon] = useState(false);
   const [announce, setAnnounce] = useState(null);
   const submitting = useRef(false);
+  // What the client believes (counting or not) and a counter of pause/resume changes, to drop stale heartbeat answers.
+  const counting = useRef(true);
+  const epoch = useRef(0);
+  const sync = useRef(/** @type {(ms: number) => void} */ (() => {}));
 
   const heartbeat = useCallback(
     ({ keepalive }) => {
-      api.examTimer(session.id, 'heartbeat', { keepalive }).catch(() => {
-        /* a missed heartbeat only means the server settles up to the last one */
-      });
+      const sent = epoch.current;
+      api
+        .examTimer(session.id, 'heartbeat', { keepalive })
+        .then((data) => {
+          // The server stopped this timer (hidden or throttled tab, a second tab): follow it instead of counting alone.
+          if (data?.timer?.running !== false || !counting.current || epoch.current !== sent) return;
+          sync.current(data.timer.remainingMs);
+          setPaused(true);
+        })
+        .catch(() => {
+          /* a missed heartbeat only means the server settles up to the last one */
+        });
     },
     [api, session.id],
   );
@@ -54,7 +67,7 @@ export function PaperFrame({ session, paper, examTitle, label, navigator, extras
     [onSubmit],
   );
 
-  const { remainingMs, seconds } = useExamClock({
+  const { remainingMs, seconds, sync: syncClock } = useExamClock({
     initialMs: paper.timer.remainingMs,
     running: !paused && !busy,
     onHeartbeat: heartbeat,
@@ -66,6 +79,12 @@ export function PaperFrame({ session, paper, examTitle, label, navigator, extras
       } else setAnnounce({ minutes: 0, text: 'Se ha pasado el tiempo orientativo de Speaking.', left: 0 });
     },
   });
+
+  useEffect(() => {
+    sync.current = syncClock;
+    counting.current = !paused && !busy;
+    epoch.current += 1;
+  }, [syncClock, paused, busy]);
 
   useEffect(() => {
     if (!announce) return undefined;

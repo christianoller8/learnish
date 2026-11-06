@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { warningCrossed } from './logic.js';
 
 /**
@@ -6,11 +6,12 @@ import { warningCrossed } from './logic.js';
  * throttled; sends a heartbeat every 5 s and when the page is hidden or closed (`keepalive`), warns at 10, 5
  * and 1 minute and expires once. While `running` is false the value is held (pause).
  *
- * Mount it with a `key` per paper. `initialMs` is the time left when the paper (re)starts.
+ * Mount it with a `key` per paper. `initialMs` is the time left when the paper (re)starts; `sync(ms)` replaces
+ * the time left with the server's (used when the server reports the timer stopped).
  *
  * @param {{ initialMs: number, running: boolean, onHeartbeat?: (options: { keepalive: boolean }) => void,
  *   onWarning?: (minutes: 10|5|1, remainingMs: number) => void, onExpire?: () => void, heartbeatMs?: number, tickMs?: number }} options
- * @returns {{ remainingMs: number, seconds: number }}
+ * @returns {{ remainingMs: number, seconds: number, sync: (ms: number) => void }}
  */
 export function useExamClock({ initialMs, running, onHeartbeat, onWarning, onExpire, heartbeatMs = 5000, tickMs = 250 }) {
   const [remainingMs, setRemainingMs] = useState(initialMs);
@@ -51,5 +52,10 @@ export function useExamClock({ initialMs, running, onHeartbeat, onWarning, onExp
     };
   }, [running, heartbeatMs, tickMs]);
 
-  return { remainingMs, seconds: Math.ceil(remainingMs / 1000) };
+  const sync = useCallback((ms) => {
+    remaining.current = ms;
+    setRemainingMs(ms);
+  }, []);
+
+  return { remainingMs, seconds: Math.ceil(remainingMs / 1000), sync };
 }
