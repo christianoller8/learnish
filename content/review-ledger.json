@@ -264,6 +264,31 @@
     "verdict": "ok",
     "reviewedAt": "2026-11-06"
   },
+  "rue-p1-004": {
+    "sha256": "38c5749ccf70fd7bfaf20ff6a334a80f07ffd0922d2ddaefc29e2a554f8db06a",
+    "verdict": "ok",
+    "reviewedAt": "2026-11-06"
+  },
+  "rue-p1-005": {
+    "sha256": "0732a82248c5b6a6305c800ee7c2c762e1ee112288925d9f4843d06d84263c0d",
+    "verdict": "ok",
+    "reviewedAt": "2026-11-06"
+  },
+  "rue-p1-006": {
+    "sha256": "611c2687b05e3d3ceaab3792e7ad7ad9ef0341a2d083b78d2466629d62251ea2",
+    "verdict": "ok",
+    "reviewedAt": "2026-11-06"
+  },
+  "rue-p1-007": {
+    "sha256": "abc440d78b269ed0dec8dba48289cef361601e3428b25b8fbebedb0ef8b10555",
+    "verdict": "ok",
+    "reviewedAt": "2026-11-06"
+  },
+  "rue-p1-008": {
+    "sha256": "8b5c473a8bb01c09d53b897a3a440c55949ec4d22e8b41bbe3798ed870c233f3",
+    "verdict": "ok",
+    "reviewedAt": "2026-11-06"
+  },
   "rue-p2-001": {
     "sha256": "7ff2ddda38b02262cdebf821320a24c690870c262140300a3beb7e68e2cbbe53",
     "verdict": "ok",
@@ -279,6 +304,31 @@
     "verdict": "ok",
     "reviewedAt": "2026-11-06"
   },
+  "rue-p2-004": {
+    "sha256": "fb9aa52cd1a638c4ecbb790355cc2fff23de0ccc5db028ca1ac5a06a71a19e81",
+    "verdict": "ok",
+    "reviewedAt": "2026-11-06"
+  },
+  "rue-p2-005": {
+    "sha256": "15dfae409aca5d6b8c5f524de88364efa48ace468dd2a0723da0076916648225",
+    "verdict": "ok",
+    "reviewedAt": "2026-11-06"
+  },
+  "rue-p2-006": {
+    "sha256": "adce7c8297f6d48fa47a2ebdd7f3e70d34a557b2bd81ed5019922fa571ac895a",
+    "verdict": "ok",
+    "reviewedAt": "2026-11-06"
+  },
+  "rue-p2-007": {
+    "sha256": "01aecf96ea62c6fe665780694a47f1a50868dd18b7a4f59f2e57348a1a88ddee",
+    "verdict": "ok",
+    "reviewedAt": "2026-11-06"
+  },
+  "rue-p2-008": {
+    "sha256": "376ea225d6cfda27d0c6446dc85e86ca5c93c9ef94835a6f11c35b2feb5182aa",
+    "verdict": "ok",
+    "reviewedAt": "2026-11-06"
+  },
   "rue-p3-001": {
     "sha256": "899e0d0c206e6f428597de04eb20811f1f576e3bc469cb060b865158b8d95fe3",
     "verdict": "ok",
@@ -291,6 +341,31 @@
   },
   "rue-p3-003": {
     "sha256": "a94f77b00b23406791753f36a5c5d66e5792579d195dd65aa6a619458acb7d70",
+    "verdict": "ok",
+    "reviewedAt": "2026-11-06"
+  },
+  "rue-p3-004": {
+    "sha256": "936459e0b7988a5238bded84a2c9706a345807554e7dfb7df335ac2d0087e456",
+    "verdict": "ok",
+    "reviewedAt": "2026-11-06"
+  },
+  "rue-p3-005": {
+    "sha256": "9c858678416f3e441a104b54df2387eb6f58c8904c55444100439bce4624b9ca",
+    "verdict": "ok",
+    "reviewedAt": "2026-11-06"
+  },
+  "rue-p3-006": {
+    "sha256": "8a908ff8c969ef329fc306e636779b598f4dfe25c8c670d493c6f2d3e92b5d87",
+    "verdict": "ok",
+    "reviewedAt": "2026-11-06"
+  },
+  "rue-p3-007": {
+    "sha256": "a9dde99bbe78d528a471a4e468d3b2e47256be16bf6dedba7acab6260d14a2af",
+    "verdict": "ok",
+    "reviewedAt": "2026-11-06"
+  },
+  "rue-p3-008": {
+    "sha256": "b80cb5569ee54e2935014db12209fb63308c6d88debf00ea3a8b1159ec9b43da",
     "verdict": "ok",
     "reviewedAt": "2026-11-06"
   },
@@ -314,6 +389,26 @@
     "verdict": "ok",
     "reviewedAt": "2026-11-06"
   },
+  "rue-p4-005": {
+    "sha256": "13ab15ccf8342b8c46b305676237dcf862422e9d171fa74b1a27999d76070b17",
+    "verdict": "ok",
+    "reviewedAt": "2026-11-06"
+  },
+  "rue-p4-006": {
+    "sha256": "d659830ae4dc08f22113f3f17c92983f0c4edaeae60d2882f02736e2a980bf38",
+    "verdict": "ok",
+    "reviewedAt": "2026-11-06"
+  },
+  "rue-p4-007": {
+    "sha256": "beb73dd89f1abb166bf5363a559ce1b7e7b3243098967653e81bb0fb75a83d6e",
+    "verdict": "ok",
+    "reviewedAt": "2026-11-06"
+  },
+  "rue-p4-008": {
+    "sha256": "cf591de116bb3b3f23a89b5a7cd152d30ff1c8b2e971568f557a4d0f62dabc6c",
+    "verdict": "ok",
+    "reviewedAt": "2026-11-06"
+  },
   "rue-p5-001": {
     "sha256": "e3e7e2bcddb0ef297735a38f828799250172c41a1fa658e8a8003a88f1a42f79",
     "verdict": "ok",
@@ -326,6 +421,31 @@
   },
   "rue-p5-003": {
     "sha256": "13c47d82bfba738289c2d89fecd47612425c35c1fca9f87b26e16ba065e1cd95",
+    "verdict": "ok",
+    "reviewedAt": "2026-11-06"
+  },
+  "rue-p5-004": {
+    "sha256": "9d2af70e7f2703e15afa6d0fc754da6f299c7a58089d9eb25fb2cd4223b81dbd",
+    "verdict": "ok",
+    "reviewedAt": "2026-11-06"
+  },
+  "rue-p5-005": {
+    "sha256": "fac2b431a2799fb1c257e7d501b9c446ec0ab6052f3dd8a34ac8bf5ce7731216",
+    "verdict": "ok",
+    "reviewedAt": "2026-11-06"
+  },
+  "rue-p5-006": {
+    "sha256": "4a84e4adb4ae6ddcf709fcf991d2b7dd701c91d3e03ee91b489d7d4a588bdd71",
+    "verdict": "ok",
+    "reviewedAt": "2026-11-06"
+  },
+  "rue-p5-007": {
+    "sha256": "9a6e4c3cf9a623f94c0b5baa1a5039082997f0b74eec7f713e4065c3f7b91ff3",
+    "verdict": "ok",
+    "reviewedAt": "2026-11-06"
+  },
+  "rue-p5-008": {
+    "sha256": "0fba0bb3617713d929cc1c201a878d6511975c2819d2a3d1abecbe142fca1820",
     "verdict": "ok",
     "reviewedAt": "2026-11-06"
   },
@@ -344,6 +464,31 @@
     "verdict": "ok",
     "reviewedAt": "2026-11-06"
   },
+  "rue-p6-004": {
+    "sha256": "5bea2d7ff9f82bb0263e676941d7dbf1e6af98d5d5180492d7d176bc5c20550a",
+    "verdict": "ok",
+    "reviewedAt": "2026-11-06"
+  },
+  "rue-p6-005": {
+    "sha256": "ed4b98878b71506f768ec42a6d0ef582f833b6b84bcb5a4235e711cbe8cc5817",
+    "verdict": "ok",
+    "reviewedAt": "2026-11-06"
+  },
+  "rue-p6-006": {
+    "sha256": "61fe87c11fc0fb1a941c1cb8ebb78b751cdf09822cfcdb2bd7351f091dc51509",
+    "verdict": "ok",
+    "reviewedAt": "2026-11-06"
+  },
+  "rue-p6-007": {
+    "sha256": "dfef485f6e6a0ee536106d467e79bb7df04f5606c5fc2b9dd7cd145a13955919",
+    "verdict": "ok",
+    "reviewedAt": "2026-11-06"
+  },
+  "rue-p6-008": {
+    "sha256": "b55f72f77930b65f1ed418740b1a442ed0b0f315bc8ba6b282b023c2d7849b58",
+    "verdict": "ok",
+    "reviewedAt": "2026-11-06"
+  },
   "rue-p7-001": {
     "sha256": "611906f36ba26a840172186d0ff50f55d09d713786682c5789a71159e0a5f6a6",
     "verdict": "ok",
@@ -351,6 +496,36 @@
   },
   "rue-p7-002": {
     "sha256": "3bdd7f0cb3e44908c5989dc18ca213938e2168d5a1a449f334786218567c11f2",
+    "verdict": "ok",
+    "reviewedAt": "2026-11-06"
+  },
+  "rue-p7-003": {
+    "sha256": "e963a96a081f101ffef1e685863babb6fe33f0eac580e9224cacd9d36c817157",
+    "verdict": "ok",
+    "reviewedAt": "2026-11-06"
+  },
+  "rue-p7-004": {
+    "sha256": "d576b0748551b89f1ef7371741b9be0e842618e1a5cdcb3d386c697cb9f15bcc",
+    "verdict": "ok",
+    "reviewedAt": "2026-11-06"
+  },
+  "rue-p7-005": {
+    "sha256": "95b5be797e8830f5ac2cad5f04eaf228b19efb88aa09e37499f1868bcbf826be",
+    "verdict": "ok",
+    "reviewedAt": "2026-11-06"
+  },
+  "rue-p7-006": {
+    "sha256": "1abe9089e4cd955bbf7b4733921bd87d7a9c1f04cce3238841091947995c73d6",
+    "verdict": "ok",
+    "reviewedAt": "2026-11-06"
+  },
+  "rue-p7-007": {
+    "sha256": "f66509eb53ce393f5b3a8183088fe689f7aab7a793b679fc5ffab804ff9dbd4d",
+    "verdict": "ok",
+    "reviewedAt": "2026-11-06"
+  },
+  "rue-p7-008": {
+    "sha256": "530734d39d08f6f1e1966d7d1ed1eaef93fade515366530d6bcc186d57cae44e",
     "verdict": "ok",
     "reviewedAt": "2026-11-06"
   },
