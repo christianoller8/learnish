@@ -80,6 +80,30 @@ describe('ExamService flow and timers', () => {
     expect(resumed.papers[0].timer.remainingMs).toBe(72 * MIN);
   });
 
+  it('a read while heartbeats are fresh leaves the running timer alone', () => {
+    const env = makeEnv();
+    const session = open(env);
+    env.services.exam.startPaper(session.id, 'rue');
+    env.clock.advance(3 * MIN);
+    env.services.exam.timer(session.id, 'heartbeat');
+    env.clock.advance(10_000); // a second tab refetches between heartbeats
+    const read = env.services.exam.get(session.id).session;
+    expect(read.papers[0].timer).toEqual({ remainingMs: 72 * MIN - 10_000, running: true, endsAt: env.clock.now() + 72 * MIN - 10_000 });
+    env.clock.advance(5_000);
+    expect(env.services.exam.timer(session.id, 'heartbeat').timer.running).toBe(true);
+    expect(env.services.exam.get(session.id).session.papers[0].timer.remainingMs).toBe(72 * MIN - 15_000);
+  });
+
+  it('a read settles the paper once the last heartbeat is stale', () => {
+    const env = makeEnv();
+    const session = open(env);
+    env.services.exam.startPaper(session.id, 'rue');
+    env.clock.advance(3 * MIN);
+    env.services.exam.timer(session.id, 'heartbeat');
+    env.clock.advance(46_000);
+    expect(env.services.exam.get(session.id).session.papers[0].timer).toEqual({ remainingMs: 72 * MIN, running: false, endsAt: null });
+  });
+
   it('delivers a paper whose time ran out', () => {
     const env = makeEnv();
     const session = open(env);
