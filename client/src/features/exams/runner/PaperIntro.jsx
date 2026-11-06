@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Button, Icon } from '../../../design/index.js';
 import { formatClock } from '../../../lib/utils/format.js';
 import { VoiceNotice } from '../../listening/AudioPlayer.jsx';
-import { useVoices } from '../../listening/useVoices.js';
+import { useVoices } from '../../../lib/speech/useVoices.js';
 import { useExamTasks } from '../hooks.js';
 import { paperLabel } from '../logic.js';
 import styles from './PaperIntro.module.css';

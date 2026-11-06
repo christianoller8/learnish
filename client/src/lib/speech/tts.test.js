@@ -129,6 +129,13 @@ describe('buildQueue', () => {
   it('carries the language for the utterance', () => {
     expect(buildQueue(turns, voices, { rate: 1 })[0].lang).toBe('en-GB');
   });
+  it('numbers the chunks inside each turn', () => {
+    const queue = buildQueue(turns, voices, { rate: 1, maxChars: 8 });
+    const first = queue.filter((q) => q.turnIndex === 0).map((q) => q.chunkIndex);
+    expect(first.length).toBeGreaterThan(1);
+    expect(first).toEqual(first.map((_, i) => i));
+    expect(queue.filter((q) => q.turnIndex === 1)[0].chunkIndex).toBe(0);
+  });
 });
 
 describe('createSpeechPlayer', () => {
@@ -240,5 +247,78 @@ describe('createSpeechPlayer', () => {
   it('resolves an empty queue as ended', async () => {
     const player = createSpeechPlayer({ synth: makeSynth(), Utterance: FakeUtterance, onState: () => {} });
     await expect(player.play([])).resolves.toBe('ended');
+  });
+
+  describe('chunk index and ranges', () => {
+    const q = [0, 1, 2, 3].map((i) => ({ text: `S${i}.`, voice: null, rate: 1, pitch: 1, lang: 'en-GB', pauseAfterMs: 0, turnIndex: i < 2 ? 0 : 1, chunkIndex: i % 2, speaker: 'X' }));
+
+    it('includes chunkIndex in the playing state', () => {
+      const synth = makeSynth();
+      const states = [];
+      const player = createSpeechPlayer({ synth, Utterance: FakeUtterance, onState: (s) => states.push(s) });
+      player.play(q);
+      synth.finish(0);
+      expect(states[0]).toMatchObject({ status: 'playing', index: 0, turnIndex: 0, chunkIndex: 0 });
+      expect(states[1]).toMatchObject({ status: 'playing', index: 1, turnIndex: 0, chunkIndex: 1 });
+    });
+
+    it('plays only the from..to range and keeps absolute indexes', async () => {
+      const synth = makeSynth();
+      const states = [];
+      const player = createSpeechPlayer({ synth, Utterance: FakeUtterance, onState: (s) => states.push(s) });
+      const done = player.play(q, { from: 1, to: 2 });
+      expect(synth.spoken.map((u) => u.text)).toEqual(['S1.']);
+      synth.finish(0);
+      expect(synth.spoken.map((u) => u.text)).toEqual(['S1.', 'S2.']);
+      synth.finish(1);
+      await expect(done).resolves.toBe('ended');
+      expect(states.filter((s) => s.status === 'playing').map((s) => s.index)).toEqual([1, 2]);
+      expect(states.at(-1)).toMatchObject({ status: 'ended', index: 2, total: 4 });
+    });
+
+    it('plays a single item for from === to (repeat sentence)', async () => {
+      const synth = makeSynth();
+      const player = createSpeechPlayer({ synth, Utterance: FakeUtterance, onState: () => {} });
+      const done = player.play(q, { from: 3, to: 3 });
+      synth.finish(0);
+      await expect(done).resolves.toBe('ended');
+      expect(synth.spoken.map((u) => u.text)).toEqual(['S3.']);
+    });
+
+    it('clamps an out-of-range window and ends when it is empty', async () => {
+      const synth = makeSynth();
+      const player = createSpeechPlayer({ synth, Utterance: FakeUtterance, onState: () => {} });
+      await expect(player.play(q, { from: 9, to: 12 })).resolves.toBe('ended');
+      expect(synth.spoken).toHaveLength(0);
+    });
+  });
+
+  describe('global registry', () => {
+    it('starting a second player stops the first one', async () => {
+      const synthA = makeSynth();
+      const synthB = makeSynth();
+      const statesA = [];
+      const a = createSpeechPlayer({ synth: synthA, Utterance: FakeUtterance, onState: (s) => statesA.push(s) });
+      const b = createSpeechPlayer({ synth: synthB, Utterance: FakeUtterance, onState: () => {} });
+      const doneA = a.play(queue);
+      const doneB = b.play(queue);
+      await expect(doneA).resolves.toBe('stopped');
+      expect(statesA.at(-1).status).toBe('idle');
+      synthB.finish(0);
+      await vi.advanceTimersByTimeAsync(300);
+      synthB.finish(1);
+      await expect(doneB).resolves.toBe('ended');
+    });
+
+    it('a finished player leaves nothing to stop', async () => {
+      const synthA = makeSynth();
+      const a = createSpeechPlayer({ synth: synthA, Utterance: FakeUtterance, onState: () => {} });
+      const doneA = a.play([queue[1]]);
+      synthA.finish(0);
+      await expect(doneA).resolves.toBe('ended');
+      const b = createSpeechPlayer({ synth: makeSynth(), Utterance: FakeUtterance, onState: () => {} });
+      b.play(queue);
+      expect(synthA.cancel).toHaveBeenCalledTimes(1);
+    });
   });
 });

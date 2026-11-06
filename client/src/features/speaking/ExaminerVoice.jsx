@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Button } from '../../design/index.js';
-import { buildQueue, createSpeechPlayer } from '../listening/tts.js';
-import { useVoices } from '../listening/useVoices.js';
+import { buildQueue, createSpeechPlayer } from '../../lib/speech/tts.js';
+import { useVoices } from '../../lib/speech/useVoices.js';
 
 /**
  * "Escuchar al examinador": reads the examiner's words with the speech engine (female voice by default).

@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Banner, Button, Icon, Progress, SegmentedControl } from '../../design/index.js';
 import { cx } from '../../lib/utils/cx.js';
-import { RATES } from './prefs.js';
-import { buildQueue, createSpeechPlayer } from './tts.js';
-import { useVoices } from './useVoices.js';
+import { RATES } from '../../lib/speech/prefs.js';
+import { buildQueue, createSpeechPlayer } from '../../lib/speech/tts.js';
+import { useVoices } from '../../lib/speech/useVoices.js';
 import styles from './AudioPlayer.module.css';
 
 /** Only one audio plays at a time: starting a player stops the previous one. */
