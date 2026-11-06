@@ -42,7 +42,6 @@
       "after": "the tickets earlier.",
       "answers": [
         "wish I had bought",
-        "wish I'd bought",
         "wish I had got"
       ],
       "chunks": [
@@ -51,7 +50,6 @@
         ],
         [
           "I had bought",
-          "I'd bought",
           "I had got"
         ]
       ],
