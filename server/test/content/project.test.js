@@ -150,6 +150,16 @@ describe('projectContent: questions', () => {
     expect(question('rue-p7-001.4')).toMatchObject({ marks: 1, key: { kind: 'choice', answer: 1, optionCount: 4 }, reviewMode: 'task' });
   });
 
+  it('keeps the evidence quote of rue.p5 and rue.p7 questions, and null for every other type', () => {
+    expect(question('rue-p5-001.1').evidence).toBe('She trained as an accountant');
+    expect(question('rue-p7-001.1').evidence).toEqual(expect.any(String));
+    for (const q of bundle.questions) {
+      const type = task(q.taskId).type;
+      if (type === 'rue.p5' || type === 'rue.p7') expect(q.evidence, q.id).toEqual(expect.any(String));
+      else expect(q.evidence, q.id).toBeNull();
+    }
+  });
+
   it('listening.p1 is reviewed per item with its script', () => {
     const q = question('listening-p1-001.1');
     expect(q).toMatchObject({ component: 'listening', format: 'choice', marks: 1, reviewMode: 'item', key: { kind: 'choice', answer: 1, optionCount: 3 } });

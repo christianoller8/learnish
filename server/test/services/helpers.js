@@ -1,7 +1,7 @@
 import { createServices } from '../../src/services/index.js';
 import { createFakeAdapters } from '../fakes/index.js';
 
-export const CONFIG = { aiModel: 'claude-opus-5-5', version: '2.0.0', sqliteDriver: 'fake' };
+export const CONFIG = { aiModel: 'claude-opus-5-5', version: '2.1.0', sqliteDriver: 'fake', aiFake: false };
 
 /** A fresh environment: fake adapters with the fixtures, a clock and every service. */
 export function makeEnv({ clock } = {}) {

@@ -8,7 +8,7 @@ import { idempotencyKey, xpFor } from '../domain/xp.js';
 /**
  * @typedef {{ questionId: string, attemptId: number, score: number, maxScore: number, correct: boolean, partial: boolean,
  *   isFirstAttempt: boolean, reason?: string, correctAnswer: object, acceptedAnswers: string[], explanationEs: string,
- *   canAccept: boolean }} GradeDto
+ *   canAccept: boolean, evidence?: string }} GradeDto  `evidence` only comes with a graded answer, never before
  */
 
 /** DTO of ARCHITECTURE §7.1 from a grade. */
@@ -27,6 +27,7 @@ export function gradeDto(question, attemptId, isFirst, grade) {
     canAccept: grade.canAccept,
   };
   if (grade.reason) dto.reason = grade.reason;
+  if (grade.evidence) dto.evidence = grade.evidence;
   return dto;
 }
 

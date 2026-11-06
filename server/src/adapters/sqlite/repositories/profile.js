@@ -1,4 +1,5 @@
 // ProfileRepository and SecretRepository over SQLite.
+import { plainCipher } from '../cipher.js';
 
 const PROFILE_COLUMNS = {
   name: 'name',
@@ -10,6 +11,15 @@ const PROFILE_COLUMNS = {
   albumSeenAt: 'album_seen_at',
   onboardingDone: 'onboarding_done',
   aiConsentAt: 'ai_consent_at',
+  readingSize: 'reading_size',
+  contrast: 'contrast',
+  sounds: 'sounds',
+  reminderEnabled: 'reminder_enabled',
+  reminderTime: 'reminder_time',
+  speechConsentAt: 'speech_consent_at',
+  tourDoneAt: 'tour_done_at',
+  targetScale: 'target_scale',
+  weeklySeenWeek: 'weekly_seen_week',
 };
 
 const profileFromRow = (row) => ({
@@ -22,6 +32,15 @@ const profileFromRow = (row) => ({
   albumSeenAt: row.album_seen_at,
   onboardingDone: row.onboarding_done === 1,
   aiConsentAt: row.ai_consent_at,
+  readingSize: row.reading_size,
+  contrast: row.contrast,
+  sounds: row.sounds === 1,
+  reminderEnabled: row.reminder_enabled === 1,
+  reminderTime: row.reminder_time,
+  speechConsentAt: row.speech_consent_at,
+  tourDoneAt: row.tour_done_at,
+  targetScale: row.target_scale,
+  weeklySeenWeek: row.weekly_seen_week,
   createdAt: row.created_at,
   updatedAt: row.updated_at,
 });
@@ -61,32 +80,72 @@ export function createProfileRepository(db, { clock }) {
 }
 
 /**
+ * The key is sealed with `cipher` before it reaches the table (MEJORAS R16); the decrypted value lives in memory for
+ * the life of the repository, so a slow cipher (DPAPI through PowerShell) is only paid for once.
  * @param {import('../driver.js').Db} db
+ * @param {{ cipher?: import('../../../types.js').SecretCipher }} [options]
  * @returns {import('../../../ports/secrets.js').SecretRepository}
  */
-export function createSecretRepository(db) {
+export function createSecretRepository(db, { cipher = plainCipher } = {}) {
   const NAME = 'anthropic_api_key';
   const row = () => db.prepare('SELECT * FROM app_secret WHERE name = @name').get({ name: NAME });
+  /** @type {{ stored: string, cipher: string, plain: string | null } | null} */
+  let cache = null;
+
+  /** The key in the clear, or null when the stored value cannot be opened with the configured cipher. */
+  const open = (r) => {
+    if (cache && cache.stored === r.value && cache.cipher === r.cipher) return cache.plain;
+    let plain = null;
+    if (r.cipher === 'plain') plain = r.value;
+    else if (r.cipher === cipher.name) {
+      try {
+        plain = cipher.decrypt(r.value);
+      } catch {
+        plain = null;
+      }
+    }
+    cache = { stored: r.value, cipher: r.cipher, plain };
+    return plain;
+  };
+
   return {
-    getApiKey: () => row()?.value ?? null,
+    getApiKey() {
+      const r = row();
+      return r ? open(r) : null;
+    },
     setApiKey(key, at) {
+      const stored = cipher.encrypt(key);
       db.prepare(
-        `INSERT INTO app_secret (name, value, updated_at, last_tested_at, last_test_ok) VALUES (@name, @key, @at, NULL, NULL)
-         ON CONFLICT(name) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at, last_tested_at = NULL, last_test_ok = NULL`,
-      ).run({ name: NAME, key, at });
+        `INSERT INTO app_secret (name, value, cipher, last4, updated_at, last_tested_at, last_test_ok) VALUES (@name, @stored, @cipher, @last4, @at, NULL, NULL)
+         ON CONFLICT(name) DO UPDATE SET value = excluded.value, cipher = excluded.cipher, last4 = excluded.last4, updated_at = excluded.updated_at,
+           last_tested_at = NULL, last_test_ok = NULL`,
+      ).run({ name: NAME, stored, cipher: cipher.name, last4: key.slice(-4), at });
+      cache = { stored, cipher: cipher.name, plain: key };
     },
     clearApiKey() {
       db.prepare('DELETE FROM app_secret WHERE name = @name').run({ name: NAME });
+      cache = null;
+    },
+    ensureEncrypted() {
+      const r = row();
+      if (!r || r.cipher !== 'plain' || cipher.name === 'plain') return false;
+      db.prepare('UPDATE app_secret SET value = @stored, cipher = @cipher, last4 = COALESCE(last4, @last4) WHERE name = @name').run({
+        name: NAME, stored: cipher.encrypt(r.value), cipher: cipher.name, last4: r.value.slice(-4),
+      });
+      cache = { stored: row().value, cipher: cipher.name, plain: r.value };
+      return true;
     },
     getApiKeyMeta() {
       const r = row();
-      if (!r) return { configured: false, last4: null, updatedAt: null, lastTestedAt: null, lastTestOk: null };
+      if (!r) return { configured: false, last4: null, updatedAt: null, lastTestedAt: null, lastTestOk: null, cipher: null, readable: null };
       return {
         configured: true,
-        last4: r.value.slice(-4),
+        last4: r.last4 ?? (r.cipher === 'plain' ? r.value.slice(-4) : null),
         updatedAt: r.updated_at,
         lastTestedAt: r.last_tested_at,
         lastTestOk: r.last_test_ok === null ? null : r.last_test_ok === 1,
+        cipher: r.cipher,
+        readable: open(r) !== null,
       };
     },
     recordKeyTest(ok, at) {

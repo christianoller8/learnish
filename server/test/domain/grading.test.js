@@ -20,6 +20,23 @@ describe('gradeAnswer: choice', () => {
   });
 });
 
+describe('gradeAnswer: evidence', () => {
+  const withEvidence = { ...choice(1, 2), evidence: 'the old bridge' };
+
+  it('hands back the evidence of the question, right or wrong', () => {
+    expect(gradeAnswer(withEvidence, { choice: 1 })).toMatchObject({ correct: true, evidence: 'the old bridge' });
+    expect(gradeAnswer(withEvidence, { choice: 0 })).toMatchObject({ correct: false, evidence: 'the old bridge' });
+    expect(gradeAnswer(withEvidence, null).evidence).toBe('the old bridge');
+  });
+
+  it('adds no evidence key when the question has none', () => {
+    expect(gradeAnswer(choice(1), { choice: 1 })).not.toHaveProperty('evidence');
+    expect(gradeAnswer({ ...choice(1), evidence: null }, { choice: 1 })).not.toHaveProperty('evidence');
+    expect(gradeAnswer({ ...choice(1), evidence: '' }, { choice: 1 })).not.toHaveProperty('evidence');
+    expect(gradeAnswer(text(['to']), { text: 'to' })).not.toHaveProperty('evidence');
+  });
+});
+
 describe('gradeAnswer: text', () => {
   it('accepts any variant, with the tolerant normalisation', () => {
     expect(gradeAnswer(text(['to']), { text: ' TO ' })).toMatchObject({ score: 1, correct: true, canAccept: false });

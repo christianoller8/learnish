@@ -7,7 +7,7 @@ const MAX_ACCEPTED_SHOWN = 10;
  * @typedef {{ score: number, maxScore: number, correct: boolean, partial: boolean,
  *   reason?: 'blank'|'too_many_words'|'keyword_missing'|'word_count',
  *   correctAnswer: {choice: number}|{text: string}, acceptedAnswers: string[],
- *   explanationEs: string, canAccept: boolean }} GradeResult
+ *   explanationEs: string, canAccept: boolean, evidence?: string }} GradeResult  `evidence`: literal quote that justifies the key, only when the question has one
  */
 
 /** Key under which "mine is valid" stores a typed response. */
@@ -74,7 +74,9 @@ function gradeKwt(question, response, accepted) {
  * @returns {GradeResult}
  */
 export function gradeAnswer(question, response, { userAccepted = [] } = {}) {
-  if (question.format === 'choice') return gradeChoice(question, response);
-  if (question.format === 'text') return gradeText(question, response, userAccepted);
-  return gradeKwt(question, response, userAccepted);
+  let graded;
+  if (question.format === 'choice') graded = gradeChoice(question, response);
+  else if (question.format === 'text') graded = gradeText(question, response, userAccepted);
+  else graded = gradeKwt(question, response, userAccepted);
+  return typeof question.evidence === 'string' && question.evidence !== '' ? { ...graded, evidence: question.evidence } : graded;
 }

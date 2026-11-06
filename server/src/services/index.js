@@ -1,4 +1,5 @@
 // Composition of the services (factories receive their dependencies; no singletons).
+import { createAiStudyService } from './ai-study.js';
 import { createContentService } from './content.js';
 import { createExamService } from './exam.js';
 import { createGamificationService } from './gamification.js';
@@ -14,7 +15,7 @@ import { createWritingService } from './writing.js';
 
 /**
  * @param {{ adapters: object, clock: object, storage: object, errorLog: object, ai: object,
- *   config: { aiModel: string, version: string, sqliteDriver: string }, contentReport?: { ok: boolean, errorCount: number } }} deps
+ *   config: { aiModel: string, version: string, sqliteDriver: string, aiFake?: boolean, aiModels?: object, aiLimits?: object }, contentReport?: { ok: boolean, errorCount: number } }} deps
  */
 export function createServices(deps) {
   const { adapters, clock, storage, errorLog, ai, config, contentReport } = deps;
@@ -33,5 +34,6 @@ export function createServices(deps) {
   const health = createHealthService({ adapters, clock, config, contentReport });
   const migration = createMigrationService({ adapters, clock, gamification });
   const clientErrors = createClientErrorService({ clock, errorLog });
-  return { gamification, practice, review, progress, plan, writing, speaking, exam, content, search, profile, settings, health, migration, clientErrors };
+  const aiStudy = createAiStudyService({ adapters, clock, ai, gamification, config });
+  return { gamification, practice, review, progress, plan, writing, speaking, exam, content, search, profile, settings, health, migration, clientErrors, aiStudy };
 }

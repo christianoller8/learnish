@@ -64,6 +64,26 @@ describe('xpForAcceptance: "mine is valid"', () => {
   });
 });
 
+describe('xpFor: v2.1 sources', () => {
+  it('pays generated-exercise questions as review: 4 for a full score, 1 otherwise', () => {
+    expect(xpFor('ai_practice', { score: 1, maxScore: 1 })).toEqual({ source: 'ai_practice', amount: 4 });
+    expect(xpFor('ai_practice', { score: 2, maxScore: 2 })).toEqual({ source: 'ai_practice', amount: 4 });
+    expect(xpFor('ai_practice', { score: 1, maxScore: 2 })).toEqual({ source: 'ai_practice', amount: 1 });
+    expect(xpFor('ai_practice', { score: 0, maxScore: 1 })).toEqual({ source: 'ai_practice', amount: 1 });
+  });
+
+  it('pays a weekly challenge with the XP the challenge announces', () => {
+    expect(xpFor('weekly_challenge', { xp: 30 })).toEqual({ source: 'weekly_challenge', amount: 30 });
+    expect(xpFor('weekly_challenge', { xp: 0 })).toEqual({ source: 'weekly_challenge', amount: 0 });
+  });
+
+  it('labels both sources in Spanish', () => {
+    expect(XP_SOURCES).toEqual(expect.arrayContaining(['ai_practice', 'weekly_challenge']));
+    expect(labelEs('ai_practice')).toBe('Pregunta de un ejercicio generado por IA');
+    expect(labelEs('weekly_challenge')).toBe('Reto semanal superado');
+  });
+});
+
 describe('labels and keys', () => {
   it('has a Spanish label for every source', () => {
     for (const source of XP_SOURCES) expect(labelEs(source), source).toMatch(/\S/);

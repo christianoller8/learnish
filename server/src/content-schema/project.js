@@ -66,6 +66,8 @@ const QUESTION_PROJECTION = {
   'listening.p4': (q) => ({ format: 'choice', marks: 1, key: choiceKey(q, q.options.length), context: null }),
 };
 
+const EVIDENCE_TYPES = ['rue.p5', 'rue.p7'];
+
 function projectQuestions(data) {
   const project = QUESTION_PROJECTION[data.type];
   if (!project || !hasQuestionRecords(data)) return [];
@@ -84,6 +86,8 @@ function projectQuestions(data) {
       tags: q.tags ?? [],
       reviewMode: info.reviewMode,
       context: info.reviewMode === 'item' ? projected.context : null,
+      // The literal quote that justifies the key (Reading Parts 5 and 7). Server side only: it is shown once the answer is graded.
+      evidence: EVIDENCE_TYPES.includes(data.type) ? (q.evidence ?? null) : null,
     };
   });
 }

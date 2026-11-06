@@ -14,7 +14,8 @@ describe('GamificationService.apply', () => {
       { source: 'question_first', amount: 2, labelEs: 'Pregunta respondida' },
     ]);
     expect(rewards.level).toMatchObject({ level: 1, leveledUp: false, previousLevel: 1 });
-    expect(rewards.streak).toEqual({ current: 1, longest: 1, extendedToday: true });
+    expect(rewards.streak).toEqual({ current: 1, longest: 1, extendedToday: true, freezes: 0, freezeEarned: false });
+    expect(rewards.challengesCompleted).toEqual([]);
     expect(env.adapters.studyDays.get('2026-11-05')).toMatchObject({ activityCount: 1 });
   });
 
@@ -88,7 +89,7 @@ describe('GamificationService.apply', () => {
     expect(apply(env, [item('theory_read', 5, 'a')]).streak.extendedToday).toBe(true);
     expect(apply(env, [item('theory_read', 5, 'b')]).streak.extendedToday).toBe(false);
     env.clock.advanceDays(1);
-    expect(apply(env, [item('theory_read', 5, 'c')]).streak).toEqual({ current: 2, longest: 2, extendedToday: true });
+    expect(apply(env, [item('theory_read', 5, 'c')]).streak).toEqual({ current: 2, longest: 2, extendedToday: true, freezes: 0, freezeEarned: false });
   });
 });
 
@@ -102,10 +103,10 @@ describe('GamificationService views', () => {
     expect(view.levels).toHaveLength(20);
     expect(view.badges).toHaveLength(25);
     expect(view.badges.find((b) => b.id === 'answers-100')).toMatchObject({ unlockedAt: null, progress: { current: 0, target: 100 } });
-    expect(view.streak).toEqual({ current: 1, longest: 1, studiedToday: true });
+    expect(view.streak).toEqual({ current: 1, longest: 1, studiedToday: true, freezes: { available: 0, max: 2, nextAtStreak: null, frozenDays: [], lastUsedDay: null } });
     expect(view.dailyGoal).toEqual({ goalXp: 50, todayXp: 5, met: false, bonusXp: 15 });
     expect(view.week.from).toBe('2026-11-02');
-    expect(view.week.days[3]).toEqual({ date: '2026-11-05', studied: true, goalMet: false });
+    expect(view.week.days[3]).toEqual({ date: '2026-11-05', studied: true, goalMet: false, frozen: false });
   });
 
   it('album marks stickers and the seen flag', () => {
