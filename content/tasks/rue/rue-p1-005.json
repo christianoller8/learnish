@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "rue-p1-005",
+  "type": "rue.p1",
+  "pool": "practice",
+  "title": "To take a year out or not",
+  "difficulty": 2,
+  "tags": [
+    "collocations",
+    "idioms",
+    "education"
+  ],
+  "instructions": "For questions 1–8, read the text below and decide which answer (A, B, C or D) best fits each gap.",
+  "instructionsEs": "Lee el texto y elige la opción (A–D) que mejor encaja en cada hueco.",
+  "text": [
+    "Every summer, thousands of school leavers face a difficult decision: should they go straight to university, or take a year out first? A few decades ago, a gap year was seen as a luxury for the wealthy, but nowadays students from all {{1}} of life are considering it. Supporters point out that a year of work or travel allows young people to {{2}} their batteries, and that a volunteering placement can help candidates to stand {{3}} from the crowd when they apply for jobs later on.",
+    "Critics, however, warn that some students find it hard to get {{4}} into the habit of studying after twelve months away. There is also the question of money. Travelling for a year can cost a {{5}}, and not every family can afford it. Many universities now allow students to put their place on {{6}} until the following autumn, which removes at least some of the pressure.",
+    "Anyone thinking about a gap year should bear in {{7}} that careful planning is essential. A clear idea of what you want to achieve will help you to avoid drifting from one beach to the next. When all is said and {{8}}, a year out is a personal choice, and there is no single right answer for everyone."
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "options": [
+        "paths",
+        "walks",
+        "ways",
+        "roads"
+      ],
+      "answer": 1,
+      "tags": [
+        "fixed-phrases"
+      ],
+      "explanationEs": "'From all walks of life' = de todos los ámbitos sociales; es una expresión fija. 'Paths', 'ways' o 'roads' no se usan en ella."
+    },
+    {
+      "n": 2,
+      "options": [
+        "reload",
+        "refresh",
+        "renew",
+        "recharge"
+      ],
+      "answer": 3,
+      "tags": [
+        "idioms"
+      ],
+      "explanationEs": "'Recharge your batteries' = reponer fuerzas; es una expresión idiomática. 'Reload', 'refresh' y 'renew' no forman parte de ella."
+    },
+    {
+      "n": 3,
+      "options": [
+        "up",
+        "off",
+        "out",
+        "by"
+      ],
+      "answer": 2,
+      "tags": [
+        "idioms"
+      ],
+      "explanationEs": "'Stand out from the crowd' = destacar entre los demás. Con 'up', 'off' o 'by' cambia el significado o la expresión no existe."
+    },
+    {
+      "n": 4,
+      "options": [
+        "back",
+        "again",
+        "over",
+        "out"
+      ],
+      "answer": 0,
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "explanationEs": "'Get back into the habit' = retomar un hábito que se había perdido. 'Again', 'over' o 'out' no se combinan así con 'into'."
+    },
+    {
+      "n": 5,
+      "options": [
+        "treasure",
+        "fortune",
+        "wealth",
+        "richness"
+      ],
+      "answer": 1,
+      "tags": [
+        "collocations"
+      ],
+      "explanationEs": "'Cost a fortune' = costar una fortuna. Es una colocación fija; 'treasure', 'wealth' y 'richness' no se usan con 'cost'."
+    },
+    {
+      "n": 6,
+      "options": [
+        "freeze",
+        "stop",
+        "hold",
+        "break"
+      ],
+      "answer": 2,
+      "tags": [
+        "fixed-phrases"
+      ],
+      "explanationEs": "'Put something on hold' = dejarlo en suspenso. 'Freeze', 'stop' y 'break' no forman esta expresión con 'on'."
+    },
+    {
+      "n": 7,
+      "options": [
+        "mind",
+        "thought",
+        "head",
+        "memory"
+      ],
+      "answer": 0,
+      "tags": [
+        "fixed-phrases"
+      ],
+      "explanationEs": "'Bear in mind' = tener presente. 'Thought', 'head' o 'memory' no sustituyen a 'mind' en esta expresión."
+    },
+    {
+      "n": 8,
+      "options": [
+        "told",
+        "finished",
+        "over",
+        "done"
+      ],
+      "answer": 3,
+      "tags": [
+        "idioms"
+      ],
+      "explanationEs": "'When all is said and done' = al fin y al cabo; es una expresión fija. Con 'told', 'finished' u 'over' no existe."
+    }
+  ]
+}
