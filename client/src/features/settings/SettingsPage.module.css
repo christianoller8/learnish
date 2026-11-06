@@ -173,3 +173,11 @@
 .dateRow > :last-child {
   margin-top: 25px;
 }
+
+.sample {
+  margin: var(--space-1) 0 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-2);
+  max-width: 52ch;
+}

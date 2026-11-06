@@ -1,18 +1,68 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
+  CONTRAST_KEY,
+  CONTRAST_VALUES,
   MOTION_KEY,
   RAIL_KEY,
+  READING_SIZE_KEY,
+  READING_SIZE_VALUES,
   THEME_KEY,
+  applyContrast,
   applyMotion,
   applyRail,
+  applyReadingSize,
   readRailCollapsed,
   writeRailCollapsed,
   applyTheme,
   isReducedMotion,
   readStoredPreference,
+  reducedMotionFallback,
   shouldReduceMotion,
   writeStoredPreference,
 } from './preferences.js';
+
+describe('reading size (R3)', () => {
+  it('sets data-reading-size for s, l and xl and clears it for m', () => {
+    const root = document.createElement('html');
+    for (const size of ['s', 'l', 'xl']) {
+      applyReadingSize(size, root);
+      expect(root.getAttribute('data-reading-size')).toBe(size);
+    }
+    applyReadingSize('m', root);
+    expect(root.hasAttribute('data-reading-size')).toBe(false);
+  });
+
+  it('ignores unknown sizes', () => {
+    const root = document.createElement('html');
+    applyReadingSize('xl', root);
+    applyReadingSize('huge', root);
+    expect(root.hasAttribute('data-reading-size')).toBe(false);
+  });
+
+  it('reads the stored value with "m" as fallback', () => {
+    expect(readStoredPreference(READING_SIZE_KEY, READING_SIZE_VALUES, 'm')).toBe('m');
+    writeStoredPreference(READING_SIZE_KEY, 'xl');
+    expect(readStoredPreference(READING_SIZE_KEY, READING_SIZE_VALUES, 'm')).toBe('xl');
+    writeStoredPreference(READING_SIZE_KEY, 'giant');
+    expect(readStoredPreference(READING_SIZE_KEY, READING_SIZE_VALUES, 'm')).toBe('m');
+  });
+});
+
+describe('contrast (R5)', () => {
+  it('sets data-contrast="more" only for the forced option', () => {
+    const root = document.createElement('html');
+    applyContrast('more', root);
+    expect(root.getAttribute('data-contrast')).toBe('more');
+    applyContrast('system', root);
+    expect(root.hasAttribute('data-contrast')).toBe(false);
+  });
+
+  it('reads the stored value with "system" as fallback', () => {
+    expect(readStoredPreference(CONTRAST_KEY, CONTRAST_VALUES, 'system')).toBe('system');
+    writeStoredPreference(CONTRAST_KEY, 'more');
+    expect(readStoredPreference(CONTRAST_KEY, CONTRAST_VALUES, 'system')).toBe('more');
+  });
+});
 
 describe('rail preference (R0)', () => {
   it('defaults to expanded and reads the stored value', () => {
@@ -92,6 +142,30 @@ describe('applyMotion', () => {
     expect(isReducedMotion()).toBe(false);
     document.documentElement.classList.add('rm');
     expect(isReducedMotion()).toBe(true);
+  });
+});
+
+describe('reducedMotionFallback (no ThemeProvider)', () => {
+  const media = (matches) => {
+    window.matchMedia = () => ({ matches, addEventListener() {}, removeEventListener() {} });
+  };
+
+  it('follows html.rm', () => {
+    media(false);
+    expect(reducedMotionFallback()).toBe(false);
+    document.documentElement.classList.add('rm');
+    expect(reducedMotionFallback()).toBe(true);
+  });
+
+  it('follows prefers-reduced-motion when the class is missing', () => {
+    media(true);
+    expect(reducedMotionFallback()).toBe(true);
+  });
+
+  it('respects a stored "full" motion preference over the system', () => {
+    media(true);
+    writeStoredPreference(MOTION_KEY, 'full');
+    expect(reducedMotionFallback()).toBe(false);
   });
 });
 

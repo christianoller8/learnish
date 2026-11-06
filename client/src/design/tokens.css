@@ -160,6 +160,9 @@
   --rail-w-compact: 76px;
   --topbar-h: 64px;
   --content-max: 1120px;
+
+  /* Focus ring thickness (3px in high contrast) */
+  --focus-width: 2px;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -282,4 +285,86 @@
   --shadow-raise: 0 2px 4px rgb(0 0 0 / 0.4), 0 20px 36px -16px rgb(0 0 0 / 0.8);
   --shadow-pop: 0 0 0 1px rgb(255 255 255 / 0.06), 0 24px 48px -16px rgb(0 0 0 / 0.8);
   --shadow-modal: 0 0 0 1px rgb(255 255 255 / 0.07), 0 40px 100px -24px rgb(0 0 0 / 0.9);
+}
+
+/* High contrast (R5). Two ways in: automatically with `prefers-contrast: more` (profile "system") and forced
+   with `data-contrast="more"` on <html> (profile "more"). Light and dark each have the same token set,
+   repeated per selector because CSS has no way to share a block between a media query and an attribute.
+   Order matters: the dark rules come after the light ones and win in a dark system or with data-theme="dark".
+   Sticker faces never change. Pairs are checked by lib/theme/contrast.test.js (the "hc:" tags are read there). */
+@media (prefers-contrast: more) {
+  /* hc:light */
+  :root:not([data-theme="dark"]) {
+    --color-text-2: #2b2e45;
+    --color-text-3: #3f4258;
+    --color-line: #8a8ea3;
+    --color-line-strong: #4f5368;
+    --color-slot: #4f5368;
+    --color-text-disabled: #6b6e82;
+    --color-success: #0b5c29;
+    --color-error: #8f1d18;
+    --color-warning: #6b4304;
+    --color-focus: #1f45c9;
+    --focus-width: 3px;
+  }
+}
+/* hc:light */
+:root[data-contrast="more"]:not([data-theme="dark"]) {
+  --color-text-2: #2b2e45;
+  --color-text-3: #3f4258;
+  --color-line: #8a8ea3;
+  --color-line-strong: #4f5368;
+  --color-slot: #4f5368;
+  --color-text-disabled: #6b6e82;
+  --color-success: #0b5c29;
+  --color-error: #8f1d18;
+  --color-warning: #6b4304;
+  --color-focus: #1f45c9;
+  --focus-width: 3px;
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  /* hc:dark */
+  :root:not([data-theme="light"]) {
+    --color-text-2: #e1e3ee;
+    --color-text-3: #c4c7d6;
+    --color-line: #5c5f75;
+    --color-line-strong: #8a8da3;
+    --color-slot: #9a9db0;
+    --color-text-disabled: #8d90a2;
+    --color-focus: #a9c1ff;
+    --color-success: #67d283;
+    --color-error: #fa897b;
+    --color-warning: #f7c15f;
+    --focus-width: 3px;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  /* hc:dark */
+  :root[data-contrast="more"]:not([data-theme="light"]) {
+    --color-text-2: #e1e3ee;
+    --color-text-3: #c4c7d6;
+    --color-line: #5c5f75;
+    --color-line-strong: #8a8da3;
+    --color-slot: #9a9db0;
+    --color-text-disabled: #8d90a2;
+    --color-focus: #a9c1ff;
+    --color-success: #67d283;
+    --color-error: #fa897b;
+    --color-warning: #f7c15f;
+    --focus-width: 3px;
+  }
+}
+/* hc:dark */
+:root[data-theme="dark"][data-contrast="more"] {
+  --color-text-2: #e1e3ee;
+  --color-text-3: #c4c7d6;
+  --color-line: #5c5f75;
+  --color-line-strong: #8a8da3;
+  --color-slot: #9a9db0;
+  --color-text-disabled: #8d90a2;
+  --color-focus: #a9c1ff;
+  --color-success: #67d283;
+  --color-error: #fa897b;
+  --color-warning: #f7c15f;
+  --focus-width: 3px;
 }

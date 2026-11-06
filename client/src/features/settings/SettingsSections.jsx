@@ -116,7 +116,7 @@ export function ProfileSection({ profile }) {
 }
 
 export function AppearanceSection({ profile }) {
-  const { theme, motion, setTheme, setMotion } = useTheme();
+  const { theme, motion, readingSize, contrast, setTheme, setMotion, setReadingSize, setContrast } = useTheme();
   const update = useUpdateProfile();
   return (
     <Section id="settings-appearance" title="Apariencia">
@@ -147,6 +147,33 @@ export function AppearanceSection({ profile }) {
             { value: 'reduce', label: 'Reducidas' },
           ]}
         />
+      </div>
+      <div className={styles.row}>
+        <span className={styles.label}>Tamaño del texto en inglés</span>
+        <SegmentedControl
+          label="Tamaño del texto en inglés"
+          value={readingSize}
+          onChange={setReadingSize}
+          options={[
+            { value: 's', label: 'Pequeño' },
+            { value: 'm', label: 'Normal' },
+            { value: 'l', label: 'Grande' },
+            { value: 'xl', label: 'Muy grande' },
+          ]}
+        />
+        <p className={`t-en-body ${styles.sample}`} lang="en">
+          The quick decision to travel by train surprised everyone.
+        </p>
+        <p className={styles.hint}>Afecta a los textos largos del examen: lecturas, huecos, transcripciones y tus redacciones.</p>
+      </div>
+      <div className={styles.switchRow}>
+        <div>
+          <span className={styles.label} id="contrast-label">
+            Contraste alto
+          </span>
+          <p className={styles.hint}>Si lo dejas apagado, sigue al sistema: se activa solo si Windows lo pide. Aquí puedes forzarlo.</p>
+        </div>
+        <Switch label="Contraste alto" checked={contrast === 'more'} onChange={(checked) => setContrast(checked ? 'more' : 'system')} />
       </div>
       <div className={styles.switchRow}>
         <div>
