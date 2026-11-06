@@ -4,6 +4,7 @@
   background: var(--color-bg);
 }
 .column {
+  view-transition-name: app-main;
   flex: 1;
   min-width: 0;
   display: flex;

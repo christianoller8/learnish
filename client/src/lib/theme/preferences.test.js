@@ -1,14 +1,51 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
   MOTION_KEY,
+  RAIL_KEY,
   THEME_KEY,
   applyMotion,
+  applyRail,
+  readRailCollapsed,
+  writeRailCollapsed,
   applyTheme,
   isReducedMotion,
   readStoredPreference,
   shouldReduceMotion,
   writeStoredPreference,
 } from './preferences.js';
+
+describe('rail preference (R0)', () => {
+  it('defaults to expanded and reads the stored value', () => {
+    expect(readRailCollapsed()).toBe(false);
+    writeRailCollapsed(true);
+    expect(localStorage.getItem(RAIL_KEY)).toBe('collapsed');
+    expect(readRailCollapsed()).toBe(true);
+    writeRailCollapsed(false);
+    expect(localStorage.getItem(RAIL_KEY)).toBe('expanded');
+    expect(readRailCollapsed()).toBe(false);
+  });
+
+  it('applyRail sets data-rail only when collapsed', () => {
+    const root = document.createElement('html');
+    applyRail(true, root);
+    expect(root.getAttribute('data-rail')).toBe('collapsed');
+    applyRail(false, root);
+    expect(root.hasAttribute('data-rail')).toBe(false);
+  });
+
+  it('survives blocked storage', () => {
+    const get = vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new Error('blocked');
+    });
+    expect(readRailCollapsed()).toBe(false);
+    get.mockRestore();
+    const set = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('blocked');
+    });
+    expect(() => writeRailCollapsed(true)).not.toThrow();
+    set.mockRestore();
+  });
+});
 
 describe('shouldReduceMotion', () => {
   it('follows the system when the preference is "system"', () => {

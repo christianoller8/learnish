@@ -76,3 +76,26 @@ export function writeStoredPreference(key, value) {
     /* storage blocked: the profile on the server remains the source of truth */
   }
 }
+
+export const RAIL_KEY = 'learnish.rail';
+
+/** Whether the user folded the rail to icons (a window preference: it lives only in localStorage). */
+export function readRailCollapsed() {
+  return readStoredPreference(RAIL_KEY, ['collapsed', 'expanded'], 'expanded') === 'collapsed';
+}
+
+/** @param {boolean} collapsed */
+export function writeRailCollapsed(collapsed) {
+  writeStoredPreference(RAIL_KEY, collapsed ? 'collapsed' : 'expanded');
+}
+
+/**
+ * Mirrors the rail state on `<html data-rail="collapsed">` (nothing when expanded) so the shell CSS can
+ * match the first paint; `public/theme-init.js` sets it before React mounts.
+ * @param {boolean} collapsed
+ * @param {HTMLElement} [root]
+ */
+export function applyRail(collapsed, root = document.documentElement) {
+  if (collapsed) root.setAttribute('data-rail', 'collapsed');
+  else root.removeAttribute('data-rail');
+}

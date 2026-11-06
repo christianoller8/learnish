@@ -3,12 +3,16 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation } from 'wouter';
 import { ToastRegion } from '../design/ui/Toast.jsx';
 import { dur, ease } from '../lib/motion.js';
+import { applyRail, readRailCollapsed, writeRailCollapsed } from '../lib/theme/preferences.js';
+import { runWithViewTransition } from '../lib/viewTransition.js';
+import { useMediaQuery } from '../lib/utils/useMediaQuery.js';
 import { cx } from '../lib/utils/cx.js';
 import { Rail } from './Rail.jsx';
 import { ShortcutsDialog } from './ShortcutsDialog.jsx';
 import { TabBar } from './TabBar.jsx';
 import { TopBar } from './TopBar.jsx';
 import { PaletteContext, isEditable } from './palette.js';
+import { shouldHandleRailShortcut } from './railShortcut.js';
 import { useReducedMotion } from './ThemeProvider.jsx';
 import styles from './AppShell.module.css';
 
@@ -30,6 +34,9 @@ export function AppShell({ layout = 'default', title, palette, children }) {
   const reduced = useReducedMotion();
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
+  const wide = useMediaQuery('(min-width: 1280px)');
+  const [railCollapsed, setRailCollapsed] = useState(readRailCollapsed);
+  const railRef = useRef(railCollapsed);
   const mainRef = useRef(null);
   const firstRender = useRef(true);
 
@@ -37,8 +44,35 @@ export function AppShell({ layout = 'default', title, palette, children }) {
   const closePalette = useCallback(() => setPaletteOpen(false), []);
   const openShortcuts = useCallback(() => setShortcutsOpen(true), []);
 
+  // Folds or unfolds the rail. The button animates it with a view transition; the `[` key never does.
+  const toggleRail = useCallback(
+    ({ animate }) => {
+      const next = !railRef.current;
+      runWithViewTransition(
+        () => {
+          railRef.current = next;
+          setRailCollapsed(next);
+          applyRail(next);
+          writeRailCollapsed(next);
+        },
+        { reduced, animate },
+      );
+    },
+    [reduced],
+  );
+  const focus = layout === 'focus';
+  const railContext = useRef({ focusLayout: focus, wide });
+  useEffect(() => {
+    railContext.current = { focusLayout: focus, wide };
+  });
+
   useEffect(() => {
     const onKeyDown = (event) => {
+      if (shouldHandleRailShortcut(event, { ...railContext.current, dialogOpen: Boolean(document.querySelector('dialog[open]')) })) {
+        event.preventDefault();
+        toggleRail({ animate: false });
+        return;
+      }
       const mod = event.ctrlKey || event.metaKey;
       if (mod && event.key.toLowerCase() === 'k') {
         event.preventDefault();
@@ -56,7 +90,7 @@ export function AppShell({ layout = 'default', title, palette, children }) {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
+  }, [toggleRail]);
 
   // Per-route document title, scroll reset and focus on <main> (not on the very first render).
   useEffect(() => {
@@ -73,7 +107,6 @@ export function AppShell({ layout = 'default', title, palette, children }) {
 
   const palettes = useMemo(() => ({ open: paletteOpen, openPalette, closePalette, openShortcuts }), [paletteOpen, openPalette, closePalette, openShortcuts]);
   const bare = layout === 'bare';
-  const focus = layout === 'focus';
 
   const variants = reduced
     ? { initial: { opacity: 0 }, animate: { opacity: 1, transition: { duration: dur.fast } }, exit: { opacity: 0, transition: { duration: dur.fast } } }
@@ -96,7 +129,7 @@ export function AppShell({ layout = 'default', title, palette, children }) {
         Saltar al contenido
       </a>
       <div className={cx(styles.app, focus && styles.focus, bare && styles.bare)}>
-        {!bare && <Rail compact={focus} />}
+        {!bare && <Rail compact={focus} collapsed={railCollapsed} onToggleCollapse={() => toggleRail({ animate: true })} />}
         <div className={styles.column}>
           {!bare && !focus && <TopBar title={title} />}
           <main id="main-content" ref={mainRef} tabIndex={-1} className={styles.main}>

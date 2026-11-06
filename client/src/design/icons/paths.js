@@ -30,6 +30,9 @@ export const ICONS = {
   'chevron-down': { body: '<path d="M5.5 9.5 12 16l6.5-6.5"/>' },
   keyboard: { body: '<rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6.5 10h.01M10 10h.01M14 10h.01M17.5 10h.01M7.5 14h9"/>' },
 
+  'panel-left': { body: '<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M9.5 4.5v15"/>' },
+  bell: { body: '<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/>' },
+
   // Players
   play: { body: '<path d="M7.5 4.8v14.4a.8.8 0 0 0 1.2.7l11.4-7.2a.8.8 0 0 0 0-1.4L8.7 4.1a.8.8 0 0 0-1.2.7z"/>' },
   pause: { body: '<path d="M8.5 5v14M15.5 5v14"/>' },

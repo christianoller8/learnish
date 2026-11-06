@@ -3,6 +3,7 @@
   top: 0;
   z-index: var(--z-rail);
   height: 100dvh;
+  flex-shrink: 0;
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -17,6 +18,7 @@
 }
 .compact {
   align-items: center;
+  width: var(--rail-w-compact);
 }
 .compact > a:first-child {
   padding: 4px 0 22px;
@@ -94,6 +96,39 @@
 }
 :global(.rm) .indicator {
   transition: none;
+}
+
+.toggle {
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-weight: 650;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Folding the rail (R0): the browser interpolates snapshots with transform instead of animating width
+   (a documented exception to DESIGN.md §6.2). The rail group is clipped so the labels never squash;
+   the old and new images keep their natural size and cross-fade. Not used with reduced motion or with the
+   `[` key: runWithViewTransition skips the API there. */
+.rail {
+  view-transition-name: rail;
+}
+::view-transition-group(rail),
+::view-transition-group(app-main) {
+  animation-duration: var(--dur-base);
+  animation-timing-function: var(--ease-out);
+  overflow: clip;
+}
+::view-transition-old(rail),
+::view-transition-new(rail),
+::view-transition-old(app-main),
+::view-transition-new(app-main) {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: none;
+  object-position: left top;
 }
 
 /* Tablet: always compact (JS decides too; this guards the first paint) */
