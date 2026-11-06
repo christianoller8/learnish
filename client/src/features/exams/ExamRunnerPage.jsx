@@ -1,5 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRoute } from 'wouter';
 import { Banner, Button, EmptyState, Skeleton } from '../../design/index.js';
 import { useApi } from '../../lib/api/ApiProvider.jsx';
@@ -46,6 +46,12 @@ function PaperRunner({ session, paper, exam, onSubmit, onAbandon }) {
   return <ObjectivePaperRun {...props} />;
 }
 
+/** A paper the server may still be counting down: it must be settled before the resume screen shows. */
+const isCounting = (session) => {
+  const current = session.papers.find((p) => p.paper === session.currentPaper);
+  return current?.status === 'in_progress' && current.timer.running === true;
+};
+
 /**
  * The mock exam in progress. Celebrations are held while it runs and released with the final report (§0.2).
  * Papers go in fixed order; a paper that was running when the app closed comes back paused and is resumed here.
@@ -57,6 +63,20 @@ function Runner({ initial, exam }) {
   const [startedPaper, setStartedPaper] = useState(null);
   const [done, setDone] = useState(null);
   const [starting, setStarting] = useState(false);
+  // A runner that mounts on a paper the server still counts (reload, remount) settles it once, so the intro never charges time.
+  const [settling, setSettling] = useState(() => isCounting(initial));
+  const settleStarted = useRef(false);
+  useEffect(() => {
+    if (!settling || settleStarted.current) return;
+    settleStarted.current = true;
+    api
+      .examTimer(initial.id, 'settle')
+      .then(({ timer }) => setSession((prev) => ({ ...prev, papers: prev.papers.map((p) => (p.paper === prev.currentPaper ? { ...p, timer } : p)) })))
+      .catch(() => {
+        /* the intro then shows the last known time; the heartbeat settles up to its last beat anyway */
+      })
+      .finally(() => setSettling(false));
+  }, [api, initial.id, settling]);
 
   // Hold the celebrations while the exam runs; the report releases them. Leaving elsewhere releases them too.
   useEffect(() => {
@@ -107,6 +127,8 @@ function Runner({ initial, exam }) {
       setStarting(false);
     }
   };
+
+  if (settling) return <div className={styles.centered} aria-busy="true" />;
 
   if (session.status === 'abandoned') {
     return (
