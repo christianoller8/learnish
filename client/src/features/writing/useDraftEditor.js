@@ -2,28 +2,28 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useApi } from '../../lib/api/ApiProvider.jsx';
 import { createDraftSaver } from './draftSaver.js';
 
-const backupKey = (taskId) => `learnish.writing.backup.${taskId}`;
+const backupKey = (taskId, scope) => `learnish.writing.backup.${scope ? `${scope}.` : ''}${taskId}`;
 
 /** Temporary local copy while there is no server (ARCHITECTURE §8.9). Never throws. */
-function backupStore(taskId) {
+function backupStore(taskId, scope) {
   return {
     get() {
       try {
-        return localStorage.getItem(backupKey(taskId)) ?? '';
+        return localStorage.getItem(backupKey(taskId, scope)) ?? '';
       } catch {
         return '';
       }
     },
     set(text) {
       try {
-        localStorage.setItem(backupKey(taskId), text);
+        localStorage.setItem(backupKey(taskId, scope), text);
       } catch {
         /* storage blocked */
       }
     },
     clear() {
       try {
-        localStorage.removeItem(backupKey(taskId));
+        localStorage.removeItem(backupKey(taskId, scope));
       } catch {
         /* storage blocked */
       }
@@ -38,11 +38,11 @@ function backupStore(taskId) {
  *  - without server it keeps a local copy and recovers it next time;
  *  - on `STALE_DRAFT` it offers to keep the user's text or take the saved one.
  *
- * @param {{ taskId: string, draft: { id: number, text: string, version: number } | null }} options
+ * @param {{ taskId: string, draft: { id: number, text: string, version: number } | null, scope?: string, examSessionId?: number }} options  `scope` separates the local copy of exam drafts from practice ones
  */
-export function useDraftEditor({ taskId, draft }) {
+export function useDraftEditor({ taskId, draft, scope, examSessionId }) {
   const api = useApi();
-  const [store] = useState(() => backupStore(taskId));
+  const [store] = useState(() => backupStore(taskId, scope));
   const draftRef = useRef(draft);
   const [status, setStatus] = useState({ kind: 'idle' });
   const [{ initialText, saver }] = useState(() => {
@@ -57,7 +57,7 @@ export function useDraftEditor({ taskId, draft }) {
         let current = draftRef.current;
         let usedVersion = version;
         if (!current) {
-          const created = await api.createWritingSubmission({ taskId });
+          const created = await api.createWritingSubmission({ taskId, ...(examSessionId ? { examSessionId } : {}) });
           current = created.submission;
           draftRef.current = current;
           usedVersion = current.version;

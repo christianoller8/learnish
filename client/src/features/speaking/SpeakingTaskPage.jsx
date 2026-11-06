@@ -7,68 +7,26 @@ import { ApiError, errorMessage } from '../../lib/api/errors.js';
 import { qk } from '../../lib/query/keys.js';
 import { useRewardingMutation } from '../../lib/query/useRewardingMutation.js';
 import { navigate } from '../../lib/router/hashLocation.js';
-import { toast } from '../../lib/toast/store.js';
 import { useSkeletonGate } from '../../lib/utils/useSkeletonGate.js';
 import { useTask } from '../practice/hooks.js';
 import { PlayerHeader } from '../practice/player/PlayerHeader.jsx';
-import { RubricRow } from '../writing/RubricRow.jsx';
-import { allScored } from '../writing/rubric.js';
+import { AssessmentForm } from './AssessmentForm.jsx';
+import { Materials } from './Materials.jsx';
 import { ExaminerVoice } from './ExaminerVoice.jsx';
 import { PhaseRun } from './PhaseRun.jsx';
-import { RadialDiagram } from './RadialDiagram.jsx';
 import { RecordingList } from './RecordingList.jsx';
-import { SceneCard } from './SceneCard.jsx';
 import { buildPhases, formatPhaseSeconds, partTitle, totalSeconds } from './phases.js';
 import { useRecorder } from './recorder.js';
-import { SPEAKING_CRITERIA, speakingRaw } from './rubric.js';
 import styles from './SpeakingTaskPage.module.css';
 
 const partOf = (type) => Number(type.split('.p')[1]);
 
-/** What the part is about: the materials that stay on screen during the phases. */
-function Materials({ task }) {
-  if (task.type === 'speaking.p2') {
-    return (
-      <div className={styles.scenes}>
-        {task.scenes.map((scene, index) => (
-          <SceneCard key={scene.caption} scene={scene} letter={index === 0 ? 'A' : 'B'} />
-        ))}
-      </div>
-    );
-  }
-  if (task.type === 'speaking.p3') return <RadialDiagram question={task.centralQuestion} prompts={task.prompts} partnerLines={task.partnerLines} />;
-  return null;
-}
-
-/** Five-criteria self assessment after the part; saved with `POST /api/speaking/assessments`. */
-function Assessment({ task, onSaved }) {
-  const api = useApi();
-  const [scores, setScores] = useState({});
-  const [notes, setNotes] = useState('');
-  const [tried, setTried] = useState(false);
-  const [result, setResult] = useState(null);
-  const complete = allScored(scores, SPEAKING_CRITERIA);
-
-  const save = useRewardingMutation((payload) => api.createSpeakingAssessment(payload), {
-    extraInvalidate: [qk.speaking.all, qk.tasks.all, qk.catalog],
-    onSuccess: (data) => {
-      setResult(data.assessment);
-      onSaved?.(data);
-    },
-    onError: (error) => toast({ kind: 'error', title: 'No he podido guardar la autoevaluación', body: errorMessage(error), key: 'speaking-assess' }),
-  });
-
-  if (result) {
-    return (
-      <section className={styles.section} aria-labelledby="assess-title">
-        <h2 id="assess-title" className="t-h3">
-          Autoevaluación guardada
-        </h2>
-        <p className={styles.score}>
-          <AnimatedNumber value={result.rawTotal} className="t-display" />
-          <span className="t-lead">de 60 puntos</span>
-        </p>
-        {!result.isFirst && <p className={styles.note}>Es un repaso: da XP, pero no cuenta para tu precisión.</p>}
+/** Self assessment after a part: five criteria, then back to Speaking or repeat the part. */
+function Assessment({ task }) {
+  return (
+    <AssessmentForm
+      target={{ taskId: task.id }}
+      renderDone={() => (
         <div className={styles.actions}>
           <Button variant="primary" href="/practice?paper=speaking">
             Volver a Speaking
@@ -77,50 +35,8 @@ function Assessment({ task, onSaved }) {
             Repetir la parte
           </Button>
         </div>
-      </section>
-    );
-  }
-  return (
-    <section className={styles.section} aria-labelledby="assess-title">
-      <h2 id="assess-title" className="t-h3">
-        Autoevaluación
-      </h2>
-      <p className={styles.lead}>Escúchate si has grabado y puntúate de 0 a 5 en cada criterio, como un examinador.</p>
-      <div>
-        {SPEAKING_CRITERIA.map((criterion) => (
-          <RubricRow key={criterion.id} criterion={criterion} value={scores[criterion.id]} invalid={tried} onChange={(value) => setScores((prev) => ({ ...prev, [criterion.id]: value }))} />
-        ))}
-      </div>
-      <label className={styles.notesLabel} htmlFor="speaking-notes">
-        Notas para ti (opcional)
-      </label>
-      <textarea id="speaking-notes" className={styles.notes} rows={3} maxLength={1000} value={notes} onChange={(event) => setNotes(event.target.value)} />
-      <div className={styles.actions}>
-        <Button
-          variant="primary"
-          loading={save.isPending}
-          onClick={() => {
-            if (!complete) {
-              setTried(true);
-              return;
-            }
-            save.mutate({ taskId: task.id, scores, ...(notes.trim() ? { notes: notes.trim() } : {}) });
-          }}
-        >
-          Guardar autoevaluación
-        </Button>
-        {complete && (
-          <span className={styles.preview} aria-live="polite">
-            Total: <b className="num">{speakingRaw(scores)}</b> de 60
-          </span>
-        )}
-        {tried && !complete && (
-          <p className={styles.error} role="alert">
-            <Icon name="alert" size={16} /> Puntúa los cinco criterios
-          </p>
-        )}
-      </div>
-    </section>
+      )}
+    />
   );
 }
 

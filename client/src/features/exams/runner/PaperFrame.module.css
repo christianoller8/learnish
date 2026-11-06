@@ -1,0 +1,49 @@
+.frame {
+  min-height: 100dvh;
+}
+.announce {
+  min-height: 0;
+  margin: 0;
+  padding: 0 var(--space-6);
+  font-size: 14px;
+  font-weight: 650;
+  text-align: center;
+}
+.info,
+.warning,
+.critical {
+  padding: 8px var(--space-6);
+}
+.info {
+  background: var(--color-surface-2);
+}
+.warning {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+.critical {
+  background: var(--color-error-bg);
+  color: var(--color-error);
+  animation: beat 300ms var(--ease-in-out) 2;
+}
+@keyframes beat {
+  50% {
+    transform: scale(1.02);
+  }
+}
+.paused {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  text-align: center;
+  padding: var(--space-11) var(--space-4);
+}
+:global(.rm) .critical {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .critical {
+    animation: none;
+  }
+}
