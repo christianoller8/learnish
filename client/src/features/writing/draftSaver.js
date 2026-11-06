@@ -34,34 +34,48 @@ export function createDraftSaver({ save, onStatus, version, delayMs = 3000, offl
     }, ms);
   };
 
-  /** Saves now (no-op when nothing changed). Resolves when the server answered or the attempt failed. */
+  /** One save of the text as it is now. Resolves true when the server stored it, false when it failed. */
+  async function saveOnce() {
+    const sending = text;
+    emit({ kind: 'saving' });
+    try {
+      const result = await save({ text: sending, version: current });
+      current = result.version;
+      savedText = sending;
+      storage?.clear?.();
+      emit({ kind: 'saved', at: now() });
+      return true;
+    } catch (error) {
+      if (error?.code === 'STALE_DRAFT') {
+        stale = true;
+        emit({ kind: 'stale' });
+      } else if (isNetworkError(error)) {
+        storage?.set?.(text);
+        emit({ kind: 'offline' });
+        retryTimer = setTimeout(flush, offlineRetryMs);
+      } else {
+        emit({ kind: 'error', message: errorMessage(error) });
+        retryTimer = setTimeout(flush, errorRetryMs);
+      }
+      return false;
+    }
+  }
+
+  /**
+   * Saves now (no-op when nothing changed). Keeps saving until what the server has equals the current text, so a
+   * caller that awaits it (submit) never leaves with an older text than the editor holds. Resolves when the text
+   * is saved, a save failed, or the draft went stale.
+   */
   function flush() {
     clearTimeout(timer);
     clearTimeout(retryTimer);
     if (disposed || stale) return Promise.resolve();
     if (saving) return saving;
     if (text === savedText) return Promise.resolve();
-    const sending = text;
-    emit({ kind: 'saving' });
     saving = (async () => {
       try {
-        const result = await save({ text: sending, version: current });
-        current = result.version;
-        savedText = sending;
-        storage?.clear?.();
-        emit({ kind: 'saved', at: now() });
-        if (text !== savedText) schedule(delayMs);
-      } catch (error) {
-        if (error?.code === 'STALE_DRAFT') {
-          stale = true;
-          emit({ kind: 'stale' });
-        } else if (isNetworkError(error)) {
-          storage?.set?.(text);
-          emit({ kind: 'offline' });
-          retryTimer = setTimeout(flush, offlineRetryMs);
-        } else {
-          emit({ kind: 'error', message: errorMessage(error) });
-          retryTimer = setTimeout(flush, errorRetryMs);
+        while (!disposed && !stale && text !== savedText) {
+          if (!(await saveOnce())) break;
         }
       } finally {
         saving = null;

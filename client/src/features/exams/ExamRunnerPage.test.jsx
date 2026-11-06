@@ -1,5 +1,7 @@
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { focusManager, onlineManager } from '@tanstack/react-query';
+import { act } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { celebrationBus } from '../../lib/celebrations/bus.js';
 import { renderWithApp } from '../practice/testUtils.jsx';
@@ -98,6 +100,52 @@ describe('ExamRunnerPage', () => {
     expect(await screen.findByText('Paper entregado')).toBeInTheDocument();
     expect(screen.getByText('Use of English')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Siguiente paper: Writing' })).toBeInTheDocument();
+  });
+
+  it('never reads the session again while a paper runs (reconnect, focus, invalidation, submit)', { timeout: 30000 }, async () => {
+    const api = makeApi();
+    const { queryClient } = renderWithApp(<ExamRunnerPage />, { api, path: '/exams/session/5' });
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole('button', { name: 'Empezar el paper' }));
+    expect(await screen.findByRole('timer')).toBeInTheDocument();
+    await act(async () => {
+      onlineManager.setOnline(false);
+      onlineManager.setOnline(true);
+      focusManager.setFocused(false);
+      focusManager.setFocused(true);
+      await queryClient.invalidateQueries({ queryKey: ['exam-sessions'] });
+    });
+    expect(api.getExamSession).toHaveBeenCalledTimes(1);
+  });
+
+  it('ignores the question shortcuts while the paper is paused', { timeout: 30000 }, async () => {
+    const mcq = { task: { id: 'mock1-rue-p1', type: 'rue.p1', title: 'Mock MCQ', instructions: 'Choose.', text: ['People {{1}} a break.'], questions: [{ id: 'mock1-rue-p1.1', n: 1, options: ['take', 'make', 'spend', 'pass'] }] }, progress: {} };
+    const running = sessionWith([paper('rue', 'pending'), paper('writing', 'pending'), paper('listening', 'pending'), paper('speaking', 'pending')], { allowPause: true });
+    const api = makeApi({
+      getExamSession: vi.fn(async () => ({ session: running })),
+      getTask: vi.fn(async () => mcq),
+      startExamPaper: vi.fn(async () => ({ session: sessionWith([paper('rue', 'in_progress', { timer: { remainingMs: 75 * 60_000, running: true, endsAt: Date.now() + 75 * 60_000 } }), paper('writing', 'pending'), paper('listening', 'pending'), paper('speaking', 'pending')], { allowPause: true }) })),
+    });
+    renderWithApp(<ExamRunnerPage />, { api, path: '/exams/session/5' });
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole('button', { name: 'Empezar el paper' }));
+    await user.click(await screen.findByRole('button', { name: 'Pausar' }));
+    await screen.findByText('Paper en pausa');
+    await user.keyboard('1');
+    await user.click(screen.getAllByRole('button', { name: 'Reanudar' })[0]);
+    const group = await screen.findByRole('radiogroup', { name: 'Opciones del hueco 1' });
+    expect(within(group).getByRole('radio', { name: /^A\. take/ })).toHaveAttribute('aria-checked', 'false');
+    await user.keyboard('1');
+    expect(within(group).getByRole('radio', { name: /^A\. take/ })).toHaveAttribute('aria-checked', 'true');
+  });
+
+  it('releases the celebration hold when the runner closes without going to the report', async () => {
+    const api = makeApi();
+    const { unmount } = renderWithApp(<ExamRunnerPage />, { api, path: '/exams/session/5' });
+    await screen.findByRole('button', { name: 'Empezar el paper' });
+    expect(celebrationBus.isHeld()).toBe(true);
+    unmount();
+    expect(celebrationBus.isHeld()).toBe(false);
   });
 
   it('brings a paper that was running back paused and resumes it', async () => {

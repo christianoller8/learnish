@@ -135,6 +135,36 @@ describe('createDraftSaver', () => {
     expect(save).toHaveBeenLastCalledWith({ text: 'one two', version: 2 });
   });
 
+  it('flush keeps going until the newest text is saved, so a submit during an autosave sends the latest text', async () => {
+    let resolveFirst;
+    const save = vi
+      .fn()
+      .mockImplementationOnce(() => new Promise((resolve) => (resolveFirst = resolve)))
+      .mockImplementation(async ({ version }) => ({ version: version + 1 }));
+    const { saver } = make({ save });
+    saver.change('one');
+    saver.flush();
+    saver.change('one two');
+    const submitFlush = saver.flush();
+    resolveFirst({ version: 2 });
+    await submitFlush;
+    expect(save).toHaveBeenCalledTimes(2);
+    expect(save).toHaveBeenLastCalledWith({ text: 'one two', version: 2 });
+    expect(saver.getVersion()).toBe(3);
+    await saver.flush();
+    expect(save).toHaveBeenCalledTimes(2);
+  });
+
+  it('flush stops looping when a save fails, leaving the retry to the timer', async () => {
+    const save = vi.fn().mockResolvedValueOnce({ version: 2 }).mockRejectedValue(new ApiError(0, 'NETWORK', 'down'));
+    const { saver } = make({ save });
+    saver.change('one');
+    const done = saver.flush();
+    saver.change('one two');
+    await done;
+    expect(save).toHaveBeenCalledTimes(2);
+  });
+
   it('keeps a local copy and retries when the server is unreachable', async () => {
     const storage = { set: vi.fn(), clear: vi.fn() };
     const save = vi

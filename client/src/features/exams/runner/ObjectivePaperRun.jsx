@@ -30,6 +30,12 @@ function AudioStatus({ audio }) {
   );
 }
 
+/** Question shortcuts (1-9, A-H, arrows, F): off while the clock is stopped or the paper is being handed in. */
+function QuestionShortcuts({ enabled, questions, current, onPick, onMove, onMark }) {
+  useQuestionKeys({ enabled, questions, current, results: {}, onPick, onMove, onMark });
+  return null;
+}
+
 /**
  * Reading and Use of English (7 parts, 52 questions) or Listening (4 parts, 30) in the mock exam: no feedback,
  * answers saved as you go, a navigator over every question grouped by part, "marcar pregunta" kept locally and,
@@ -80,15 +86,6 @@ export function ObjectivePaperRun({ session, paper, tasks, examTitle, onSubmit, 
       setCurrent(0);
     }
   };
-
-  useQuestionKeys({
-    questions: partQuestions,
-    current,
-    results: {},
-    onPick: (id, choice) => setAnswer(id, { choice }),
-    onMove: setCurrent,
-    onMark: toggleFlag,
-  });
 
   const navItems = flat.map((q) => ({
     key: q.id,
@@ -153,8 +150,9 @@ export function ObjectivePaperRun({ session, paper, tasks, examTitle, onSubmit, 
       }}
       onAbandon={onAbandon}
     >
-      {() => (
+      {({ paused, busy }) => (
         <>
+          <QuestionShortcuts enabled={!paused && !busy} questions={partQuestions} current={current} onPick={(id, choice) => setAnswer(id, { choice })} onMove={setCurrent} onMark={toggleFlag} />
           {offline && (
             <div className={styles.banner}>
               <Banner kind="warning" title="No consigo guardar tus respuestas">

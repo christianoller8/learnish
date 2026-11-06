@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRoute } from 'wouter';
 import { AnimatedNumber, Banner, Button, ComponentChip, EmptyState, Icon, Skeleton } from '../../design/index.js';
 import { useApi } from '../../lib/api/ApiProvider.jsx';
@@ -49,6 +49,13 @@ function Session({ task }) {
   const [index, setIndex] = useState(0);
   const [noRecording, setNoRecording] = useState(false);
   const [failed, setFailed] = useState({});
+  // Preview URL of each failed take, revoked only when that take goes away (or on unmount), never while it is shown.
+  const previews = useRef(new Map());
+  const dropPreview = useCallback((promptIndex) => {
+    const url = previews.current.get(promptIndex);
+    if (url) URL.revokeObjectURL(url);
+    previews.current.delete(promptIndex);
+  }, []);
   const recorder = useRecorder({ maxMs: 180_000 });
   const labels = useMemo(() => Object.fromEntries(phases.filter((p) => p.promptIndex != null).map((p) => [p.promptIndex, p.label])), [phases]);
 
@@ -57,6 +64,7 @@ function Session({ task }) {
 
   const upload = useRewardingMutation(({ blob, durationMs, promptIndex }) => api.uploadRecording({ taskId: task.id, part, promptIndex, durationMs: Math.min(durationMs, 300_000) }, blob), {
     onSuccess: (_data, { promptIndex }) => {
+      dropPreview(promptIndex);
       setFailed((prev) => {
         const next = { ...prev };
         delete next[promptIndex];
@@ -65,7 +73,10 @@ function Session({ task }) {
       refreshRecordings();
     },
     onError: (error, { blob, durationMs, promptIndex }) => {
-      setFailed((prev) => ({ ...prev, [promptIndex]: { promptIndex, blob, durationMs, localUrl: URL.createObjectURL(blob), error: errorMessage(error) } }));
+      dropPreview(promptIndex);
+      const localUrl = URL.createObjectURL(blob);
+      previews.current.set(promptIndex, localUrl);
+      setFailed((prev) => ({ ...prev, [promptIndex]: { promptIndex, blob, durationMs, localUrl, error: errorMessage(error) } }));
     },
   });
 
@@ -75,12 +86,13 @@ function Session({ task }) {
     if (take) upload.mutate({ blob: take.blob, durationMs: take.durationMs, promptIndex });
   };
 
-  useEffect(
-    () => () => {
-      for (const take of Object.values(failed)) URL.revokeObjectURL(take.localUrl);
-    },
-    [failed],
-  );
+  useEffect(() => {
+    const urls = previews.current;
+    return () => {
+      for (const url of urls.values()) URL.revokeObjectURL(url);
+      urls.clear();
+    };
+  }, []);
 
   const start = () => {
     setIndex(0);

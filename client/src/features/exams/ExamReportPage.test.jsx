@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { celebrationBus } from '../../lib/celebrations/bus.js';
 import { renderWithApp } from '../practice/testUtils.jsx';
+import { holdForExam } from './examHold.js';
 import { CambridgeScale } from './CambridgeScale.jsx';
 import ExamReportPage from './ExamReportPage.jsx';
 
@@ -63,6 +64,7 @@ describe('CambridgeScale', () => {
 describe('ExamReportPage', () => {
   it('releases the held celebrations and shows scale, components, parts and the wrong answers', async () => {
     const release = vi.spyOn(celebrationBus, 'releaseCelebrations');
+    holdForExam(3);
     renderWithApp(<ExamReportPage />, { api: makeApi(report()), path: '/exams/session/3/report' });
     expect(await screen.findByRole('heading', { name: 'Informe del simulacro' })).toBeInTheDocument();
     expect(release).toHaveBeenCalled();
@@ -73,6 +75,21 @@ describe('ExamReportPage', () => {
     expect(screen.getByRole('link', { name: /Repasar fallos \(1\)/ })).toHaveAttribute('href', '#/review/errors/play?return=%2Fexams');
     await userEvent.click(screen.getByText(/mock1-rue-p2 · 3/));
     expect(screen.getByText('how to')).toBeInTheDocument();
+  });
+
+  it('releases the hold when the report fails to load and when the page closes', async () => {
+    const { ApiError } = await import('../../lib/api/errors.js');
+    holdForExam(3);
+    const api = makeApi(null, {
+      getExamReport: vi.fn(async () => {
+        throw new ApiError(400, 'BAD_REQUEST', 'Boom');
+      }),
+    });
+    const { unmount } = renderWithApp(<ExamReportPage />, { api, path: '/exams/session/3/report' });
+    expect(await screen.findByText('No he podido cargar el informe')).toBeInTheDocument();
+    expect(celebrationBus.isHeld()).toBe(true);
+    unmount();
+    expect(celebrationBus.isHeld()).toBe(false);
   });
 
   it('reminds you to self-assess Writing and Speaking and takes the Speaking scores', async () => {

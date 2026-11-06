@@ -18,7 +18,7 @@ import styles from './PaperFrame.module.css';
  *
  * @param {{ session: any, paper: any, examTitle: string, label: string, navigator?: import('react').ReactNode, extras?: import('react').ReactNode,
  *   autoSubmit?: boolean, describe: (remainingMs: number) => string, onSubmit: (options: { auto: boolean }) => Promise<void>,
- *   onAbandon: () => void, children: (clock: { remainingMs: number, paused: boolean }) => import('react').ReactNode }} props
+ *   onAbandon: () => void, children: (clock: { remainingMs: number, paused: boolean, busy: boolean }) => import('react').ReactNode }} props
  */
 export function PaperFrame({ session, paper, examTitle, label, navigator, extras, autoSubmit = true, describe, onSubmit, onAbandon, children }) {
   const api = useApi();
@@ -118,7 +118,7 @@ export function PaperFrame({ session, paper, examTitle, label, navigator, extras
           </Button>
         </div>
       )}
-      <div hidden={paused}>{children({ remainingMs, paused })}</div>
+      <div hidden={paused}>{children({ remainingMs, paused, busy })}</div>
       <ConfirmDialog
         open={confirm}
         title="¿Entregar este paper?"

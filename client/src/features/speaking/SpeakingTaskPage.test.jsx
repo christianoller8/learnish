@@ -152,4 +152,42 @@ describe('SpeakingTaskPage with a microphone', () => {
     await user.click(screen.getByRole('button', { name: 'Reintentar' }));
     await waitFor(() => expect(api.uploadRecording.mock.calls.length).toBeGreaterThanOrEqual(3));
   });
+
+  it('keeps the preview of a failed take alive while it is shown and revokes it once the take is gone', { timeout: 30000 }, async () => {
+    let n = 0;
+    const created = [];
+    const originalCreate = URL.createObjectURL;
+    const originalRevoke = URL.revokeObjectURL;
+    URL.createObjectURL = vi.fn(() => {
+      n += 1;
+      created.push(`blob:take-${n}`);
+      return `blob:take-${n}`;
+    });
+    URL.revokeObjectURL = vi.fn();
+    try {
+      const api = makeApi({ uploadRecording: vi.fn().mockRejectedValueOnce(new Error('sin red')).mockRejectedValueOnce(new Error('sin red')).mockResolvedValue({ recording: { id: 2 }, rewards: { xpGained: 0 } }) });
+      const { unmount } = renderWithApp(<SpeakingTaskPage />, { api, path: '/speaking/task/speaking-p2-001' });
+      const user = userEvent.setup();
+      await user.click(await screen.findByRole('button', { name: 'Empezar la parte' }));
+      await user.click(await screen.findByRole('button', { name: 'Empezar a grabar' }));
+      await user.click(await screen.findByRole('button', { name: 'Parar' }));
+      await user.click(await screen.findByRole('button', { name: 'Siguiente' }));
+      await user.click(await screen.findByRole('button', { name: 'Empezar a grabar' }));
+      await user.click(await screen.findByRole('button', { name: 'Parar' }));
+      await user.click(await screen.findByRole('button', { name: 'Terminar la parte' }));
+      await waitFor(() => expect(created).toHaveLength(2));
+      // Two failed takes are on screen: none of their previews may have been revoked.
+      expect(URL.revokeObjectURL).not.toHaveBeenCalled();
+      // Retrying one removes it: only that preview goes.
+      await user.click(screen.getAllByRole('button', { name: 'Reintentar' })[0]);
+      await waitFor(() => expect(URL.revokeObjectURL).toHaveBeenCalledTimes(1));
+      expect(URL.revokeObjectURL).toHaveBeenCalledWith(created[0]);
+      expect(URL.revokeObjectURL).not.toHaveBeenCalledWith(created[1]);
+      unmount();
+      expect(URL.revokeObjectURL).toHaveBeenCalledWith(created[1]);
+    } finally {
+      URL.createObjectURL = originalCreate;
+      URL.revokeObjectURL = originalRevoke;
+    }
+  });
 });

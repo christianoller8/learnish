@@ -88,6 +88,9 @@ export function useRecorder({ maxMs = 180_000 } = {}) {
   const startedAt = useRef(0);
   const timer = useRef(null);
   const meter = useRef(null);
+  const mounted = useRef(true);
+  const requesting = useRef(false);
+  const token = useRef(0);
   const supported = useMemo(() => typeof MediaRecorder !== 'undefined' && typeof navigator !== 'undefined' && Boolean(navigator.mediaDevices?.getUserMedia), []);
 
   const release = useCallback(() => {
@@ -97,6 +100,7 @@ export function useRecorder({ maxMs = 180_000 } = {}) {
     setLevel(0);
     streamRef.current?.getTracks().forEach((track) => track.stop());
     streamRef.current = null;
+    requesting.current = false;
   }, []);
 
   const stop = useCallback(() => {
@@ -113,9 +117,18 @@ export function useRecorder({ maxMs = 180_000 } = {}) {
       dispatch({ type: 'error', kind: 'unsupported' });
       return false;
     }
+    // One take at a time: ignore a start while the microphone is being asked for or is recording.
+    if (requesting.current) return false;
+    requesting.current = true;
+    const myToken = (token.current += 1);
     dispatch({ type: 'request' });
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (!mounted.current || myToken !== token.current) {
+        // Unmounted (or superseded) while the permission was pending: give the microphone back.
+        stream.getTracks().forEach((track) => track.stop());
+        return false;
+      }
       streamRef.current = stream;
       const mimeType = pickMimeType(MediaRecorder.isTypeSupported?.bind(MediaRecorder));
       const recorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
@@ -159,6 +172,7 @@ export function useRecorder({ maxMs = 180_000 } = {}) {
       }
       return true;
     } catch (error) {
+      if (!mounted.current || myToken !== token.current) return false;
       release();
       dispatch({ type: 'error', kind: errorKind(error) });
       return false;
@@ -167,17 +181,19 @@ export function useRecorder({ maxMs = 180_000 } = {}) {
 
   const reset = useCallback(() => dispatch({ type: 'reset' }), []);
 
-  useEffect(
-    () => () => {
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+      token.current += 1;
       const recorder = recorderRef.current;
       if (recorder && recorder.state !== 'inactive') {
         recorder.onstop = null;
         recorder.stop();
       }
       release();
-    },
-    [release],
-  );
+    };
+  }, [release]);
 
   return { state, level, supported, start, stop, reset };
 }
