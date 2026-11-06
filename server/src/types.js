@@ -5,7 +5,7 @@
 /** @typedef {'reading'|'use-of-english'|'writing'|'listening'|'speaking'} Component */
 /** @typedef {'rue'|'writing'|'listening'|'speaking'} Paper */
 /** @typedef {'rue.p1'|'rue.p2'|'rue.p3'|'rue.p4'|'rue.p5'|'rue.p6'|'rue.p7'|'writing.p1'|'writing.p2'|'listening.p1'|'listening.p2'|'listening.p3'|'listening.p4'|'speaking.p1'|'speaking.p2'|'speaking.p3'|'speaking.p4'|'drill'} TaskType */
-/** @typedef {'practice'|'mock'|'minitest'} Pool */
+/** @typedef {'practice'|'mock'|'minitest'|'generated'} Pool  `generated` only appears in GeneratedTaskRecord. */
 /** @typedef {'practice'|'review'|'minitest'|'mock'} AttemptMode */
 /** @typedef {'choice'|'text'|'kwt'} AnswerFormat */
 /** @typedef {'essay'|'article'|'email'|'letter'|'report'|'review'} Genre */
@@ -32,7 +32,7 @@
 /**
  * @typedef {{ id: string, taskId: string, n: number, component: Component, format: AnswerFormat,
  *   marks: 1|2, key: QuestionKey, explanationEs: string, tags: string[],
- *   reviewMode: 'item'|'task', context: object|null }} QuestionRecord
+ *   reviewMode: 'item'|'task', context: object|null, evidence: string|null }} QuestionRecord
  */
 
 /** @typedef {{ id: string, kind: 'grammar'|'guide', title: string, payload: object, sortOrder: number }} TheoryRecord */
@@ -52,8 +52,45 @@
  * Profile (ARCHITECTURE §4.1 and §0.2).
  * @typedef {{ name: string, examDate: DayKey|null, dailyGoalXp: number, theme: 'system'|'light'|'dark',
  *   motion: 'system'|'reduce'|'full', confetti: boolean, albumSeenAt: number|null, onboardingDone: boolean,
- *   aiConsentAt: number|null, createdAt: number, updatedAt: number }} Profile
+ *   aiConsentAt: number|null, readingSize: 's'|'m'|'l'|'xl', contrast: 'system'|'more', sounds: boolean,
+ *   reminderEnabled: boolean, reminderTime: string, speechConsentAt: number|null, tourDoneAt: number|null,
+ *   targetScale: 160|173|180, weeklySeenWeek: DayKey|null, createdAt: number, updatedAt: number }} Profile
  */
+
+/**
+ * Seals the API key at rest. Synchronous; `decrypt` throws when the stored text cannot be opened (MEJORAS R16).
+ * @typedef {{ name: 'plain'|'dpapi'|'aes-gcm', encrypt(plain: string): string, decrypt(stored: string): string }} SecretCipher
+ */
+
+/**
+ * @typedef {{ attemptId: number, questionId: string, taskId: string, taskTitle: string|null, n: number, component: Component,
+ *   isCorrect: boolean, partial: boolean, answeredAt: number, dayKey: DayKey }} FirstAttemptRow
+ */
+
+/** @typedef {{ lang: 'en-GB'|'en-US'|'en', engine: 'web-speech'|'manual', edited: boolean, confidence: number|null, wordCount: number, savedAt: number }} TranscriptMeta */
+/** @typedef {object} SpeakingFeedback  Structured output of the Speaking review (R19, SPEAKING_FEEDBACK_SCHEMA). */
+/**
+ * What Claude gets to explain a wrong answer (R10).
+ * @typedef {{ taskType: TaskType, component: Component, format: AnswerFormat, instructions: string,
+ *   context: { sentence?: string, options?: string[], stem?: string, keyword?: string, before?: string, after?: string,
+ *     passage?: string, evidence?: string, sentences?: string[], script?: object[] },
+ *   question: { n: number, stem?: string, options?: string[] }, responseText: string, score: number, maxScore: number,
+ *   reason: string|null, correctAnswers: string[], explanationEs: string }} ExplainInput
+ */
+/** @typedef {{ type: 'rue.p1'|'rue.p2'|'rue.p3'|'rue.p4'|'rue.p5', difficulty: 1|2|3, topic: string|null, avoidTitles: string[], repair: { previous: object, issues: string[] }|null }} GenerateInput */
+/**
+ * What Claude gets to review a Speaking attempt (R19).
+ * @typedef {{ taskType: TaskType, part: 1|2|3|4,
+ *   task: { title: string, examinerPrompt?: string, questions?: string[], question?: string, followUp?: string,
+ *     scenes?: { caption: string, description: string }[], centralQuestion?: string, prompts?: string[], decisionQuestion?: string },
+ *   takes: { recordingId: number, promptIndex: number, promptText: string|null, transcript: string, wordCount: number,
+ *     durationMs: number, wordsPerMinute: number, engine: 'web-speech'|'manual', edited: boolean }[] }} SpeakingReviewInput
+ */
+/**
+ * @typedef {{ taskId: string, recordingIds: number[], transcripts: { recordingId: number, promptIndex: number, text: string, wordCount: number }[],
+ *   feedback: SpeakingFeedback, model: string, createdAt: number, dayKey: DayKey }} NewSpeakingAiFeedback
+ */
+/** @typedef {NewSpeakingAiFeedback & { id: number }} SpeakingAiFeedbackRecord */
 
 /** @typedef {{ id: number, taskId: string, mode: AttemptMode, examSessionId: number|null, questionCount: number, answeredCount: number, score: number|null, maxScore: number|null, startedAt: number, finishedAt: number|null }} SessionRecord */
 
@@ -102,7 +139,7 @@
 /** @typedef {object} WritingFeedback  Structured output of the AI review (§6.11). */
 
 /** @typedef {{ taskId: string, part: 1|2|3|4, promptIndex: number, examSessionId: number|null, mimeType: string, durationMs: number, sizeBytes: number, createdAt: number }} NewRecording */
-/** @typedef {NewRecording & { id: number, fileName: string }} RecordingRecord */
+/** @typedef {NewRecording & { id: number, fileName: string, transcript: string|null, transcriptMeta: TranscriptMeta|null }} RecordingRecord */
 /** @typedef {{ scope: 'task'|'exam', taskId: string|null, part: number|null, examSessionId: number|null, scores: object, rawTotal: number, isFirst: boolean, notes: string, createdAt: number, dayKey: DayKey }} NewSpeakingAssessment */
 /** @typedef {NewSpeakingAssessment & { id: number }} SpeakingAssessmentRecord */
 
@@ -129,8 +166,27 @@
  *   level: { level: number, title: string, xpIntoLevel: number, xpForNextLevel: number|null, progress: number, leveledUp: boolean, previousLevel: number },
  *   badgesUnlocked: { id: string, name: string, descriptionEs: string, icon: string, tier: 'bronze'|'silver'|'gold'|'holo', xp: number }[],
  *   sticker: { number: number, taskId: string, pageId: string, pageTitleEs: string, component: Component, score: number|null, maxScore: number|null, variant: AlbumSticker['variant'], isNew: boolean } | null,
- *   streak: { current: number, longest: number, extendedToday: boolean },
+ *   streak: { current: number, longest: number, extendedToday: boolean, freezes: number, freezeEarned: boolean },
+ *   challengesCompleted: { weekStart: DayKey, slot: 1|2|3, kind: string, titleEs: string, xp: number }[],
  *   dailyGoal: { goalXp: number, todayXp: number, met: boolean, justMet: boolean } }} Rewards
+ */
+
+/** @typedef {'explain'|'generate'|'generate_repair'|'speaking'} AiFeature */
+/** @typedef {{ inputTokens: number, outputTokens: number, cacheReadTokens: number, cacheWriteTokens: number }} AiUsage */
+/** @typedef {{ whyWrongEs: string, whyRightEs: string, tipEs: string }} ExplanationPayload */
+/** @typedef {{ weekStart: DayKey, slot: 1|2|3, kind: string, target: number, params: object, xp: number, createdAt: number, completedAt: number|null }} WeeklyChallengeRecord */
+/**
+ * @typedef {{ answers: number, answersByComponent: { reading: number, 'use-of-english': number, listening: number },
+ *   errorReviews: number, vocabReviews: number, writingSubmitted: number, speakingAssessed: number,
+ *   mockPapers: number, minitestsPassed: number }} WeekActivity
+ */
+/**
+ * @typedef {{ id: string, type: TaskType, title: string, difficulty: 1|2|3, tags: string[], topic: string|null,
+ *   source: object, publicPayload: object, warnings: string[], model: string, createdAt: number }} NewGeneratedTask
+ */
+/**
+ * @typedef {TaskRecord & { pool: 'generated', status: 'active'|'flagged', topic: string|null, model: string,
+ *   warnings: string[], flagNote: string|null, createdAt: number, flaggedAt: number|null }} GeneratedTaskRecord
  */
 
 /**
@@ -143,7 +199,9 @@
  *   srs: import('./ports/srs.js').SrsRepository, plans: import('./ports/plans.js').PlanRepository,
  *   writing: import('./ports/writing.js').WritingRepository, speaking: import('./ports/speaking.js').SpeakingRepository,
  *   exams: import('./ports/exams.js').ExamRepository, migration: import('./ports/migration.js').MigrationRepository,
- *   flags: import('./ports/flags.js').FlagRepository }} Adapters
+ *   flags: import('./ports/flags.js').FlagRepository, streakFreezes: import('./ports/streak-freezes.js').StreakFreezeRepository,
+ *   challenges: import('./ports/challenges.js').ChallengeRepository, aiUsage: import('./ports/ai-usage.js').AiUsageRepository,
+ *   generated: import('./ports/generated.js').GeneratedRepository }} Adapters
  */
 
 export {};

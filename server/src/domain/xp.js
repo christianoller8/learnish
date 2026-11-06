@@ -19,6 +19,8 @@ const LABELS = {
   badge: 'Insignia desbloqueada',
   answer_accepted: 'Respuesta aceptada',
   legacy_import: 'Progreso importado de la versión anterior',
+  ai_practice: 'Pregunta de un ejercicio generado por IA',
+  weekly_challenge: 'Reto semanal superado',
 };
 
 export const XP_SOURCES = Object.keys(LABELS);
@@ -53,6 +55,9 @@ const RULES = {
   mock_complete: () => ({ source: 'mock_complete', amount: 100 }),
   daily_goal: () => ({ source: 'daily_goal', amount: GOAL_BONUS_XP }),
   legacy_import: ({ days }) => ({ source: 'legacy_import', amount: Math.min(1000, 10 * days) }),
+  // Generated exercises have keys nobody reviewed, so they pay as review: 4 for a full score, 1 otherwise (R18).
+  ai_practice: ({ score, maxScore }) => ({ source: 'ai_practice', amount: score >= maxScore ? 4 : 1 }),
+  weekly_challenge: ({ xp }) => ({ source: 'weekly_challenge', amount: xp }),
 };
 
 /**

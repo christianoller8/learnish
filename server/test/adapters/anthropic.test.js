@@ -47,7 +47,7 @@ function fakeSdk(behaviours, { retrieve } = {}) {
   });
   const sdk = { beta: { messages: { stream } }, models: { retrieve: retrieve ?? vi.fn(async () => ({ id: 'claude-opus-5-5' })) } };
   const createSdkClient = vi.fn(() => sdk);
-  const client = createAnthropicClient({ model: 'claude-opus-5-5', timeoutMs: 120000, createSdkClient });
+  const client = createAnthropicClient({ createSdkClient });
   return { client, sdk, stream, createSdkClient };
 }
 
@@ -170,7 +170,7 @@ describe('createAnthropicClient.reviewWriting', () => {
       }
     }
     const client = createAnthropicClient({
-      model: 'claude-opus-5-5', AiError: MyAiError,
+      AiError: MyAiError,
       createSdkClient: () => ({ beta: { messages: { stream: () => ({ finalMessage: async () => { throw sdkError(401); } }) } } }),
     });
     const error = await client.reviewWriting(input(), KEY).catch((e) => e);
@@ -189,7 +189,7 @@ describe('createAnthropicClient.reviewWriting', () => {
 describe('createAnthropicClient.testKey', () => {
   it('is ok when the model can be retrieved', async () => {
     const { client, sdk, createSdkClient } = fakeSdk([message()]);
-    expect(await client.testKey(KEY)).toEqual({ ok: true });
+    expect(await client.testKey(KEY)).toEqual({ ok: true, unavailableModels: [] });
     expect(sdk.models.retrieve).toHaveBeenCalledWith('claude-opus-5-5');
     expect(createSdkClient).toHaveBeenCalledWith({ apiKey: KEY, timeoutMs: 120000 });
   });
