@@ -32,7 +32,7 @@
 /**
  * @typedef {{ id: string, taskId: string, n: number, component: Component, format: AnswerFormat,
  *   marks: 1|2, key: QuestionKey, explanationEs: string, tags: string[],
- *   reviewMode: 'item'|'task', context: object|null }} QuestionRecord
+ *   reviewMode: 'item'|'task', context: object|null, evidence: string|null }} QuestionRecord
  */
 
 /** @typedef {{ id: string, kind: 'grammar'|'guide', title: string, payload: object, sortOrder: number }} TheoryRecord */
@@ -52,8 +52,28 @@
  * Profile (ARCHITECTURE §4.1 and §0.2).
  * @typedef {{ name: string, examDate: DayKey|null, dailyGoalXp: number, theme: 'system'|'light'|'dark',
  *   motion: 'system'|'reduce'|'full', confetti: boolean, albumSeenAt: number|null, onboardingDone: boolean,
- *   aiConsentAt: number|null, createdAt: number, updatedAt: number }} Profile
+ *   aiConsentAt: number|null, readingSize: 's'|'m'|'l'|'xl', contrast: 'system'|'more', sounds: boolean,
+ *   reminderEnabled: boolean, reminderTime: string, speechConsentAt: number|null, tourDoneAt: number|null,
+ *   targetScale: 160|173|180, weeklySeenWeek: DayKey|null, createdAt: number, updatedAt: number }} Profile
  */
+
+/**
+ * Seals the API key at rest. Synchronous; `decrypt` throws when the stored text cannot be opened (MEJORAS R16).
+ * @typedef {{ name: 'plain'|'dpapi'|'aes-gcm', encrypt(plain: string): string, decrypt(stored: string): string }} SecretCipher
+ */
+
+/**
+ * @typedef {{ attemptId: number, questionId: string, taskId: string, taskTitle: string|null, n: number, component: Component,
+ *   isCorrect: boolean, partial: boolean, answeredAt: number, dayKey: DayKey }} FirstAttemptRow
+ */
+
+/** @typedef {{ lang: 'en-GB'|'en-US'|'en', engine: 'web-speech'|'manual', edited: boolean, confidence: number|null, wordCount: number, savedAt: number }} TranscriptMeta */
+/** @typedef {object} SpeakingFeedback  Structured output of the Speaking review (R19, SPEAKING_FEEDBACK_SCHEMA). */
+/**
+ * @typedef {{ taskId: string, recordingIds: number[], transcripts: { recordingId: number, promptIndex: number, text: string, wordCount: number }[],
+ *   feedback: SpeakingFeedback, model: string, createdAt: number, dayKey: DayKey }} NewSpeakingAiFeedback
+ */
+/** @typedef {NewSpeakingAiFeedback & { id: number }} SpeakingAiFeedbackRecord */
 
 /** @typedef {{ id: number, taskId: string, mode: AttemptMode, examSessionId: number|null, questionCount: number, answeredCount: number, score: number|null, maxScore: number|null, startedAt: number, finishedAt: number|null }} SessionRecord */
 
@@ -102,7 +122,7 @@
 /** @typedef {object} WritingFeedback  Structured output of the AI review (§6.11). */
 
 /** @typedef {{ taskId: string, part: 1|2|3|4, promptIndex: number, examSessionId: number|null, mimeType: string, durationMs: number, sizeBytes: number, createdAt: number }} NewRecording */
-/** @typedef {NewRecording & { id: number, fileName: string }} RecordingRecord */
+/** @typedef {NewRecording & { id: number, fileName: string, transcript: string|null, transcriptMeta: TranscriptMeta|null }} RecordingRecord */
 /** @typedef {{ scope: 'task'|'exam', taskId: string|null, part: number|null, examSessionId: number|null, scores: object, rawTotal: number, isFirst: boolean, notes: string, createdAt: number, dayKey: DayKey }} NewSpeakingAssessment */
 /** @typedef {NewSpeakingAssessment & { id: number }} SpeakingAssessmentRecord */
 

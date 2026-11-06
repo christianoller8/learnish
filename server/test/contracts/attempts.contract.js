@@ -358,5 +358,104 @@ export function runAttemptsContract(label, makeAdapters) {
         expect(adapters.attempts.topWrongTags({ sinceDay: day(1), limit: 1 })).toHaveLength(1);
       });
     });
+
+    describe('v2.1 progress queries', () => {
+      /** One first attempt on a fixture question with the given outcome. */
+      const first = (adapters, questionId, over = {}) => {
+        const sessionId = openSession(adapters, adapters.content.getQuestion(questionId).taskId);
+        return adapters.attempts.insertAttempt(attemptFor(adapters, sessionId, questionId, over));
+      };
+
+      describe('listFirstAttempts', () => {
+        it('returns first attempts only, with the task title and the question number', () => {
+          const { adapters } = use();
+          const id = first(adapters, 'rue-p2-001.3', { score: 0, isCorrect: false, answeredAt: T0 + 5, dayKey: day(4) });
+          const sessionId = openSession(adapters, 'rue-p2-001');
+          adapters.attempts.insertAttempt(attemptFor(adapters, sessionId, 'rue-p2-001.4', { isFirstAttempt: false }));
+          expect(adapters.attempts.listFirstAttempts({ limit: 10 })).toEqual([{
+            attemptId: id, questionId: 'rue-p2-001.3', taskId: 'rue-p2-001', taskTitle: 'A day out with the cousins', n: 3,
+            component: 'use-of-english', isCorrect: false, partial: false, answeredAt: T0 + 5, dayKey: day(4),
+          }]);
+        });
+
+        it('marks a half-credit answer as partial, not correct', () => {
+          const { adapters } = use();
+          const question = adapters.content.listQuestions('rue-p4-001').find((q) => q.marks === 2);
+          first(adapters, question.id, { score: 1, isCorrect: false });
+          const [row] = adapters.attempts.listFirstAttempts({ limit: 5 });
+          expect(row).toMatchObject({ questionId: question.id, isCorrect: false, partial: true });
+        });
+
+        it('takes the most recent ones and returns them oldest first', () => {
+          const { adapters } = use();
+          first(adapters, 'rue-p2-001.1', { answeredAt: T0 + 10 });
+          first(adapters, 'rue-p2-001.2', { answeredAt: T0 + 30 });
+          first(adapters, 'rue-p2-001.3', { answeredAt: T0 + 20 });
+          expect(adapters.attempts.listFirstAttempts({ limit: 2 }).map((r) => r.questionId)).toEqual(['rue-p2-001.3', 'rue-p2-001.2']);
+          expect(adapters.attempts.listFirstAttempts({ limit: 10 }).map((r) => r.questionId)).toEqual(['rue-p2-001.1', 'rue-p2-001.3', 'rue-p2-001.2']);
+        });
+
+        it('breaks ties by id', () => {
+          const { adapters } = use();
+          first(adapters, 'rue-p2-001.1', { answeredAt: T0 });
+          first(adapters, 'rue-p2-001.2', { answeredAt: T0 });
+          expect(adapters.attempts.listFirstAttempts({ limit: 10 }).map((r) => r.questionId)).toEqual(['rue-p2-001.1', 'rue-p2-001.2']);
+        });
+
+        it('filters by component and by first day', () => {
+          const { adapters } = use();
+          first(adapters, 'rue-p2-001.1', { dayKey: day(1) });
+          first(adapters, 'rue-p2-001.2', { dayKey: day(6) });
+          first(adapters, 'rue-p5-001.1', { dayKey: day(6) });
+          first(adapters, 'listening-p1-001.1', { dayKey: day(6) });
+          expect(adapters.attempts.listFirstAttempts({ component: 'use-of-english', limit: 10 }).map((r) => r.questionId)).toEqual(['rue-p2-001.1', 'rue-p2-001.2']);
+          expect(adapters.attempts.listFirstAttempts({ component: 'reading', limit: 10 }).map((r) => r.questionId)).toEqual(['rue-p5-001.1']);
+          expect(adapters.attempts.listFirstAttempts({ sinceDay: day(6), limit: 10 })).toHaveLength(3);
+          expect(adapters.attempts.listFirstAttempts({ component: 'listening', sinceDay: day(7), limit: 10 })).toEqual([]);
+        });
+
+        it('is empty without attempts', () => {
+          expect(use().adapters.attempts.listFirstAttempts({ limit: 10 })).toEqual([]);
+        });
+      });
+
+      describe('firstAttemptsByWeek', () => {
+        // 2026-10-05 is a Monday.
+        it('groups first attempts by Monday of their day and by component', () => {
+          const { adapters } = use();
+          first(adapters, 'rue-p2-001.1', { dayKey: '2026-10-05', score: 1 }); // Monday
+          first(adapters, 'rue-p2-001.2', { dayKey: '2026-10-11', score: 0, isCorrect: false }); // Sunday of the same week
+          first(adapters, 'rue-p5-001.1', { dayKey: '2026-10-07' });
+          first(adapters, 'rue-p2-001.3', { dayKey: '2026-10-12' }); // next Monday
+          expect(adapters.attempts.firstAttemptsByWeek()).toEqual([
+            { weekStart: '2026-10-05', component: 'reading', score: 2, maxScore: 2, count: 1 },
+            { weekStart: '2026-10-05', component: 'use-of-english', score: 1, maxScore: 2, count: 2 },
+            { weekStart: '2026-10-12', component: 'use-of-english', score: 1, maxScore: 1, count: 1 },
+          ]);
+        });
+
+        it('ignores repeated attempts and honours sinceDay', () => {
+          const { adapters } = use();
+          first(adapters, 'rue-p2-001.1', { dayKey: '2026-09-30' });
+          first(adapters, 'rue-p2-001.2', { dayKey: '2026-10-06' });
+          const sessionId = openSession(adapters, 'rue-p2-001');
+          adapters.attempts.insertAttempt(attemptFor(adapters, sessionId, 'rue-p2-001.3', { isFirstAttempt: false, dayKey: '2026-10-06' }));
+          expect(adapters.attempts.firstAttemptsByWeek({ sinceDay: '2026-10-01' })).toEqual([
+            { weekStart: '2026-10-05', component: 'use-of-english', score: 1, maxScore: 1, count: 1 },
+          ]);
+          expect(adapters.attempts.firstAttemptsByWeek()).toHaveLength(2);
+        });
+
+        it('puts a Sunday in the week that started the Monday before', () => {
+          const { adapters } = use();
+          first(adapters, 'rue-p2-001.1', { dayKey: '2026-11-01' }); // Sunday
+          expect(adapters.attempts.firstAttemptsByWeek()[0].weekStart).toBe('2026-10-26');
+        });
+
+        it('is empty without attempts', () => {
+          expect(use().adapters.attempts.firstAttemptsByWeek()).toEqual([]);
+        });
+      });
+    });
   });
 }

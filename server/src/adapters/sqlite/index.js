@@ -1,4 +1,5 @@
 // Public entry points of the SQLite adapters (ARCHITECTURE §3.1).
+import { plainCipher } from './cipher.js';
 import { createAiUsageRepository } from './repositories/ai-usage.js';
 import { createAttemptRepository } from './repositories/attempts.js';
 import { createChallengeRepository } from './repositories/challenges.js';
@@ -15,6 +16,7 @@ import { createStreakFreezeRepository } from './repositories/streak-freezes.js';
 import { createWritingRepository } from './repositories/writing.js';
 
 export { openDatabase } from './driver.js';
+export { plainCipher } from './cipher.js';
 export { migrate, hasPendingMigrations, latestMigrationVersion, schemaVersion } from './migrate.js';
 export { backupDatabase } from './backup.js';
 export { extensionForMime } from './repositories/speaking.js';
@@ -26,17 +28,18 @@ export { extensionForMime } from './repositories/speaking.js';
  * repositories (`STALE_DRAFT`, `NOT_FOUND`) are instances of it. Without it, the adapters' own class
  * with the same `code` / `message` / `details` fields is used.
  * @param {import('./driver.js').Db} db
- * @param {{ clock: import('../../ports/clock.js').Clock, DomainError?: new (code: string, message: string, details?: object) => Error }} options
+ * `cipher` seals the API key at rest; it defaults to `plainCipher` (see cipher.js).
+ * @param {{ clock: import('../../ports/clock.js').Clock, DomainError?: new (code: string, message: string, details?: object) => Error, cipher?: import('../../types.js').SecretCipher }} options
  * @returns {import('../../types.js').Adapters}
  */
-export function createSqliteAdapters(db, { clock, DomainError }) {
+export function createSqliteAdapters(db, { clock, DomainError, cipher = plainCipher }) {
   const errors = DomainError ? { DomainError } : {};
   return {
     uow: createUnitOfWork(db),
     kv: createKvRepository(db),
     content: createContentRepository(db),
     profile: createProfileRepository(db, { clock }),
-    secrets: createSecretRepository(db),
+    secrets: createSecretRepository(db, { cipher }),
     attempts: createAttemptRepository(db),
     theory: createTheoryProgressRepository(db),
     studyDays: createStudyDayRepository(db),

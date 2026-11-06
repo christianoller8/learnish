@@ -12,10 +12,22 @@ describe('ports', () => {
 
   it('has the shape agreed with the DB agent', () => {
     expect(PORT_METHODS.attempts).toContain('hasAnyAttempt');
-    expect(PORT_METHODS.attempts).toHaveLength(22);
+    expect(PORT_METHODS.attempts).toHaveLength(24);
     expect(PORT_METHODS.profile).toEqual(['get', 'update']);
     expect(PORT_METHODS.uow).toEqual(['transaction']);
     expect(PORT_METHODS.ai).toEqual(['reviewWriting', 'testKey']);
+  });
+
+  it('lists the v2.1 ports and the methods they add to the existing ones', () => {
+    expect(PORT_METHODS.streakFreezes).toEqual(['listEarnedDays', 'listUsedDays', 'balance', 'earn', 'use']);
+    expect(PORT_METHODS.challenges).toEqual(['getWeek', 'createWeek', 'complete', 'listWeeks', 'weekActivity']);
+    expect(PORT_METHODS.aiUsage).toHaveLength(8);
+    expect(PORT_METHODS.generated).toContain('nextSequence');
+    for (const key of ['streakFreezes', 'challenges', 'aiUsage', 'generated']) expect(SYNC_ADAPTER_KEYS).toContain(key);
+    expect(PORT_METHODS.secrets).toContain('ensureEncrypted');
+    expect(PORT_METHODS.content).toContain('listSearchTerms');
+    expect(PORT_METHODS.attempts).toEqual(expect.arrayContaining(['listFirstAttempts', 'firstAttemptsByWeek']));
+    expect(PORT_METHODS.speaking).toEqual(expect.arrayContaining(['saveTranscript', 'insertAiFeedback', 'listAiFeedback']));
   });
 
   it('types.js has no runtime exports', () => {
