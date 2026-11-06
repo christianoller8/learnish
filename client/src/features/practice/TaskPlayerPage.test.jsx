@@ -146,6 +146,42 @@ describe('TaskPlayerPage: multiple choice', () => {
   });
 });
 
+describe('TaskPlayerPage: AI generated tasks (R18)', () => {
+  const generated = (status = 'active') => ({ ...mcq, origin: 'generated', generated: { status, model: 'claude-opus-5-5', createdAt: 1, topic: null, flagNote: null, warnings: [] } });
+
+  it('marks a generated task as not reviewed', async () => {
+    renderWithApp(<TaskPlayerPage />, { api: makeApi(generated()), path: '/practice/task/rue-p1-ai-0001' });
+    expect(await screen.findByText('Generado por IA · sin revisar')).toBeInTheDocument();
+  });
+
+  it('says it is flagged once the learner flagged it', async () => {
+    renderWithApp(<TaskPlayerPage />, { api: makeApi(generated('flagged')), path: '/practice/task/rue-p1-ai-0001' });
+    expect(await screen.findByText('Marcado')).toBeInTheDocument();
+    expect(screen.queryByText('Generado por IA · sin revisar')).not.toBeInTheDocument();
+  });
+
+  it('has no pill on curated content', async () => {
+    renderWithApp(<TaskPlayerPage />, { api: makeApi({ ...mcq, origin: 'content', generated: null }), path: '/practice/task/rue-p1-001' });
+    await screen.findByRole('radiogroup', { name: 'Opciones del hueco 1' });
+    expect(screen.queryByText(/Generado por IA/)).not.toBeInTheDocument();
+  });
+
+  it('tells in the results that generated tasks give no sticker and do not count', async () => {
+    const api = makeApi(generated(), {
+      submitAnswers: vi.fn(async (_s, answers) => ({ results: [grade(answers[0].questionId, true, { correctAnswer: { choice: 0 }, isFirstAttempt: false, canAccept: false })], rewards: { xpGained: 4 } })),
+      finishPracticeSession: vi.fn(async () => ({ session: { id: 7, score: 2, maxScore: 2 }, rewards: { xpGained: 2, items: [] } })),
+    });
+    renderWithApp(<TaskPlayerPage />, { api, path: '/practice/task/rue-p1-ai-0001' });
+    const user = userEvent.setup();
+    await user.click(within(await screen.findByRole('radiogroup', { name: 'Opciones del hueco 1' })).getByRole('radio', { name: /^A. take/ }));
+    await screen.findByText('Correcto.');
+    await user.click(screen.getByRole('button', { name: /^Hueco 2/ }));
+    await user.click(within(await screen.findByRole('radiogroup', { name: 'Opciones del hueco 2' })).getByRole('radio', { name: /^A\. have/ }));
+    await user.click(await screen.findByRole('button', { name: 'Ver resultados' }));
+    expect(await screen.findByText('Los ejercicios generados no dan cromo ni cuentan para tus estadísticas.')).toBeInTheDocument();
+  });
+});
+
 describe('TaskPlayerPage: mini-test mode', () => {
   const miniTest = {
     task: {

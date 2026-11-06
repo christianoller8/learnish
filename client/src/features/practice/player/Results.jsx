@@ -47,14 +47,14 @@ function Stage({ page, wonNumber, component, won, taskPart }) {
  *
  * @param {{
  *   title: string, summary: { score: number, max: number, correct: number, total: number, ratio: number },
- *   rewards: any, albumPage: any, component: string, taskPart: string, stickerWon: boolean,
+ *   rewards: any, albumPage: any, component: string, taskPart: string, stickerWon: boolean, generated?: boolean,
  *   mode: string, questions: { id: string, n: number, format: string }[], results: Record<string, any>,
  *   optionTextsOf: (questionId: string) => string[] | undefined,
  *   best: { score: number, max: number } | null,
  *   actions: import('react').ReactNode,
  * }} props
  */
-export function Results({ summary, rewards, albumPage, component, taskPart, stickerWon, mode, questions, results, optionTextsOf, best, actions }) {
+export function Results({ summary, rewards, albumPage, component, taskPart, stickerWon, generated = false, mode, questions, results, optionTextsOf, best, actions }) {
   const percent = Math.round(summary.ratio * 100);
   const passed = mode === 'minitest' && summary.ratio >= 0.8;
   const sticker = rewards?.sticker ?? null;
@@ -81,7 +81,11 @@ export function Results({ summary, rewards, albumPage, component, taskPart, stic
         <div className={styles.stage} data-sticker-stage>
           <p className={styles.noSticker}>
             <Icon name="album" size={20} />
-            {best ? `Tu mejor nota sigue siendo ${best.score}/${best.max}.` : 'Sin cromo nuevo en este intento.'}
+            {generated
+              ? 'Los ejercicios generados no dan cromo ni cuentan para tus estadísticas.'
+              : best
+                ? `Tu mejor nota sigue siendo ${best.score}/${best.max}.`
+                : 'Sin cromo nuevo en este intento.'}
           </p>
         </div>
       )}

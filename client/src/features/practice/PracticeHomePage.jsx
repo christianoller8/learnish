@@ -116,6 +116,14 @@ export default function PracticeHomePage() {
       <p className={`t-lead ${styles.lead}`}>Cada parte del examen es una página del álbum. Termina una tarea y su cromo se pega en su hueco.</p>
       <Tabs label="Paper" value={paper} onChange={(value) => setParams({ paper: value })} items={tabs} idBase={ID_BASE} className={styles.tabs} />
 
+      {paper === 'rue' && (
+        <p className={styles.generatedLink}>
+          <Button variant="ghost" size="sm" icon="sparkles" href="/practice/generated">
+            Ejercicios generados por IA
+          </Button>
+        </p>
+      )}
+
       <div role="tabpanel" id={tabPanelId(ID_BASE, paper)} aria-labelledby={tabId(ID_BASE, paper)} className={styles.panel}>
         {error ? (
           <Banner

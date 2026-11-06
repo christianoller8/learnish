@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRoute } from 'wouter';
-import { AnimatedNumber, Banner, Button, Coin, ConfirmDialog, EmptyState, Skeleton } from '../../design/index.js';
+import { AnimatedNumber, Banner, Button, Coin, ConfirmDialog, EmptyState, Icon, Pill, Skeleton } from '../../design/index.js';
 import { errorMessage, ApiError } from '../../lib/api/errors.js';
 import { navigate } from '../../lib/router/hashLocation.js';
 import { useQueryParams } from '../../lib/router/useQueryParams.js';
@@ -35,8 +35,21 @@ function XpBadge() {
   );
 }
 
+/** Marks an AI generated task: not reviewed (or flagged by the learner) and outside the statistics. */
+export function GeneratedPill({ generated }) {
+  const flagged = generated?.status === 'flagged';
+  return (
+    <span className={styles.generated} data-generated>
+      <Pill kind={flagged ? 'progress' : 'new'}>
+        <Icon name="sparkles" size={14} />
+        {flagged ? 'Marcado' : 'Generado por IA · sin revisar'}
+      </Pill>
+    </span>
+  );
+}
+
 /** The player proper: header, body, confirmations, results. Remounted per task and mode. */
-function Player({ task, progress, mode, returnTo }) {
+function Player({ task, progress, mode, returnTo, origin = 'content', generated = null }) {
   const play = useTaskPlay({ task, mode });
   const { questions, state } = play;
   const album = useAlbum();
@@ -124,6 +137,7 @@ function Player({ task, progress, mode, returnTo }) {
           component={componentId}
           taskPart={task.type === 'drill' ? 'Teoría' : info.part}
           stickerWon={Boolean(finished.rewards?.sticker)}
+          generated={origin === 'generated'}
           mode={mode}
           questions={questions}
           results={state.results}
@@ -164,6 +178,7 @@ function Player({ task, progress, mode, returnTo }) {
         navigator={<Navigator items={items} current={state.current} onSelect={play.setCurrent} label={task.type === 'rue.p6' ? 'Huecos' : 'Preguntas'} />}
         right={
           <>
+            {origin === 'generated' && <GeneratedPill generated={generated} />}
             <span className={styles.progress} aria-live="polite">
               {answeredCount} de {questions.length}
             </span>
@@ -260,5 +275,5 @@ export default function TaskPlayerPage() {
       </div>
     );
   }
-  return <Player key={`${task.id}:${mode}`} task={task} progress={query.data.progress} mode={mode} returnTo={returnTo} />;
+  return <Player key={`${task.id}:${mode}`} task={task} progress={query.data.progress} mode={mode} returnTo={returnTo} origin={query.data.origin} generated={query.data.generated} />;
 }
