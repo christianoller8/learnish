@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mock1-speaking-p4",
+  "type": "speaking.p4",
+  "pool": "mock",
+  "title": "Exercise and daily life",
+  "difficulty": 2,
+  "tags": [
+    "sport",
+    "health"
+  ],
+  "instructions": "Answer the examiner's questions about the topic you discussed.",
+  "instructionsEs": "Responde a las preguntas del examinador sobre el tema.",
+  "relatedTaskId": "mock1-speaking-p3",
+  "questions": [
+    "Do you think children do enough exercise nowadays?",
+    "Is it better to exercise alone or with other people?",
+    "How can employers help workers stay fit?",
+    "Do you think professional sportspeople are paid too much?"
+  ]
+}

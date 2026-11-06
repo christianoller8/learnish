@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "id": "grammar-conditionals",
+  "kind": "grammar",
+  "title": "Conditionals",
+  "titleEs": "Condicionales",
+  "summaryEs": "Los cuatro tipos de condicional y cómo elegir el tiempo verbal de cada cláusula.",
+  "level": "B2",
+  "tags": [
+    "conditionals"
+  ],
+  "examRelevance": [
+    "rue.p4",
+    "drill"
+  ],
+  "sections": [
+    {
+      "heading": "Zero and first conditional",
+      "headingEs": "Condicional cero y primero",
+      "paragraphsEs": [
+        "El condicional cero expresa hechos que siempre ocurren; el primero, situaciones reales en el futuro. Ambos usan presente simple tras **if**."
+      ],
+      "bullets": [
+        "Zero: if + present, present",
+        "First: if + present, will + infinitivo"
+      ],
+      "examples": [
+        {
+          "en": "If you heat ice, it melts.",
+          "es": "Si calientas hielo, se derrite."
+        },
+        {
+          "en": "If it rains, we will stay at home.",
+          "es": "Si llueve, nos quedaremos en casa.",
+          "note": "No se usa will tras if."
+        }
+      ]
+    },
+    {
+      "heading": "Second and third conditional",
+      "headingEs": "Condicional segundo y tercero",
+      "paragraphsEs": [
+        "El segundo habla de situaciones irreales en presente; el tercero, de situaciones imposibles en el pasado. Fíjate en el tiempo de cada cláusula."
+      ],
+      "table": {
+        "columns": [
+          "Tipo",
+          "If-clause",
+          "Resultado"
+        ],
+        "rows": [
+          [
+            "Second",
+            "past simple",
+            "would + infinitivo"
+          ],
+          [
+            "Third",
+            "past perfect",
+            "would have + participio"
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "en": "If I were you, I would apologise.",
+          "es": "Si yo fuera tú, pediría perdón."
+        }
+      ]
+    }
+  ],
+  "commonMistakes": [
+    {
+      "wrong": "If it will rain, we will stay.",
+      "right": "If it rains, we will stay.",
+      "whyEs": "Tras if no se usa will en el primer condicional."
+    },
+    {
+      "wrong": "If I would have time, I would help.",
+      "right": "If I had time, I would help.",
+      "whyEs": "La cláusula con if lleva pasado simple, no would."
+    },
+    {
+      "wrong": "If she had known, she would come.",
+      "right": "If she had known, she would have come.",
+      "whyEs": "El tercer condicional necesita would have + participio."
+    }
+  ],
+  "examTipsEs": [
+    "En Use of English parte 4 fíjate en el tiempo verbal que pide cada cláusula.",
+    "Con unless, la frase ya es negativa: no añadas not."
+  ],
+  "miniTestTaskId": "mt-conditionals"
+}

@@ -1,0 +1,85 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "vocab-deck.json",
+  "title": "Vocabulary deck",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "deck": {
+      "enum": [
+        "collocations",
+        "phrasal-verbs",
+        "word-formation"
+      ]
+    },
+    "title": {
+      "$ref": "common.json#/definitions/nonEmpty"
+    },
+    "titleEs": {
+      "$ref": "common.json#/definitions/nonEmpty"
+    },
+    "descriptionEs": {
+      "$ref": "common.json#/definitions/nonEmpty"
+    },
+    "cards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(col|pv|wf)-[0-9]{3}$"
+          },
+          "front": {
+            "$ref": "common.json#/definitions/nonEmpty"
+          },
+          "back": {
+            "$ref": "common.json#/definitions/nonEmpty"
+          },
+          "meaningEs": {
+            "$ref": "common.json#/definitions/nonEmpty"
+          },
+          "example": {
+            "$ref": "common.json#/definitions/nonEmpty"
+          },
+          "family": {
+            "type": "array",
+            "items": {
+              "$ref": "common.json#/definitions/nonEmpty"
+            },
+            "minItems": 1
+          },
+          "notesEs": {
+            "$ref": "common.json#/definitions/nonEmpty"
+          },
+          "tags": {
+            "$ref": "common.json#/definitions/tags"
+          },
+          "difficulty": {
+            "$ref": "common.json#/definitions/difficulty"
+          }
+        },
+        "required": [
+          "id",
+          "front",
+          "back",
+          "meaningEs",
+          "example"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "deck",
+    "title",
+    "titleEs",
+    "descriptionEs",
+    "cards"
+  ],
+  "additionalProperties": false
+}

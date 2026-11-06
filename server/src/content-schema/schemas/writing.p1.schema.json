@@ -1,0 +1,117 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "writing.p1.json",
+  "title": "Writing Part 1 (essay)",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "examFormat": {
+      "const": "fce-2015"
+    },
+    "id": {
+      "$ref": "common.json#/definitions/id"
+    },
+    "type": {
+      "const": "writing.p1"
+    },
+    "pool": {
+      "enum": [
+        "practice",
+        "mock"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 80
+    },
+    "difficulty": {
+      "$ref": "common.json#/definitions/difficulty"
+    },
+    "tags": {
+      "$ref": "common.json#/definitions/tags"
+    },
+    "instructions": {
+      "$ref": "common.json#/definitions/nonEmpty"
+    },
+    "instructionsEs": {
+      "$ref": "common.json#/definitions/nonEmpty"
+    },
+    "genre": {
+      "const": "essay"
+    },
+    "question": {
+      "$ref": "common.json#/definitions/nonEmpty"
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "$ref": "common.json#/definitions/nonEmpty"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "targetReader": {
+      "const": "teacher"
+    },
+    "register": {
+      "enum": [
+        "neutral",
+        "formal"
+      ]
+    },
+    "context": {
+      "$ref": "common.json#/definitions/nonEmpty"
+    },
+    "wordRange": {
+      "const": [
+        140,
+        190
+      ]
+    },
+    "modelAnswer": {
+      "$ref": "common.json#/definitions/modelAnswer"
+    },
+    "usefulLanguage": {
+      "type": "array",
+      "items": {
+        "$ref": "common.json#/definitions/nonEmpty"
+      },
+      "minItems": 3,
+      "maxItems": 10
+    },
+    "checklistEs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.json#/definitions/nonEmpty"
+      },
+      "minItems": 3,
+      "maxItems": 8
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "examFormat",
+    "id",
+    "type",
+    "pool",
+    "title",
+    "difficulty",
+    "tags",
+    "instructions",
+    "instructionsEs",
+    "genre",
+    "question",
+    "notes",
+    "context",
+    "targetReader",
+    "register",
+    "wordRange",
+    "modelAnswer",
+    "usefulLanguage",
+    "checklistEs"
+  ],
+  "additionalProperties": false
+}

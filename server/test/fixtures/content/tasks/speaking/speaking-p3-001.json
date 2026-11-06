@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "speaking-p3-001",
+  "type": "speaking.p3",
+  "pool": "practice",
+  "title": "Encouraging people to be active",
+  "difficulty": 2,
+  "tags": [
+    "sport"
+  ],
+  "instructions": "Discuss the question with your partner and reach a decision.",
+  "instructionsEs": "Habla con tu compañero y llegad a una decisión.",
+  "examinerPrompt": "Now I would like you to talk about something together for about two minutes.",
+  "centralQuestion": "How can a town encourage people to be more active?",
+  "prompts": [
+    "Sports centres",
+    "Cycle lanes",
+    "Public parks",
+    "School programmes",
+    "Local festivals"
+  ],
+  "decisionQuestion": "Which two ideas would be the most effective?",
+  "partnerLines": [
+    "I think cycle lanes are a great start.",
+    "That is a good point, but what about the cost?"
+  ],
+  "usefulLanguage": [
+    "What do you think?",
+    "I agree up to a point",
+    "Shall we choose"
+  ]
+}

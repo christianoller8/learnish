@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "speaking-p1-001",
+  "type": "speaking.p1",
+  "pool": "practice",
+  "title": "Free time",
+  "difficulty": 1,
+  "tags": [
+    "culture"
+  ],
+  "instructions": "The examiner asks you some questions about yourself.",
+  "instructionsEs": "El examinador te hace preguntas personales.",
+  "topic": "Free time",
+  "examinerIntro": "Good morning. My name is Sam and this is my colleague. And your names are?",
+  "questions": [
+    "What do you like doing in your free time?",
+    "Do you prefer spending time alone or with other people?",
+    "What did you do last weekend?",
+    "Is there a hobby you would like to try?",
+    "How much time do you spend using your phone each day?",
+    "Do you think people have enough free time nowadays?"
+  ]
+}

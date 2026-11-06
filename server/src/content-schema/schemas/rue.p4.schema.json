@@ -1,0 +1,113 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "rue.p4.json",
+  "title": "Reading and Use of English Part 4",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "examFormat": {
+      "const": "fce-2015"
+    },
+    "id": {
+      "$ref": "common.json#/definitions/id"
+    },
+    "type": {
+      "const": "rue.p4"
+    },
+    "pool": {
+      "enum": [
+        "practice",
+        "mock"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 80
+    },
+    "difficulty": {
+      "$ref": "common.json#/definitions/difficulty"
+    },
+    "tags": {
+      "$ref": "common.json#/definitions/tags"
+    },
+    "instructions": {
+      "$ref": "common.json#/definitions/nonEmpty"
+    },
+    "instructionsEs": {
+      "$ref": "common.json#/definitions/nonEmpty"
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "n": {
+            "$ref": "common.json#/definitions/questionNumber"
+          },
+          "sentence": {
+            "$ref": "common.json#/definitions/nonEmpty"
+          },
+          "keyword": {
+            "$ref": "common.json#/definitions/keyword"
+          },
+          "before": {
+            "type": "string"
+          },
+          "after": {
+            "type": "string"
+          },
+          "answers": {
+            "$ref": "common.json#/definitions/answers"
+          },
+          "chunks": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "common.json#/definitions/nonEmpty"
+              },
+              "minItems": 1
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "explanationEs": {
+            "$ref": "common.json#/definitions/explanationEs"
+          },
+          "tags": {
+            "$ref": "common.json#/definitions/tags"
+          }
+        },
+        "required": [
+          "n",
+          "sentence",
+          "keyword",
+          "before",
+          "after",
+          "answers",
+          "explanationEs"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 6,
+      "maxItems": 6
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "examFormat",
+    "id",
+    "type",
+    "pool",
+    "title",
+    "difficulty",
+    "tags",
+    "instructions",
+    "instructionsEs",
+    "questions"
+  ],
+  "additionalProperties": false
+}

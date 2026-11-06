@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "deck": "phrasal-verbs",
+  "title": "Phrasal verbs",
+  "titleEs": "Verbos compuestos",
+  "descriptionEs": "Phrasal verbs frecuentes en el examen B2 First.",
+  "cards": [
+    {
+      "id": "pv-001",
+      "front": "put off",
+      "back": "postpone; delay",
+      "meaningEs": "aplazar",
+      "example": "We had to put off the meeting until Monday.",
+      "notesEs": "Separable: put it off.",
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "pv-002",
+      "front": "carry out",
+      "back": "do; perform",
+      "meaningEs": "llevar a cabo",
+      "example": "Scientists carried out a series of experiments.",
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "pv-003",
+      "front": "look into",
+      "back": "investigate",
+      "meaningEs": "investigar",
+      "example": "The police are looking into the robbery.",
+      "notesEs": "No separable.",
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "pv-004",
+      "front": "come up with",
+      "back": "think of an idea",
+      "meaningEs": "ocurrírsele a uno",
+      "example": "She came up with a brilliant solution.",
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "pv-005",
+      "front": "give up",
+      "back": "stop trying; quit",
+      "meaningEs": "rendirse; dejar",
+      "example": "He gave up smoking last year.",
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "difficulty": 1
+    }
+  ]
+}

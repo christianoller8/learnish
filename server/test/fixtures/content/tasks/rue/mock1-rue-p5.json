@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mock1-rue-p5",
+  "type": "rue.p5",
+  "pool": "mock",
+  "title": "From accountant to baker",
+  "difficulty": 2,
+  "tags": [
+    "work"
+  ],
+  "instructions": "For questions 31–36, choose the answer (A, B, C or D) which you think fits best according to the text.",
+  "instructionsEs": "Lee el texto y elige la opción correcta (A–D).",
+  "textType": "article",
+  "text": [
+    "Maria Lopez had never expected to become a baker. She trained as an accountant, but every weekend she woke before dawn to make bread for her neighbours. At first it was only a hobby, but she soon realised that it was the only part of the week she truly enjoyed.",
+    "Two years ago she left her office job and opened a small shop in the old town. The first months were difficult because few customers came in, and she often worried that she had made a terrible mistake.",
+    "Things changed when a local newspaper wrote an article about her sourdough loaves. Within a week there was a queue outside the door every morning. Maria now employs four people, although she still bakes the first batch herself."
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "stem": "What does the writer say about Maria's first career?",
+      "options": [
+        "She trained as an accountant.",
+        "She was a professional baker.",
+        "She taught cooking at a college.",
+        "She worked for a newspaper."
+      ],
+      "answer": 0,
+      "evidence": "She trained as an accountant",
+      "explanationEs": "El texto dice literalmente que se formó como contable; las demás opciones no aparecen."
+    },
+    {
+      "n": 2,
+      "stem": "Why did Maria start baking bread?",
+      "options": [
+        "Her neighbours asked her to.",
+        "It was a hobby she loved.",
+        "She needed extra money.",
+        "Her family owned a bakery."
+      ],
+      "answer": 1,
+      "evidence": "it was the only part of the week she truly enjoyed",
+      "explanationEs": "Empezó como afición porque era lo que más disfrutaba; el texto no menciona dinero ni familia."
+    },
+    {
+      "n": 3,
+      "stem": "How did Maria feel in the first months of the shop?",
+      "options": [
+        "Confident",
+        "Worried",
+        "Bored",
+        "Relieved"
+      ],
+      "answer": 1,
+      "evidence": "she often worried that she had made a terrible mistake",
+      "explanationEs": "Estaba preocupada porque entraban pocos clientes; 'confident' es lo contrario."
+    },
+    {
+      "n": 4,
+      "stem": "What caused the change in her business?",
+      "options": [
+        "A newspaper article",
+        "A price reduction",
+        "A cooking competition",
+        "A new recipe"
+      ],
+      "answer": 0,
+      "evidence": "a local newspaper wrote an article about her sourdough loaves",
+      "explanationEs": "El cambio llegó tras un artículo del periódico local sobre sus panes."
+    },
+    {
+      "n": 5,
+      "stem": "How many people work for Maria now?",
+      "options": [
+        "Two",
+        "Three",
+        "Four",
+        "Five"
+      ],
+      "answer": 2,
+      "evidence": "Maria now employs four people",
+      "explanationEs": "El texto afirma que emplea a cuatro personas."
+    },
+    {
+      "n": 6,
+      "stem": "What is the writer's purpose?",
+      "options": [
+        "To advertise a bakery",
+        "To describe how a hobby became a business",
+        "To explain how to bake bread",
+        "To criticise office work"
+      ],
+      "answer": 1,
+      "evidence": "Maria Lopez had never expected to become a baker",
+      "explanationEs": "El texto cuenta cómo una afición acabó siendo un negocio; no es un anuncio ni una receta."
+    }
+  ]
+}
