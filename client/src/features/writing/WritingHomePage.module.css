@@ -1,0 +1,126 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+}
+.lead {
+  max-width: 60ch;
+}
+.chips {
+  display: flex;
+  gap: var(--space-2);
+}
+.section {
+  margin-top: var(--space-7);
+}
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-line);
+}
+.part {
+  font-stretch: 75%;
+  font-weight: 800;
+  color: var(--color-text-3);
+}
+.count {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-3);
+  font-variant-numeric: tabular-nums;
+}
+.sectionLead {
+  margin-top: var(--space-3);
+  color: var(--color-text-2);
+}
+.list {
+  list-style: none;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  border-bottom: 1px solid var(--color-line);
+}
+.link {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 72px;
+  padding: var(--space-3);
+  margin: 0 calc(var(--space-3) * -1);
+  border-radius: var(--radius-md);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color var(--dur-fast) ease, transform var(--dur-press) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .link:hover {
+    background: var(--color-surface-2);
+  }
+}
+.link:active {
+  transform: scale(0.99);
+}
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.title {
+  font: 600 18px/24px var(--font-en);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sub {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  font-size: 13px;
+  color: var(--color-text-3);
+}
+.end {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-text-3);
+}
+.score {
+  font-stretch: 62%;
+  font-weight: 900;
+  font-size: 26px;
+  line-height: 26px;
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+.score small {
+  font-size: 0.62em;
+  color: var(--color-text-3);
+}
+.secondary {
+  flex: none;
+}
+.skeletons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+@media (max-width: 767px) {
+  .title {
+    white-space: normal;
+  }
+  .row {
+    flex-wrap: wrap;
+  }
+}
