@@ -14,6 +14,11 @@ function entryKind(file) {
 // ---------------------------------------------------------------------------
 // Questions
 
+/** Speaking part 1 and 4 have `questions` as plain strings: they are prompts, not question records. */
+function hasQuestionRecords(data) {
+  return Array.isArray(data.questions) && data.questions.every((q) => q !== null && typeof q === 'object');
+}
+
 function publicQuestion(taskId, question) {
   const copy = { id: `${taskId}.${question.n}`, ...question };
   for (const key of SECRET_QUESTION_KEYS) delete copy[key];
@@ -63,7 +68,7 @@ const QUESTION_PROJECTION = {
 
 function projectQuestions(data) {
   const project = QUESTION_PROJECTION[data.type];
-  if (!project || !data.questions) return [];
+  if (!project || !hasQuestionRecords(data)) return [];
   const info = TASK_INFO[data.type];
   return data.questions.map((q) => {
     const projected = project(q, data);
@@ -89,7 +94,7 @@ function projectQuestions(data) {
 function publicPayload(data) {
   const copy = structuredClone(data);
   delete copy.modelAnswer;
-  if (copy.questions) copy.questions = copy.questions.map((q) => publicQuestion(data.id, q));
+  if (hasQuestionRecords(data)) copy.questions = copy.questions.map((q) => publicQuestion(data.id, q));
   return copy;
 }
 
@@ -140,7 +145,7 @@ function taskRecord(data, sortOrder) {
     topicId: data.type === 'drill' ? data.topicId : null,
     publicPayload: publicPayload(data),
     privatePayload: data.modelAnswer ? { modelAnswer: data.modelAnswer } : {},
-    questionIds: (data.questions ?? []).map((q) => `${data.id}.${q.n}`),
+    questionIds: hasQuestionRecords(data) ? data.questions.map((q) => `${data.id}.${q.n}`) : [],
     sortOrder,
   };
 }

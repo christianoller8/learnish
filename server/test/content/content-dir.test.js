@@ -1,11 +1,14 @@
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { readContentDir } from '../../src/content-schema/read-dir.js';
 import { validateContent } from '../../src/content-schema/validate.js';
 import { formatReport } from '../../src/content-schema/report.js';
 import { REPO_ROOT } from './helpers.js';
 
-const MODE = process.env.CONTENT_VALIDATION_MODE ?? 'default';
+// The real content is ~180 files; validating it is slow on a busy machine.
+vi.setConfig({ testTimeout: 60000 });
+
+const MODE =process.env.CONTENT_VALIDATION_MODE ?? 'default';
 
 describe('content/', () => {
   it(`has no validation errors (mode: ${MODE})`, () => {

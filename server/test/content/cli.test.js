@@ -2,13 +2,16 @@ import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { afterAll, describe, expect, it } from 'vitest';
+import { afterAll, describe, expect, it, vi } from 'vitest';
 import { readContentDir } from '../../src/content-schema/read-dir.js';
 import { formatReport } from '../../src/content-schema/report.js';
 import { validateContent } from '../../src/content-schema/validate.js';
 import { FIXTURES_DIR, REPO_ROOT, fixtureFiles } from './helpers.js';
 
-const SCRIPT = join(REPO_ROOT, 'server', 'scripts', 'validate-content.js');
+// These tests spawn child processes, which is slow on a busy Windows machine.
+vi.setConfig({ testTimeout: 60000 });
+
+const SCRIPT =join(REPO_ROOT, 'server', 'scripts', 'validate-content.js');
 const cli = (...args) => spawnSync(process.execPath, [SCRIPT, ...args], { encoding: 'utf8' });
 
 const tmp = mkdtempSync(join(tmpdir(), 'learnish-cli-'));

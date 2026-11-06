@@ -1,0 +1,37 @@
+// Composition of the services (factories receive their dependencies; no singletons).
+import { createContentService } from './content.js';
+import { createExamService } from './exam.js';
+import { createGamificationService } from './gamification.js';
+import { createPlanService } from './plan.js';
+import { createPracticeService } from './practice.js';
+import { createProfileService, createSettingsService } from './profile.js';
+import { createProgressService } from './progress.js';
+import { createReviewService } from './review.js';
+import { createSearchService } from './search.js';
+import { createSpeakingService } from './speaking.js';
+import { createClientErrorService, createHealthService, createMigrationService } from './system.js';
+import { createWritingService } from './writing.js';
+
+/**
+ * @param {{ adapters: object, clock: object, storage: object, errorLog: object, ai: object,
+ *   config: { aiModel: string, version: string, sqliteDriver: string }, contentReport?: { ok: boolean, errorCount: number } }} deps
+ */
+export function createServices(deps) {
+  const { adapters, clock, storage, errorLog, ai, config, contentReport } = deps;
+  const gamification = createGamificationService({ adapters, clock });
+  const practice = createPracticeService({ adapters, clock, gamification });
+  const review = createReviewService({ adapters, clock, gamification });
+  const progress = createProgressService({ adapters, clock });
+  const plan = createPlanService({ adapters, clock, review, progress, gamification });
+  const writing = createWritingService({ adapters, clock, ai, gamification });
+  const speaking = createSpeakingService({ adapters, clock, storage, gamification });
+  const exam = createExamService({ adapters, clock, gamification, writingService: writing });
+  const content = createContentService({ adapters, clock, gamification });
+  const search = createSearchService({ adapters });
+  const profile = createProfileService({ adapters, clock });
+  const settings = createSettingsService({ adapters, clock, ai, config });
+  const health = createHealthService({ adapters, clock, config, contentReport });
+  const migration = createMigrationService({ adapters, clock, gamification });
+  const clientErrors = createClientErrorService({ clock, errorLog });
+  return { gamification, practice, review, progress, plan, writing, speaking, exam, content, search, profile, settings, health, migration, clientErrors };
+}

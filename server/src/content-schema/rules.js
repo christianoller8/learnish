@@ -1,6 +1,6 @@
 // Per-file content rules (ARCHITECTURE §5.17): everything that a JSON Schema cannot express
 // and that needs only the file itself. Cross-file rules live in refs.js.
-import { containsWordSequence, countWords, hasKeyword, kwtWordCount, normalize } from '../domain/text.js';
+import { containsWordSequence, countWords, hasKeyword, kwtWordCount, normalize, variants } from '../domain/text.js';
 import { AMERICAN_SPELLINGS, CONTROLLED_TAGS, DECK_CARD_PREFIX, PAPER_ORDER } from './constants.js';
 import { collapseSpaces, scriptText, typeSlug } from './util.js';
 
@@ -44,15 +44,17 @@ function checkDistinctOptions(out, path, options) {
 }
 
 function checkAnswersDistinct(out, path, answers) {
+  // Two answers are the same when any of their expansions ('s -> is/has, 'd -> would/had) coincide.
   const seen = new Set();
   for (const answer of answers) {
-    const key = normalize(answer);
-    if (key === '') {
+    const normalized = normalize(answer);
+    if (normalized === '') {
       out.error(path, 'blank-answer', 'an accepted answer is blank after normalisation');
       continue;
     }
-    if (seen.has(key)) out.error(path, 'duplicate-answers', `accepted answers must differ after normalisation ("${answer}" repeats another variant)`);
-    seen.add(key);
+    const forms = variants(normalized);
+    if (forms.some((form) => seen.has(form))) out.error(path, 'duplicate-answers', `accepted answers must differ after normalisation ("${answer}" repeats another variant)`);
+    for (const form of forms) seen.add(form);
   }
 }
 
