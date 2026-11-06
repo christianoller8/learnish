@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "rue-p1-001",
+  "type": "rue.p1",
+  "pool": "practice",
+  "title": "Plans, trains and small favours",
+  "difficulty": 2,
+  "tags": [
+    "collocations",
+    "travel"
+  ],
+  "instructions": "For questions 1–8, read the text below and decide which answer (A, B, C or D) best fits each gap.",
+  "instructionsEs": "Lee el texto y elige la opción (A–D) que mejor encaja en cada hueco.",
+  "text": [
+    "Our train will {{0}} at six. We decided to {{1}} a table at a restaurant for Friday evening. It took her a long time to {{2}} from the shock of the news. Our new manager has a very {{3}} attitude to deadlines.",
+    "I am afraid the flight has been {{4}} because of the storm. Could you {{5}} me a favour and close the window? The company has a good {{6}} for customer service. The price of petrol has {{7}} sharply this year, so please {{8}} attention to the notice on the door."
+  ],
+  "example": {
+    "options": [
+      "visit",
+      "reach",
+      "enter",
+      "arrive"
+    ],
+    "answer": 3
+  },
+  "questions": [
+    {
+      "n": 1,
+      "options": [
+        "book",
+        "borrow",
+        "lend",
+        "rent"
+      ],
+      "answer": 0,
+      "explanationEs": "'Book a table' es la colocación habitual; 'rent' se usa con coches o pisos, no con mesas."
+    },
+    {
+      "n": 2,
+      "options": [
+        "recover",
+        "return",
+        "repair",
+        "replace"
+      ],
+      "answer": 0,
+      "explanationEs": "'Recover from' significa reponerse de algo; 'return' exigiría otra preposición y otro sentido."
+    },
+    {
+      "n": 3,
+      "options": [
+        "relaxed",
+        "relieved",
+        "released",
+        "related"
+      ],
+      "answer": 0,
+      "explanationEs": "'A relaxed attitude' es una colocación fija; 'relieved' describe un sentimiento, no una actitud."
+    },
+    {
+      "n": 4,
+      "options": [
+        "cancelled",
+        "removed",
+        "stopped",
+        "ended"
+      ],
+      "answer": 0,
+      "explanationEs": "Los vuelos se 'cancel'; 'stopped' o 'ended' no se usan con un vuelo que no sale."
+    },
+    {
+      "n": 5,
+      "options": [
+        "do",
+        "make",
+        "give",
+        "take"
+      ],
+      "answer": 0,
+      "explanationEs": "La expresión fija es 'do someone a favour'; 'make a favour' no existe en inglés."
+    },
+    {
+      "n": 6,
+      "options": [
+        "reputation",
+        "fame",
+        "status",
+        "popularity"
+      ],
+      "answer": 0,
+      "explanationEs": "'A good reputation for' es la colocación correcta; 'fame' no admite 'for customer service'."
+    },
+    {
+      "n": 7,
+      "options": [
+        "risen",
+        "raised",
+        "lifted",
+        "grown"
+      ],
+      "answer": 0,
+      "explanationEs": "'Rise' es intransitivo: los precios 'have risen'. 'Raised' necesitaría un complemento directo."
+    },
+    {
+      "n": 8,
+      "options": [
+        "pay",
+        "spend",
+        "put",
+        "lay"
+      ],
+      "answer": 0,
+      "explanationEs": "La expresión fija es 'pay attention to'; 'spend' se usa con tiempo o dinero."
+    }
+  ]
+}

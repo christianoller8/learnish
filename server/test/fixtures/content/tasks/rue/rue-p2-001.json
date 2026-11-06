@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "rue-p2-001",
+  "type": "rue.p2",
+  "pool": "practice",
+  "title": "A day out with the cousins",
+  "difficulty": 2,
+  "tags": [
+    "prepositions",
+    "linkers"
+  ],
+  "instructions": "For questions 1–8, read the text below and think of the word which best fits each gap. Use only one word in each gap.",
+  "instructionsEs": "Lee el texto y escribe una sola palabra en cada hueco.",
+  "text": [
+    "Mia is looking forward {{1}} seeing her cousins again. She has lived in the city {{2}} 2015, but she still misses the village. Her aunt never knew {{3}} to use the new camera.",
+    "The film was so interesting {{4}} they watched it twice. There was not {{5}} milk left in the fridge. Mia apologised {{6}} being late. {{7}} the bad weather, they enjoyed the trip. She is the woman {{8}} car was stolen yesterday."
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "answers": [
+        "to"
+      ],
+      "explanationEs": "'Look forward to' va seguido de la preposición 'to' y de un gerundio."
+    },
+    {
+      "n": 2,
+      "answers": [
+        "since"
+      ],
+      "explanationEs": "Con un punto de partida (2015) y present perfect se usa 'since'; 'for' exigiría una duración."
+    },
+    {
+      "n": 3,
+      "answers": [
+        "how"
+      ],
+      "explanationEs": "'Know how to + infinitivo' expresa saber cómo hacer algo."
+    },
+    {
+      "n": 4,
+      "answers": [
+        "that"
+      ],
+      "explanationEs": "La estructura 'so + adjetivo + that' expresa consecuencia."
+    },
+    {
+      "n": 5,
+      "answers": [
+        "any"
+      ],
+      "explanationEs": "En frases negativas con un nombre incontable se usa 'any'."
+    },
+    {
+      "n": 6,
+      "answers": [
+        "for"
+      ],
+      "explanationEs": "El verbo 'apologise' se construye con 'for' + gerundio."
+    },
+    {
+      "n": 7,
+      "answers": [
+        "despite"
+      ],
+      "explanationEs": "'Despite' va seguido de un sustantivo; 'although' exigiría una oración completa."
+    },
+    {
+      "n": 8,
+      "answers": [
+        "whose"
+      ],
+      "explanationEs": "'Whose' expresa posesión en una oración de relativo (la mujer cuyo coche)."
+    }
+  ]
+}

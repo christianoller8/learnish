@@ -1,0 +1,227 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "theory.json",
+  "title": "Theory page",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^(grammar|guide)-[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 48
+    },
+    "kind": {
+      "enum": [
+        "grammar",
+        "guide"
+      ]
+    },
+    "title": {
+      "$ref": "common.json#/definitions/nonEmpty"
+    },
+    "titleEs": {
+      "$ref": "common.json#/definitions/nonEmpty"
+    },
+    "summaryEs": {
+      "$ref": "common.json#/definitions/nonEmpty"
+    },
+    "level": {
+      "const": "B2"
+    },
+    "tags": {
+      "$ref": "common.json#/definitions/tags"
+    },
+    "examRelevance": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "rue.p1",
+          "rue.p2",
+          "rue.p3",
+          "rue.p4",
+          "rue.p5",
+          "rue.p6",
+          "rue.p7",
+          "writing.p1",
+          "writing.p2",
+          "listening.p1",
+          "listening.p2",
+          "listening.p3",
+          "listening.p4",
+          "speaking.p1",
+          "speaking.p2",
+          "speaking.p3",
+          "speaking.p4",
+          "drill"
+        ]
+      },
+      "uniqueItems": true,
+      "minItems": 0
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "heading": {
+            "$ref": "common.json#/definitions/nonEmpty"
+          },
+          "headingEs": {
+            "$ref": "common.json#/definitions/nonEmpty"
+          },
+          "paragraphsEs": {
+            "type": "array",
+            "items": {
+              "$ref": "common.json#/definitions/nonEmpty"
+            },
+            "minItems": 1
+          },
+          "bullets": {
+            "type": "array",
+            "items": {
+              "$ref": "common.json#/definitions/nonEmpty"
+            },
+            "minItems": 1
+          },
+          "table": {
+            "type": "object",
+            "properties": {
+              "columns": {
+                "type": "array",
+                "items": {
+                  "$ref": "common.json#/definitions/nonEmpty"
+                },
+                "minItems": 1
+              },
+              "rows": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "common.json#/definitions/nonEmpty"
+                  },
+                  "minItems": 1
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "columns",
+              "rows"
+            ],
+            "additionalProperties": false
+          },
+          "examples": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "en": {
+                  "$ref": "common.json#/definitions/nonEmpty"
+                },
+                "es": {
+                  "$ref": "common.json#/definitions/nonEmpty"
+                },
+                "note": {
+                  "$ref": "common.json#/definitions/nonEmpty"
+                }
+              },
+              "required": [
+                "en",
+                "es"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "heading",
+          "paragraphsEs"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 2,
+      "maxItems": 10
+    },
+    "commonMistakes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "wrong": {
+            "$ref": "common.json#/definitions/nonEmpty"
+          },
+          "right": {
+            "$ref": "common.json#/definitions/nonEmpty"
+          },
+          "whyEs": {
+            "$ref": "common.json#/definitions/nonEmpty"
+          }
+        },
+        "required": [
+          "wrong",
+          "right",
+          "whyEs"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "examTipsEs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.json#/definitions/nonEmpty"
+      }
+    },
+    "miniTestTaskId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "kind",
+    "title",
+    "titleEs",
+    "summaryEs",
+    "level",
+    "tags",
+    "examRelevance",
+    "sections",
+    "commonMistakes",
+    "examTipsEs",
+    "miniTestTaskId"
+  ],
+  "additionalProperties": false,
+  "if": {
+    "properties": {
+      "kind": {
+        "const": "grammar"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "miniTestTaskId": {
+        "type": "string",
+        "pattern": "^mt-[a-z0-9]+(-[a-z0-9]+)*$",
+        "maxLength": 48
+      },
+      "commonMistakes": {
+        "minItems": 3
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "miniTestTaskId": {
+        "type": "null"
+      }
+    }
+  }
+}

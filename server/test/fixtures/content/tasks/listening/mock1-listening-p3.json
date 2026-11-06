@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mock1-listening-p3",
+  "type": "listening.p3",
+  "pool": "mock",
+  "title": "Reasons for a gap year",
+  "difficulty": 2,
+  "tags": [
+    "travel"
+  ],
+  "instructions": "You will hear five people talking about a year spent abroad. Choose from the list (A–H) the main reason each speaker gives.",
+  "instructionsEs": "Elige la razón (A–H) que da cada hablante; sobran tres.",
+  "intro": "You will hear five people talking about a year spent abroad.",
+  "playCount": 2,
+  "theme": "Reasons for taking a gap year",
+  "options": [
+    "to earn money",
+    "to learn a language",
+    "to help others",
+    "to escape routine",
+    "to meet new people",
+    "to find a career",
+    "to see the world",
+    "to relax"
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "speakerLabel": "Speaker 1",
+      "script": [
+        {
+          "speaker": "Speaker 1",
+          "voice": "female",
+          "text": "I spent six months working in a hospital for children in Peru. It was hard work, but knowing that I made a difference to those families was the best part."
+        }
+      ],
+      "answer": 2,
+      "explanationEs": "El hablante expresa esta razón de forma directa; las otras opciones solo se parecen en el vocabulario."
+    },
+    {
+      "n": 2,
+      "speakerLabel": "Speaker 2",
+      "script": [
+        {
+          "speaker": "Speaker 2",
+          "voice": "male",
+          "text": "My plan was simple: save as much as I could. I took three jobs in a row, and by the end of the year I had paid for my university books."
+        }
+      ],
+      "answer": 0,
+      "explanationEs": "El hablante expresa esta razón de forma directa; las otras opciones solo se parecen en el vocabulario."
+    },
+    {
+      "n": 3,
+      "speakerLabel": "Speaker 3",
+      "script": [
+        {
+          "speaker": "Speaker 3",
+          "voice": "female",
+          "text": "I did not know anyone when I arrived, but within a week I had a group of friends from all over the world. That is what I remember most."
+        }
+      ],
+      "answer": 4,
+      "explanationEs": "El hablante expresa esta razón de forma directa; las otras opciones solo se parecen en el vocabulario."
+    },
+    {
+      "n": 4,
+      "speakerLabel": "Speaker 4",
+      "script": [
+        {
+          "speaker": "Speaker 4",
+          "voice": "male",
+          "text": "I had studied Spanish at school, but I could never speak it properly. After nine months in Madrid, I finally felt confident."
+        }
+      ],
+      "answer": 1,
+      "explanationEs": "El hablante expresa esta razón de forma directa; las otras opciones solo se parecen en el vocabulario."
+    },
+    {
+      "n": 5,
+      "speakerLabel": "Speaker 5",
+      "script": [
+        {
+          "speaker": "Speaker 5",
+          "voice": "female",
+          "text": "I wanted to visit as many countries as possible before settling down, so I travelled through Asia and then South America."
+        }
+      ],
+      "answer": 6,
+      "explanationEs": "El hablante expresa esta razón de forma directa; las otras opciones solo se parecen en el vocabulario."
+    }
+  ]
+}

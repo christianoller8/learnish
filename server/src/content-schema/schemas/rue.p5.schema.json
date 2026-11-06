@@ -1,0 +1,122 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "rue.p5.json",
+  "title": "Reading and Use of English Part 5",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "examFormat": {
+      "const": "fce-2015"
+    },
+    "id": {
+      "$ref": "common.json#/definitions/id"
+    },
+    "type": {
+      "const": "rue.p5"
+    },
+    "pool": {
+      "enum": [
+        "practice",
+        "mock"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 80
+    },
+    "difficulty": {
+      "$ref": "common.json#/definitions/difficulty"
+    },
+    "tags": {
+      "$ref": "common.json#/definitions/tags"
+    },
+    "instructions": {
+      "$ref": "common.json#/definitions/nonEmpty"
+    },
+    "instructionsEs": {
+      "$ref": "common.json#/definitions/nonEmpty"
+    },
+    "textType": {
+      "enum": [
+        "article",
+        "novel-extract",
+        "blog",
+        "interview-article",
+        "other"
+      ]
+    },
+    "text": {
+      "type": "array",
+      "items": {
+        "$ref": "common.json#/definitions/nonEmpty"
+      },
+      "minItems": 1
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "n": {
+            "$ref": "common.json#/definitions/questionNumber"
+          },
+          "stem": {
+            "$ref": "common.json#/definitions/nonEmpty"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "$ref": "common.json#/definitions/nonEmpty"
+            },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "answer": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          },
+          "evidence": {
+            "$ref": "common.json#/definitions/nonEmpty"
+          },
+          "explanationEs": {
+            "$ref": "common.json#/definitions/explanationEs"
+          },
+          "tags": {
+            "$ref": "common.json#/definitions/tags"
+          }
+        },
+        "required": [
+          "n",
+          "stem",
+          "options",
+          "answer",
+          "evidence",
+          "explanationEs"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 6,
+      "maxItems": 6
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "examFormat",
+    "id",
+    "type",
+    "pool",
+    "title",
+    "difficulty",
+    "tags",
+    "instructions",
+    "instructionsEs",
+    "textType",
+    "text",
+    "questions"
+  ],
+  "additionalProperties": false
+}

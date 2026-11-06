@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "guide-writing",
+  "kind": "guide",
+  "title": "Writing paper guide",
+  "titleEs": "Guía del paper de Writing",
+  "summaryEs": "Qué se pide en las dos partes de Writing y cómo organizar cada texto.",
+  "level": "B2",
+  "tags": [
+    "writing"
+  ],
+  "examRelevance": [
+    "writing.p1",
+    "writing.p2"
+  ],
+  "sections": [
+    {
+      "heading": "Part 1: the essay",
+      "headingEs": "Parte 1: el ensayo",
+      "paragraphsEs": [
+        "Tienes que escribir entre 140 y 190 palabras. Trata las dos ideas dadas y añade una tercera propia."
+      ],
+      "bullets": [
+        "Introducción clara",
+        "Un párrafo por idea",
+        "Conclusión breve"
+      ]
+    },
+    {
+      "heading": "Part 2: choose a genre",
+      "headingEs": "Parte 2: elige un género",
+      "paragraphsEs": [
+        "Puedes elegir entre artículo, correo, carta, informe o reseña. Adapta el registro al lector."
+      ]
+    }
+  ],
+  "commonMistakes": [],
+  "examTipsEs": [
+    "Dedica cinco minutos a planificar.",
+    "Revisa la ortografía y la puntuación al final."
+  ],
+  "miniTestTaskId": null
+}

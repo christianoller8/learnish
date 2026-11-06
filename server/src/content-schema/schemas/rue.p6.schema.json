@@ -1,0 +1,104 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "rue.p6.json",
+  "title": "Reading and Use of English Part 6",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "examFormat": {
+      "const": "fce-2015"
+    },
+    "id": {
+      "$ref": "common.json#/definitions/id"
+    },
+    "type": {
+      "const": "rue.p6"
+    },
+    "pool": {
+      "enum": [
+        "practice",
+        "mock"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 80
+    },
+    "difficulty": {
+      "$ref": "common.json#/definitions/difficulty"
+    },
+    "tags": {
+      "$ref": "common.json#/definitions/tags"
+    },
+    "instructions": {
+      "$ref": "common.json#/definitions/nonEmpty"
+    },
+    "instructionsEs": {
+      "$ref": "common.json#/definitions/nonEmpty"
+    },
+    "text": {
+      "type": "array",
+      "items": {
+        "$ref": "common.json#/definitions/nonEmpty"
+      },
+      "minItems": 1
+    },
+    "sentences": {
+      "type": "array",
+      "items": {
+        "$ref": "common.json#/definitions/nonEmpty"
+      },
+      "minItems": 7,
+      "maxItems": 7
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "n": {
+            "$ref": "common.json#/definitions/questionNumber"
+          },
+          "answer": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 6
+          },
+          "explanationEs": {
+            "$ref": "common.json#/definitions/explanationEs"
+          },
+          "tags": {
+            "$ref": "common.json#/definitions/tags"
+          }
+        },
+        "required": [
+          "n",
+          "answer",
+          "explanationEs"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 6,
+      "maxItems": 6
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "examFormat",
+    "id",
+    "type",
+    "pool",
+    "title",
+    "difficulty",
+    "tags",
+    "instructions",
+    "instructionsEs",
+    "text",
+    "sentences",
+    "questions"
+  ],
+  "additionalProperties": false
+}

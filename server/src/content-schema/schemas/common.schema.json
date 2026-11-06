@@ -1,0 +1,143 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "common.json",
+  "title": "Shared definitions of the content schemas",
+  "definitions": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 48
+    },
+    "tag": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 40
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/tag"
+      },
+      "maxItems": 8,
+      "uniqueItems": true
+    },
+    "difficulty": {
+      "enum": [
+        1,
+        2,
+        3
+      ]
+    },
+    "nonEmpty": {
+      "type": "string",
+      "minLength": 1
+    },
+    "explanationEs": {
+      "type": "string",
+      "minLength": 20
+    },
+    "questionNumber": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "keyword": {
+      "type": "string",
+      "pattern": "^[A-Z]+$"
+    },
+    "stem": {
+      "type": "string",
+      "pattern": "^[A-Z]+$"
+    },
+    "answers": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "turn": {
+      "type": "object",
+      "properties": {
+        "speaker": {
+          "type": "string",
+          "minLength": 1
+        },
+        "voice": {
+          "enum": [
+            "female",
+            "male"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "speaker",
+        "voice",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "script": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/turn"
+      },
+      "minItems": 1
+    },
+    "modelAnswer": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "commentaryEs": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scores": {
+          "type": "object",
+          "properties": {
+            "content": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 5
+            },
+            "communicativeAchievement": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 5
+            },
+            "organisation": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 5
+            },
+            "language": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 5
+            }
+          },
+          "required": [
+            "content",
+            "communicativeAchievement",
+            "organisation",
+            "language"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "text",
+        "commentaryEs",
+        "scores"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

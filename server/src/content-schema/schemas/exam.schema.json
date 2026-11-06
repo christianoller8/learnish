@@ -1,0 +1,145 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "exam.json",
+  "title": "Mock exam composition",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "$ref": "common.json#/definitions/id"
+    },
+    "title": {
+      "$ref": "common.json#/definitions/nonEmpty"
+    },
+    "papers": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "paper": {
+                "const": "rue"
+              },
+              "minutes": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "tasks": {
+                "type": "array",
+                "items": {
+                  "$ref": "common.json#/definitions/id"
+                },
+                "minItems": 7,
+                "maxItems": 7
+              }
+            },
+            "required": [
+              "paper",
+              "minutes",
+              "tasks"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "paper": {
+                "const": "writing"
+              },
+              "minutes": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "part1": {
+                "$ref": "common.json#/definitions/id"
+              },
+              "part2Options": {
+                "type": "array",
+                "items": {
+                  "$ref": "common.json#/definitions/id"
+                },
+                "uniqueItems": true,
+                "minItems": 3,
+                "maxItems": 3
+              }
+            },
+            "required": [
+              "paper",
+              "minutes",
+              "part1",
+              "part2Options"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "paper": {
+                "const": "listening"
+              },
+              "minutes": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "tasks": {
+                "type": "array",
+                "items": {
+                  "$ref": "common.json#/definitions/id"
+                },
+                "minItems": 4,
+                "maxItems": 4
+              }
+            },
+            "required": [
+              "paper",
+              "minutes",
+              "tasks"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "paper": {
+                "const": "speaking"
+              },
+              "minutes": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "tasks": {
+                "type": "array",
+                "items": {
+                  "$ref": "common.json#/definitions/id"
+                },
+                "minItems": 4,
+                "maxItems": 4
+              }
+            },
+            "required": [
+              "paper",
+              "minutes",
+              "tasks"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "discriminator": {
+          "propertyName": "paper"
+        }
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "title",
+    "papers"
+  ],
+  "additionalProperties": false
+}

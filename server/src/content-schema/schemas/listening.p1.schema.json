@@ -1,0 +1,116 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "listening.p1.json",
+  "title": "Listening Part 1",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "examFormat": {
+      "const": "fce-2015"
+    },
+    "id": {
+      "$ref": "common.json#/definitions/id"
+    },
+    "type": {
+      "const": "listening.p1"
+    },
+    "pool": {
+      "enum": [
+        "practice",
+        "mock"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 80
+    },
+    "difficulty": {
+      "$ref": "common.json#/definitions/difficulty"
+    },
+    "tags": {
+      "$ref": "common.json#/definitions/tags"
+    },
+    "instructions": {
+      "$ref": "common.json#/definitions/nonEmpty"
+    },
+    "instructionsEs": {
+      "$ref": "common.json#/definitions/nonEmpty"
+    },
+    "intro": {
+      "$ref": "common.json#/definitions/nonEmpty"
+    },
+    "playCount": {
+      "const": 2
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "n": {
+            "$ref": "common.json#/definitions/questionNumber"
+          },
+          "context": {
+            "$ref": "common.json#/definitions/nonEmpty"
+          },
+          "stem": {
+            "$ref": "common.json#/definitions/nonEmpty"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "$ref": "common.json#/definitions/nonEmpty"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "script": {
+            "$ref": "common.json#/definitions/script"
+          },
+          "answer": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2
+          },
+          "explanationEs": {
+            "$ref": "common.json#/definitions/explanationEs"
+          },
+          "tags": {
+            "$ref": "common.json#/definitions/tags"
+          }
+        },
+        "required": [
+          "n",
+          "context",
+          "stem",
+          "options",
+          "script",
+          "answer",
+          "explanationEs"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 8,
+      "maxItems": 8
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "examFormat",
+    "id",
+    "type",
+    "pool",
+    "title",
+    "difficulty",
+    "tags",
+    "instructions",
+    "instructionsEs",
+    "intro",
+    "playCount",
+    "questions"
+  ],
+  "additionalProperties": false
+}

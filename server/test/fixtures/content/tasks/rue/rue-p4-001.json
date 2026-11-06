@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "rue-p4-001",
+  "type": "rue.p4",
+  "pool": "practice",
+  "title": "Six sentences, six key words",
+  "difficulty": 2,
+  "tags": [
+    "conditionals",
+    "passive"
+  ],
+  "instructions": "For questions 1–6, complete the second sentence so that it has a similar meaning to the first sentence, using the word given. Do not change the word given. You must use between two and five words, including the word given.",
+  "instructionsEs": "Completa la segunda frase con 2–5 palabras, incluida la palabra dada, sin cambiarla.",
+  "questions": [
+    {
+      "n": 1,
+      "sentence": "It isn't necessary for you to finish the report today.",
+      "keyword": "NEED",
+      "before": "You",
+      "after": "the report today.",
+      "answers": [
+        "don't need to finish",
+        "needn't finish"
+      ],
+      "chunks": [
+        [
+          "do not need to",
+          "need not"
+        ],
+        [
+          "finish"
+        ]
+      ],
+      "explanationEs": "'It isn't necessary' se transforma con 'don't need to' o 'needn't' + infinitivo."
+    },
+    {
+      "n": 2,
+      "sentence": "Tom started playing the guitar five years ago.",
+      "keyword": "HAS",
+      "before": "Tom",
+      "after": "the guitar for five years.",
+      "answers": [
+        "has been playing",
+        "has played"
+      ],
+      "explanationEs": "'Started ... ago' pasa a present perfect con 'for': has been playing."
+    },
+    {
+      "n": 3,
+      "sentence": "You can't enter if you don't have a ticket.",
+      "keyword": "UNLESS",
+      "before": "You can't enter",
+      "after": "a ticket.",
+      "answers": [
+        "unless you have",
+        "unless you've got"
+      ],
+      "explanationEs": "'If ... don't' se convierte en 'unless' + afirmativo: unless you have."
+    },
+    {
+      "n": 4,
+      "sentence": "She regrets not studying harder.",
+      "keyword": "WISHES",
+      "before": "She",
+      "after": "harder.",
+      "answers": [
+        "wishes she had studied",
+        "wishes she'd studied"
+      ],
+      "explanationEs": "Un arrepentimiento del pasado se expresa con 'wish' + past perfect."
+    },
+    {
+      "n": 5,
+      "sentence": "People say the manager resigned yesterday.",
+      "keyword": "SAID",
+      "before": "The manager",
+      "after": "yesterday.",
+      "answers": [
+        "is said to have resigned",
+        "was said to have resigned"
+      ],
+      "chunks": [
+        [
+          "is said",
+          "was said"
+        ],
+        [
+          "to have resigned"
+        ]
+      ],
+      "explanationEs": "La voz pasiva impersonal usa 'is said to have' + participio para un hecho pasado."
+    },
+    {
+      "n": 6,
+      "sentence": "I'd prefer to stay at home tonight.",
+      "keyword": "RATHER",
+      "before": "I",
+      "after": "at home tonight.",
+      "answers": [
+        "would rather stay"
+      ],
+      "explanationEs": "'Would prefer to' equivale a 'would rather' + infinitivo sin 'to'."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "writing-p2-001",
+  "type": "writing.p2",
+  "pool": "practice",
+  "title": "A article about the old market",
+  "difficulty": 2,
+  "tags": [
+    "culture"
+  ],
+  "instructions": "Write an answer to one of the questions in 140–190 words in an appropriate style.",
+  "instructionsEs": "Escribe un texto de 140 a 190 palabras con el estilo adecuado.",
+  "genre": "article",
+  "context": "You see this announcement in an English-language magazine. Write an article about a place worth visiting in your town for the Places to Go section.",
+  "targetReader": "magazine readers",
+  "register": "neutral",
+  "wordRange": [
+    140,
+    190
+  ],
+  "modelAnswer": {
+    "text": "A place worth visiting: the old market\n\nIf you ever come to our town, you must visit the old market. It opens every Saturday morning and has been part of local life for more than a hundred years.\n\nWhat makes it special is the atmosphere. Farmers bring fresh fruit and vegetables, while artists sell paintings and handmade jewellery. You can also try delicious local cheese, and the sellers are always happy to talk to you about their products.\n\nI go there almost every week, usually with my sister. We buy bread, flowers and sometimes a small present for a friend. Afterwards, we sit in a cafe nearby and watch the crowds go by.\n\nIf you want to enjoy the market fully, arrive early, because the best products disappear quickly. I am sure you will love it as much as I do.",
+    "commentaryEs": "Describe el lugar con detalle, se dirige al lector y cierra con una recomendación personal.",
+    "scores": {
+      "content": 5,
+      "communicativeAchievement": 4,
+      "organisation": 4,
+      "language": 4
+    }
+  },
+  "usefulLanguage": [
+    "What makes it special",
+    "You must",
+    "I am sure",
+    "If you want to"
+  ],
+  "checklistEs": [
+    "Se dirige al lector",
+    "Describe con detalle",
+    "Cierra con una recomendación"
+  ]
+}
