@@ -11,7 +11,7 @@
 .dialog::backdrop {
   background: rgb(8 10 30 / 0.62);
   backdrop-filter: blur(3px);
-  animation: :global(fade-in) 200ms ease both;
+  animation: fade-in 200ms ease both;
 }
 .dialog[open] .card {
   animation: card-in var(--dur-base) var(--ease-out) both;
@@ -71,7 +71,7 @@
   flex-wrap: wrap;
 }
 :global(.rm) .dialog[open] .card {
-  animation: :global(fade-in) 150ms ease both;
+  animation: fade-in 150ms ease both;
 }
 :global(.rm) .closing .card {
   animation: card-out-rm 80ms ease both !important;
@@ -79,5 +79,14 @@
 @keyframes card-out-rm {
   to {
     opacity: 0;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }

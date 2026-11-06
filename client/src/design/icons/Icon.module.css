@@ -17,7 +17,7 @@
   stroke: none;
 }
 .spin {
-  animation: :global(spin) 0.7s linear infinite;
+  animation: spin 0.7s linear infinite;
 }
 .shape {
   flex: none;
@@ -30,5 +30,11 @@
 @media (forced-colors: active) {
   .shape {
     fill: CanvasText;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
   }
 }

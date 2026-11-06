@@ -13,7 +13,7 @@
   inset: 0;
   transform: translateX(-100%);
   background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-surface) 70%, transparent), transparent);
-  animation: :global(shimmer) 1.4s linear infinite;
+  animation: shimmer 1.4s linear infinite;
 }
 .circle {
   border-radius: 50%;
@@ -99,5 +99,11 @@
   }
   .bannerAction {
     grid-column: 2;
+  }
+}
+
+@keyframes shimmer {
+  to {
+    transform: translateX(100%);
   }
 }

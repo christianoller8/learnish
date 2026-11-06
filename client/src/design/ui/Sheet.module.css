@@ -1,0 +1,83 @@
+.dialog {
+  border: 0;
+  padding: 0;
+  margin: auto 0 0;
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  background: transparent;
+  color: var(--color-text);
+  overflow: visible;
+}
+.dialog::backdrop {
+  background: rgb(8 10 30 / 0.62);
+  animation: fade-in 200ms ease both;
+}
+.closing::backdrop {
+  animation: backdrop-out 200ms ease both;
+}
+.sheet {
+  max-height: 85vh;
+  overflow: auto;
+  padding: 0 var(--space-4) calc(var(--space-6) + env(safe-area-inset-bottom));
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-modal);
+  transition: transform var(--dur-slow) var(--ease-drawer);
+  animation: sheet-in var(--dur-slow) var(--ease-drawer) both;
+  overscroll-behavior: contain;
+}
+.closing .sheet {
+  animation: sheet-out 200ms var(--ease-drawer) both;
+}
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes sheet-out {
+  to {
+    transform: translateY(100%);
+  }
+}
+@keyframes backdrop-out {
+  to {
+    opacity: 0;
+  }
+}
+.handleZone {
+  display: grid;
+  place-items: center;
+  height: 28px;
+  margin: 0 calc(var(--space-4) * -1);
+  touch-action: none;
+  cursor: grab;
+  position: sticky;
+  top: 0;
+  background: var(--color-surface);
+}
+.handle {
+  width: 40px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--color-line-strong);
+}
+.title {
+  margin-bottom: var(--space-3);
+}
+:global(.rm) .sheet,
+:global(.rm) .closing .sheet {
+  animation: fade-in 150ms ease both;
+}
+:global(.rm) .closing .sheet {
+  animation-name: backdrop-out;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

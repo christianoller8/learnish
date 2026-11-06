@@ -32,8 +32,8 @@ function ToastItem({ toast: item }) {
       onFocus={pause}
       onBlur={resume}
     >
-      <span className={styles.icon} aria-hidden="true">
-        {item.leading ?? <Icon name={KIND_ICON[item.kind] ?? 'info'} size={item.kind === 'streak' ? 20 : 20} className={item.kind === 'streak' ? styles.flame : undefined} />}
+      <span className={styles.icon} style={item.foil ? { background: `var(--foil-${item.foil})`, color: '#15172e' } : undefined} aria-hidden="true">
+        {item.leading ?? <Icon name={item.icon ?? KIND_ICON[item.kind] ?? 'info'} size={20} className={item.kind === 'streak' ? styles.flame : undefined} />}
       </span>
       <span className={styles.text}>
         <b>{item.title}</b>

@@ -308,11 +308,11 @@
 }
 @media (hover: hover) and (pointer: fine) {
   .foil:hover .face::after {
-    animation: :global(sheen) 900ms linear;
+    animation: sheen 900ms linear;
   }
 }
 .sheen .face::after {
-  animation: :global(sheen) 900ms linear;
+  animation: sheen 900ms linear;
 }
 
 /* Slots */
@@ -397,5 +397,14 @@
   }
   .foil .face {
     border: 2px solid CanvasText;
+  }
+}
+
+@keyframes sheen {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(110%);
   }
 }

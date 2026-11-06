@@ -15,3 +15,5 @@ export { Skeleton, EmptyState, Banner } from './ui/Feedback.jsx';
 export { Field, TextField, Select, Switch, SegmentedControl } from './ui/Field.jsx';
 export { Tooltip } from './ui/Tooltip.jsx';
 export { TimerChip, timerTone } from './ui/TimerChip.jsx';
+export { Menu } from './ui/Menu.jsx';
+export { Sheet } from './ui/Sheet.jsx';

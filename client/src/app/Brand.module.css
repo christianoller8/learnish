@@ -1,0 +1,43 @@
+.mark {
+  --size: 30px;
+  width: var(--size);
+  height: var(--size);
+  border-radius: calc(var(--size) * 0.3);
+  background: var(--foil-gold);
+  border: 2px solid #fff;
+  display: inline-grid;
+  place-items: center;
+  transform: rotate(-6deg);
+  box-shadow: 0 2px 6px -2px rgb(0 0 0 / 0.45);
+  flex: none;
+}
+.mark span {
+  font-stretch: 62%;
+  font-weight: 900;
+  font-size: calc(var(--size) * 0.43);
+  color: #15172e;
+  letter-spacing: -0.01em;
+  transform: rotate(6deg);
+  line-height: 1;
+}
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 8px 22px;
+  text-decoration: none;
+  color: inherit;
+}
+.wordmark:hover {
+  text-decoration: none;
+}
+.wordmark b {
+  font-stretch: 75%;
+  font-weight: 800;
+  font-size: 23px;
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+.onShell {
+  color: var(--color-on-shell);
+}

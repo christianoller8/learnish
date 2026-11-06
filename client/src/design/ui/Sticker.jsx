@@ -229,22 +229,24 @@ export const Slot = forwardRef(function Slot(
     </>
   );
   const classes = cx(styles.slot, styles[size], (onClick || href) && styles.interactive, className);
+  // Celebrations look this attribute up to fly a won sticker into its slot.
+  const dataAttrs = number != null ? { 'data-sticker-slot': number } : {};
   if (href) {
     return (
-      <Link href={href} ref={ref} className={classes} aria-label={label}>
+      <Link href={href} ref={ref} className={classes} aria-label={label} {...dataAttrs}>
         {content}
       </Link>
     );
   }
   if (onClick) {
     return (
-      <button ref={ref} type="button" className={classes} onClick={onClick} aria-label={label}>
+      <button ref={ref} type="button" className={classes} onClick={onClick} aria-label={label} {...dataAttrs}>
         {content}
       </button>
     );
   }
   return (
-    <span ref={ref} className={classes} role="img" aria-label={label}>
+    <span ref={ref} className={classes} role="img" aria-label={label} {...dataAttrs}>
       {content}
     </span>
   );
