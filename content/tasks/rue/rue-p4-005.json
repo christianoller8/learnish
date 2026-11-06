@@ -99,13 +99,19 @@
       "answers": [
         "is said to be",
         "is often said to be",
-        "is widely said to be"
+        "is widely said to be",
+        "is commonly said to be",
+        "is generally said to be",
+        "is also said to be"
       ],
       "chunks": [
         [
           "is said",
           "is often said",
-          "is widely said"
+          "is widely said",
+          "is commonly said",
+          "is generally said",
+          "is also said"
         ],
         [
           "to be"

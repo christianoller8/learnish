@@ -14,7 +14,7 @@
   "instructions": "For questions 1–8, read the text below and think of the word which best fits each gap. Use only one word in each gap.",
   "instructionsEs": "Lee el texto y escribe una sola palabra en cada hueco.",
   "text": [
-    "In many schools, children now spend more time typing on tablets {{1}} writing with a pencil. Some teachers are worried that handwriting, a skill that has existed {{2}} thousands of years, may disappear within a generation. Research suggests that writing by hand helps children to remember information {{3}} effectively than typing does.",
+    "In many schools, children now spend more time typing on tablets {{1}} writing with a pencil. Some teachers are worried that handwriting, a skill that has existed {{2}} thousands of years, may disappear within a generation. Research suggests that, in fact, writing by hand helps children to remember information {{3}} effectively than typing does.",
     "Students who take notes by hand tend to listen more carefully, because they cannot possibly write down {{4}} word the lecturer says and so have to decide what is important. Supporters of technology reply that typing is much faster, and that children with poor handwriting often lose confidence in themselves. They argue that the real skill nowadays is clear communication, {{5}} matter how it is produced.",
     "Perhaps the sensible solution is to teach children {{6}} to write by hand as well as how to type, and to let them choose the method that suits the occasion. If schools manage to do this, there is no reason {{7}} the pencil should not survive alongside the keyboard. After all, a shopping list or a birthday card is still {{8}} pleasant to write by hand than to type."
   ],
@@ -73,12 +73,13 @@
     {
       "n": 6,
       "answers": [
-        "how"
+        "how",
+        "when"
       ],
       "tags": [
         "verb-patterns"
       ],
-      "explanationEs": "'Teach someone how to + infinitivo'. La segunda parte ('as well as how to type') repite la estructura."
+      "explanationEs": "'Teach someone how to + infinitivo' es lo más natural, y la segunda parte ('as well as how to type') repite la estructura. 'When to write by hand' (cuándo escribir a mano) también es posible."
     },
     {
       "n": 7,

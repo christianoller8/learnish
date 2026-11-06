@@ -103,7 +103,8 @@
       "answers": [
         "had better see",
         "had better go to",
-        "had better visit"
+        "had better visit",
+        "had better go and see"
       ],
       "chunks": [
         [
@@ -112,7 +113,8 @@
         [
           "see",
           "go to",
-          "visit"
+          "visit",
+          "go and see"
         ]
       ],
       "explanationEs": "'Had better + infinitivo sin to' sirve para dar un consejo fuerte. Aunque lleva 'had', se refiere al presente o al futuro."
