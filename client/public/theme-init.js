@@ -8,7 +8,7 @@
     var motion = localStorage.getItem('learnish.motion');
     var reduce = motion === 'reduce' || (motion !== 'full' && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     if (reduce) root.classList.add('rm');
-  } catch (e) {
+  } catch {
     /* storage blocked: the app falls back to the system preferences */
   }
 })();

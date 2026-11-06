@@ -1,0 +1,401 @@
+/* Stickers (cromos) and slots (huecos). DESIGN.md §5.3. */
+.sticker,
+.slot {
+  --w: 132px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  width: var(--w);
+  aspect-ratio: 3 / 4;
+  text-align: left;
+  text-decoration: none;
+  font: inherit;
+  border: 0;
+}
+.s {
+  --w: 64px;
+}
+.m {
+  --w: 132px;
+}
+.l {
+  --w: 176px;
+}
+
+.sticker {
+  --face: var(--skill-reading);
+  --on-face: #fff;
+  border-radius: var(--radius-sticker);
+  background: var(--sticker-paper);
+  padding: 4px;
+  box-shadow: var(--shadow-sticker);
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
+  color: var(--sticker-ink);
+}
+.sticker.s {
+  padding: 3px;
+  border-radius: 10px;
+}
+.sticker.l {
+  padding: 5px;
+  border-radius: 16px;
+}
+.interactive {
+  cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) {
+  .sticker.interactive:hover,
+  .sticker:focus-visible {
+    transform: rotate(var(--tilt, 0deg)) translateY(-3px);
+    box-shadow: var(--shadow-raise);
+  }
+}
+.sticker:focus-visible,
+.slot:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.face {
+  position: relative;
+  flex: 1 1 72%;
+  min-height: 0;
+  border-radius: 10px;
+  background: var(--face);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  color: var(--on-face);
+}
+.s .face {
+  border-radius: 7px;
+}
+.l .face {
+  border-radius: 12px;
+}
+.emblem {
+  position: absolute;
+  right: -18%;
+  bottom: -14%;
+  opacity: 0.14;
+  height: auto;
+}
+.centerShape {
+  margin-top: 10px;
+}
+.big {
+  position: relative;
+  font-stretch: 62%;
+  font-weight: 900;
+  font-size: calc(var(--w) * 0.3);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.big small {
+  font-size: 0.62em;
+  font-weight: 800;
+}
+.num {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  z-index: 2;
+  min-width: 26px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--sticker-paper);
+  color: var(--sticker-ink);
+  font-stretch: 75%;
+  font-weight: 800;
+  font-size: 11px;
+  line-height: 12px;
+  display: grid;
+  place-items: center;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+}
+.s .num {
+  top: 4px;
+  left: 4px;
+  min-width: 28px;
+  height: 18px;
+  padding: 0 4px;
+}
+.l .num {
+  top: 9px;
+  left: 9px;
+}
+
+.band {
+  flex: 0 0 28%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4px 6px 2px;
+  min-height: 0;
+}
+.stack {
+  display: grid;
+  gap: 2px;
+}
+.title {
+  grid-area: 1 / 1;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 14px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  color: #15172e;
+}
+.title[lang="en"] {
+  font-family: var(--font-en);
+  font-weight: 600;
+}
+.stack {
+  grid-template-columns: minmax(0, 1fr);
+}
+.title,
+.meta {
+  grid-column: 1;
+}
+.title {
+  grid-row: 1;
+}
+.meta {
+  grid-row: 2;
+  font-size: 11px;
+  line-height: 13px;
+  color: #555870;
+  font-weight: 600;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity var(--dur-fast) ease;
+}
+.dataLine {
+  grid-row: 2;
+  opacity: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .sticker:hover .metaSwap {
+    opacity: 0;
+  }
+  .sticker:hover .dataLine {
+    opacity: 1;
+  }
+}
+.sticker:focus-visible .metaSwap {
+  opacity: 0;
+}
+.sticker:focus-visible .dataLine {
+  opacity: 1;
+}
+.pips {
+  display: inline-flex;
+  gap: 2px;
+}
+.pips i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #15172e;
+}
+.pips i.off {
+  background: #c5c8d6;
+}
+.newPill {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  z-index: 3;
+  box-shadow: 0 2px 6px -2px rgb(21 23 46 / 0.45);
+}
+
+/* Variants */
+.v_paper .face {
+  background: var(--face-paper);
+  color: var(--on-face-paper);
+  box-shadow: inset 0 0 0 1px #e1e3ec;
+}
+.word {
+  font-family: var(--font-en);
+  font-weight: 600;
+  font-size: calc(var(--w) * 0.135);
+  letter-spacing: -0.01em;
+  text-align: center;
+  padding: 0 6px;
+  line-height: 1.05;
+  position: relative;
+  overflow-wrap: anywhere;
+}
+.v_ink .face {
+  background: var(--face-ink);
+  color: var(--on-face-ink);
+}
+.v_ink .big {
+  color: var(--color-xp);
+}
+.foil .face {
+  color: #15172e;
+}
+.v_gold .face,
+.v_gold-level .face {
+  background: var(--foil-gold);
+}
+.v_silver .face {
+  background: var(--foil-silver);
+}
+.v_bronze .face {
+  background: var(--foil-bronze);
+}
+.v_holo .face {
+  background: var(--foil-holo);
+}
+.medal {
+  position: relative;
+  width: 58%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgb(255 255 255 / 0.55);
+  box-shadow: inset 0 0 0 2px rgb(21 23 46 / 0.18), 0 2px 6px -2px rgb(21 23 46 / 0.35);
+  color: #15172e;
+}
+.level {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  color: #15172e;
+}
+.levelKicker {
+  font-stretch: 75%;
+  font-weight: 750;
+  font-size: calc(var(--w) * 0.09);
+  letter-spacing: 0.01em;
+}
+.levelNumber {
+  font-stretch: 62%;
+  font-weight: 900;
+  font-size: calc(var(--w) * 0.59);
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.v_gold-level.s .levelNumber {
+  font-size: calc(var(--w) * 0.45);
+}
+
+/* Foil sheen: one pass on hover, or when `sheen` is set */
+.foil .face::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  background: var(--foil-sheen);
+  transform: translateX(-110%);
+}
+@media (hover: hover) and (pointer: fine) {
+  .foil:hover .face::after {
+    animation: :global(sheen) 900ms linear;
+  }
+}
+.sheen .face::after {
+  animation: :global(sheen) 900ms linear;
+}
+
+/* Slots */
+.slot {
+  border-radius: var(--radius-sticker);
+  border: 1.5px dashed var(--color-slot);
+  background: transparent;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--color-text-3);
+  padding: 10px;
+  text-align: center;
+  transition: opacity var(--dur-fast) ease, border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+}
+.slot.s {
+  border-radius: 10px;
+  padding: 4px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .slot.interactive:hover {
+    border-color: var(--color-text-3);
+    background: var(--color-surface-2);
+  }
+}
+.slot .num {
+  background: transparent;
+  color: var(--color-text-2);
+  box-shadow: inset 0 0 0 1.5px var(--color-slot);
+}
+.ghost {
+  opacity: 0.35;
+}
+.slotName {
+  font-size: 12px;
+  line-height: 15px;
+  font-weight: 650;
+  color: var(--color-text-2);
+}
+.slotCriterion {
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--color-text-3);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.slotBar {
+  width: 80%;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--color-surface-3);
+  overflow: hidden;
+}
+.slotBar i {
+  display: block;
+  height: 100%;
+  background: var(--color-text-2);
+  border-radius: inherit;
+}
+.slotCount {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+:global(.rm) .sticker.interactive:hover,
+:global(.rm) .sticker:focus-visible {
+  transform: rotate(var(--tilt, 0deg));
+}
+:global(.rm) .foil:hover .face::after,
+:global(.rm) .sheen .face::after {
+  animation: none;
+}
+
+/* Forced colours: stickers keep border and text */
+@media (forced-colors: active) {
+  .sticker {
+    border: 2px solid CanvasText;
+  }
+  .foil .face {
+    border: 2px solid CanvasText;
+  }
+}

@@ -1,0 +1,75 @@
+.progress {
+  --p: 0;
+  position: relative;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--color-surface-3);
+  overflow: hidden;
+}
+.progress > i {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--bar, var(--color-action));
+  transform-origin: left center;
+  transform: scaleX(var(--p));
+  transition: transform var(--dur-fill) var(--ease-out);
+}
+.xp > i {
+  background: linear-gradient(90deg, #e9a500, var(--color-xp));
+  box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.12);
+}
+:global(.rm) .progress > i {
+  transition: none;
+}
+@media (forced-colors: active) {
+  .progress > i {
+    background: Highlight;
+  }
+}
+
+.ring {
+  position: relative;
+  flex: none;
+}
+.ring svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.track {
+  fill: none;
+  stroke: var(--color-surface-3);
+  stroke-width: 9;
+}
+.trackEmpty {
+  stroke: var(--color-slot);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 6;
+}
+.value {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 9;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 800ms var(--ease-out);
+}
+.ringLabel {
+  position: absolute;
+  inset: 0;
+  display: block;
+  text-align: center;
+  font-stretch: 62%;
+  font-weight: 900;
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+.ringLabel small {
+  font-size: 0.54em;
+  font-weight: 800;
+  margin-left: 1px;
+}
+:global(.rm) .value {
+  transition: none;
+}

@@ -1,0 +1,56 @@
+.wrap {
+  position: relative;
+  display: inline-flex;
+}
+.tip {
+  position: absolute;
+  z-index: var(--z-dropdown);
+  pointer-events: none;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: var(--shadow-pop);
+  animation: tip-in 125ms ease-out both;
+}
+.instant {
+  animation: none;
+}
+.top {
+  bottom: calc(100% + 8px);
+  left: 50%;
+  --tx: -50%;
+  transform: translateX(-50%);
+  transform-origin: bottom center;
+}
+.bottom {
+  top: calc(100% + 8px);
+  left: 50%;
+  --tx: -50%;
+  transform: translateX(-50%);
+  transform-origin: top center;
+}
+.right {
+  left: calc(100% + 10px);
+  top: 50%;
+  --tx: 0;
+  transform: translateY(-50%);
+  transform-origin: left center;
+}
+@keyframes tip-in {
+  from {
+    opacity: 0;
+    scale: 0.97;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+:global(.rm) .tip {
+  animation-name: :global(fade-in);
+}
