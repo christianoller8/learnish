@@ -72,7 +72,7 @@ export function createWritingService({ adapters, clock, ai, gamification }) {
           genre: task.publicPayload.genre,
           title: task.title,
           status: submitted.length ? 'submitted' : rows.length ? 'draft' : 'new',
-          lastSubmissionId: rows[0]?.id ?? null,
+          lastSubmissionId: rows.at(-1)?.id ?? null,
           bestSelfTotal: totals.length ? Math.max(...totals) : null,
         };
       }),

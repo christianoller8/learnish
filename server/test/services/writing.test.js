@@ -61,7 +61,7 @@ describe('WritingService drafts', () => {
     const { items } = env.services.writing.list('writing-p1-001');
     expect(items).toHaveLength(1);
     expect(items[0]).not.toHaveProperty('text');
-    expect(env.services.writing.list().items).toHaveLength(1);
+    expect(env.services.writing.list().items).toHaveLength(0); // drafts are not recent work
   });
 });
 

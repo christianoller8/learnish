@@ -37,14 +37,14 @@ export function createSpeakingService({ adapters, clock, storage, gamification }
     return {
       items: practice.map((task) => {
         const list = speaking.listAssessments({ taskId: task.id });
-        return { id: task.id, part: task.part, title: task.title, status: list.length ? 'done' : 'new', lastAssessedAt: list[0]?.createdAt ?? null };
+        return { id: task.id, part: task.part, title: task.title, status: list.length ? 'done' : 'new', lastAssessedAt: list.at(-1)?.createdAt ?? null };
       }),
     };
   }
 
   async function uploadRecording({ taskId, part, promptIndex = 0, durationMs, examSessionId = null, mimeType, data }) {
     const task = speakingTask(taskId);
-    const ext = AUDIO_TYPES[mimeType];
+    const ext = AUDIO_TYPES[String(mimeType).split(';')[0].trim().toLowerCase()];
     if (!ext) throw invalid('Formato de audio no admitido.');
     if (durationMs > MAX_DURATION_MS) throw invalid('La grabación es demasiado larga (máximo 5 minutos).');
     if (data.length > MAX_RECORDING_BYTES) throw new DomainError('PAYLOAD_TOO_LARGE', 'El audio supera los 10 MB.');

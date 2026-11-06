@@ -36,7 +36,7 @@ export function createContentService({ adapters, clock, gamification }) {
         status: rows.length ? 'completed' : 'new',
         bestScore: rows.length ? Math.max(...rows.map((r) => r.rawTotal)) : null,
         sessions: rows.length,
-        lastActivityAt: rows[0]?.createdAt ?? null,
+        lastActivityAt: rows.at(-1)?.createdAt ?? null,
       };
     }
     const row = attempts.taskProgress([task.id])[0];

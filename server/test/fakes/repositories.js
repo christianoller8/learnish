@@ -5,6 +5,7 @@ import { countWords, normalize } from '../../src/domain/text.js';
 
 const PRACTICE_TARGET_TYPES = ['rue.p1', 'rue.p2', 'rue.p3', 'rue.p4', 'rue.p5', 'rue.p6', 'rue.p7', 'listening.p1', 'listening.p2', 'listening.p3', 'listening.p4'];
 const EXT_BY_MIME = { 'audio/webm': 'webm', 'audio/ogg': 'ogg', 'audio/mp4': 'm4a' };
+const extOf = (mime) => EXT_BY_MIME[String(mime).split(';')[0].trim().toLowerCase()];
 
 export function createState() {
   return {
@@ -66,9 +67,18 @@ export function createRepositories(state, clock) {
     },
   };
 
+  const recordTitle = (doc) => {
+    if (doc.kind === 'theory') return state.bundle.theory.find((t) => t.id === doc.refId)?.title ?? doc.title;
+    if (doc.kind === 'task') return taskById(doc.refId)?.title ?? doc.title;
+    return state.bundle.cards.find((c) => c.id === doc.refId)?.payload.front ?? doc.title;
+  };
   const searchTokens = (q) => (normalize(q).match(/[a-z0-9]+/g) ?? []).slice(0, 8);
   const content = {
     replaceAll(bundle, meta) {
+      for (const list of [bundle.tasks, bundle.questions, bundle.theory, bundle.decks, bundle.cards, bundle.exams]) {
+        const ids = list.map((r) => r.id);
+        if (new Set(ids).size !== ids.length) throw new Error('UNIQUE constraint failed: duplicate content id');
+      }
       state.bundle = clone(bundle);
       state.contentMeta = {
         hash: meta.hash,
@@ -107,9 +117,11 @@ export function createRepositories(state, clock) {
         if (!tokens.every((t) => haystack.some((word) => word.startsWith(t)))) continue;
         const bodyWords = doc.body.split(/\s+/);
         const at = bodyWords.findIndex((w) => normalize(w).startsWith(tokens[0]));
-        const snippet = at === -1 ? doc.body.slice(0, 80) : bodyWords.slice(Math.max(0, at - 4), at + 8).map((w, i) => (i === Math.min(at, 4) ? `⟦${w}⟧` : w)).join(' ');
+        const from = Math.max(0, at === -1 ? 0 : at - 4);
+        const mark = at === -1 ? 0 : Math.min(at, 4);
+        const snippet = bodyWords.slice(from, from + 12).map((w, i) => (i === mark ? `⟦${w}⟧` : w)).join(' ');
         const inTitle = tokens.filter((t) => normalize(doc.title).split(' ').some((w) => w.startsWith(t))).length;
-        hits.push({ kind: doc.kind, refId: doc.refId, title: doc.title, snippet, rank: -inTitle });
+        hits.push({ kind: doc.kind, refId: doc.refId, title: recordTitle(doc), snippet, rank: -inTitle });
       }
       return hits.sort((a, b) => a.rank - b.rank || byString(a.refId, b.refId)).slice(0, limit);
     },
@@ -125,7 +137,11 @@ export function createRepositories(state, clock) {
     },
     update(patch, at) {
       profile.get();
-      Object.assign(state.profile, clone(patch), { updatedAt: at });
+      const clean = Object.fromEntries(Object.entries(patch).filter(([, v]) => v !== undefined));
+      if ('dailyGoalXp' in clean && !(Number.isInteger(clean.dailyGoalXp) && clean.dailyGoalXp >= 10 && clean.dailyGoalXp <= 200 && clean.dailyGoalXp % 10 === 0)) throw new Error('CHECK constraint failed: daily_goal_xp');
+      if ('theme' in clean && !['system', 'light', 'dark'].includes(clean.theme)) throw new Error('CHECK constraint failed: theme');
+      if ('motion' in clean && !['system', 'reduce', 'full'].includes(clean.motion)) throw new Error('CHECK constraint failed: motion');
+      Object.assign(state.profile, clone(clean), { updatedAt: at });
       return clone(state.profile);
     },
   };
@@ -187,7 +203,10 @@ export function createRepositories(state, clock) {
         state.acceptedAnswers.push({ questionId, answerNorm, createdAt: at });
       }
     },
-    listUserAcceptedAnswers: (questionId) => state.acceptedAnswers.filter((x) => x.questionId === questionId).map((x) => x.answerNorm),
+    listUserAcceptedAnswers: (questionId) => state.acceptedAnswers
+      .filter((x) => x.questionId === questionId)
+      .sort((a, b) => a.createdAt - b.createdAt || byString(a.answerNorm, b.answerNorm))
+      .map((x) => x.answerNorm),
     aggregateFirstAttempts({ by, sinceDay }) {
       const groups = new Map();
       for (const a of firstAttempts()) {
@@ -239,7 +258,7 @@ export function createRepositories(state, clock) {
           count: rows.length,
           unseenTasks: tasks.filter((t) => !seen.has(t.id)).length,
           totalTasks: tasks.length,
-          lastDay: rows.length ? rows.map((a) => a.dayKey).sort().at(-1) : null,
+          lastDay: state.attempts.filter((a) => a.taskType === type).map((a) => a.dayKey).sort().at(-1) ?? null,
         };
       });
     },
@@ -280,7 +299,7 @@ export function createRepositories(state, clock) {
       state.theoryRead.push({ topicId, readAt: at });
       return true;
     },
-    listRead: () => clone(state.theoryRead),
+    listRead: () => clone([...state.theoryRead].sort((a, b) => a.readAt - b.readAt || byString(a.topicId, b.topicId))),
   };
 
   const dayRow = (day) => state.studyDays.find((d) => d.day === day);
@@ -313,14 +332,14 @@ export function createRepositories(state, clock) {
     countGoalMetDays: () => state.studyDays.filter((d) => d.goalMet).length,
     markLegacyDays(days) {
       let created = 0;
-      for (const day of days) {
-        const row = dayRow(day);
-        if (row) row.legacy = true;
-        else {
+      for (const day of new Set(days)) {
+        let row = dayRow(day);
+        if (!row) {
           studyDays.addToDay(day, {});
-          dayRow(day).legacy = true;
-          created += 1;
+          row = dayRow(day);
         }
+        if (!(row.xp > 0 || row.legacy)) created += 1;
+        row.legacy = true;
       }
       return created;
     },
@@ -346,28 +365,43 @@ export function createRepositories(state, clock) {
     },
   };
 
+  const srsView = (row) => {
+    const out = clone(row);
+    delete out.createdDay;
+    return out;
+  };
   const srs = {
-    get: (kind, refId) => clone(state.srsCards.find((c) => c.kind === kind && c.refId === refId) ?? null),
-    getById: (id) => clone(state.srsCards.find((c) => c.id === id) ?? null),
+    get: (kind, refId) => {
+      const row = state.srsCards.find((c) => c.kind === kind && c.refId === refId);
+      return row ? srsView(row) : null;
+    },
+    getById: (id) => {
+      const row = state.srsCards.find((c) => c.id === id);
+      return row ? srsView(row) : null;
+    },
     upsert(card) {
       let row = state.srsCards.find((c) => c.kind === card.kind && c.refId === card.refId);
+      if (!Number.isInteger(card.box) || card.box < 1 || card.box > 6) throw new Error('CHECK constraint failed: box');
       if (!row) {
         row = { id: nextId('srs'), kind: card.kind, refId: card.refId, lapses: 0, reviews: 0, retired: false, lastReviewedAt: null, createdAt: card.createdAt, createdDay: card.createdDay };
         state.srsCards.push(row);
       }
       for (const key of ['box', 'dueDay', 'retired', 'lapses', 'reviews', 'lastReviewedAt']) if (card[key] !== undefined) row[key] = card[key];
-      return clone(row);
+      return srsView(row);
     },
-    listDue: (kind, today, limit) => clone(state.srsCards
+    listDue: (kind, today, limit) => state.srsCards
       .filter((c) => c.kind === kind && !c.retired && c.dueDay <= today)
       .sort((a, b) => byString(a.dueDay, b.dueDay) || a.box - b.box || a.id - b.id)
-      .slice(0, limit)),
+      .slice(0, limit)
+      .map(srsView),
     summary: (kind, today) => {
       const cards = state.srsCards.filter((c) => c.kind === kind);
       return { total: cards.length, due: cards.filter((c) => !c.retired && c.dueDay <= today).length, retired: cards.filter((c) => c.retired).length };
     },
     countCreatedOn: (kind, day) => state.srsCards.filter((c) => c.kind === kind && c.createdDay === day).length,
     insertReview(r) {
+      if (!state.srsCards.some((c) => c.id === r.cardId)) throw new Error('FOREIGN KEY constraint failed: card_id');
+      if (!['again', 'hard', 'good', 'easy'].includes(r.grade)) throw new Error('CHECK constraint failed: grade');
       const id = nextId('srsReview');
       state.srsReviews.push({ id, ...clone(r) });
       return id;
@@ -386,6 +420,7 @@ export function createRepositories(state, clock) {
   const writingRow = (id) => state.writing.find((w) => w.id === id);
   const writing = {
     create(s) {
+      if (!['essay', 'article', 'email', 'letter', 'report', 'review'].includes(s.genre)) throw new Error('CHECK constraint failed: genre');
       const row = {
         id: nextId('writing'), taskId: s.taskId, genre: s.genre, examSessionId: s.examSessionId ?? null, status: s.status ?? 'draft', text: s.text ?? '',
         wordCount: countWords(s.text ?? ''), version: 1, isFirstSubmission: false, selfScores: null, selfTotal: null, aiStatus: 'none', aiFeedback: null,
@@ -395,7 +430,7 @@ export function createRepositories(state, clock) {
       return clone(row);
     },
     get: (id) => clone(writingRow(id) ?? null),
-    findDraft: (taskId, examSessionId) => clone(state.writing.find((w) => w.taskId === taskId && w.status === 'draft' && w.examSessionId === (examSessionId ?? null)) ?? null),
+    findDraft: (taskId, examSessionId) => clone([...state.writing].reverse().find((w) => w.taskId === taskId && w.status === 'draft' && w.examSessionId === (examSessionId ?? null)) ?? null),
     update(id, patch, expectedVersion) {
       const row = writingRow(id);
       if (!row) throw new DomainError('NOT_FOUND', 'No existe esa entrega.');
@@ -403,22 +438,24 @@ export function createRepositories(state, clock) {
       if (patch.isFirstSubmission && state.writing.some((w) => w.id !== id && w.taskId === row.taskId && w.isFirstSubmission)) {
         throw new Error('UNIQUE constraint failed: writing_submission.task_id (ux_writing_first)');
       }
-      Object.assign(row, clone(patch));
+      if (patch.status !== undefined && !['draft', 'submitted'].includes(patch.status)) throw new Error('CHECK constraint failed: status');
+      Object.assign(row, { updatedAt: clock.now() }, clone(patch));
       if (patch.text !== undefined) row.wordCount = countWords(patch.text);
       row.version += 1;
       return clone(row);
     },
-    listByTask: (taskId) => clone(state.writing.filter((w) => w.taskId === taskId).sort((a, b) => b.createdAt - a.createdAt || b.id - a.id)),
-    listRecent: (limit) => clone([...state.writing].sort((a, b) => b.updatedAt - a.updatedAt || b.id - a.id).slice(0, limit)),
+    listByTask: (taskId) => clone(state.writing.filter((w) => w.taskId === taskId).sort((a, b) => a.createdAt - b.createdAt || a.id - b.id)),
+    listRecent: (limit) => clone(state.writing.filter((w) => w.status === 'submitted').sort((a, b) => b.submittedAt - a.submittedAt || b.id - a.id).slice(0, limit)),
     listByExamSession: (examSessionId) => clone(state.writing.filter((w) => w.examSessionId === examSessionId)),
     hasSubmitted: (taskId) => state.writing.some((w) => w.taskId === taskId && w.status === 'submitted'),
     countSubmitted: () => state.writing.filter((w) => w.status === 'submitted').length,
-    submittedGenres: () => [...new Set(state.writing.filter((w) => w.status === 'submitted').map((w) => w.genre))],
+    submittedGenres: () => state.writing.filter((w) => w.status === 'submitted' && w.isFirstSubmission).sort((a, b) => a.submittedAt - b.submittedAt || a.id - b.id).map((w) => w.genre),
     lastSubmittedDay: () => state.writing.filter((w) => w.status === 'submitted').map((w) => w.submittedDay).sort().at(-1) ?? null,
     listFirstSubmissions: ({ sinceDay } = {}) => state.writing
       .filter((w) => w.isFirstSubmission && (!sinceDay || w.submittedDay >= sinceDay))
       .map((w) => ({ taskId: w.taskId, genre: w.genre, submittedAt: w.submittedAt, submittedDay: w.submittedDay, selfScores: clone(w.selfScores), selfTotal: w.selfTotal })),
     insertAiRequest(r) {
+      if (!writingRow(r.submissionId)) throw new Error('FOREIGN KEY constraint failed: submission_id');
       const id = nextId('aiRequest');
       state.aiRequests.push({ id, ...clone(r), errorCode: null, inputTokens: null, outputTokens: null, finishedAt: null });
       return id;
@@ -431,13 +468,14 @@ export function createRepositories(state, clock) {
 
   const speaking = {
     insertRecording(r) {
+      if (!extOf(r.mimeType)) throw new Error('CHECK constraint failed: mime_type');
       const id = nextId('recording');
-      const row = { id, ...clone(r), fileName: `${id}.${EXT_BY_MIME[r.mimeType] ?? 'webm'}` };
+      const row = { id, ...clone(r), fileName: `${id}.${extOf(r.mimeType)}` };
       state.recordings.push(row);
       return clone(row);
     },
     getRecording: (id) => clone(state.recordings.find((r) => r.id === id) ?? null),
-    listRecordings: ({ taskId, examSessionId } = {}) => clone(state.recordings.filter((r) => (taskId === undefined || r.taskId === taskId) && (examSessionId === undefined || r.examSessionId === examSessionId)).sort((a, b) => b.createdAt - a.createdAt || b.id - a.id)),
+    listRecordings: ({ taskId, examSessionId } = {}) => clone(state.recordings.filter((r) => (taskId === undefined || r.taskId === taskId) && (examSessionId === undefined || r.examSessionId === examSessionId)).sort((a, b) => a.createdAt - b.createdAt || a.id - b.id)),
     deleteRecording(id) {
       const index = state.recordings.findIndex((r) => r.id === id);
       if (index === -1) return false;
@@ -447,6 +485,8 @@ export function createRepositories(state, clock) {
     countRecordings: () => state.recordings.length,
     totalRecordingBytes: () => state.recordings.reduce((t, r) => t + r.sizeBytes, 0),
     insertAssessment(a) {
+      if ((a.scope === 'task' && !a.taskId) || (a.scope === 'exam' && !a.examSessionId)) throw new Error('CHECK constraint failed: scope');
+      if (!(a.rawTotal >= 0 && a.rawTotal <= 60)) throw new Error('CHECK constraint failed: raw_total');
       if (a.isFirst && a.scope === 'task' && state.assessments.some((x) => x.scope === 'task' && x.taskId === a.taskId && x.isFirst)) {
         throw new Error('UNIQUE constraint failed: speaking_assessment.task_id (ux_speaking_first)');
       }
@@ -454,7 +494,7 @@ export function createRepositories(state, clock) {
       state.assessments.push(row);
       return clone(row);
     },
-    listAssessments: ({ taskId, examSessionId } = {}) => clone(state.assessments.filter((a) => (taskId === undefined || a.taskId === taskId) && (examSessionId === undefined || a.examSessionId === examSessionId)).sort((a, b) => b.createdAt - a.createdAt || b.id - a.id)),
+    listAssessments: ({ taskId, examSessionId } = {}) => clone(state.assessments.filter((a) => (taskId === undefined || a.taskId === taskId) && (examSessionId === undefined || a.examSessionId === examSessionId)).sort((a, b) => a.createdAt - b.createdAt || a.id - b.id)),
     hasFirstAssessment: (taskId) => state.assessments.some((a) => a.scope === 'task' && a.taskId === taskId && a.isFirst),
     assessedParts: () => [...new Set(state.assessments.filter((a) => a.scope === 'task' && a.part).map((a) => a.part))].sort(),
     lastAssessmentDay: () => state.assessments.map((a) => a.dayKey).sort().at(-1) ?? null,
@@ -473,12 +513,14 @@ export function createRepositories(state, clock) {
     },
     getSession: (id) => clone(examRow(id) ?? null),
     updateSession(id, patch) {
+      if (!examRow(id)) throw new DomainError('NOT_FOUND', 'No existe esa sesión de simulacro.');
       Object.assign(examRow(id), clone(patch));
       return clone(examRow(id));
     },
     findInProgress: (examId) => clone(state.examSessions.find((s) => s.examId === examId && s.status === 'in_progress') ?? null),
     listSessions: ({ examId, status } = {}) => clone(state.examSessions.filter((s) => (!examId || s.examId === examId) && (!status || s.status === status)).sort((a, b) => b.startedAt - a.startedAt || b.id - a.id)),
     upsertAnswers(sessionId, answers, at) {
+      if (answers.length > 0 && !examRow(sessionId)) throw new Error('FOREIGN KEY constraint failed: exam_session_id');
       for (const { questionId, response } of answers) {
         const row = state.examAnswers.find((a) => a.sessionId === sessionId && a.questionId === questionId);
         if (row) Object.assign(row, { response: clone(response), updatedAt: at });
@@ -488,6 +530,8 @@ export function createRepositories(state, clock) {
     },
     getAnswers: (sessionId) => Object.fromEntries(state.examAnswers.filter((a) => a.sessionId === sessionId).map((a) => [a.questionId, clone(a.response)])),
     savePaperResult(r) {
+      if (!['rue', 'writing', 'listening', 'speaking'].includes(r.paper)) throw new Error('CHECK constraint failed: paper');
+      if (!['scored', 'awaiting_self_assessment'].includes(r.status)) throw new Error('CHECK constraint failed: status');
       const index = state.paperResults.findIndex((x) => x.sessionId === r.sessionId && x.paper === r.paper);
       if (index === -1) state.paperResults.push(clone(r));
       else state.paperResults[index] = clone(r);

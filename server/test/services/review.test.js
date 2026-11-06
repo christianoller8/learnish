@@ -82,7 +82,7 @@ describe('ReviewService: error cards', () => {
     const card = env.adapters.srs.get('error', 'rue-p2-001.2');
     expect(await codeOf(() => env.services.review.answerError(card.id, { text: 'since' }))).toBe('CONFLICT');
     expect(await codeOf(() => env.services.review.answerError(999, { text: 'since' }))).toBe('NOT_FOUND');
-    env.adapters.srs.upsert({ kind: 'error', refId: 'rue-p2-001.2', retired: true, createdAt: 0, createdDay: '2026-11-05' });
+    env.adapters.srs.upsert({ kind: 'error', refId: 'rue-p2-001.2', box: 1, retired: true, createdAt: 0, createdDay: '2026-11-05' });
     env.clock.advanceDays(2);
     expect(await codeOf(() => env.services.review.answerError(card.id, { text: 'since' }))).toBe('CONFLICT');
   });
