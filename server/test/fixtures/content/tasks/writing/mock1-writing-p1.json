@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mock1-writing-p1",
+  "type": "writing.p1",
+  "pool": "mock",
+  "title": "Should cities have fewer cars?",
+  "difficulty": 2,
+  "tags": [
+    "environment"
+  ],
+  "instructions": "Write an answer to the question in 140–190 words.",
+  "instructionsEs": "Escribe un ensayo de 140 a 190 palabras.",
+  "genre": "essay",
+  "context": "In your English class you have been talking about transport in cities. Now your English teacher has asked you to write an essay.",
+  "question": "Should cities have fewer cars?",
+  "notes": [
+    "air quality",
+    "public transport"
+  ],
+  "targetReader": "teacher",
+  "register": "neutral",
+  "wordRange": [
+    140,
+    190
+  ],
+  "modelAnswer": {
+    "text": "Many people believe that cities would be better places with fewer cars. In my opinion, this is true, although it would not be easy to achieve.\n\nFirstly, fewer cars would mean cleaner air. Traffic is one of the main causes of pollution, and dirty air is harmful to everybody, especially to children and older people.\n\nSecondly, public transport could improve if more money were spent on it. If buses and trains were faster and cheaper, many drivers would leave their cars at home. Another good idea is to build more cycle lanes, so that cycling becomes a safe way of getting to work.\n\nOn the other hand, some people depend on their cars because they live far from the centre. It would be unfair to ban cars completely.\n\nIn conclusion, cities should reduce traffic step by step while improving public transport and cycle paths.",
+    "commentaryEs": "Trata las dos ideas dadas y añade una tercera propia: los carriles bici. Mantiene un registro neutro y conecta los párrafos con conectores.",
+    "scores": {
+      "content": 5,
+      "communicativeAchievement": 4,
+      "organisation": 4,
+      "language": 4
+    }
+  },
+  "usefulLanguage": [
+    "In my opinion",
+    "Firstly",
+    "On the other hand",
+    "In conclusion"
+  ],
+  "checklistEs": [
+    "Trata las dos ideas dadas",
+    "Añade una idea propia",
+    "Usa conectores",
+    "Mantiene un registro neutro"
+  ]
+}

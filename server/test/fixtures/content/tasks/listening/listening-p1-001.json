@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "listening-p1-001",
+  "type": "listening.p1",
+  "pool": "practice",
+  "title": "Eight short extracts",
+  "difficulty": 2,
+  "tags": [
+    "education"
+  ],
+  "instructions": "You will hear people talking in eight different situations. For questions 1–8, choose the best answer (A, B or C).",
+  "instructionsEs": "Escucha ocho extractos y elige la mejor respuesta (A, B o C).",
+  "intro": "You will hear people talking in eight different situations.",
+  "playCount": 2,
+  "questions": [
+    {
+      "n": 1,
+      "context": "You hear a woman talking about a course.",
+      "stem": "What does she say about the course?",
+      "options": [
+        "It was too short.",
+        "It was good value.",
+        "It was badly organised."
+      ],
+      "script": [
+        {
+          "speaker": "Woman",
+          "voice": "female",
+          "text": "I signed up for the cooking course last month, and I have to say it was excellent value for money. The teacher was patient, and by the end I could prepare a whole meal for my family."
+        }
+      ],
+      "answer": 1,
+      "explanationEs": "La respuesta se dice con claridad en el audio; las otras opciones contradicen lo que cuenta el hablante."
+    },
+    {
+      "n": 2,
+      "context": "You hear a man asking about a train.",
+      "stem": "Which platform must the man go to?",
+      "options": [
+        "Platform four",
+        "Platform nine",
+        "The ticket office"
+      ],
+      "script": [
+        {
+          "speaker": "Man",
+          "voice": "male",
+          "text": "Excuse me, is this the train to Brighton? The board says platform four, but I cannot find it."
+        },
+        {
+          "speaker": "Woman",
+          "voice": "female",
+          "text": "Yes, but there has been a change. It now leaves from platform nine, so you will have to hurry."
+        }
+      ],
+      "answer": 1,
+      "explanationEs": "La respuesta se dice con claridad en el audio; las otras opciones contradicen lo que cuenta el hablante."
+    },
+    {
+      "n": 3,
+      "context": "You hear a woman talking about her job.",
+      "stem": "Why did she apply for the job?",
+      "options": [
+        "She needs more money.",
+        "The hours are convenient.",
+        "She wants to move house."
+      ],
+      "script": [
+        {
+          "speaker": "Woman",
+          "voice": "female",
+          "text": "I have always liked working with people, so I applied for the receptionist job. The pay is not brilliant, but the hours suit me because I can collect my children from school."
+        }
+      ],
+      "answer": 1,
+      "explanationEs": "La respuesta se dice con claridad en el audio; las otras opciones contradicen lo que cuenta el hablante."
+    },
+    {
+      "n": 4,
+      "context": "You hear a man talking about sport.",
+      "stem": "What does he say about swimming?",
+      "options": [
+        "It is easier on his body.",
+        "It is more exciting.",
+        "It is more expensive."
+      ],
+      "script": [
+        {
+          "speaker": "Man",
+          "voice": "male",
+          "text": "I used to play football every weekend, but after my knee injury I switched to swimming. It is gentler on the joints, and honestly I feel fitter than before."
+        }
+      ],
+      "answer": 0,
+      "explanationEs": "La respuesta se dice con claridad en el audio; las otras opciones contradicen lo que cuenta el hablante."
+    },
+    {
+      "n": 5,
+      "context": "You hear a conversation in a restaurant.",
+      "stem": "What does the woman want?",
+      "options": [
+        "A dessert",
+        "A coffee",
+        "The bill"
+      ],
+      "script": [
+        {
+          "speaker": "Waiter",
+          "voice": "male",
+          "text": "Would you like to see the dessert menu?"
+        },
+        {
+          "speaker": "Woman",
+          "voice": "female",
+          "text": "No thanks, I am full, but I would love a coffee."
+        }
+      ],
+      "answer": 1,
+      "explanationEs": "La respuesta se dice con claridad en el audio; las otras opciones contradicen lo que cuenta el hablante."
+    },
+    {
+      "n": 6,
+      "context": "You hear a man talking about his phone.",
+      "stem": "What is his opinion of the phone?",
+      "options": [
+        "The camera is poor.",
+        "The battery is a problem.",
+        "It is too heavy."
+      ],
+      "script": [
+        {
+          "speaker": "Man",
+          "voice": "male",
+          "text": "I bought this phone because of the camera, but the battery is terrible. It hardly lasts a day, so I always carry a charger."
+        }
+      ],
+      "answer": 1,
+      "explanationEs": "La respuesta se dice con claridad en el audio; las otras opciones contradicen lo que cuenta el hablante."
+    },
+    {
+      "n": 7,
+      "context": "You hear a woman talking about a holiday.",
+      "stem": "What did they do on holiday?",
+      "options": [
+        "They rented a car.",
+        "They used public transport.",
+        "They went on foot."
+      ],
+      "script": [
+        {
+          "speaker": "Woman",
+          "voice": "female",
+          "text": "We were going to rent a car on holiday, but a local told us the buses are cheap and reliable. In the end we did not need a car at all."
+        }
+      ],
+      "answer": 1,
+      "explanationEs": "La respuesta se dice con claridad en el audio; las otras opciones contradicen lo que cuenta el hablante."
+    },
+    {
+      "n": 8,
+      "context": "You hear part of a lecture.",
+      "stem": "What is the speaker's main point?",
+      "options": [
+        "Students should study at night.",
+        "Sleep helps learning.",
+        "Lectures are too long."
+      ],
+      "script": [
+        {
+          "speaker": "Lecturer",
+          "voice": "male",
+          "text": "Today's lecture is about sleep. Many students think they can learn better by studying all night, but research suggests the opposite."
+        }
+      ],
+      "answer": 1,
+      "explanationEs": "La respuesta se dice con claridad en el audio; las otras opciones contradicen lo que cuenta el hablante."
+    }
+  ]
+}

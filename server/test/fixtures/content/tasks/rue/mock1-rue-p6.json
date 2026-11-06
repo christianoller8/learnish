@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mock1-rue-p6",
+  "type": "rue.p6",
+  "pool": "mock",
+  "title": "The old lighthouse",
+  "difficulty": 2,
+  "tags": [
+    "culture"
+  ],
+  "instructions": "Six sentences have been removed from the text. Choose from the sentences A–G the one which fits each gap. There is one extra sentence which you do not need to use.",
+  "instructionsEs": "Elige la frase (A–G) que encaja en cada hueco; sobra una.",
+  "text": [
+    "The old lighthouse stands at the end of a narrow road. {{1}} {{2}}",
+    "These days the lighthouse looks very different. {{3}} {{4}}",
+    "Visitors can climb 150 steps to the top. {{5}} {{6}}"
+  ],
+  "sentences": [
+    "It was built in 1850 to protect ships from the rocks.",
+    "From there, the view across the bay is spectacular.",
+    "Before that, many boats had been lost in storms.",
+    "Today it is run by a group of local volunteers.",
+    "The money from tickets pays for the repairs.",
+    "Last summer, more than ten thousand people came to see it.",
+    "My brother has a collection of old postcards."
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "answer": 0,
+      "explanationEs": "La primera frase del párrafo presenta el faro y su origen: 'It was built in 1850'."
+    },
+    {
+      "n": 2,
+      "answer": 2,
+      "explanationEs": "'Before that' se refiere a 1850 y explica por qué se construyó."
+    },
+    {
+      "n": 3,
+      "answer": 3,
+      "explanationEs": "Contrasta con 'these days': ahora lo gestionan voluntarios."
+    },
+    {
+      "n": 4,
+      "answer": 4,
+      "explanationEs": "Continúa con los voluntarios: el dinero de las entradas paga las reparaciones."
+    },
+    {
+      "n": 5,
+      "answer": 1,
+      "explanationEs": "'From there' remite a lo alto de la torre mencionada antes."
+    },
+    {
+      "n": 6,
+      "answer": 5,
+      "explanationEs": "'Last summer' cierra con datos de visitantes; la frase G no tiene relación con el faro."
+    }
+  ]
+}

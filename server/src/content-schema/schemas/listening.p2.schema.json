@@ -1,0 +1,105 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "listening.p2.json",
+  "title": "Listening Part 2",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "examFormat": {
+      "const": "fce-2015"
+    },
+    "id": {
+      "$ref": "common.json#/definitions/id"
+    },
+    "type": {
+      "const": "listening.p2"
+    },
+    "pool": {
+      "enum": [
+        "practice",
+        "mock"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 80
+    },
+    "difficulty": {
+      "$ref": "common.json#/definitions/difficulty"
+    },
+    "tags": {
+      "$ref": "common.json#/definitions/tags"
+    },
+    "instructions": {
+      "$ref": "common.json#/definitions/nonEmpty"
+    },
+    "instructionsEs": {
+      "$ref": "common.json#/definitions/nonEmpty"
+    },
+    "intro": {
+      "$ref": "common.json#/definitions/nonEmpty"
+    },
+    "playCount": {
+      "const": 2
+    },
+    "script": {
+      "$ref": "common.json#/definitions/script"
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "n": {
+            "$ref": "common.json#/definitions/questionNumber"
+          },
+          "before": {
+            "type": "string"
+          },
+          "after": {
+            "type": "string"
+          },
+          "answers": {
+            "$ref": "common.json#/definitions/answers"
+          },
+          "explanationEs": {
+            "$ref": "common.json#/definitions/explanationEs"
+          },
+          "tags": {
+            "$ref": "common.json#/definitions/tags"
+          }
+        },
+        "required": [
+          "n",
+          "before",
+          "after",
+          "answers",
+          "explanationEs"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 10,
+      "maxItems": 10
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "examFormat",
+    "id",
+    "type",
+    "pool",
+    "title",
+    "difficulty",
+    "tags",
+    "instructions",
+    "instructionsEs",
+    "intro",
+    "playCount",
+    "script",
+    "questions"
+  ],
+  "additionalProperties": false
+}

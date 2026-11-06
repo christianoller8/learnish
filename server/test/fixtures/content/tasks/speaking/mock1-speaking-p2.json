@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mock1-speaking-p2",
+  "type": "speaking.p2",
+  "pool": "mock",
+  "title": "Time spent outdoors",
+  "difficulty": 2,
+  "tags": [
+    "sport"
+  ],
+  "instructions": "Compare two photographs and answer a question about them.",
+  "instructionsEs": "Compara dos escenas y responde a la pregunta.",
+  "examinerPrompt": "Here are your photographs. They show people spending time outdoors.",
+  "scenes": [
+    {
+      "caption": "A family having a picnic in the park",
+      "description": "A family of four is sitting on a blanket under a large tree. There are sandwiches and fruit on the grass, and the children are laughing. The weather looks warm and sunny, and other people are walking in the background.",
+      "keywords": [
+        "family",
+        "park",
+        "sun"
+      ]
+    },
+    {
+      "caption": "Two friends cycling in the countryside",
+      "description": "Two friends are riding their bicycles along a quiet road between green fields. They are wearing helmets and carrying small backpacks. In the distance there are hills, and the sky is blue with a few clouds.",
+      "keywords": [
+        "friends",
+        "bicycle",
+        "countryside"
+      ]
+    }
+  ],
+  "question": "Why might the people have chosen to spend time in these places?",
+  "followUp": "Which of these activities would you prefer to do?",
+  "usefulLanguage": [
+    "Both pictures show",
+    "In contrast",
+    "They might be feeling"
+  ]
+}

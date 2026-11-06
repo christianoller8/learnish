@@ -6,7 +6,7 @@ export default defineConfig({
     include: ['test/**/*.test.js'],
     coverage: {
       provider: 'v8',
-      include: ['src/**'],
+      include: ['src/**/*.js'],
       reporter: ['text-summary', 'text'],
       // Minimum coverage per area (ARCHITECTURE §10.3).
       thresholds: {

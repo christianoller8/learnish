@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mock1-rue-p7",
+  "type": "rue.p7",
+  "pool": "mock",
+  "title": "Four free-time passions",
+  "difficulty": 2,
+  "tags": [
+    "sport",
+    "relationships"
+  ],
+  "instructions": "For questions 47–56, choose from the sections (A–D). The sections may be chosen more than once.",
+  "instructionsEs": "Elige la sección (A–D) que corresponde a cada afirmación.",
+  "intro": "Four people talk about the hobby they love most.",
+  "sections": [
+    {
+      "label": "A",
+      "title": "Climbing",
+      "text": [
+        "I started climbing two years ago and it has completely changed my life. The equipment is quite expensive, but my local gym lets me rent shoes."
+      ]
+    },
+    {
+      "label": "B",
+      "title": "Swimming",
+      "text": [
+        "I swim every morning before work because it clears my head. The pool is free for people over sixty, which is why I joined."
+      ]
+    },
+    {
+      "label": "C",
+      "title": "Chess",
+      "text": [
+        "I play chess online with friends in different countries. All you need is a computer, so it costs nothing at all."
+      ]
+    },
+    {
+      "label": "D",
+      "title": "Gardening",
+      "text": [
+        "My garden takes up most of my weekends. Planting vegetables has taught me to be patient, and my neighbours love the free tomatoes."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "prompt": "has changed the way the writer lives",
+      "answer": 0,
+      "evidence": "it has completely changed my life",
+      "explanationEs": "La sección A afirma que la escalada le cambió la vida por completo."
+    },
+    {
+      "n": 2,
+      "prompt": "can be started by renting equipment",
+      "answer": 0,
+      "evidence": "lets me rent shoes",
+      "explanationEs": "En la sección A el gimnasio alquila las zapatillas."
+    },
+    {
+      "n": 3,
+      "prompt": "is done at the start of the working day",
+      "answer": 1,
+      "evidence": "every morning before work",
+      "explanationEs": "En la sección B nada cada mañana antes de trabajar."
+    },
+    {
+      "n": 4,
+      "prompt": "is free for older people",
+      "answer": 1,
+      "evidence": "free for people over sixty",
+      "explanationEs": "La piscina es gratuita para mayores de sesenta años (sección B)."
+    },
+    {
+      "n": 5,
+      "prompt": "helps the writer to relax mentally",
+      "answer": 1,
+      "evidence": "clears my head",
+      "explanationEs": "Nadar le despeja la cabeza, según la sección B."
+    },
+    {
+      "n": 6,
+      "prompt": "is played with people abroad",
+      "answer": 2,
+      "evidence": "different countries",
+      "explanationEs": "En la sección C juega con amigos de distintos países."
+    },
+    {
+      "n": 7,
+      "prompt": "needs no money",
+      "answer": 2,
+      "evidence": "it costs nothing at all",
+      "explanationEs": "La sección C dice que no cuesta nada."
+    },
+    {
+      "n": 8,
+      "prompt": "takes up a lot of free time",
+      "answer": 3,
+      "evidence": "most of my weekends",
+      "explanationEs": "El jardín ocupa casi todos sus fines de semana (sección D)."
+    },
+    {
+      "n": 9,
+      "prompt": "has taught the writer a quality",
+      "answer": 3,
+      "evidence": "taught me to be patient",
+      "explanationEs": "La sección D menciona que le enseñó a ser paciente."
+    },
+    {
+      "n": 10,
+      "prompt": "makes the writer popular with neighbours",
+      "answer": 3,
+      "evidence": "my neighbours love the free tomatoes",
+      "explanationEs": "A los vecinos les encantan los tomates gratis (sección D)."
+    }
+  ]
+}

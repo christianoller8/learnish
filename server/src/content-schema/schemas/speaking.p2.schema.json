@@ -1,0 +1,173 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "speaking.p2.json",
+  "title": "Speaking Part 2",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "examFormat": {
+      "const": "fce-2015"
+    },
+    "id": {
+      "$ref": "common.json#/definitions/id"
+    },
+    "type": {
+      "const": "speaking.p2"
+    },
+    "pool": {
+      "enum": [
+        "practice",
+        "mock"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 80
+    },
+    "difficulty": {
+      "$ref": "common.json#/definitions/difficulty"
+    },
+    "tags": {
+      "$ref": "common.json#/definitions/tags"
+    },
+    "instructions": {
+      "$ref": "common.json#/definitions/nonEmpty"
+    },
+    "instructionsEs": {
+      "$ref": "common.json#/definitions/nonEmpty"
+    },
+    "examinerPrompt": {
+      "$ref": "common.json#/definitions/nonEmpty"
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "caption": {
+            "$ref": "common.json#/definitions/nonEmpty"
+          },
+          "description": {
+            "$ref": "common.json#/definitions/nonEmpty"
+          },
+          "keywords": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "people",
+                "family",
+                "friends",
+                "children",
+                "teenagers",
+                "elderly",
+                "crowd",
+                "alone",
+                "city",
+                "village",
+                "countryside",
+                "beach",
+                "mountain",
+                "forest",
+                "park",
+                "garden",
+                "home",
+                "kitchen",
+                "classroom",
+                "office",
+                "library",
+                "museum",
+                "hospital",
+                "shop",
+                "market",
+                "restaurant",
+                "cafe",
+                "stadium",
+                "gym",
+                "concert",
+                "festival",
+                "theatre",
+                "cinema",
+                "airport",
+                "train",
+                "bus",
+                "car",
+                "bicycle",
+                "boat",
+                "plane",
+                "camping",
+                "hiking",
+                "swimming",
+                "running",
+                "football",
+                "cycling",
+                "cooking",
+                "reading",
+                "painting",
+                "music",
+                "dancing",
+                "computer",
+                "phone",
+                "volunteering",
+                "studying",
+                "working",
+                "shopping",
+                "celebration",
+                "rain",
+                "snow",
+                "sun",
+                "night",
+                "animals",
+                "dog"
+              ]
+            },
+            "uniqueItems": true,
+            "minItems": 2,
+            "maxItems": 5
+          }
+        },
+        "required": [
+          "caption",
+          "description",
+          "keywords"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "question": {
+      "$ref": "common.json#/definitions/nonEmpty"
+    },
+    "followUp": {
+      "$ref": "common.json#/definitions/nonEmpty"
+    },
+    "usefulLanguage": {
+      "type": "array",
+      "items": {
+        "$ref": "common.json#/definitions/nonEmpty"
+      },
+      "minItems": 1,
+      "maxItems": 10
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "examFormat",
+    "id",
+    "type",
+    "pool",
+    "title",
+    "difficulty",
+    "tags",
+    "instructions",
+    "instructionsEs",
+    "examinerPrompt",
+    "scenes",
+    "question",
+    "followUp"
+  ],
+  "additionalProperties": false
+}

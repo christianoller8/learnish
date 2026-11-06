@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mock1-rue-p3",
+  "type": "rue.p3",
+  "pool": "mock",
+  "title": "The new library",
+  "difficulty": 2,
+  "tags": [
+    "word-formation"
+  ],
+  "instructions": "For questions 1–8, read the text below. Use the word given in capitals at the end of some of the lines to form a word that fits in the gap in the same line.",
+  "instructionsEs": "Forma una palabra a partir de la palabra en mayúsculas para completar cada hueco.",
+  "text": [
+    "The {{1}} of the new bridge took three years. Her {{2}} to help others is admirable. It is {{3}} to park in front of the station.",
+    "He spoke {{4}} about his plans for the future. The {{5}} was delighted with the results. Nobody had warned us, so it was an {{6}} situation. Regular exercise brings many {{7}} benefits. Both teams played with great {{8}}."
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "stem": "CONSTRUCT",
+      "answers": [
+        "construction"
+      ],
+      "explanationEs": "Hace falta un sustantivo tras 'the': construct + -ion."
+    },
+    {
+      "n": 2,
+      "stem": "WILLING",
+      "answers": [
+        "willingness"
+      ],
+      "explanationEs": "Tras el posesivo 'her' se necesita un sustantivo: willing + -ness."
+    },
+    {
+      "n": 3,
+      "stem": "LEGAL",
+      "answers": [
+        "illegal"
+      ],
+      "explanationEs": "El contexto pide un adjetivo negativo: il- + legal."
+    },
+    {
+      "n": 4,
+      "stem": "ENTHUSIASM",
+      "answers": [
+        "enthusiastically"
+      ],
+      "explanationEs": "Se necesita un adverbio que modifique a 'spoke': enthusiastic + -ally."
+    },
+    {
+      "n": 5,
+      "stem": "SCIENCE",
+      "answers": [
+        "scientist"
+      ],
+      "explanationEs": "Se refiere a una persona: science se transforma en 'scientist'."
+    },
+    {
+      "n": 6,
+      "stem": "EXPECT",
+      "answers": [
+        "unexpected"
+      ],
+      "explanationEs": "Tras 'an' hace falta un adjetivo negativo: un- + expect + -ed."
+    },
+    {
+      "n": 7,
+      "stem": "HEALTH",
+      "answers": [
+        "healthy"
+      ],
+      "explanationEs": "Antes del sustantivo 'benefits' va un adjetivo: health + -y."
+    },
+    {
+      "n": 8,
+      "stem": "DETERMINE",
+      "answers": [
+        "determination"
+      ],
+      "explanationEs": "Tras 'great' hace falta un sustantivo incontable: determine + -ation."
+    }
+  ]
+}
