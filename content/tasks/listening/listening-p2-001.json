@@ -73,7 +73,8 @@
       "before": "The Skyline Garden is on the roof of an old",
       "after": "in the city centre.",
       "answers": [
-        "car park"
+        "car park",
+        "carpark"
       ],
       "explanationEs": "Dice 'the roof of an old car park'. 'Playground' y 'river' son otros lugares que menciona después, pero no donde está el jardín."
     },
@@ -82,7 +83,8 @@
       "before": "The project began because some neighbours were worried about the lack of",
       "after": "in their area.",
       "answers": [
-        "green space"
+        "green space",
+        "green spaces"
       ],
       "explanationEs": "'The lack of green space in our part of town'. Habla de un parque y de un parque infantil, pero la carencia que originó el proyecto es de espacio verde."
     },

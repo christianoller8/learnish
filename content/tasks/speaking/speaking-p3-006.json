@@ -17,7 +17,7 @@
   "centralQuestion": "How might each of these ideas help students to be healthier?",
   "prompts": [
     "cheaper healthy meals in the canteen",
-    "a gym that opens late at night",
+    "a quiet room for relaxing and sleeping",
     "a phone-free hour before bedtime",
     "free sports sessions at lunchtime",
     "talks from doctors and dietitians"
@@ -25,7 +25,7 @@
   "decisionQuestion": "Now decide which idea would be the most effective.",
   "partnerLines": [
     "Healthy food is good, but students might still choose chips if they are cheaper.",
-    "I'm not sure students would listen to a talk, are you?",
+    "I'm not sure students would listen to a talk. Would you?",
     "Which of these would you personally use?"
   ],
   "usefulLanguage": [
@@ -34,6 +34,8 @@
     "That could work because...",
     "Shall we move on to the next one?",
     "So, which one shall we choose?",
-    "I think we agree that..."
+    "I think we agree that...",
+    "Students are more likely to... if...",
+    "It would be easier to stick to because..."
   ]
 }
