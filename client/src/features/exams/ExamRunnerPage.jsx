@@ -4,12 +4,12 @@ import { useRoute } from 'wouter';
 import { Banner, Button, EmptyState, Skeleton } from '../../design/index.js';
 import { useApi } from '../../lib/api/ApiProvider.jsx';
 import { ApiError, errorMessage } from '../../lib/api/errors.js';
-import { holdCelebrations, releaseCelebrations } from '../../lib/celebrations/bus.js';
 import { qk } from '../../lib/query/keys.js';
 import { useRewardingMutation } from '../../lib/query/useRewardingMutation.js';
 import { navigate } from '../../lib/router/hashLocation.js';
 import { toast } from '../../lib/toast/store.js';
 import { useSkeletonGate } from '../../lib/utils/useSkeletonGate.js';
+import { holdForExam, releaseForExam } from './examHold.js';
 import { useExam, useExamSession, useExamTasks } from './hooks.js';
 import { examTasksOf, paperOrder } from './logic.js';
 import { ObjectivePaperRun } from './runner/ObjectivePaperRun.jsx';
@@ -60,11 +60,11 @@ function Runner({ initial, exam }) {
 
   // Hold the celebrations while the exam runs; the report releases them. Leaving elsewhere releases them too.
   useEffect(() => {
-    holdCelebrations();
+    holdForExam(session.id);
     return () => {
-      if (!window.location.hash.includes('/report')) releaseCelebrations();
+      if (!window.location.hash.includes('/report')) releaseForExam(session.id);
     };
-  }, []);
+  }, [session.id]);
 
   const goToReport = (id) => navigate(`/exams/session/${id}/report`, { replace: true });
   useEffect(() => {
@@ -86,7 +86,7 @@ function Runner({ initial, exam }) {
       await api.abandonExamSession(session.id);
       queryClient.invalidateQueries({ queryKey: qk.exams.all });
       queryClient.invalidateQueries({ queryKey: qk.examSessions.all });
-      releaseCelebrations();
+      releaseForExam(session.id);
       navigate('/exams', { replace: true });
     } catch (error) {
       toast({ kind: 'error', title: 'No he podido abandonar el simulacro', body: errorMessage(error), key: 'exam-abandon' });

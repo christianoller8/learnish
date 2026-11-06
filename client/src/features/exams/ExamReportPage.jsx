@@ -4,7 +4,7 @@ import { Link, useRoute } from 'wouter';
 import { Banner, Button, EmptyState, Icon, Pill, Skeleton, Slot, Sticker } from '../../design/index.js';
 import { useApi } from '../../lib/api/ApiProvider.jsx';
 import { ApiError, errorMessage } from '../../lib/api/errors.js';
-import { releaseCelebrations } from '../../lib/celebrations/bus.js';
+import { releaseForExam } from './examHold.js';
 import { qk } from '../../lib/query/keys.js';
 import { formatMinutes } from '../../lib/utils/format.js';
 import { plural } from '../../lib/utils/plural.js';
@@ -144,9 +144,11 @@ export default function ExamReportPage() {
   const status = report.data?.session.status;
 
   // The report is where the celebrations held during the exam are played, grouped.
+  // The hold is also released when the page closes, so a failed or slow report never leaves it held.
   useEffect(() => {
-    if (status === 'completed') releaseCelebrations();
-  }, [status]);
+    if (status === 'completed') releaseForExam(id);
+  }, [status, id]);
+  useEffect(() => () => releaseForExam(id), [id]);
 
   if (report.isError) {
     const missing = report.error instanceof ApiError && report.error.status === 404;

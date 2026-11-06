@@ -118,6 +118,15 @@ describe('ExamRunnerPage', () => {
     expect(api.getExamSession).toHaveBeenCalledTimes(1);
   });
 
+  it('releases the celebration hold when the runner closes without going to the report', async () => {
+    const api = makeApi();
+    const { unmount } = renderWithApp(<ExamRunnerPage />, { api, path: '/exams/session/5' });
+    await screen.findByRole('button', { name: 'Empezar el paper' });
+    expect(celebrationBus.isHeld()).toBe(true);
+    unmount();
+    expect(celebrationBus.isHeld()).toBe(false);
+  });
+
   it('brings a paper that was running back paused and resumes it', async () => {
     const running = sessionWith([paper('rue', 'in_progress', { timer: { remainingMs: 31 * 60_000, running: false, endsAt: null } }), paper('writing', 'pending'), paper('listening', 'pending'), paper('speaking', 'pending')]);
     const api = makeApi({ getExamSession: vi.fn(async () => ({ session: running })) });
