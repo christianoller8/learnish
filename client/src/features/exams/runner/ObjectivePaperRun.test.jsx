@@ -54,4 +54,21 @@ describe('ObjectivePaperRun (Listening)', () => {
     expect(mocks.player.play).toHaveBeenCalledTimes(2);
     expect(mocks.player.play.mock.calls[1][0].turns).toEqual(task.script);
   });
+
+  it('keeps the question cursor when the paper is paused and resumed in the same segment', async () => {
+    const three = { ...task, questions: [1, 2, 3].map((n) => ({ id: `l2.${n}`, n, options: ['a', 'b', 'c'] })) };
+    const api = { examTimer: vi.fn(async () => ({ timer: { remainingMs: 1, running: true, endsAt: null } })), saveExamAnswers: vi.fn(async () => ({ saved: 0 })) };
+    renderWithApp(<ObjectivePaperRun session={session} paper={paper} tasks={[three]} examTitle="Mock" onSubmit={async () => {}} onAbandon={() => {}} />, { api });
+    const user = userEvent.setup();
+    await flush();
+    await user.click(screen.getByRole('button', { name: /^Pregunta 3,/ }));
+    expect(screen.getByRole('button', { name: /^Pregunta 3,/ })).toHaveAttribute('aria-current', 'step');
+
+    await user.click(screen.getByRole('button', { name: 'Pausar' }));
+    await flush();
+    await user.click(screen.getAllByRole('button', { name: 'Reanudar' })[0]);
+    await flush();
+    expect(mocks.player.play).toHaveBeenCalledTimes(2);
+    expect(screen.getByRole('button', { name: /^Pregunta 3,/ })).toHaveAttribute('aria-current', 'step');
+  });
 });
