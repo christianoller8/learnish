@@ -100,11 +100,19 @@ function wrap(raw, driverName) {
   };
 }
 
-async function open(name, filename, loaders) {
-  const Ctor = await loaders[name]();
+/**
+ * Synchronous variant for callers that already hold the driver constructor (tests, tooling).
+ * @param {{ driverName: 'better-sqlite3'|'node:sqlite', Ctor: Function, filename: string }} options
+ * @returns {Db}
+ */
+export function openWithConstructor({ driverName, Ctor, filename }) {
   const raw = new Ctor(filename);
   for (const pragma of PRAGMAS) raw.exec(`PRAGMA ${pragma}`);
-  return wrap(raw, name);
+  return wrap(raw, driverName);
+}
+
+async function open(name, filename, loaders) {
+  return openWithConstructor({ driverName: name, Ctor: await loaders[name](), filename });
 }
 
 /**
