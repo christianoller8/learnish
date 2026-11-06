@@ -55,7 +55,7 @@
     {
       "n": 4,
       "format": "gap",
-      "prompt": "The train ___ at 9.15 tomorrow morning.",
+      "prompt": "The train to Leeds ___ from platform 4 at 9.15 tomorrow morning.",
       "answers": [
         "leaves",
         "departs"
@@ -65,7 +65,7 @@
     {
       "n": 5,
       "format": "gap",
-      "prompt": "By the time you get home, I ___ have finished the report.",
+      "prompt": "By the time you get home, I ___ definitely have finished the report.",
       "answers": [
         "will",
         "shall"
@@ -90,14 +90,16 @@
       "before": "I",
       "after": "a course next month.",
       "answers": [
-        "am going to start"
+        "am going to start",
+        "am going to begin"
       ],
       "chunks": [
         [
           "am going"
         ],
         [
-          "to start"
+          "to start",
+          "to begin"
         ]
       ],
       "explanationEs": "'Plan to' equivale a 'be going to': un plan ya decidido."
@@ -110,11 +112,13 @@
       "before": "The film",
       "after": "start.",
       "answers": [
-        "is about to"
+        "is about to",
+        "is just about to"
       ],
       "chunks": [
         [
-          "is about"
+          "is about",
+          "is just about"
         ],
         [
           "to"

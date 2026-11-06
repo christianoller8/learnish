@@ -73,7 +73,7 @@
     {
       "n": 6,
       "format": "wordform",
-      "prompt": "The people ___ next door are very noisy.",
+      "prompt": "(Reduce the relative clause.) The people ___ next door are very noisy.",
       "stem": "LIVE",
       "answers": [
         "living"
