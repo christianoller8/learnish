@@ -31,6 +31,20 @@ describe('ReviewService: review sessions', () => {
     expect(env.adapters.attempts.taskProgress(['rue-p2-001'])[0].sessions).toBe(1);
   });
 
+  it('answering an error card keeps a task with no practice session unseen', () => {
+    const env = makeEnv();
+    const day = env.clock.today();
+    env.adapters.srs.upsert({ kind: 'error', refId: 'rue-p2-001.2', box: 1, dueDay: day, createdAt: env.clock.now(), createdDay: day });
+    const stats = () => env.adapters.attempts.practiceTypeStats().find((r) => r.type === 'rue.p2');
+    const before = stats();
+    expect(before.unseenTasks).toBe(before.totalTasks);
+    const [item] = env.services.review.errorQueue(20).items;
+    env.services.review.answerError(item.cardId, { text: 'wrong' });
+    expect(env.adapters.attempts.getSession(1).mode).toBe('review');
+    expect(stats().unseenTasks).toBe(before.totalTasks);
+    expect(env.adapters.attempts.nextPracticeTask('rue.p2')).toBe('rue-p2-001');
+  });
+
   it('opens a new session only when the question was already answered in the current one', () => {
     const env = makeEnv();
     failQuestion(env);
