@@ -463,6 +463,12 @@ export function createRepositories(state, clock) {
     finishAiRequest(id, patch) {
       Object.assign(state.aiRequests.find((r) => r.id === id), clone(patch));
     },
+    expirePendingAi({ olderThan, errorCode, finishedAt }) {
+      for (const r of state.aiRequests.filter((x) => x.status === 'pending' && x.requestedAt < olderThan)) Object.assign(r, { status: 'error', errorCode, finishedAt });
+      const stale = state.writing.filter((w) => w.aiStatus === 'pending' && w.updatedAt < olderThan);
+      for (const w of stale) Object.assign(w, { aiStatus: 'error', aiErrorCode: errorCode });
+      return stale.length;
+    },
     countAiRequestsForDay: (day) => state.aiRequests.filter((r) => r.dayKey === day).length,
   };
 

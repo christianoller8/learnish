@@ -161,6 +161,17 @@ export function createWritingRepository(db, { clock, DomainError = DefaultDomain
       });
     },
 
+    expirePendingAi({ olderThan, errorCode, finishedAt }) {
+      db.prepare(
+        `UPDATE ai_request SET status = 'error', error_code = @errorCode, finished_at = @finishedAt
+         WHERE status = 'pending' AND requested_at < @olderThan`,
+      ).run({ olderThan, errorCode, finishedAt });
+      return db.prepare(
+        `UPDATE writing_submission SET ai_status = 'error', ai_error_code = @errorCode
+         WHERE ai_status = 'pending' AND updated_at < @olderThan`,
+      ).run({ olderThan, errorCode }).changes;
+    },
+
     countAiRequestsForDay(day) {
       return db.prepare('SELECT COUNT(*) AS n FROM ai_request WHERE day_key = @day').get({ day }).n;
     },

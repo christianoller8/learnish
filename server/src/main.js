@@ -16,7 +16,7 @@ import { createServices } from './services/index.js';
 /**
  * Starts LEARNISH: database, content, services, HTTP server and (when it applies) the migration bridge.
  * @param {Parameters<typeof loadConfig>[0] & { clock?: object, logger?: object|boolean, bridge?: object|false }} [options]
- * @returns {Promise<{ app: import('fastify').FastifyInstance, url: string, port: number, config: object, contentReport: object, bridge: object|null, driver: string, close: () => Promise<void> }>}
+ * @returns {Promise<{ app: import('fastify').FastifyInstance, url: string, port: number, config: object, contentReport: object, bridge: object|null, driver: string, adapters: object, close: () => Promise<void> }>}
  */
 export async function startServer(options = {}) {
   const config = loadConfig(options);
@@ -35,6 +35,8 @@ export async function startServer(options = {}) {
   backupDatabase({ db, dir: dirs.backups, label: 'daily', today });
 
   const adapters = createSqliteAdapters(db, { clock, DomainError });
+  // No AI call survives a restart: anything still pending would otherwise block retries forever.
+  adapters.writing.expirePendingAi({ olderThan: Number.MAX_SAFE_INTEGER, errorCode: 'AI_UNAVAILABLE', finishedAt: clock.now() });
   const storage = createRecordingStorage({ dir: dirs.recordings });
   const errorLog = createClientErrorLog({ dir: dirs.logs });
   const ai = createAnthropicClient({ model: AI_MODEL, AiError });
@@ -68,7 +70,7 @@ export async function startServer(options = {}) {
     })();
     return closing;
   };
-  return { app, url, port: config.port, config, contentReport, report, bridge, driver, close };
+  return { app, url, port: config.port, config, contentReport, report, bridge, driver, adapters, close };
 }
 
 const invokedDirectly = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;

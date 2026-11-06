@@ -184,6 +184,16 @@ describe('WritingService AI feedback', () => {
     expect(await codeOf(() => env.services.writing.aiFeedback(submission.id))).toBe('AI_UNAVAILABLE');
   });
 
+  it('treats a pending correction older than 10 minutes as failed and allows a retry', async () => {
+    const env = makeEnv();
+    const submission = await ready(env);
+    env.adapters.writing.update(submission.id, { aiStatus: 'pending' });
+    expect(await codeOf(() => env.services.writing.aiFeedback(submission.id))).toBe('AI_IN_PROGRESS');
+    env.clock.advance(11 * 60_000);
+    const { submission: done } = await env.services.writing.aiFeedback(submission.id);
+    expect(done.ai.status).toBe('done');
+  });
+
   it('refuses a second request while one is running and after 20 a day', async () => {
     const env = makeEnv();
     const submission = await ready(env);

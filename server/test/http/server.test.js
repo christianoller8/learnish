@@ -78,6 +78,22 @@ describe('startServer', () => {
     }
   });
 
+  it('turns AI feedback left pending by a stopped server into an error on startup', async () => {
+    const first = await startServer(options('pending-ai'));
+    const { writing } = first.adapters;
+    const draft = writing.create({ taskId: 'writing-p1-001', genre: 'essay', examSessionId: null, status: 'draft', text: 'some words', createdAt: Date.now() });
+    writing.update(draft.id, { status: 'submitted', submittedAt: 1, submittedDay: '2026-11-05', aiStatus: 'pending' });
+    const requestId = writing.insertAiRequest({ submissionId: draft.id, requestedAt: Date.now(), dayKey: '2026-11-05', model: 'pending', status: 'pending' });
+    await first.close();
+    const second = await startServer(options('pending-ai'));
+    try {
+      expect(second.adapters.writing.get(draft.id)).toMatchObject({ aiStatus: 'error', aiErrorCode: 'AI_UNAVAILABLE' });
+      expect(requestId).toBeGreaterThan(0);
+    } finally {
+      await second.close();
+    }
+  });
+
   it('starts even when the content folder is missing and reports it in /api/health', async () => {
     const server = await startServer({ ...options('nocontent'), contentDir: join(tmp, 'missing-content') });
     try {
