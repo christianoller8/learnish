@@ -77,6 +77,14 @@ describe('ExamReportPage', () => {
     expect(screen.getByText('how to')).toBeInTheDocument();
   });
 
+  it('quotes the evidence under a wrong Reading answer', async () => {
+    const withEvidence = report({ wrong: [{ questionId: 'mock1-rue-p5.2', attemptId: 11, taskId: 'mock1-rue-p5', n: 2, response: { choice: 0 }, correctAnswer: { choice: 2 }, explanationEs: 'Mira el párrafo 2.', evidence: 'she never looked back' }] });
+    renderWithApp(<ExamReportPage />, { api: makeApi(withEvidence), path: '/exams/session/3/report' });
+    await userEvent.click(await screen.findByText(/mock1-rue-p5 · 2/));
+    expect(screen.getByText('she never looked back')).toBeInTheDocument();
+    expect(screen.getByText(/En el texto:/)).toBeInTheDocument();
+  });
+
   it('releases the hold when the report fails to load and when the page closes', async () => {
     const { ApiError } = await import('../../lib/api/errors.js');
     holdForExam(3);

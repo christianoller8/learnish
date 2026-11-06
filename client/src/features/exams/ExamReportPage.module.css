@@ -149,6 +149,15 @@
   font: 600 16px/22px var(--font-en);
   color: var(--color-success);
 }
+.evidence {
+  margin-top: var(--space-2);
+  font-size: 14px;
+  color: var(--color-text-2);
+}
+.evidence q {
+  font-family: var(--font-en);
+  color: var(--color-text);
+}
 .explain {
   padding: 0 0 var(--space-4) 36px;
   color: var(--color-text-2);

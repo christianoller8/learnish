@@ -1,21 +1,44 @@
-import { useState } from 'react';
-import { SegmentedControl } from '../../../design/index.js';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
+import { Button, SegmentedControl } from '../../../design/index.js';
 import { cx } from '../../../lib/utils/cx.js';
 import { useMediaQuery } from '../../../lib/utils/useMediaQuery.js';
 import { optionLetter } from '../answerState.js';
+import { findEvidenceRanges, segmentParagraph } from '../evidence.js';
+import { useReduced } from '../useReduced.js';
 import { ItemCard } from './ItemsBody.jsx';
 import { MatchSelect } from './MatchSelect.jsx';
 import { OptionGroup } from './Option.jsx';
 import styles from './ReadingBody.module.css';
 
-/** Text pane: Part 5 paragraphs or Part 7 lettered sections. */
-function TextPane({ task, highlight }) {
+/** Paragraph with the evidence of graded questions underlined; the current question's quote is also highlighted. */
+function MarkedParagraph({ text, marks, currentId }) {
+  if (marks.length === 0) return <p>{text}</p>;
   return (
-    <div className={styles.text} lang="en">
+    <p>
+      {segmentParagraph(text, marks).map((piece, index) => {
+        if (piece.ids.length === 0) return <Fragment key={index}>{piece.text}</Fragment>;
+        const now = currentId != null && piece.ids.includes(currentId);
+        return (
+          <mark key={index} className={cx(styles.evidence, now && styles.evidenceNow)} data-evidence-current={now || undefined}>
+            {piece.text}
+          </mark>
+        );
+      })}
+    </p>
+  );
+}
+
+/** Text pane: Part 5 paragraphs or Part 7 lettered sections. `marks` are the evidence ranges by flat paragraph index. */
+function TextPane({ task, highlight, marks, currentId, paneRef }) {
+  const markFor = (flat) => marks.filter((m) => m.paragraph === flat);
+  // Flat paragraph index of the first paragraph of each section (Part 7).
+  const sectionStart = (task.sections ?? []).reduce((acc, section) => [...acc, acc[acc.length - 1] + section.text.length], [0]);
+  return (
+    <div className={styles.text} lang="en" ref={paneRef}>
       <p className={styles.rubric}>{task.instructions}</p>
       <h2 className={styles.title}>{task.title}</h2>
       {task.type === 'rue.p5' ? (
-        task.text.map((paragraph, index) => <p key={index}>{paragraph}</p>)
+        task.text.map((paragraph, index) => <MarkedParagraph key={index} text={paragraph} marks={markFor(index)} currentId={currentId} />)
       ) : (
         <>
           {task.intro && <p className={styles.standfirst}>{task.intro}</p>}
@@ -28,7 +51,7 @@ function TextPane({ task, highlight }) {
                 {section.title}
               </h3>
               {section.text.map((paragraph, pIndex) => (
-                <p key={pIndex}>{paragraph}</p>
+                <MarkedParagraph key={pIndex} text={paragraph} marks={markFor(sectionStart[index] + pIndex)} currentId={currentId} />
               ))}
             </section>
           ))}
@@ -48,12 +71,35 @@ export function ReadingBody({ ctx }) {
   const narrow = useMediaQuery('(max-width: 1023px)');
   const [tab, setTab] = useState('text');
   const [preview, setPreview] = useState(null);
+  const [showTick, setShowTick] = useState(0);
+  const paneRef = useRef(null);
+  const reduced = useReduced();
   const isMatching = task.type === 'rue.p7';
   const answered = questions.filter((q) => answers[q.id] || results[q.id]).length;
 
   // The section of the letter being considered (hover/focus) or of the current answer.
   const currentChoice = answers[questions[ctx.current]?.id]?.choice;
   const highlight = preview ?? (isMatching ? currentChoice : null);
+
+  // Evidence of the questions graded so far (never present before grading: the server only sends it then).
+  const paragraphs = useMemo(() => (task.type === 'rue.p5' ? task.text : task.sections.flatMap((section) => section.text)), [task]);
+  const evidence = useMemo(() => {
+    const byQuestion = new Map();
+    questions.forEach((question) => {
+      const quote = results[question.id]?.evidence;
+      if (quote) byQuestion.set(question.id, findEvidenceRanges(paragraphs, quote));
+    });
+    return byQuestion;
+  }, [paragraphs, questions, results]);
+  const marks = useMemo(() => [...evidence].flatMap(([id, ranges]) => ranges.map((range) => ({ ...range, id }))), [evidence]);
+  const currentId = questions[ctx.current]?.id;
+  const currentHasEvidence = (evidence.get(currentId)?.length ?? 0) > 0;
+
+  // The quote of the current question comes into view (instantly with reduced motion).
+  useEffect(() => {
+    if (!currentHasEvidence) return;
+    paneRef.current?.querySelector('[data-evidence-current]')?.scrollIntoView?.({ block: 'center', behavior: reduced ? 'auto' : 'smooth' });
+  }, [currentId, currentHasEvidence, showTick, narrow, tab, reduced]);
 
   const questionsPane = (
     <div className={styles.questions}>
@@ -94,6 +140,21 @@ export function ReadingBody({ ctx }) {
                 }}
               />
             )}
+            {(evidence.get(question.id)?.length ?? 0) > 0 && (
+              <Button
+                size="sm"
+                variant="ghost"
+                icon="search"
+                className={styles.seeEvidence}
+                onClick={() => {
+                  ctx.setCurrent(index);
+                  setTab('text');
+                  setShowTick((n) => n + 1);
+                }}
+              >
+                Ver en el texto
+              </Button>
+            )}
             {isMatching && result && !result.correct && (
               <p className={styles.where}>
                 Está en la sección {optionLetter(result.correctAnswer.choice)}: <span lang="en">{task.sections[result.correctAnswer.choice]?.title}</span>.
@@ -120,7 +181,7 @@ export function ReadingBody({ ctx }) {
           ]}
         />
         <div hidden={tab !== 'text'}>
-          <TextPane task={task} highlight={highlight} />
+          <TextPane task={task} highlight={highlight} marks={marks} currentId={currentId} paneRef={paneRef} />
         </div>
         <div hidden={tab !== 'questions'}>{questionsPane}</div>
       </div>
@@ -130,7 +191,7 @@ export function ReadingBody({ ctx }) {
   return (
     <div className={styles.wide}>
       <div className={styles.textCol}>
-        <TextPane task={task} highlight={highlight} />
+        <TextPane task={task} highlight={highlight} marks={marks} currentId={currentId} paneRef={paneRef} />
       </div>
       <div className={styles.questionCol}>{questionsPane}</div>
     </div>

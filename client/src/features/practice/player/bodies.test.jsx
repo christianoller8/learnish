@@ -100,3 +100,46 @@ describe('Part 7 (multiple matching)', () => {
     expect(screen.getAllByText(/Está en la sección B/).length).toBeGreaterThan(0);
   });
 });
+
+describe('Part 5 evidence', () => {
+  const task = {
+    type: 'rue.p5',
+    instructions: 'Choose the best answer.',
+    title: 'The night shift',
+    text: ['Maya started the night shift in March.', 'She loved the quiet corridors, which made her feel calm.'],
+    questions: [
+      { id: 'r.1', n: 1, stem: 'When did Maya start?', options: ['In March', 'In May', 'In June', 'In July'] },
+      { id: 'r.2', n: 2, stem: 'How did she feel?', options: ['Calm', 'Tired', 'Afraid', 'Bored'] },
+    ],
+  };
+  const graded = (id, evidence) => ({ questionId: id, attemptId: 1, score: 1, maxScore: 1, correct: true, partial: false, isFirstAttempt: true, correctAnswer: { choice: 0 }, acceptedAnswers: [], explanationEs: 'x', canAccept: false, evidence });
+
+  it('draws no underline before an answer is graded', () => {
+    const { container } = render(<TaskBody ctx={ctxFor(task)} />);
+    expect(container.querySelector('mark')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Ver en el texto' })).not.toBeInTheDocument();
+  });
+
+  it('underlines the evidence of graded questions and highlights the current one', () => {
+    const results = { 'r.1': graded('r.1', 'started the night shift in March'), 'r.2': graded('r.2', 'made her feel calm') };
+    const { container } = render(<TaskBody ctx={ctxFor(task, { results, current: 1 })} />);
+    const marks = [...container.querySelectorAll('mark')];
+    expect(marks.map((m) => m.textContent)).toEqual(['started the night shift in March', 'made her feel calm']);
+    expect(marks.map((m) => m.hasAttribute('data-evidence-current'))).toEqual([false, true]);
+    expect(screen.getAllByRole('button', { name: 'Ver en el texto' })).toHaveLength(2);
+  });
+
+  it('moves the current question to the one whose button is pressed', async () => {
+    const results = { 'r.1': graded('r.1', 'started the night shift in March') };
+    const ctx = ctxFor(task, { results });
+    render(<TaskBody ctx={ctx} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Ver en el texto' }));
+    expect(ctx.setCurrent).toHaveBeenCalledWith(0);
+  });
+
+  it('does not break when the quote is not in the text', () => {
+    const { container } = render(<TaskBody ctx={ctxFor(task, { results: { 'r.1': graded('r.1', 'a sentence that is nowhere') } })} />);
+    expect(container.querySelector('mark')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Ver en el texto' })).not.toBeInTheDocument();
+  });
+});

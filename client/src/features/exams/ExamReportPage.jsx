@@ -128,6 +128,11 @@ function WrongItem({ item }) {
         <p className={styles.explain}>
           <RichText>{item.explanationEs}</RichText>
         </p>
+        {item.evidence && (
+          <p className={styles.evidence}>
+            En el texto: <q lang="en">{item.evidence}</q>
+          </p>
+        )}
       </details>
     </li>
   );
