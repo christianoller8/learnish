@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "rue-p3-008",
+  "type": "rue.p3",
+  "pool": "practice",
+  "title": "The patient art of birdwatching",
+  "difficulty": 2,
+  "tags": [
+    "word-formation",
+    "nature"
+  ],
+  "instructions": "For questions 1–8, read the text below. Use the word given in capitals at the end of some of the lines to form a word that fits in the gap in the same line.",
+  "instructionsEs": "Forma una palabra a partir de la palabra en mayúsculas para que encaje en el hueco.",
+  "text": [
+    "Birdwatching is often thought of as a quiet and even {{1}} hobby, but those who take it up soon discover how {{2}} it can be. It can be done almost anywhere, from a city park to a mountain top. On a first outing, it is {{3}} that you will spot more than a handful of species, and a cold morning spent waiting for a single glimpse of a rare bird may seem pointless. Yet patience is usually {{4}}.",
+    "You do not need much equipment: a basic pair of binoculars and a field guide are all you require, and neither is particularly {{5}}. Experienced watchers warn against going too close to nests, because disturbing birds is {{6}} and can cause them to abandon their eggs. Some wildlife trusts organise guided walks for newcomers, led by experienced {{7}} who know exactly where to look. Many enthusiasts also say that the hobby demands total {{8}}, which leaves little room for everyday worries."
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "stem": "BORE",
+      "answers": [
+        "boring"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Delante de 'hobby' hace falta un adjetivo que describa la afición: 'boring' (aburrida). 'Bored' describiría a la persona que se aburre."
+    },
+    {
+      "n": 2,
+      "stem": "EXCITE",
+      "answers": [
+        "exciting"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "El sujeto 'it' (la afición) provoca la emoción, así que se usa el adjetivo en -ing: 'exciting'. 'Excited' describiría a una persona."
+    },
+    {
+      "n": 3,
+      "stem": "LIKELY",
+      "answers": [
+        "unlikely"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "El contexto ('more than a handful ... may seem pointless') indica que es poco probable ver muchas especies: un- + likely = 'unlikely'."
+    },
+    {
+      "n": 4,
+      "stem": "REWARD",
+      "answers": [
+        "rewarded",
+        "rewarding"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Tras 'patience is usually' vale el participio 'rewarded' (la paciencia suele tener recompensa) o el adjetivo 'rewarding' (gratificante)."
+    },
+    {
+      "n": 5,
+      "stem": "EXPENSE",
+      "answers": [
+        "expensive"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Tras 'particularly' hace falta un adjetivo: EXPENSE + -ive = 'expensive'. 'Inexpensive' contradiría la idea de que no hace falta mucho dinero con 'neither is'."
+    },
+    {
+      "n": 6,
+      "stem": "ACCEPT",
+      "answers": [
+        "unacceptable"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Se advierte contra molestar a las aves, así que el adjetivo es negativo: un- + accept + -able = 'unacceptable'."
+    },
+    {
+      "n": 7,
+      "stem": "VOLUNTEER",
+      "answers": [
+        "volunteers"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Tras 'experienced' y sin artículo, el sustantivo de persona debe ir en plural: VOLUNTEER + -s = 'volunteers'."
+    },
+    {
+      "n": 8,
+      "stem": "CONCENTRATE",
+      "answers": [
+        "concentration"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Tras 'total' hace falta un sustantivo: CONCENTRATE + -ion = 'concentration' (se pierde la -e)."
+    }
+  ]
+}

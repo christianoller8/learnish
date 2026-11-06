@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "rue-p3-005",
+  "type": "rue.p3",
+  "pool": "practice",
+  "title": "From the bank to the bakery",
+  "difficulty": 2,
+  "tags": [
+    "word-formation",
+    "work"
+  ],
+  "instructions": "For questions 1–8, read the text below. Use the word given in capitals at the end of some of the lines to form a word that fits in the gap in the same line.",
+  "instructionsEs": "Forma una palabra a partir de la palabra en mayúsculas para que encaje en el hueco.",
+  "text": [
+    "Ella Brown had always baked at weekends for friends and neighbours, who often told her she should sell her cakes, yet she spent ten years working as an {{1}} in a busy city bank before she decided that her real passion was baking. Her friends thought she was {{2}} to give up a secure income, but Ella was {{3}} by their doubts. She spent a year learning the craft from an experienced {{4}} and then opened a tiny shop in her home town.",
+    "The first few months were full of {{5}}. The oven broke down twice, the rent was higher than she had expected, and she often worked sixteen hours a day. {{6}}, customers soon began to arrive in large numbers, praising the quality of her bread and the {{7}} of the service. Some of them now queue outside before the doors open. Today her bakery is so {{8}} that she has opened a second branch across the river, and she plans to train young apprentices."
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "stem": "ACCOUNT",
+      "answers": [
+        "accountant"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Tras 'an' y antes de 'in a busy city bank' hace falta un sustantivo de persona: ACCOUNT + -ant = 'accountant'."
+    },
+    {
+      "n": 2,
+      "stem": "WISE",
+      "answers": [
+        "unwise"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Los amigos desconfían de la decisión, así que el adjetivo es negativo: un- + wise = 'unwise'."
+    },
+    {
+      "n": 3,
+      "stem": "DETER",
+      "answers": [
+        "undeterred"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "'But' marca contraste: los amigos dudaban, pero Ella no se dejó desanimar. Hace falta el participio negativo: un- + deter + -red = 'undeterred'."
+    },
+    {
+      "n": 4,
+      "stem": "BAKE",
+      "answers": [
+        "baker"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Tras 'an experienced' hace falta un sustantivo de persona: BAKE + -r = 'baker' (panadero)."
+    },
+    {
+      "n": 5,
+      "stem": "DIFFICULT",
+      "answers": [
+        "difficulties",
+        "difficulty"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Tras 'full of' hace falta un sustantivo. Lo normal es el plural 'difficulties' (el horno se estropeó, el alquiler subió...); 'difficulty' en singular también es posible, aunque menos natural."
+    },
+    {
+      "n": 6,
+      "stem": "LUCK",
+      "answers": [
+        "luckily"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Al principio de la frase y con coma hace falta un adverbio que comente la situación: LUCK + -y + -ly = 'luckily'. El contraste con las dificultades anteriores confirma el sentido positivo."
+    },
+    {
+      "n": 7,
+      "stem": "FRIEND",
+      "answers": [
+        "friendliness"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Tras 'the' y antes de 'of the service' hace falta un sustantivo: FRIEND + -ly + -ness = 'friendliness' (cambia la y por i)."
+    },
+    {
+      "n": 8,
+      "stem": "SUCCEED",
+      "answers": [
+        "successful"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Tras 'so' y antes de 'that' hace falta un adjetivo. El adjetivo de SUCCEED es 'successful' (cambia la raíz: succeed → success + -ful)."
+    }
+  ]
+}

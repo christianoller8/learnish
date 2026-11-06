@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "rue-p4-006",
+  "type": "rue.p4",
+  "pool": "practice",
+  "title": "Key word transformations: set 6",
+  "difficulty": 2,
+  "tags": [
+    "conditionals",
+    "wishes",
+    "inversion",
+    "linkers"
+  ],
+  "instructions": "For questions 1–6, complete the second sentence so that it has a similar meaning to the first sentence, using the word given. Do not change the word given. You must use between two and five words, including the word given.",
+  "instructionsEs": "Completa la segunda frase con 2 a 5 palabras, incluida la palabra clave, que no puedes cambiar.",
+  "questions": [
+    {
+      "n": 1,
+      "sentence": "I didn't know the answer, so I didn't tell him.",
+      "keyword": "HAD",
+      "before": "If I",
+      "after": "the answer, I would have told him.",
+      "answers": [
+        "had known",
+        "had only known"
+      ],
+      "chunks": [
+        [
+          "had"
+        ],
+        [
+          "known",
+          "only known"
+        ]
+      ],
+      "explanationEs": "Tercer condicional: 'If + past perfect, would have + participio'. Hay que expresar un hecho pasado que no ocurrió: 'If I had known...'."
+    },
+    {
+      "n": 2,
+      "sentence": "If you don't wear a coat, you will catch a cold.",
+      "keyword": "UNLESS",
+      "before": "You will catch a cold",
+      "after": "a coat.",
+      "answers": [
+        "unless you wear",
+        "unless you put on",
+        "unless you are wearing"
+      ],
+      "chunks": [
+        [
+          "unless you"
+        ],
+        [
+          "wear",
+          "put on",
+          "are wearing"
+        ]
+      ],
+      "explanationEs": "'Unless' equivale a 'if ... not', así que el verbo va en afirmativa: 'unless you wear a coat'. No se puede repetir la negación."
+    },
+    {
+      "n": 3,
+      "sentence": "I'm sorry I didn't study harder at school.",
+      "keyword": "WISH",
+      "before": "I",
+      "after": "harder at school.",
+      "answers": [
+        "wish I had studied",
+        "wish I had worked"
+      ],
+      "chunks": [
+        [
+          "wish"
+        ],
+        [
+          "I had studied",
+          "I had worked"
+        ]
+      ],
+      "explanationEs": "Para lamentar algo del pasado se usa 'wish + past perfect': 'I wish I had studied harder'."
+    },
+    {
+      "n": 4,
+      "sentence": "As soon as she sat down, the phone rang.",
+      "keyword": "HARDLY",
+      "before": "",
+      "after": "down when the phone rang.",
+      "answers": [
+        "Hardly had she sat"
+      ],
+      "chunks": [
+        [
+          "Hardly had"
+        ],
+        [
+          "she sat"
+        ]
+      ],
+      "explanationEs": "Inversión tras 'hardly': 'Hardly + auxiliar + sujeto + participio ... when'. Se usa past perfect ('had she sat'), no pasado simple."
+    },
+    {
+      "n": 5,
+      "sentence": "My advice to you is to accept the offer.",
+      "keyword": "WERE",
+      "before": "If I",
+      "after": "the offer.",
+      "answers": [
+        "were you, I would accept",
+        "were you, I would take"
+      ],
+      "chunks": [
+        [
+          "were you"
+        ],
+        [
+          "I would accept",
+          "I would take"
+        ]
+      ],
+      "explanationEs": "Para dar consejos se usa el segundo condicional con 'If I were you, I would...'. Con 'if' el verbo 'be' suele ir en 'were' incluso para 'I'."
+    },
+    {
+      "n": 6,
+      "sentence": "Despite the heavy traffic, we arrived on time.",
+      "keyword": "ALTHOUGH",
+      "before": "We arrived on time",
+      "after": "heavy.",
+      "answers": [
+        "although the traffic was",
+        "although traffic was",
+        "although the traffic had been"
+      ],
+      "chunks": [
+        [
+          "although"
+        ],
+        [
+          "the traffic was",
+          "traffic was",
+          "the traffic had been"
+        ]
+      ],
+      "explanationEs": "'Despite' + sustantivo se convierte en 'although' + oración con sujeto y verbo: 'although the traffic was heavy'."
+    }
+  ]
+}

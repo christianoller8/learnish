@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "rue-p2-004",
+  "type": "rue.p2",
+  "pool": "practice",
+  "title": "Why do we dream?",
+  "difficulty": 2,
+  "tags": [
+    "linkers",
+    "pronouns",
+    "science"
+  ],
+  "instructions": "For questions 1–8, read the text below and think of the word which best fits each gap. Use only one word in each gap.",
+  "instructionsEs": "Lee el texto y escribe una sola palabra en cada hueco.",
+  "text": [
+    "Scientists have been trying to explain why we dream for more than a century, but there is still no general agreement on the answer. {{1}} some researchers believe that dreams are simply the brain's way of sorting through the day's events, others see them as a form of emotional therapy. What is certain is that almost everyone dreams, {{2}} they remember their dreams or not.",
+    "Most dreams take place during a stage of sleep known {{3}} REM, when the eyes move rapidly beneath the closed lids. In one famous study, volunteers were woken every time they entered this stage. After only a few nights, they became irritable and found {{4}} hard to concentrate. When they were finally allowed to sleep normally, they dreamed far more {{5}} usual, as if their brains were trying to catch up.",
+    "Not all dreams are pleasant, of course. Many people suffer from recurring nightmares, especially during periods of stress. Experts say that there is usually nothing {{6}} worry about, because bad dreams tend to disappear {{7}} their own once the stress has passed. {{8}} you wake up feeling anxious, it may help to write the dream down, since this often makes it seem less frightening."
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "answers": [
+        "while",
+        "whilst",
+        "whereas",
+        "although",
+        "though"
+      ],
+      "tags": [
+        "linkers"
+      ],
+      "explanationEs": "Contrasta dos grupos de investigadores ('some' frente a 'others'). Vale cualquier conector de contraste seguido de oración: while, whilst, whereas, although, though."
+    },
+    {
+      "n": 2,
+      "answers": [
+        "whether"
+      ],
+      "tags": [
+        "linkers"
+      ],
+      "explanationEs": "'Whether ... or not' = tanto si ... como si no. Es la única palabra que admite la estructura con 'or not'."
+    },
+    {
+      "n": 3,
+      "answers": [
+        "as"
+      ],
+      "tags": [
+        "prepositions"
+      ],
+      "explanationEs": "'Known as' = conocido como. 'As' introduce el nombre con el que se conoce algo."
+    },
+    {
+      "n": 4,
+      "answers": [
+        "it"
+      ],
+      "tags": [
+        "pronouns"
+      ],
+      "explanationEs": "Estructura 'find it hard to + infinitivo': 'it' es el objeto provisional que anticipa 'to concentrate'."
+    },
+    {
+      "n": 5,
+      "answers": [
+        "than"
+      ],
+      "tags": [
+        "comparison"
+      ],
+      "explanationEs": "Comparativo con 'more ... than usual' (más de lo habitual). Tras 'far more' va 'than'."
+    },
+    {
+      "n": 6,
+      "answers": [
+        "to"
+      ],
+      "tags": [
+        "verb-patterns"
+      ],
+      "explanationEs": "'Nothing to worry about' = nada de lo que preocuparse. Tras 'nothing' se usa un infinitivo con 'to'."
+    },
+    {
+      "n": 7,
+      "answers": [
+        "on"
+      ],
+      "tags": [
+        "prepositions"
+      ],
+      "explanationEs": "'On their own' = por sí solos. Es una expresión fija con 'on'."
+    },
+    {
+      "n": 8,
+      "answers": [
+        "if",
+        "when",
+        "whenever",
+        "should"
+      ],
+      "tags": [
+        "conditionals"
+      ],
+      "explanationEs": "Introduce la condición o el momento: 'If / When / Whenever you wake up...'. También vale 'Should you wake up...' (inversión formal con el mismo sentido que 'if')."
+    }
+  ]
+}

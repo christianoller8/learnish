@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "rue-p4-005",
+  "type": "rue.p4",
+  "pool": "practice",
+  "title": "Key word transformations: set 5",
+  "difficulty": 2,
+  "tags": [
+    "passive",
+    "causative",
+    "reported-speech"
+  ],
+  "instructions": "For questions 1–6, complete the second sentence so that it has a similar meaning to the first sentence, using the word given. Do not change the word given. You must use between two and five words, including the word given.",
+  "instructionsEs": "Completa la segunda frase con 2 a 5 palabras, incluida la palabra clave, que no puedes cambiar.",
+  "questions": [
+    {
+      "n": 1,
+      "sentence": "My brother fixed my bicycle for me.",
+      "keyword": "HAD",
+      "before": "I",
+      "after": "by my brother.",
+      "answers": [
+        "had my bicycle fixed",
+        "had my bike fixed",
+        "had my bicycle repaired",
+        "had my bike repaired"
+      ],
+      "chunks": [
+        [
+          "had my bicycle",
+          "had my bike"
+        ],
+        [
+          "fixed",
+          "repaired"
+        ]
+      ],
+      "explanationEs": "Causativo 'have + objeto + participio': alguien hace algo por nosotros. 'Had my bicycle fixed by my brother'."
+    },
+    {
+      "n": 2,
+      "sentence": "'I didn't break the window,' said Tom.",
+      "keyword": "DENIED",
+      "before": "Tom",
+      "after": "the window.",
+      "answers": [
+        "denied breaking",
+        "denied having broken",
+        "denied that he broke",
+        "denied that he had broken",
+        "denied he broke",
+        "denied he had broken"
+      ],
+      "chunks": [
+        [
+          "denied"
+        ],
+        [
+          "breaking",
+          "having broken",
+          "that he broke",
+          "that he had broken",
+          "he broke",
+          "he had broken"
+        ]
+      ],
+      "explanationEs": "'Deny' es un verbo de habla que se construye con gerundio ('denied breaking') o con una oración ('denied that he broke'). Ya contiene el sentido negativo, así que no se añade 'not'."
+    },
+    {
+      "n": 3,
+      "sentence": "Somebody should have told us about the change.",
+      "keyword": "SHOULD",
+      "before": "We",
+      "after": "about the change.",
+      "answers": [
+        "should have been told",
+        "should have been informed",
+        "should have been notified"
+      ],
+      "chunks": [
+        [
+          "should have been"
+        ],
+        [
+          "told",
+          "informed",
+          "notified"
+        ]
+      ],
+      "explanationEs": "Pasiva con modal en pasado: 'should have + been + participio'. El sujeto pasa a ser 'We' y 'somebody' desaparece."
+    },
+    {
+      "n": 4,
+      "sentence": "People say that the old hotel is haunted.",
+      "keyword": "SAID",
+      "before": "The old hotel",
+      "after": "haunted.",
+      "answers": [
+        "is said to be",
+        "is often said to be",
+        "is widely said to be"
+      ],
+      "chunks": [
+        [
+          "is said",
+          "is often said",
+          "is widely said"
+        ],
+        [
+          "to be"
+        ]
+      ],
+      "explanationEs": "Pasiva impersonal con verbo de opinión: 'People say that X is...' → 'X is said to be...'."
+    },
+    {
+      "n": 5,
+      "sentence": "They are building a new hospital in our town.",
+      "keyword": "BUILT",
+      "before": "A new hospital",
+      "after": "in our town.",
+      "answers": [
+        "is being built",
+        "is now being built",
+        "is currently being built"
+      ],
+      "chunks": [
+        [
+          "is being",
+          "is now being",
+          "is currently being"
+        ],
+        [
+          "built"
+        ]
+      ],
+      "explanationEs": "Presente continuo en pasiva: 'is / are being + participio'. La obra está en marcha ahora mismo, por eso no vale 'will be built'."
+    },
+    {
+      "n": 6,
+      "sentence": "'Where did you park the car?' she asked me.",
+      "keyword": "WHERE",
+      "before": "She asked me",
+      "after": "the car.",
+      "answers": [
+        "where I had parked",
+        "where I parked"
+      ],
+      "chunks": [
+        [
+          "where"
+        ],
+        [
+          "I had parked",
+          "I parked"
+        ]
+      ],
+      "explanationEs": "Pregunta indirecta en estilo indirecto: orden de oración afirmativa (sin 'did') y el verbo retrocede un tiempo ('had parked'), aunque 'parked' también se admite."
+    }
+  ]
+}

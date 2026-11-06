@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "rue-p1-008",
+  "type": "rue.p1",
+  "pool": "practice",
+  "title": "Living with less",
+  "difficulty": 2,
+  "tags": [
+    "fixed-phrases",
+    "idioms",
+    "home"
+  ],
+  "instructions": "For questions 1–8, read the text below and decide which answer (A, B, C or D) best fits each gap.",
+  "instructionsEs": "Lee el texto y elige la opción (A–D) que mejor encaja en cada hueco.",
+  "text": [
+    "For years, Maria Costa lived in a flat so crowded with possessions that she could hardly move. Cupboards were full to {{1}}, and the spare room had disappeared under piles of clothes, books and gadgets that she had never used. One weekend, she decided that enough was enough and {{2}} about sorting everything out.",
+    "It slowly {{3}} on her that most of these things were simply taking up space. The change was not only about tidiness, however. She no longer buys anything on the {{4}} of the moment, and she has learned to {{5}} do with less. Critics say that minimalism is a luxury for people who can afford to replace what they throw away, and Maria admits that it is not for everyone. Even so, she insists that it is well {{6}} the effort.",
+    "If you are thinking of following her example, her advice is simple. The golden {{7}} is to get rid of anything you have not used for a year. And her motto for the difficult cases? 'When in {{8}}, throw it out.'"
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "options": [
+        "breaking",
+        "splitting",
+        "bursting",
+        "popping"
+      ],
+      "answer": 2,
+      "tags": [
+        "fixed-phrases"
+      ],
+      "explanationEs": "'Full to bursting' = lleno hasta reventar; es una expresión fija. Con 'breaking', 'splitting' o 'popping' no se dice."
+    },
+    {
+      "n": 2,
+      "options": [
+        "put",
+        "made",
+        "took",
+        "set"
+      ],
+      "answer": 3,
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "explanationEs": "'Set about doing something' = ponerse a hacerlo. Con 'put', 'make' o 'take' seguidos de 'about' no existe esta construcción."
+    },
+    {
+      "n": 3,
+      "options": [
+        "fell",
+        "dawned",
+        "turned",
+        "landed"
+      ],
+      "answer": 1,
+      "tags": [
+        "idioms"
+      ],
+      "explanationEs": "'It dawned on her that...' = se dio cuenta poco a poco. 'Fall on', 'turn on' o 'land on' no tienen ese sentido."
+    },
+    {
+      "n": 4,
+      "options": [
+        "spur",
+        "spark",
+        "push",
+        "drive"
+      ],
+      "answer": 0,
+      "tags": [
+        "idioms"
+      ],
+      "explanationEs": "'On the spur of the moment' = por impulso, sin pensarlo. Es una expresión fija; los demás sustantivos no encajan."
+    },
+    {
+      "n": 5,
+      "options": [
+        "make",
+        "take",
+        "put",
+        "get"
+      ],
+      "answer": 0,
+      "tags": [
+        "phrasal-verbs"
+      ],
+      "explanationEs": "'Make do with' = arreglárselas con lo que hay. Con 'take', 'put' o 'get' no se forma esta expresión."
+    },
+    {
+      "n": 6,
+      "options": [
+        "value",
+        "worthy",
+        "worth",
+        "merit"
+      ],
+      "answer": 2,
+      "tags": [
+        "fixed-phrases"
+      ],
+      "explanationEs": "'Be worth the effort' = merecer la pena. 'Worthy' va con 'of', y 'value' o 'merit' no funcionan así tras 'well'."
+    },
+    {
+      "n": 7,
+      "options": [
+        "role",
+        "price",
+        "way",
+        "rule"
+      ],
+      "answer": 3,
+      "tags": [
+        "collocations"
+      ],
+      "explanationEs": "'The golden rule' = la regla de oro; es una expresión fija. Con 'role', 'price' o 'way' no existe."
+    },
+    {
+      "n": 8,
+      "options": [
+        "danger",
+        "doubt",
+        "trouble",
+        "need"
+      ],
+      "answer": 1,
+      "tags": [
+        "idioms"
+      ],
+      "explanationEs": "'When in doubt' = ante la duda; es una expresión fija. Con 'danger', 'trouble' o 'need' no se dice."
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "rue-p3-004",
+  "type": "rue.p3",
+  "pool": "practice",
+  "title": "Giving old gadgets a second life",
+  "difficulty": 2,
+  "tags": [
+    "word-formation",
+    "environment"
+  ],
+  "instructions": "For questions 1–8, read the text below. Use the word given in capitals at the end of some of the lines to form a word that fits in the gap in the same line.",
+  "instructionsEs": "Forma una palabra a partir de la palabra en mayúsculas para que encaje en el hueco.",
+  "text": [
+    "Every year, millions of old phones, laptops and televisions are thrown away, creating a serious {{1}} problem. Many of these devices contain {{2}} metals such as lead and mercury, which can leak into the soil if they are buried in landfill sites. Yet most of us rarely think about where our old gadgets end up. In many countries it is now {{3}} to put electronic goods in an ordinary rubbish bin.",
+    "Fortunately, a growing number of people {{4}} that old equipment can be given a second life. Most of us keep drawers full of {{5}} cables and chargers, but these can be handed in at collection points, which are now found in many supermarkets and town halls. The {{6}} of valuable materials, such as gold and copper, is a complex process, yet it is far cheaper than mining new metal. Some shops even offer {{7}} to customers who bring in an old device. Experts believe that greater public {{8}} is the key to solving the problem."
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "stem": "ENVIRONMENT",
+      "answers": [
+        "environmental"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Delante de 'problem' hace falta un adjetivo: ENVIRONMENT + -al = 'environmental'."
+    },
+    {
+      "n": 2,
+      "stem": "POISON",
+      "answers": [
+        "poisonous"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Delante de 'metals' hace falta un adjetivo: POISON + -ous = 'poisonous' (venenoso)."
+    },
+    {
+      "n": 3,
+      "stem": "LEGAL",
+      "answers": [
+        "illegal"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Se habla de una prohibición ('it is now ... to put'), así que el adjetivo es negativo. Delante de 'l' el prefijo es il-: 'illegal'."
+    },
+    {
+      "n": 4,
+      "stem": "REAL",
+      "answers": [
+        "realise"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Hace falta un verbo en presente plural ('a growing number of people ...'): REAL + -ise = 'realise' (en inglés americano, 'realize'; se acepta ambas grafías)."
+    },
+    {
+      "n": 5,
+      "stem": "WANT",
+      "answers": [
+        "unwanted"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Delante de 'cables' hace falta un adjetivo; las cosas guardadas en un cajón que ya no se quieren son 'unwanted' (un- + want + -ed)."
+    },
+    {
+      "n": 6,
+      "stem": "EXTRACT",
+      "answers": [
+        "extraction",
+        "extracting"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Tras 'The' y antes de 'of' hace falta un sustantivo: EXTRACT + -ion = 'extraction'. 'Extracting' (gerundio) también es posible, aunque menos habitual."
+    },
+    {
+      "n": 7,
+      "stem": "DISCOUNT",
+      "answers": [
+        "discounts"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Tras 'offer' y sin artículo hace falta un sustantivo plural: 'offer discounts'. El singular exigiría 'a discount'."
+    },
+    {
+      "n": 8,
+      "stem": "AWARE",
+      "answers": [
+        "awareness"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Tras 'public' y antes de 'is' hace falta un sustantivo: AWARE + -ness = 'awareness' (concienciación)."
+    }
+  ]
+}
