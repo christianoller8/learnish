@@ -7,10 +7,12 @@ import { qk } from '../../../lib/query/keys.js';
 import { useRewardingMutation } from '../../../lib/query/useRewardingMutation.js';
 import { navigate } from '../../../lib/router/hashLocation.js';
 import { useQueryParams } from '../../../lib/router/useQueryParams.js';
+import { useSound } from '../../../lib/sound/useSound.js';
 import { toast } from '../../../lib/toast/store.js';
 import { dayKey, daysBetween } from '../../../lib/utils/dates.js';
 import { plural } from '../../../lib/utils/plural.js';
 import { useSkeletonGate } from '../../../lib/utils/useSkeletonGate.js';
+import { soundForResults } from '../answerSound.js';
 import { isAnswered, chipState } from '../answerState.js';
 import { safeReturn } from '../returnTo.js';
 import { routeForTask, typeLabel } from '../taskMeta.js';
@@ -80,10 +82,15 @@ function Session({ items, returnTo }) {
   const [skipped, setSkipped] = useState(() => new Set());
   const [flagTarget, setFlagTarget] = useState(null);
   const [done, setDone] = useState(false);
+  const { play: playSound } = useSound();
   const today = dayKey();
 
   const answer = useRewardingMutation(({ cardId, response }) => api.answerErrorCard(cardId, response), {
-    onSuccess: (data, { cardId }) => setOutcomes((prev) => ({ ...prev, [cardId]: { result: data.result, card: data.card, xp: data.rewards?.xpGained ?? 0 } })),
+    onSuccess: (data, { cardId }) => {
+      setOutcomes((prev) => ({ ...prev, [cardId]: { result: data.result, card: data.card, xp: data.rewards?.xpGained ?? 0 } }));
+      const sound = soundForResults([data.result]);
+      if (sound) playSound(sound);
+    },
     onError: (error) => toast({ kind: 'error', title: 'No he podido corregir', body: errorMessage(error), key: 'error-review' }),
   });
 

@@ -23,7 +23,7 @@
 .cloze {
   margin-top: var(--space-4);
   max-width: 64ch;
-  font: 400 18px/34px var(--font-en);
+  font: 400 calc(18px * var(--reading-scale))/calc(34px * var(--reading-scale)) var(--font-en);
   hyphens: manual;
 }
 .cloze p + p {
@@ -53,7 +53,7 @@
   font-variant-numeric: tabular-nums;
 }
 .context {
-  font: 400 17px/27px var(--font-en);
+  font: 400 calc(17px * var(--reading-scale))/calc(27px * var(--reading-scale)) var(--font-en);
   color: var(--color-text-2);
   padding: 14px 16px;
   border-radius: var(--radius-md);
@@ -128,7 +128,7 @@
   font-variant-numeric: tabular-nums;
 }
 .prompt {
-  font: 500 19px/32px var(--font-en);
+  font: 500 calc(19px * var(--reading-scale))/calc(32px * var(--reading-scale)) var(--font-en);
 }
 .checkRow {
   position: sticky;

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useEffectEvent, useReducer, useRef, useState } from 'react';
 import { Banner, Button, Icon, Progress, SegmentedControl } from '../../design/index.js';
 import { isTypingTarget } from '../practice/player/useQuestionKeys.js';
 import { cx } from '../../lib/utils/cx.js';
@@ -6,6 +6,16 @@ import { RATES } from '../../lib/speech/prefs.js';
 import { buildQueue, createSpeechPlayer } from '../../lib/speech/tts.js';
 import { useVoices } from '../../lib/speech/useVoices.js';
 import styles from './AudioPlayer.module.css';
+
+/**
+ * Player state seen by the screen: the last speech event, the queue index of the last fragment that sounded and
+ * where "Reproducir" continues after a stop (null = from the start). A repeated sentence ends without finishing the audio.
+ */
+function playerReducer(current, next) {
+  if (next.status === 'playing') return { speech: next, spoken: next.index, resumeAt: next.index, total: next.total };
+  if (next.status === 'ended') return { ...current, speech: next, resumeAt: next.index === next.total - 1 ? null : next.index };
+  return { ...current, speech: next };
+}
 
 /** The player the user touched last: `R` and `Shift+R` act on it (starting a player already stops the previous one). */
 let keyboardOwner = null;
@@ -62,31 +72,15 @@ export function AudioPlayer({ turns, label = 'Audio', compact = false, voices: v
   const own = useVoices();
   const voices = voicesProp ?? own;
   const [rate, setRate] = useState(voices.rate);
-  const [state, setState] = useState({ status: 'idle' });
-  // Queue index of the last fragment that sounded, and where "Reproducir" continues after a stop (null = from the start).
-  const [spoken, setSpoken] = useState(null);
-  const [resumeAt, setResumeAt] = useState(null);
-  const [total, setTotal] = useState(0);
-  const handleState = (next) => {
-    setState(next);
-    if (next.status === 'playing') {
-      setSpoken(next.index);
-      setResumeAt(next.index);
-      setTotal(next.total);
-      onActive?.({ turnIndex: next.turnIndex, chunkIndex: next.chunkIndex });
-    } else if (next.status === 'ended') {
-      // The last fragment of the queue closes the audio; any other end is a repeated sentence that stays put.
-      const all = next.index === next.total - 1;
-      setResumeAt(all ? null : next.index);
-      if (all) onActive?.(null);
-    }
-  };
-  // The player is created once and always calls the latest handler.
-  const handlerRef = useRef(handleState);
+  const [{ speech: state, spoken, resumeAt, total }, dispatch] = useReducer(playerReducer, { speech: { status: 'idle' }, spoken: null, resumeAt: null, total: 0 });
+  const [player] = useState(() => createSpeechPlayer({ onState: dispatch }));
+
+  // Tell the transcript which fragment sounds; the whole audio ending clears it, a stop or a repeat leaves it where it is.
+  const notify = useEffectEvent((position) => onActive?.(position));
   useEffect(() => {
-    handlerRef.current = handleState;
-  });
-  const [player] = useState(() => createSpeechPlayer({ onState: (next) => handlerRef.current(next) }));
+    if (state.status === 'playing') notify({ turnIndex: state.turnIndex, chunkIndex: state.chunkIndex });
+    else if (state.status === 'ended' && resumeAt == null) notify(null);
+  }, [state, resumeAt]);
   const handle = useRef({});
   useEffect(() => {
     const mine = handle.current;

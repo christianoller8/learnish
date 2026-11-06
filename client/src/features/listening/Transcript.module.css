@@ -27,7 +27,7 @@
   display: grid;
   grid-template-columns: 84px minmax(0, 1fr);
   gap: var(--space-3);
-  font: 400 16px/26px var(--font-en);
+  font: 400 calc(16px * var(--reading-scale))/calc(26px * var(--reading-scale)) var(--font-en);
 }
 .chunk {
   border-radius: 4px;

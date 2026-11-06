@@ -42,7 +42,7 @@
   background: var(--color-surface-3);
 }
 .sentence {
-  font: 500 21px/36px var(--font-en);
+  font: 500 calc(21px * var(--reading-scale))/calc(36px * var(--reading-scale)) var(--font-en);
 }
 .situation {
   font: italic 400 16px/24px var(--font-en);

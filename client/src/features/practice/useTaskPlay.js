@@ -3,7 +3,9 @@ import { useApi } from '../../lib/api/ApiProvider.jsx';
 import { errorMessage } from '../../lib/api/errors.js';
 import { useRewardingMutation } from '../../lib/query/useRewardingMutation.js';
 import { qk } from '../../lib/query/keys.js';
+import { useSound } from '../../lib/sound/useSound.js';
 import { toast } from '../../lib/toast/store.js';
+import { soundForResults } from './answerSound.js';
 import { answerReducer, buildQuestions, emptyCount, initialAnswerState, pendingToSubmit, summarize } from './answerState.js';
 
 /**
@@ -23,6 +25,7 @@ export function useTaskPlay({ task, mode }) {
   const [acceptingId, setAcceptingId] = useState(null);
   const sessionRef = useRef(null);
   const inFlight = useRef(new Set());
+  const { play: playSound } = useSound();
 
   const ensureSession = useCallback(() => {
     if (!sessionRef.current) {
@@ -46,6 +49,8 @@ export function useTaskPlay({ task, mode }) {
       extraInvalidate: [qk.tasks.all, qk.catalog],
       onSuccess: (data, answers) => {
         dispatch({ type: 'graded', results: data.results });
+        const sound = soundForResults(data.results);
+        if (sound) playSound(sound);
         if (answers.length === 1) setXp((prev) => ({ ...prev, [answers[0].questionId]: data.rewards?.xpGained ?? 0 }));
       },
       onError: (error, answers) => {
