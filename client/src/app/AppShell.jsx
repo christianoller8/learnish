@@ -4,6 +4,7 @@ import { useLocation } from 'wouter';
 import { ToastRegion } from '../design/ui/Toast.jsx';
 import { dur, ease } from '../lib/motion.js';
 import { applyRail, readRailCollapsed, writeRailCollapsed } from '../lib/theme/preferences.js';
+import { useStudyReminder } from '../lib/notify/useStudyReminder.js';
 import { useSoundUnlock } from '../lib/sound/useSoundUnlock.js';
 import { runWithViewTransition } from '../lib/viewTransition.js';
 import { useMediaQuery } from '../lib/utils/useMediaQuery.js';
@@ -15,6 +16,7 @@ import { TopBar } from './TopBar.jsx';
 import { PaletteContext, isEditable } from './palette.js';
 import { shouldHandleRailShortcut } from './railShortcut.js';
 import { useReducedMotion } from './ThemeProvider.jsx';
+import { ReminderBanner } from './ReminderBanner.jsx';
 import { useFreezeNotice } from './useFreezeNotice.js';
 import styles from './AppShell.module.css';
 
@@ -38,6 +40,7 @@ export function AppShell({ layout = 'default', title, palette, children }) {
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
   useSoundUnlock();
   useFreezeNotice();
+  useStudyReminder();
   const wide = useMediaQuery('(min-width: 1280px)');
   const [railCollapsed, setRailCollapsed] = useState(readRailCollapsed);
   const railRef = useRef(railCollapsed);
@@ -137,6 +140,11 @@ export function AppShell({ layout = 'default', title, palette, children }) {
         <div className={styles.column}>
           {!bare && !focus && <TopBar title={title} />}
           <main id="main-content" ref={mainRef} tabIndex={-1} className={styles.main}>
+            {!bare && !focus ? (
+              <div className={styles.slot}>
+                <ReminderBanner />
+              </div>
+            ) : null}
             <AnimatePresence mode="wait" initial={false}>
               <MotionDiv key={path} className={cx(styles.page, bare && styles.pageBare)} {...variants}>
                 {children}

@@ -1,0 +1,13 @@
+.wrap {
+  margin: var(--space-3) 0 0;
+  animation: reminder-in var(--dur-base) var(--ease-out) both;
+}
+@keyframes reminder-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+:global(.rm) .wrap {
+  animation: none;
+}

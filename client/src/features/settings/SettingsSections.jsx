@@ -200,7 +200,7 @@ export function AppearanceSection({ profile }) {
               setTimeout(() => soundEngine.play('goal', { reduced: isReducedMotion() }), 260);
             }}
           >
-            Probar
+            Probar sonido
           </Button>
         </div>
         <Switch label="Sonidos" checked={Boolean(profile.sounds)} onChange={(checked) => update.mutate({ sounds: checked })} />

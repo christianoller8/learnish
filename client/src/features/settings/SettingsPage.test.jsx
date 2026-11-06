@@ -61,11 +61,87 @@ describe('Settings > Sonidos (R14)', () => {
     const { updateProfile } = renderSettings();
     const toggle = await screen.findByRole('switch', { name: 'Sonidos' });
     expect(toggle).toHaveAttribute('aria-checked', 'false');
-    await userEvent.click(screen.getByRole('button', { name: 'Probar' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Probar sonido' }));
     expect(soundEngine.unlock).toHaveBeenCalled();
     expect(soundEngine.play).toHaveBeenCalledWith('correct', expect.any(Object));
     await userEvent.click(toggle);
     expect(updateProfile).toHaveBeenCalledWith({ sounds: true });
+  });
+});
+
+describe('Settings > Recordatorio de estudio (R15)', () => {
+  const original = globalThis.Notification;
+  afterEach(() => {
+    globalThis.Notification = original;
+  });
+
+  const fakeNotification = (permission, onRequest = () => permission) => {
+    function N() {}
+    N.permission = permission;
+    N.requestPermission = vi.fn(async () => {
+      N.permission = onRequest();
+      return N.permission;
+    });
+    globalThis.Notification = N;
+    return N;
+  };
+
+  it('asks for permission inside the click that enables it, then saves', async () => {
+    const N = fakeNotification('default', () => 'granted');
+    const { updateProfile } = renderSettings();
+    const toggle = await screen.findByRole('switch', { name: 'Recordatorio de estudio' });
+    expect(screen.getByText('Al activarlo, el navegador te pedirá permiso para las notificaciones.')).toBeInTheDocument();
+    await userEvent.click(toggle);
+    expect(N.requestPermission).toHaveBeenCalledTimes(1);
+    expect(updateProfile).toHaveBeenCalledWith({ reminderEnabled: true });
+    expect(await screen.findByText('Notificaciones permitidas')).toBeInTheDocument();
+  });
+
+  it('explains a blocked permission and a browser without notifications', async () => {
+    fakeNotification('denied');
+    const first = renderSettings();
+    expect(await screen.findByText(/Bloqueadas: actívalas en el candado de la barra de direcciones/)).toBeInTheDocument();
+    first.unmount();
+    delete globalThis.Notification;
+    renderSettings();
+    expect(await screen.findByText('Este navegador no admite notificaciones')).toBeInTheDocument();
+  });
+
+  it('saves a valid time and disables the field while the reminder is off', async () => {
+    fakeNotification('granted');
+    const off = renderSettings();
+    expect(await screen.findByLabelText('Hora del aviso')).toBeDisabled();
+    off.unmount();
+    const { updateProfile } = renderSettings({ profile: { reminderEnabled: true, reminderTime: '19:00' } });
+    const time = await screen.findByLabelText('Hora del aviso');
+    await waitFor(() => expect(time).toBeEnabled());
+    expect(time).toHaveValue('19:00');
+    await userEvent.clear(time);
+    expect(updateProfile).not.toHaveBeenCalled();
+    await userEvent.type(time, '07:45');
+    await waitFor(() => expect(updateProfile).toHaveBeenCalledWith({ reminderTime: '07:45' }));
+  });
+
+  it('"Probar" sends a notification when allowed and otherwise shows the in-app banner', async () => {
+    const { reminderStore } = await import('../../lib/notify/store.js');
+    const shown = [];
+    function N(title, options) {
+      shown.push({ title, options });
+      this.close = () => {};
+    }
+    N.permission = 'granted';
+    N.requestPermission = vi.fn();
+    globalThis.Notification = N;
+    renderSettings({ profile: { dailyGoalXp: 50 } });
+    await userEvent.click(await screen.findByRole('button', { name: 'Probar aviso' }));
+    expect(shown).toHaveLength(1);
+    expect(shown[0].title).toBe('Learnish');
+    expect(reminderStore.getSnapshot()).toBeNull();
+    N.permission = 'denied';
+    await userEvent.click(screen.getByRole('button', { name: 'Probar aviso' }));
+    expect(shown).toHaveLength(1);
+    expect(reminderStore.getSnapshot()).toEqual({ remaining: 50 });
+    reminderStore.dismiss();
   });
 });
 

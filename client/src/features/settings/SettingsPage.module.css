@@ -174,6 +174,14 @@
   margin-top: 25px;
 }
 
+.timeRow {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+.timeField {
+  width: 160px;
+}
 .testSound {
   margin-top: var(--space-2);
 }
