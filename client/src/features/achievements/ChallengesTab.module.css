@@ -1,0 +1,117 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--space-8);
+  align-items: start;
+}
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-line);
+}
+.head small {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-3);
+}
+.range {
+  margin: var(--space-3) 0 0;
+  font-size: 14px;
+  color: var(--color-text-3);
+}
+.skeletons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: var(--space-4);
+}
+.card {
+  margin-top: var(--space-3);
+  padding: var(--space-2) var(--space-5);
+}
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.help {
+  margin: var(--space-4) 0 0;
+  font-size: 14px;
+  color: var(--color-text-2);
+  max-width: 56ch;
+}
+.summary {
+  margin: var(--space-3) 0 0;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--color-text-2);
+}
+.history {
+  list-style: none;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+}
+.week {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--color-line);
+  animation: weekIn 260ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 35ms);
+}
+.weekLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 650;
+}
+.dots {
+  display: inline-flex;
+  gap: 4px;
+}
+.dot {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--color-slot);
+  color: transparent;
+}
+.dotDone {
+  border: 0;
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+.count {
+  min-width: 36px;
+  text-align: right;
+  font-size: 14px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-2);
+}
+.perfect .weekLabel :global(svg) {
+  color: var(--color-xp-strong);
+}
+@keyframes weekIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+:global(.rm) .week {
+  animation: none;
+}
+@media (max-width: 1023px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-7);
+  }
+}
