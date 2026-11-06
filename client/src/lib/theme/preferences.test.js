@@ -1,0 +1,85 @@
+import { describe, expect, it, vi } from 'vitest';
+import {
+  MOTION_KEY,
+  THEME_KEY,
+  applyMotion,
+  applyTheme,
+  isReducedMotion,
+  readStoredPreference,
+  shouldReduceMotion,
+  writeStoredPreference,
+} from './preferences.js';
+
+describe('shouldReduceMotion', () => {
+  it('follows the system when the preference is "system"', () => {
+    expect(shouldReduceMotion('system', true)).toBe(true);
+    expect(shouldReduceMotion('system', false)).toBe(false);
+  });
+  it('"reduce" always reduces and "full" ignores the system', () => {
+    expect(shouldReduceMotion('reduce', false)).toBe(true);
+    expect(shouldReduceMotion('full', true)).toBe(false);
+  });
+  it('treats unknown values like "system"', () => {
+    expect(shouldReduceMotion('weird', true)).toBe(true);
+    expect(shouldReduceMotion(undefined, false)).toBe(false);
+  });
+});
+
+describe('applyTheme', () => {
+  it('sets data-theme for light and dark and clears it for system', () => {
+    const root = document.createElement('html');
+    applyTheme('dark', root);
+    expect(root.getAttribute('data-theme')).toBe('dark');
+    applyTheme('light', root);
+    expect(root.getAttribute('data-theme')).toBe('light');
+    applyTheme('system', root);
+    expect(root.hasAttribute('data-theme')).toBe(false);
+  });
+  it('ignores garbage values', () => {
+    const root = document.createElement('html');
+    applyTheme('neon', root);
+    expect(root.hasAttribute('data-theme')).toBe(false);
+  });
+});
+
+describe('applyMotion', () => {
+  it('toggles the rm class and reports the result', () => {
+    const root = document.createElement('html');
+    expect(applyMotion('reduce', false, root)).toBe(true);
+    expect(root.classList.contains('rm')).toBe(true);
+    expect(applyMotion('full', true, root)).toBe(false);
+    expect(root.classList.contains('rm')).toBe(false);
+    expect(applyMotion('system', true, root)).toBe(true);
+  });
+  it('isReducedMotion reads the class on the document element', () => {
+    expect(isReducedMotion()).toBe(false);
+    document.documentElement.classList.add('rm');
+    expect(isReducedMotion()).toBe(true);
+  });
+});
+
+describe('stored preferences', () => {
+  it('round-trips through localStorage using the documented keys', () => {
+    expect(THEME_KEY).toBe('learnish.theme');
+    expect(MOTION_KEY).toBe('learnish.motion');
+    writeStoredPreference(THEME_KEY, 'dark');
+    expect(readStoredPreference(THEME_KEY, ['system', 'light', 'dark'])).toBe('dark');
+  });
+  it('falls back for missing or invalid stored values', () => {
+    expect(readStoredPreference(THEME_KEY, ['system', 'light', 'dark'])).toBe('system');
+    localStorage.setItem(THEME_KEY, 'neon');
+    expect(readStoredPreference(THEME_KEY, ['system', 'light', 'dark'])).toBe('system');
+  });
+  it('never throws when storage is blocked', () => {
+    const spy = vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new Error('blocked');
+    });
+    const setSpy = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('blocked');
+    });
+    expect(readStoredPreference(THEME_KEY, ['system', 'dark'])).toBe('system');
+    expect(() => writeStoredPreference(THEME_KEY, 'dark')).not.toThrow();
+    spy.mockRestore();
+    setSpy.mockRestore();
+  });
+});

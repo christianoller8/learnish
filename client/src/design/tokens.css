@@ -1,0 +1,279 @@
+/* Learnish design tokens. Source of truth: docs/plan/DESIGN.md (§3.2 colour, §4 layout, §6.2 motion).
+   No component uses literal colours, radii or durations: everything goes through these variables.
+   Dark theme: the same block lives under the media query (system) and under [data-theme="dark"] (explicit). */
+
+:root {
+  color-scheme: light;
+  --font-ui: "Archivo Variable", "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-en: "Literata Variable", "Literata", Georgia, "Times New Roman", serif;
+  --font-code: ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
+
+  /* Paper and ink */
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-2: #f4f5fa;
+  --color-surface-3: #ebecf4;
+  --color-line: #e1e3ec;
+  --color-line-strong: #c5c8d6;
+  --color-slot: #818599;
+  --color-text: #15172e;
+  --color-text-2: #484b63;
+  --color-text-3: #676a80;
+  --color-text-disabled: #9a9dae;
+
+  /* Rail (the album cover) and action */
+  --color-shell: #07277d;
+  --color-shell-hover: #0e318f;
+  --color-shell-press: #051f67;
+  --color-on-shell: #ffffff;
+  --color-on-shell-2: #c4c8e6;
+  --color-action: #07277d;
+  --color-action-hover: #0e318f;
+  --color-action-press: #051f67;
+  --color-on-action: #ffffff;
+  --color-focus: #3764f3;
+  --color-focus-on-shell: #fac131;
+  --color-selection: #d9e5fe;
+  --color-data: #07277d;
+
+  /* XP */
+  --color-xp: #f2b100;
+  --color-xp-strong: #c2840f;
+  --color-xp-ink: #7e4f04;
+  --color-xp-tint: #fef3d5;
+
+  /* States */
+  --color-success: #137738;
+  --color-success-strong: #20a04e;
+  --color-success-bg: #e6fae9;
+  --color-success-line: #9fd3a9;
+  --color-error: #af2b25;
+  --color-error-strong: #d9372b;
+  --color-error-bg: #feeeec;
+  --color-error-line: #f2a89d;
+  --color-warning: #895706;
+  --color-warning-strong: #f2a618;
+  --color-warning-bg: #fef4e0;
+  --color-success-solid: #137738;
+  --color-on-success-solid: #ffffff;
+  --color-error-solid: #d9372b;
+  --color-on-error-solid: #ffffff;
+
+  /* Exam components: data colour (changes with the theme) */
+  --skill-reading: #5b3fd1;
+  --skill-reading-tint: #eeeffe;
+  --skill-uoe: #0f9d8a;
+  --skill-uoe-tint: #d9f8f1;
+  --skill-writing: #d96a00;
+  --skill-writing-tint: #ffece1;
+  --skill-listening: #1e90d8;
+  --skill-listening-tint: #e5f2fd;
+  --skill-speaking: #c2255c;
+  --skill-speaking-tint: #fdebee;
+
+  /* Sticker faces: printed objects, identical in both themes, each with its own ink (>= 4.5:1) */
+  --face-reading: #5b3fd1;
+  --on-face-reading: #ffffff;
+  --face-uoe: #0f9d8a;
+  --on-face-uoe: #15172e;
+  --face-writing: #d96a00;
+  --on-face-writing: #15172e;
+  --face-listening: #1e90d8;
+  --on-face-listening: #15172e;
+  --face-speaking: #c2255c;
+  --on-face-speaking: #ffffff;
+  --face-paper: #ffffff;
+  --on-face-paper: #15172e;
+  --face-ink: #07277d;
+  --on-face-ink: #ffffff;
+  --sticker-paper: #ffffff;
+  --sticker-ink: #15172e;
+
+  /* Foils */
+  --foil-gold: linear-gradient(115deg, #f8dc7f 0%, #e5ab12 24%, #fff1bd 42%, #d79a0c 60%, #f3cf5f 80%, #c4860a 100%);
+  --foil-silver: linear-gradient(115deg, #eef0f6 0%, #b4b9c8 24%, #ffffff 42%, #9fa5b6 60%, #e0e3ec 80%, #9097aa 100%);
+  --foil-bronze: linear-gradient(115deg, #f0bf97 0%, #c4763f 24%, #f9d8bd 42%, #ad6236 60%, #e6ab7e 80%, #98512d 100%);
+  --foil-holo: linear-gradient(115deg, #ffd0ea 0%, #bcd5ff 22%, #c6fbe6 44%, #fff1a8 64%, #e2c6ff 84%, #ffd0ea 100%);
+  --foil-sheen: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / 0.85) 50%, transparent 62%);
+
+  /* Spacing (4 px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 48px;
+  --space-10: 64px;
+  --space-11: 80px;
+  --space-12: 96px;
+
+  /* Radii by hierarchy */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-sticker: 14px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 999px;
+
+  /* Elevation: only things that peel off the paper cast a shadow */
+  --shadow-sticker: 0 1px 1px rgb(21 23 46 / 0.06), 0 6px 14px -8px rgb(21 23 46 / 0.3);
+  --shadow-raise: 0 2px 4px rgb(21 23 46 / 0.06), 0 18px 32px -16px rgb(21 23 46 / 0.34);
+  --shadow-pop: 0 4px 12px -4px rgb(21 23 46 / 0.12), 0 24px 48px -20px rgb(21 23 46 / 0.32);
+  --shadow-modal: 0 40px 100px -32px rgb(8 12 40 / 0.55), 0 2px 8px rgb(8 12 40 / 0.1);
+
+  /* Motion */
+  --dur-press: 120ms;
+  --dur-fast: 160ms;
+  --dur-base: 220ms;
+  --dur-slow: 320ms;
+  --dur-flip: 400ms;
+  --dur-snap: 550ms;
+  --dur-fill: 700ms;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-snap: cubic-bezier(0.34, 1.32, 0.64, 1);
+
+  /* Layers */
+  --z-sticky: 10;
+  --z-rail: 20;
+  --z-topbar: 30;
+  --z-dropdown: 40;
+  --z-toast: 60;
+  --z-modal: 70;
+  --z-confetti: 80;
+  --z-palette: 90;
+  --z-skip: 100;
+
+  /* Layout */
+  --rail-w: 232px;
+  --rail-w-compact: 76px;
+  --topbar-h: 64px;
+  --content-max: 1120px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-bg: #0e1019;
+    --color-surface: #141622;
+    --color-surface-2: #1c1e2d;
+    --color-surface-3: #26293a;
+    --color-line: #2a2c3d;
+    --color-line-strong: #43465b;
+    --color-slot: #6d7083;
+    --color-text: #eef0f7;
+    --color-text-2: #c1c3d1;
+    --color-text-3: #9a9daf;
+    --color-text-disabled: #656878;
+    --color-shell: #091a59;
+    --color-shell-hover: #0f246e;
+    --color-shell-press: #061348;
+    --color-on-shell: #ffffff;
+    --color-on-shell-2: #b9bedf;
+    --color-action: #3762ea;
+    --color-action-hover: #2f59df;
+    --color-action-press: #2a52d8;
+    --color-on-action: #ffffff;
+    --color-focus: #84a8fe;
+    --color-focus-on-shell: #fac131;
+    --color-selection: #223566;
+    --color-data: #5a87fd;
+    --color-xp: #fac131;
+    --color-xp-strong: #dfa11a;
+    --color-xp-ink: #f4cc64;
+    --color-xp-tint: #3c2b02;
+    --color-success: #67d283;
+    --color-success-strong: #3bb360;
+    --color-success-bg: #122d19;
+    --color-success-line: #2b6339;
+    --color-error: #fa897b;
+    --color-error-strong: #ec5545;
+    --color-error-bg: #3f1915;
+    --color-error-line: #8e3f36;
+    --color-warning: #f7c15f;
+    --color-warning-strong: #efa831;
+    --color-warning-bg: #362607;
+    --color-success-solid: #17843f;
+    --color-error-solid: #cc3529;
+    --skill-reading: #8068ec;
+    --skill-reading-tint: #2a284f;
+    --skill-uoe: #0f9d8a;
+    --skill-uoe-tint: #07362f;
+    --skill-writing: #d96a00;
+    --skill-writing-tint: #482206;
+    --skill-listening: #2a98de;
+    --skill-listening-tint: #09314c;
+    --skill-speaking: #e8578a;
+    --skill-speaking-tint: #4a1d28;
+    --sticker-paper: #e9eaf2;
+    --shadow-sticker: 0 1px 1px rgb(0 0 0 / 0.45), 0 8px 18px -8px rgb(0 0 0 / 0.75);
+    --shadow-raise: 0 2px 4px rgb(0 0 0 / 0.4), 0 20px 36px -16px rgb(0 0 0 / 0.8);
+    --shadow-pop: 0 0 0 1px rgb(255 255 255 / 0.06), 0 24px 48px -16px rgb(0 0 0 / 0.8);
+    --shadow-modal: 0 0 0 1px rgb(255 255 255 / 0.07), 0 40px 100px -24px rgb(0 0 0 / 0.9);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #0e1019;
+  --color-surface: #141622;
+  --color-surface-2: #1c1e2d;
+  --color-surface-3: #26293a;
+  --color-line: #2a2c3d;
+  --color-line-strong: #43465b;
+  --color-slot: #6d7083;
+  --color-text: #eef0f7;
+  --color-text-2: #c1c3d1;
+  --color-text-3: #9a9daf;
+  --color-text-disabled: #656878;
+  --color-shell: #091a59;
+  --color-shell-hover: #0f246e;
+  --color-shell-press: #061348;
+  --color-on-shell: #ffffff;
+  --color-on-shell-2: #b9bedf;
+  --color-action: #3762ea;
+  --color-action-hover: #2f59df;
+  --color-action-press: #2a52d8;
+  --color-on-action: #ffffff;
+  --color-focus: #84a8fe;
+  --color-focus-on-shell: #fac131;
+  --color-selection: #223566;
+  --color-data: #5a87fd;
+  --color-xp: #fac131;
+  --color-xp-strong: #dfa11a;
+  --color-xp-ink: #f4cc64;
+  --color-xp-tint: #3c2b02;
+  --color-success: #67d283;
+  --color-success-strong: #3bb360;
+  --color-success-bg: #122d19;
+  --color-success-line: #2b6339;
+  --color-error: #fa897b;
+  --color-error-strong: #ec5545;
+  --color-error-bg: #3f1915;
+  --color-error-line: #8e3f36;
+  --color-warning: #f7c15f;
+  --color-warning-strong: #efa831;
+  --color-warning-bg: #362607;
+  --color-success-solid: #17843f;
+  --color-error-solid: #cc3529;
+  --skill-reading: #8068ec;
+  --skill-reading-tint: #2a284f;
+  --skill-uoe: #0f9d8a;
+  --skill-uoe-tint: #07362f;
+  --skill-writing: #d96a00;
+  --skill-writing-tint: #482206;
+  --skill-listening: #2a98de;
+  --skill-listening-tint: #09314c;
+  --skill-speaking: #e8578a;
+  --skill-speaking-tint: #4a1d28;
+  --sticker-paper: #e9eaf2;
+  --shadow-sticker: 0 1px 1px rgb(0 0 0 / 0.45), 0 8px 18px -8px rgb(0 0 0 / 0.75);
+  --shadow-raise: 0 2px 4px rgb(0 0 0 / 0.4), 0 20px 36px -16px rgb(0 0 0 / 0.8);
+  --shadow-pop: 0 0 0 1px rgb(255 255 255 / 0.06), 0 24px 48px -16px rgb(0 0 0 / 0.8);
+  --shadow-modal: 0 0 0 1px rgb(255 255 255 / 0.07), 0 40px 100px -24px rgb(0 0 0 / 0.9);
+}

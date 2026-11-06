@@ -1,0 +1,114 @@
+.rail {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-rail);
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 18px 12px;
+  background: var(--color-shell);
+  color: var(--color-on-shell);
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.rail :focus-visible {
+  outline-color: var(--color-focus-on-shell);
+}
+.compact {
+  align-items: center;
+}
+.compact > a:first-child {
+  padding: 4px 0 22px;
+}
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.compact .group {
+  align-items: center;
+}
+.group + .group {
+  margin-top: 14px;
+}
+.bottom {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid rgb(255 255 255 / 0.12);
+  align-self: stretch;
+}
+.compact .bottom {
+  align-items: center;
+}
+.tipWrap {
+  display: flex;
+}
+.item {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  color: var(--color-on-shell-2);
+  text-decoration: none;
+  font-weight: 650;
+  font-size: 15px;
+  width: 100%;
+  transition: color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+}
+.compact .item {
+  width: 44px;
+  justify-content: center;
+  padding: 0;
+}
+.item:hover {
+  color: var(--color-on-shell);
+  background: rgb(255 255 255 / 0.08);
+  text-decoration: none;
+}
+.item[aria-current="page"],
+.item[aria-current="page"]:hover {
+  color: var(--color-shell);
+  background: transparent;
+}
+:global([data-theme="dark"]) .item[aria-current="page"] {
+  color: var(--color-shell);
+}
+.indicator {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.1), 0 8px 16px -10px rgb(0 0 0 / 0.6);
+  transition: transform 300ms var(--ease-out);
+  pointer-events: none;
+  z-index: 0;
+}
+.instant {
+  transition: none;
+}
+:global(.rm) .indicator {
+  transition: none;
+}
+
+/* Tablet: always compact (JS decides too; this guards the first paint) */
+@media (max-width: 1279px) {
+  .rail {
+    width: var(--rail-w-compact);
+  }
+}
+@media (min-width: 1280px) {
+  .rail:not(.compact) {
+    width: var(--rail-w);
+  }
+}
+@media (max-width: 767px) {
+  .rail {
+    display: none;
+  }
+}

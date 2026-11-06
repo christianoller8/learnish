@@ -1,0 +1,40 @@
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+.icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.solid {
+  fill: currentColor;
+  stroke: none;
+}
+.spin {
+  animation: spin 0.7s linear infinite;
+}
+.shape {
+  flex: none;
+  fill: currentColor;
+  stroke: none;
+}
+:global(.rm) .spin {
+  animation-duration: 1.6s;
+}
+@media (forced-colors: active) {
+  .shape {
+    fill: CanvasText;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

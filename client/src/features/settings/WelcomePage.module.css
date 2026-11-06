@@ -1,0 +1,80 @@
+.screen {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: var(--space-8) var(--space-4);
+  background: var(--color-bg);
+}
+.column {
+  width: min(480px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.mark {
+  margin-bottom: var(--space-2);
+}
+.steps {
+  color: var(--color-text-3);
+}
+.banner {
+  margin-bottom: var(--space-2);
+}
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  animation: rise 260ms var(--ease-out) both;
+}
+.actions {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: flex-end;
+  margin-top: var(--space-2);
+}
+.skip {
+  align-self: flex-end;
+  border: 0;
+  background: none;
+  padding: 0;
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.skip:hover {
+  text-decoration-thickness: 2px;
+}
+.goalNote {
+  color: var(--color-text-2);
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+:global(.rm) .step {
+  animation-name: fade-in;
+  animation-duration: 150ms;
+}
+@media (max-width: 520px) {
+  .column :global(div[role="radiogroup"]) {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    width: 100%;
+  }
+}
