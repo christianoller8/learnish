@@ -79,6 +79,35 @@ describe('practice and review', () => {
     expect((await ctx.post(`/api/practice/sessions/${session.id}/finish`)).json().error.code).toBe('SESSION_FINISHED');
   });
 
+  describe('reading evidence', () => {
+    const hasKey = (value, name) => (value && typeof value === 'object' ? Object.entries(value).some(([key, inner]) => key === name || hasKey(inner, name)) : false);
+
+    it('is not in the task, at any depth, for any reading part', async () => {
+      const ctx = await makeApp();
+      for (const id of ['rue-p5-001', 'rue-p7-001', 'rue-p2-001']) {
+        const response = await ctx.get(`/api/tasks/${id}`);
+        expect(response.statusCode).toBe(200);
+        expect(hasKey(response.json(), 'evidence'), id).toBe(false);
+      }
+    });
+
+    it('arrives with the graded answer of Part 5 and only then', async () => {
+      const ctx = await makeApp();
+      const session = await openSession(ctx, 'rue-p5-001');
+      expect(hasKey(session, 'evidence')).toBe(false);
+      const graded = await ctx.post(`/api/practice/sessions/${session.id}/answers`, { answers: [{ questionId: 'rue-p5-001.1', response: { choice: 3 } }] });
+      expect(graded.statusCode).toBe(200);
+      expect(graded.json().results[0]).toMatchObject({ correct: false, evidence: 'She trained as an accountant' });
+    });
+
+    it('is left out of the answers of the other parts', async () => {
+      const ctx = await makeApp();
+      const session = await openSession(ctx);
+      const graded = await ctx.post(`/api/practice/sessions/${session.id}/answers`, { answers: [{ questionId: 'rue-p2-001.1', response: { text: 'to' } }] });
+      expect(hasKey(graded.json(), 'evidence')).toBe(false);
+    });
+  });
+
   it('rejects malformed bodies', async () => {
     const ctx = await makeApp();
     const session = await openSession(ctx);
