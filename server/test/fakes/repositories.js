@@ -33,6 +33,12 @@ export function createState() {
     paperResults: [],
     imports: {},
     flags: [],
+    streakFreezes: [],
+    challenges: [],
+    aiCalls: [],
+    aiExplanations: [],
+    generatedTasks: [],
+    generatedQuestions: [],
     nextId: {},
   };
 }
@@ -580,5 +586,167 @@ export function createRepositories(state, clock) {
     list: (limit) => clone([...state.flags].sort((a, b) => b.id - a.id).slice(0, limit)),
   };
 
-  return { uow, kv, content, profile, secrets, attempts, theory, studyDays, xp, badges, srs, plans, writing, speaking, exams, migration, flags };
+  const streakFreezes = {
+    listEarnedDays: () => state.streakFreezes.filter((f) => f.kind === 'earned').map((f) => f.dayKey).sort(byString),
+    listUsedDays: () => state.streakFreezes.filter((f) => f.kind === 'used').map((f) => f.dayKey).sort(byString),
+    balance: () => Math.max(0, state.streakFreezes.reduce((t, f) => t + (f.kind === 'earned' ? 1 : -1), 0)),
+    earn: (day, at) => addFreeze('earned', day, at),
+    use: (days, at) => days.reduce((total, day) => total + (addFreeze('used', day, at) ? 1 : 0), 0),
+  };
+  function addFreeze(kind, dayKey, createdAt) {
+    if (state.streakFreezes.some((f) => f.kind === kind && f.dayKey === dayKey)) return false;
+    state.streakFreezes.push({ kind, dayKey, createdAt });
+    return true;
+  }
+
+  const challenges = {
+    getWeek: (weekStart) => clone(state.challenges.filter((c) => c.weekStart === weekStart).sort((a, b) => a.slot - b.slot)),
+    createWeek(weekStart, items, at) {
+      if (state.challenges.some((c) => c.weekStart === weekStart)) return false;
+      for (const item of items) {
+        if (![1, 2, 3].includes(item.slot) || !(item.target > 0) || !(item.xp >= 0)) throw new Error('CHECK constraint failed: weekly_challenge');
+      }
+      if (new Set(items.map((i) => i.slot)).size !== items.length) throw new Error('UNIQUE constraint failed: weekly_challenge.slot');
+      for (const item of items) {
+        state.challenges.push({ weekStart, slot: item.slot, kind: item.kind, target: item.target, params: clone(item.params ?? {}), xp: item.xp, createdAt: at, completedAt: null });
+      }
+      return true;
+    },
+    complete(weekStart, slot, at) {
+      const row = state.challenges.find((c) => c.weekStart === weekStart && c.slot === slot);
+      if (!row || row.completedAt !== null) return false;
+      row.completedAt = at;
+      return true;
+    },
+    listWeeks(limit) {
+      const weeks = [...new Set(state.challenges.map((c) => c.weekStart))].sort(byString).reverse().slice(0, limit);
+      return weeks.map((weekStart) => {
+        const rows = state.challenges.filter((c) => c.weekStart === weekStart);
+        const done = rows.filter((c) => c.completedAt !== null);
+        return { weekStart, total: rows.length, completed: done.length, xp: done.reduce((t, c) => t + c.xp, 0) };
+      });
+    },
+    weekActivity(fromDay, toDay) {
+      const inRange = (dayKey) => dayKey !== null && dayKey !== undefined && dayKey >= fromDay && dayKey <= toDay;
+      const attemptsInRange = state.attempts.filter((a) => inRange(a.dayKey));
+      const byComponent = (component) => attemptsInRange.filter((a) => a.component === component).length;
+      return {
+        answers: attemptsInRange.length,
+        answersByComponent: { reading: byComponent('reading'), 'use-of-english': byComponent('use-of-english'), listening: byComponent('listening') },
+        errorReviews: state.srsReviews.filter((r) => r.kind === 'error' && inRange(r.dayKey)).length,
+        vocabReviews: state.srsReviews.filter((r) => r.kind === 'vocab' && inRange(r.dayKey)).length,
+        writingSubmitted: state.writing.filter((w) => w.status === 'submitted' && w.wordCount > 0 && inRange(w.submittedDay)).length,
+        speakingAssessed: state.assessments.filter((a) => inRange(a.dayKey)).length,
+        mockPapers: state.xp.filter((e) => e.source === 'mock_paper' && inRange(e.dayKey)).length,
+        minitestsPassed: state.xp.filter((e) => e.source === 'minitest_pass' && inRange(e.dayKey)).length,
+      };
+    },
+  };
+
+  const AI_FEATURES = ['explain', 'generate', 'generate_repair', 'speaking'];
+  const isBilled = (c) => c.status === 'pending' || c.status === 'ok' || (c.status === 'error' && ['AI_REFUSED', 'AI_BAD_RESPONSE'].includes(c.errorCode));
+  const aiUsage = {
+    insertCall(c) {
+      if (!AI_FEATURES.includes(c.feature)) throw new Error('CHECK constraint failed: feature');
+      const id = nextId('aiCall');
+      state.aiCalls.push({
+        id, feature: c.feature, refType: c.refType ?? null, refId: c.refId ?? null, dayKey: c.dayKey, model: c.model, status: 'pending', errorCode: null,
+        inputTokens: null, outputTokens: null, cacheReadTokens: null, cacheWriteTokens: null, requestedAt: c.requestedAt, finishedAt: null,
+      });
+      return id;
+    },
+    finishCall(id, p) {
+      if (!['ok', 'error'].includes(p.status)) throw new Error('CHECK constraint failed: status');
+      const row = state.aiCalls.find((c) => c.id === id);
+      if (!row) return;
+      Object.assign(row, {
+        status: p.status, errorCode: p.errorCode ?? null, model: p.model ?? row.model, refId: p.refId ?? row.refId, inputTokens: p.inputTokens ?? null,
+        outputTokens: p.outputTokens ?? null, cacheReadTokens: p.cacheReadTokens ?? null, cacheWriteTokens: p.cacheWriteTokens ?? null, finishedAt: p.finishedAt,
+      });
+    },
+    countBilledForDay: (feature, day) => state.aiCalls.filter((c) => c.feature === feature && c.dayKey === day && isBilled(c)).length,
+    hasPending: (feature, sinceAt) => state.aiCalls.some((c) => c.feature === feature && c.status === 'pending' && c.requestedAt >= sinceAt),
+    expirePending({ olderThan, finishedAt }) {
+      const stale = state.aiCalls.filter((c) => c.status === 'pending' && c.requestedAt < olderThan);
+      for (const c of stale) Object.assign(c, { status: 'error', errorCode: 'AI_UNAVAILABLE', finishedAt });
+      return stale.length;
+    },
+    usageForDay(day) {
+      const sum = (rows, field) => rows.reduce((t, r) => t + (r[field] ?? 0), 0);
+      return AI_FEATURES.slice().sort(byString).flatMap((feature) => {
+        const rows = state.aiCalls.filter((c) => c.feature === feature && c.dayKey === day);
+        if (rows.length === 0) return [];
+        return [{
+          feature, calls: rows.length, billedCalls: rows.filter(isBilled).length, inputTokens: sum(rows, 'inputTokens'), outputTokens: sum(rows, 'outputTokens'),
+          cacheReadTokens: sum(rows, 'cacheReadTokens'), cacheWriteTokens: sum(rows, 'cacheWriteTokens'),
+        }];
+      });
+    },
+    getExplanation(questionId, responseKey) {
+      const row = state.aiExplanations.find((e) => e.questionId === questionId && e.responseKey === responseKey);
+      return row ? { keyHash: row.keyHash, model: row.model, payload: clone(row.payload), createdAt: row.createdAt } : null;
+    },
+    saveExplanation(e) {
+      const row = { questionId: e.questionId, responseKey: e.responseKey, keyHash: e.keyHash, model: e.model, payload: clone(e.payload), createdAt: e.createdAt };
+      const index = state.aiExplanations.findIndex((x) => x.questionId === e.questionId && x.responseKey === e.responseKey);
+      if (index === -1) state.aiExplanations.push(row);
+      else state.aiExplanations[index] = row;
+    },
+  };
+
+  const GENERATED_TYPES = ['rue.p1', 'rue.p2', 'rue.p3', 'rue.p4', 'rue.p5'];
+  const generatedView = (row) => ({
+    id: row.id, type: row.type, paper: 'rue', part: Number(row.type.split('.p')[1]), pool: 'generated', title: row.title, difficulty: row.difficulty,
+    tags: clone(row.tags), topicId: null, publicPayload: clone(row.publicPayload), privatePayload: {},
+    questionIds: state.generatedQuestions.filter((q) => q.taskId === row.id).sort((a, b) => a.n - b.n).map((q) => q.id), sortOrder: 0,
+    status: row.status, topic: row.topic, model: row.model, warnings: clone(row.warnings), flagNote: row.flagNote, createdAt: row.createdAt, flaggedAt: row.flaggedAt,
+  });
+  const generated = {
+    nextSequence() {
+      const next = Number(state.kv.generated_seq ?? 0) + 1;
+      state.kv.generated_seq = String(next);
+      return next;
+    },
+    insert(task, questions) {
+      if (!GENERATED_TYPES.includes(task.type)) throw new Error('CHECK constraint failed: type');
+      if (state.generatedTasks.some((t) => t.id === task.id)) throw new Error('UNIQUE constraint failed: generated_task.id');
+      const ids = new Set();
+      for (const q of questions) {
+        if (ids.has(q.id) || state.generatedQuestions.some((x) => x.id === q.id)) throw new Error('UNIQUE constraint failed: generated_question.id');
+        ids.add(q.id);
+      }
+      state.generatedTasks.push({
+        id: task.id, type: task.type, title: task.title, difficulty: task.difficulty, tags: clone(task.tags ?? []), topic: task.topic ?? null,
+        source: clone(task.source), publicPayload: clone(task.publicPayload), warnings: clone(task.warnings ?? []), model: task.model, createdAt: task.createdAt,
+        status: 'active', flagNote: null, flaggedAt: null, seq: nextId('generatedTask'),
+      });
+      for (const q of questions) state.generatedQuestions.push({ ...clone(q), evidence: q.evidence ?? null });
+    },
+    getTask: (id) => {
+      const row = state.generatedTasks.find((t) => t.id === id);
+      return row ? generatedView(row) : null;
+    },
+    list: ({ type, status } = {}) => state.generatedTasks
+      .filter((t) => (type === undefined || t.type === type) && (status === undefined || t.status === status))
+      .sort((a, b) => b.createdAt - a.createdAt || b.seq - a.seq)
+      .map(generatedView),
+    getQuestion: (id) => clone(state.generatedQuestions.find((q) => q.id === id) ?? null),
+    listQuestions: (taskId) => clone(state.generatedQuestions.filter((q) => q.taskId === taskId).sort((a, b) => a.n - b.n)),
+    setStatus(id, status, note, at) {
+      if (!['active', 'flagged'].includes(status)) throw new Error('CHECK constraint failed: status');
+      const row = state.generatedTasks.find((t) => t.id === id);
+      if (!row) return null;
+      Object.assign(row, { status, flagNote: status === 'flagged' ? (note ?? null) : null, flaggedAt: status === 'flagged' ? at : null });
+      return generatedView(row);
+    },
+    remove(id) {
+      const index = state.generatedTasks.findIndex((t) => t.id === id);
+      if (index === -1) return false;
+      state.generatedTasks.splice(index, 1);
+      state.generatedQuestions = state.generatedQuestions.filter((q) => q.taskId !== id);
+      return true;
+    },
+  };
+
+  return { uow, kv, content, profile, secrets, attempts, theory, studyDays, xp, badges, srs, plans, writing, speaking, exams, migration, flags, streakFreezes, challenges, aiUsage, generated };
 }

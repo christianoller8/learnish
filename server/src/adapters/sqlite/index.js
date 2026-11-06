@@ -1,13 +1,17 @@
 // Public entry points of the SQLite adapters (ARCHITECTURE §3.1).
+import { createAiUsageRepository } from './repositories/ai-usage.js';
 import { createAttemptRepository } from './repositories/attempts.js';
+import { createChallengeRepository } from './repositories/challenges.js';
 import { createContentRepository } from './repositories/content.js';
 import { createExamRepository, createMigrationRepository } from './repositories/exams.js';
 import { createBadgeRepository, createStudyDayRepository, createXpRepository } from './repositories/gamification.js';
+import { createGeneratedRepository } from './repositories/generated.js';
 import { createKvRepository, createUnitOfWork } from './repositories/kv.js';
 import { createProfileRepository, createSecretRepository } from './repositories/profile.js';
 import { createFlagRepository, createPlanRepository, createTheoryProgressRepository } from './repositories/small.js';
 import { createSpeakingRepository } from './repositories/speaking.js';
 import { createSrsRepository } from './repositories/srs.js';
+import { createStreakFreezeRepository } from './repositories/streak-freezes.js';
 import { createWritingRepository } from './repositories/writing.js';
 
 export { openDatabase } from './driver.js';
@@ -45,5 +49,9 @@ export function createSqliteAdapters(db, { clock, DomainError }) {
     exams: createExamRepository(db, errors),
     migration: createMigrationRepository(db),
     flags: createFlagRepository(db),
+    streakFreezes: createStreakFreezeRepository(db),
+    challenges: createChallengeRepository(db),
+    aiUsage: createAiUsageRepository(db),
+    generated: createGeneratedRepository(db),
   };
 }

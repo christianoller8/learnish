@@ -5,7 +5,7 @@
 /** @typedef {'reading'|'use-of-english'|'writing'|'listening'|'speaking'} Component */
 /** @typedef {'rue'|'writing'|'listening'|'speaking'} Paper */
 /** @typedef {'rue.p1'|'rue.p2'|'rue.p3'|'rue.p4'|'rue.p5'|'rue.p6'|'rue.p7'|'writing.p1'|'writing.p2'|'listening.p1'|'listening.p2'|'listening.p3'|'listening.p4'|'speaking.p1'|'speaking.p2'|'speaking.p3'|'speaking.p4'|'drill'} TaskType */
-/** @typedef {'practice'|'mock'|'minitest'} Pool */
+/** @typedef {'practice'|'mock'|'minitest'|'generated'} Pool  `generated` only appears in GeneratedTaskRecord. */
 /** @typedef {'practice'|'review'|'minitest'|'mock'} AttemptMode */
 /** @typedef {'choice'|'text'|'kwt'} AnswerFormat */
 /** @typedef {'essay'|'article'|'email'|'letter'|'report'|'review'} Genre */
@@ -133,6 +133,24 @@
  *   dailyGoal: { goalXp: number, todayXp: number, met: boolean, justMet: boolean } }} Rewards
  */
 
+/** @typedef {'explain'|'generate'|'generate_repair'|'speaking'} AiFeature */
+/** @typedef {{ inputTokens: number, outputTokens: number, cacheReadTokens: number, cacheWriteTokens: number }} AiUsage */
+/** @typedef {{ whyWrongEs: string, whyRightEs: string, tipEs: string }} ExplanationPayload */
+/** @typedef {{ weekStart: DayKey, slot: 1|2|3, kind: string, target: number, params: object, xp: number, createdAt: number, completedAt: number|null }} WeeklyChallengeRecord */
+/**
+ * @typedef {{ answers: number, answersByComponent: { reading: number, 'use-of-english': number, listening: number },
+ *   errorReviews: number, vocabReviews: number, writingSubmitted: number, speakingAssessed: number,
+ *   mockPapers: number, minitestsPassed: number }} WeekActivity
+ */
+/**
+ * @typedef {{ id: string, type: TaskType, title: string, difficulty: 1|2|3, tags: string[], topic: string|null,
+ *   source: object, publicPayload: object, warnings: string[], model: string, createdAt: number }} NewGeneratedTask
+ */
+/**
+ * @typedef {TaskRecord & { pool: 'generated', status: 'active'|'flagged', topic: string|null, model: string,
+ *   warnings: string[], flagNote: string|null, createdAt: number, flaggedAt: number|null }} GeneratedTaskRecord
+ */
+
 /**
  * All synchronous repositories plus `clock`; `storage`, `errorLog` and `ai` (async) come separately.
  * @typedef {{ uow: import('./ports/unit-of-work.js').UnitOfWork, kv: import('./ports/kv.js').AppKvRepository,
@@ -143,7 +161,9 @@
  *   srs: import('./ports/srs.js').SrsRepository, plans: import('./ports/plans.js').PlanRepository,
  *   writing: import('./ports/writing.js').WritingRepository, speaking: import('./ports/speaking.js').SpeakingRepository,
  *   exams: import('./ports/exams.js').ExamRepository, migration: import('./ports/migration.js').MigrationRepository,
- *   flags: import('./ports/flags.js').FlagRepository }} Adapters
+ *   flags: import('./ports/flags.js').FlagRepository, streakFreezes: import('./ports/streak-freezes.js').StreakFreezeRepository,
+ *   challenges: import('./ports/challenges.js').ChallengeRepository, aiUsage: import('./ports/ai-usage.js').AiUsageRepository,
+ *   generated: import('./ports/generated.js').GeneratedRepository }} Adapters
  */
 
 export {};
