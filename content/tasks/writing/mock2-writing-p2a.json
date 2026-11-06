@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mock2-writing-p2a",
+  "pool": "mock",
+  "title": "Report: evening activities at a language school",
+  "difficulty": 3,
+  "tags": [
+    "education",
+    "culture"
+  ],
+  "type": "writing.p2",
+  "genre": "report",
+  "instructions": "Write your answer in 140–190 words in an appropriate style.",
+  "instructionsEs": "Escribe entre 140 y 190 palabras, con el formato y el registro que pide la tarea.",
+  "context": "You study at an English language school. The director has asked students to write a report on the evening activities that the school organises, such as film nights and conversation clubs.\n\nIn your report, you should:\n- say which activities are most popular\n- explain what problems there are\n- suggest ways of improving the programme.\n\nWrite your report.",
+  "targetReader": "the school director",
+  "register": "formal",
+  "wordRange": [
+    140,
+    190
+  ],
+  "modelAnswer": {
+    "text": "Report on Evening Activities\n\nIntroduction\nThis report examines the evening programme at the school and proposes some improvements. It is based on conversations with about thirty students.\n\nPopular activities\nThe film nights on Wednesdays are clearly the most popular, since they combine entertainment with listening practice. The Thursday conversation club is also valued, particularly by students who have little contact with English outside class.\n\nProblems\nThe main problem is the timing: most activities start at half past six, which is too early for students who finish work at six. Another concern is that the conversation groups are mixed, so beginners often feel unable to take part. Finally, information about the programme is difficult to find.\n\nRecommendations\nI suggest starting activities at seven and creating separate groups for beginners and advanced students. In addition, a weekly timetable should be displayed on the school website and in the entrance hall.\n\nConclusion\nThese simple changes would encourage more students to participate.",
+    "commentaryEs": "Content: responde a los tres puntos (actividades populares, problemas y propuestas) con razones y detalles. Communicative Achievement: informe formal, objetivo y dirigido al director, con sugerencias viables. Organisation: encabezados claros y un orden lógico; cada problema se enlaza con una recomendación. Language: vocabulario preciso ('combine … with', 'valued', 'participate') y estructuras como 'is based on', 'I suggest starting' y 'should be displayed'.",
+    "scores": {
+      "content": 5,
+      "communicativeAchievement": 5,
+      "organisation": 5,
+      "language": 5
+    }
+  },
+  "usefulLanguage": [
+    "This report examines…",
+    "is based on…",
+    "are clearly the most popular",
+    "The main problem is…",
+    "Another concern is that…",
+    "I suggest + -ing",
+    "In addition, … should be displayed"
+  ],
+  "checklistEs": [
+    "Título y encabezados cortos (Introduction, ..., Recommendations/Conclusion).",
+    "Tratas cada punto que pide la tarea bajo su propio encabezado.",
+    "Registro neutro o formal y estilo impersonal; sin tono conversacional.",
+    "Propones recomendaciones concretas y realistas con \"I suggest / I recommend / should\".",
+    "Cuentas las palabras (los encabezados cuentan): entre 140 y 190.",
+    "Revisas concordancia, tiempos verbales y ortografía antes de entregar."
+  ]
+}

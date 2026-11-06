@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mock1-rue-p5",
+  "type": "rue.p5",
+  "pool": "mock",
+  "title": "The woman who records silence",
+  "difficulty": 3,
+  "tags": [
+    "nature",
+    "work"
+  ],
+  "instructions": "You are going to read a magazine article based on an interview with a sound recordist. For questions 1–6, choose the answer (A, B, C or D) which you think fits best according to the text.",
+  "instructionsEs": "Lee el texto y elige la opción (A–D) que mejor responde a cada pregunta según lo que dice el texto.",
+  "textType": "interview-article",
+  "text": [
+    "Hannah Reyes has a job that sounds like a contradiction. She is a sound recordist, and her speciality is silence. Over the past eleven years she has travelled to forests, deserts and glaciers on four continents in search of places where no human noise can be heard, and she has recorded what she found. 'People imagine silence is simply nothing,' she says, when I meet her in a café that is, ironically, extremely loud. 'But a truly quiet place is full of sound. You just have to be patient enough to hear it.'",
+    "Her interest began by accident. As a young engineer, she was sent to test microphones in a national park, and found herself alone at dawn, waiting for the equipment to settle. 'I heard a stream, a woodpecker, the wind in the pines,' she remembers. 'And then I heard something much stranger: my own heartbeat. I'd lived for twenty-eight years and never noticed it.' She resigned from the company six months later, to the dismay of her parents, who had paid for her university course and could not understand why she wanted to spend her life listening to trees.",
+    "Finding genuine quiet is harder than it sounds. Hannah has a rule that a place counts as quiet only if she can record for fifteen minutes without hearing an aircraft, a road or a machine. By that standard, she says, the world has very few such places left. 'In the nineties, you could find them in most national parks. Now I sometimes travel for days and still cannot get a clean recording.' Her favourite location, which she refuses to name for fear of attracting visitors, requires a three-day walk and has produced only two usable hours of sound in three years.",
+    "The work is physically demanding and often uncomfortable. She carries thirty kilos of equipment, sleeps in a tent in temperatures well below freezing, and has to remain motionless for hours so that even the rustle of her coat does not spoil a recording. She laughs when I ask whether she gets bored. 'Never. Boredom is just impatience that has not learned to listen. When I'm sitting in the snow at three in the morning and an owl starts calling, I feel as if I've been given a present.'",
+    "Her recordings have found some unexpected uses. Hospitals play them to patients who find it difficult to relax, a theatre company used one as the opening of a play, and a school in Norway lets children listen to a different landscape each morning before lessons. Hannah is pleased, but she does not pretend that her motives are entirely generous. 'I'm not trying to calm anybody down,' she says. 'I want people to notice what we're losing. If they listen to a forest recorded in 2010 and compare it with one recorded last year, they will hear the difference whether they want to or not.'",
+    "Does she ever tire of trying to preserve what is disappearing? She thinks for a long time before she answers, and I realise that I have started to listen to the silence between her words. 'Of course. But there is a kind of hope in the recording itself. Somebody, someday, might decide that these sounds are worth protecting, and the evidence will be waiting.' Then she smiles and adds, 'Besides, I'm much too stubborn to stop.'"
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "stem": "What point is Hannah making about silence in the first paragraph?",
+      "options": [
+        "It is usually less pleasant than people expect.",
+        "It is more difficult to record than most people think.",
+        "It is made up of natural sounds that only patient listeners notice.",
+        "It is a feeling that exists only in people's minds."
+      ],
+      "answer": 2,
+      "evidence": "You just have to be patient enough to hear it.",
+      "explanationEs": "Dice que un lugar realmente tranquilo está 'lleno de sonido' y que solo hay que ser lo bastante paciente para oírlo: el silencio son sonidos naturales que solo percibe quien escucha con atención."
+    },
+    {
+      "n": 2,
+      "stem": "What does Hannah say about her first visit to the national park?",
+      "options": [
+        "It made her notice something about herself that she had always ignored.",
+        "It persuaded her parents that she should change career.",
+        "It taught her how to use professional equipment.",
+        "It was disappointing because the microphones did not work."
+      ],
+      "answer": 0,
+      "evidence": "I'd lived for twenty-eight years and never noticed it.",
+      "explanationEs": "Oyó su propio latido y comprendió que en veintiocho años nunca lo había notado: esa experiencia le abrió los oídos. Los padres, de hecho, quedaron consternados."
+    },
+    {
+      "n": 3,
+      "stem": "What does Hannah suggest about quiet places in the third paragraph?",
+      "options": [
+        "Modern equipment has made them easier to record.",
+        "There are far fewer of them than there used to be.",
+        "They can only be found in national parks.",
+        "Her rules are too strict for most places to meet."
+      ],
+      "answer": 1,
+      "evidence": "Now I sometimes travel for days and still cannot get a clean recording.",
+      "explanationEs": "En los noventa los encontraba en casi cualquier parque nacional, y hoy a veces viaja días sin lograr una grabación limpia: hay muchos menos. La regla de los quince minutos no ha cambiado, así que el problema no son sus criterios."
+    },
+    {
+      "n": 4,
+      "stem": "What does Hannah mean by 'Boredom is just impatience that has not learned to listen'?",
+      "options": [
+        "Boredom is a normal price to pay for doing a job you love.",
+        "People who get bored easily should not take up her profession.",
+        "Listening is more tiring than doing nothing at all.",
+        "Long periods of waiting become rewarding when you pay close attention."
+      ],
+      "answer": 3,
+      "evidence": "I feel as if I've been given a present.",
+      "explanationEs": "Para ella, esperar en silencio no es aburrido porque escucha con atención y cualquier sonido (un búho) le parece un regalo. No admite que el aburrimiento sea el precio del trabajo."
+    },
+    {
+      "n": 5,
+      "stem": "What does Hannah say about the uses that have been found for her recordings?",
+      "options": [
+        "She believes that children benefit from them most.",
+        "She is disappointed that they are used for entertainment.",
+        "She welcomes them but has a different main purpose.",
+        "She hopes to sell more of them to hospitals."
+      ],
+      "answer": 2,
+      "evidence": "I want people to notice what we're losing.",
+      "explanationEs": "Se alegra de los usos (hospitales, teatro, colegio), pero reconoce que su verdadero objetivo es que la gente note lo que se está perdiendo, no calmarla."
+    },
+    {
+      "n": 6,
+      "stem": "What impression of Hannah is given in the final paragraph?",
+      "options": [
+        "She continues in spite of sometimes feeling discouraged.",
+        "She is confident that her recordings will change government policy.",
+        "She is unwilling to talk about her future plans.",
+        "She privately doubts that her work is worthwhile."
+      ],
+      "answer": 0,
+      "evidence": "I'm much too stubborn to stop.",
+      "explanationEs": "Admite que a veces se cansa ('Of course'), pero ve esperanza en la propia grabación y se declara 'demasiado testaruda para parar': persevera pese al desánimo."
+    }
+  ]
+}

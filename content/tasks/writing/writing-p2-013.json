@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "writing-p2-013",
+  "pool": "practice",
+  "title": "Review: a café worth visiting",
+  "difficulty": 1,
+  "tags": [
+    "food",
+    "travel"
+  ],
+  "type": "writing.p2",
+  "genre": "review",
+  "instructions": "Write your answer in 140–190 words in an appropriate style.",
+  "instructionsEs": "Escribe entre 140 y 190 palabras, con el formato y el registro que pide la tarea.",
+  "context": "A travel website for visitors to your area is asking readers to review local cafés or restaurants.\n\nWrite a review of a place that you know well. Describe the food and the atmosphere, mention any problems and say who you think would enjoy it.\n\nWrite your review.",
+  "targetReader": "travel website readers",
+  "register": "neutral",
+  "wordRange": [
+    140,
+    190
+  ],
+  "modelAnswer": {
+    "text": "Hidden Gem on Mill Street\n\nIf you are looking for a place to escape the noise of the city centre, the Blue Door Café is exactly what you need. Tucked away at the end of a quiet lane, it serves breakfast and light lunches in a bright, plant-filled room.\n\nThe menu is short but imaginative. I tried the vegetable soup with warm bread, which was delicious, and my friend enjoyed a perfectly cooked omelette. The cakes, baked on the premises, are not to be missed. Prices are reasonable, with most dishes costing less than ten pounds.\n\nThe service, however, can be slow at weekends, when the café fills up with local families. It is advisable to book in advance, or to arrive before eleven.\n\nDespite this small drawback, the Blue Door is a warm and welcoming spot, and I will certainly go back. I would particularly recommend it to anyone who enjoys good food in a relaxed atmosphere.",
+    "commentaryEs": "Content: describe comida, ambiente, precios, un problema (el servicio lento) y a quién se lo recomienda. Communicative Achievement: tono atractivo y práctico; los consejos ('It is advisable to book') ayudan al lector. Organisation: cuatro párrafos con funciones distintas y conectores como 'however' y 'Despite this'. Language: léxico gastronómico y descriptivo ('tucked away', 'baked on the premises', 'not to be missed') y participios; para un 5 completo conviene mezclar alguna estructura más compleja.",
+    "scores": {
+      "content": 5,
+      "communicativeAchievement": 5,
+      "organisation": 5,
+      "language": 4
+    }
+  },
+  "usefulLanguage": [
+    "If you are looking for…",
+    "Tucked away at…",
+    "The menu is short but…",
+    "not to be missed",
+    "The service, however, can be…",
+    "It is advisable to…",
+    "I would particularly recommend it to anyone who…"
+  ],
+  "checklistEs": [
+    "Título atractivo y una breve presentación de lo que reseñas.",
+    "Describes qué es o de qué trata, sin contar toda la historia.",
+    "Das opinión equilibrada: puntos fuertes y débiles, con razones.",
+    "Terminas con una recomendación clara y dices a quién va dirigida.",
+    "Cuentas las palabras: entre 140 y 190.",
+    "Revisas concordancia, tiempos verbales y ortografía antes de entregar."
+  ]
+}

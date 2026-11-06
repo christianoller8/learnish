@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mock2-rue-p7",
+  "pool": "mock",
+  "title": "Five teachers we never forgot",
+  "difficulty": 2,
+  "tags": [
+    "education",
+    "relationships"
+  ],
+  "instructions": "You are going to read an article in which five adults remember a teacher who influenced them. For questions 1–10, choose from the sections (A–E). The sections may be chosen more than once.",
+  "instructionsEs": "Lee los textos y decide en qué sección (A–E) aparece cada afirmación. Una sección puede ser la respuesta de más de una pregunta, pero todas se usan.",
+  "type": "rue.p7",
+  "intro": "Five adults remember a teacher who changed the way they saw school, and themselves.",
+  "sections": [
+    {
+      "label": "A",
+      "title": "Mr Okoro, mathematics",
+      "text": [
+        "I hated mathematics until I walked into Mr Okoro's classroom at thirteen. On the first day he divided us into teams and gave each a problem disguised as a treasure hunt. We solved equations without realising we were doing it, and by the end of the year the whole class was begging for more. He was funny, but not in a silly way; he simply believed that anything could be understood if it was made playful, and he drew a cartoon on the board every Friday as a reward. Twenty years later I bumped into him at a railway station. He looked at me, smiled and said my name, then the name of my best friend, and asked if she still hated spinach. I could not believe he had kept that in his head."
+      ]
+    },
+    {
+      "label": "B",
+      "title": "Ms Castellano, art",
+      "text": [
+        "In Ms Castellano's classes, nobody ever got a bad mark for a drawing. Instead, she would study our paintings very carefully and say, 'Interesting. What happened here?' pointing at a smudge or a crooked line. Mistakes, she taught us, were just the picture telling you where it wanted to go. I have never forgotten that. I am an art teacher myself now, and whenever a pupil apologises for spoiling their work, I hear her voice coming out of my mouth. I only hope I am half as patient as she was."
+      ]
+    },
+    {
+      "label": "C",
+      "title": "Mrs Lindqvist, chemistry",
+      "text": [
+        "She terrified us. On the first morning she warned that anyone who arrived late would be refused entry, and she kept her word. Her experiments had to be done exactly: half a gram too much, and she made you start again. Only later did I see the other side of her. When my family could not afford the school trip to the science museum, an envelope appeared in my bag containing the money, and nobody ever admitted who had put it there. I always suspected her, though she never mentioned it. She taught me that precision and kindness can live in the same person."
+      ]
+    },
+    {
+      "label": "D",
+      "title": "Mr Petrov, physical education",
+      "text": [
+        "I was the child who was always chosen last. Every PE lesson began with two captains picking their favourites, and I stood at the side of the pitch, trying to look as if I did not care. Mr Petrov abolished that system in his first week. He never raised his voice, and he never needed to. He drew names from a hat so that the teams were completely random, and he insisted that the weakest players take turns as captain. To my astonishment, I was good at organising people. I discovered that a person can be useless at football and still be useful to a team, which is a lesson I have used in every job since."
+      ]
+    },
+    {
+      "label": "E",
+      "title": "Miss Hartley, English",
+      "text": [
+        "Miss Hartley was the first adult who ever suggested that writing could be a real career. I had handed in a story I was embarrassed by, and instead of marking it she asked me to stay behind and read it aloud. Then she told me, quite seriously, that I should keep going. For the next two years, she gave up her Thursday afternoons to read my drafts, correct my punctuation and recommend books I had never heard of. She also lent me her own copies of novels, with pencil notes in the margins that I still read today. I now write for a living, and I am sure it would not have happened without those afternoons."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "prompt": "recalls that difficult material was turned into games",
+      "answer": 0,
+      "evidence": "gave each a problem disguised as a treasure hunt",
+      "explanationEs": "Mr Okoro disfrazaba los problemas de búsquedas del tesoro, y los alumnos resolvían ecuaciones sin darse cuenta."
+    },
+    {
+      "n": 2,
+      "prompt": "remembers being afraid of the teacher",
+      "answer": 2,
+      "evidence": "She terrified us.",
+      "explanationEs": "La química de Mrs Lindqvist \"aterrorizaba\" a la clase: exigía puntualidad estricta y precisión absoluta."
+    },
+    {
+      "n": 3,
+      "prompt": "was told for the first time that writing could be a profession",
+      "answer": 4,
+      "evidence": "the first adult who ever suggested that writing could be a real career",
+      "explanationEs": "Miss Hartley fue la primera persona adulta que le sugirió que escribir podía ser una carrera."
+    },
+    {
+      "n": 4,
+      "prompt": "says the teacher stopped pupils from being picked according to their ability",
+      "answer": 3,
+      "evidence": "He drew names from a hat so that the teams were completely random",
+      "explanationEs": "Mr Petrov abolió que los capitanes eligieran a sus favoritos y sorteó los equipos."
+    },
+    {
+      "n": 5,
+      "prompt": "learnt to see mistakes as something useful",
+      "answer": 1,
+      "evidence": "Mistakes, she taught us, were just the picture telling you where it wanted to go.",
+      "explanationEs": "Ms Castellano enseñaba que los errores indican hacia dónde quiere ir el cuadro, en vez de castigarlos."
+    },
+    {
+      "n": 6,
+      "prompt": "now does the same job as the teacher who influenced them",
+      "answer": 1,
+      "evidence": "I am an art teacher myself now",
+      "explanationEs": "La autora de la sección de arte ahora es profesora de arte, como Ms Castellano."
+    },
+    {
+      "n": 7,
+      "prompt": "was helped by a teacher who paid for something the family could not afford",
+      "answer": 2,
+      "evidence": "an envelope appeared in my bag containing the money",
+      "explanationEs": "Alguien dejó en su mochila un sobre con el dinero de la excursión, y sospechó de Mrs Lindqvist."
+    },
+    {
+      "n": 8,
+      "prompt": "was impressed that a teacher remembered personal details after many years",
+      "answer": 0,
+      "evidence": "asked if she still hated spinach",
+      "explanationEs": "Veinte años después, Mr Okoro recordaba su nombre, el de su mejor amiga y su manía con las espinacas."
+    },
+    {
+      "n": 9,
+      "prompt": "was helped by a teacher who spent her own free time on their work",
+      "answer": 4,
+      "evidence": "she gave up her Thursday afternoons to read my drafts",
+      "explanationEs": "Miss Hartley renunció a sus tardes de los jueves para leer los borradores durante dos años."
+    },
+    {
+      "n": 10,
+      "prompt": "discovered a talent when the teacher gave them responsibility",
+      "answer": 3,
+      "evidence": "To my astonishment, I was good at organising people.",
+      "explanationEs": "Al ser capitana por turnos, descubrió que se le daba bien organizar a la gente."
+    }
+  ]
+}

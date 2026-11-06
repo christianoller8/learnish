@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mock1-rue-p6",
+  "pool": "mock",
+  "title": "The postman of Kelda Bay",
+  "difficulty": 3,
+  "tags": [
+    "work",
+    "nature"
+  ],
+  "instructions": "You are going to read a magazine article about a postman who delivers mail by boat. Six sentences have been removed from the text. Choose from the sentences A–G the one which fits each gap (1–6). There is one extra sentence which you do not need to use.",
+  "instructionsEs": "Seis frases se han quitado del texto. Elige de entre las frases A–G la que encaja en cada hueco (1–6). Sobra una frase.",
+  "type": "rue.p6",
+  "text": [
+    "Every weekday at seven o'clock, whatever the weather, Callum MacRae unties his small blue boat from the harbour wall at Kelda Bay and sets off with the mail. He is the only postman for six islands, none of which has a bridge, a shop or more than forty residents. The round takes him nearly six hours and covers sixty kilometres of a coastline where the weather can change within minutes. In winter, when the sea is rough, he sometimes has to turn back before he has reached the last island, and the people there wait until the next morning for their letters. {{1}}",
+    "His grandfather began it in 1948, rowing between the islands with a leather bag across his shoulders, and his father later replaced the oars with an engine. {{2}} Iain, however, moved to Canada, and Callum, who was then working for a bank in Glasgow, came home to take his place at the age of twenty-six. He says he has never once regretted it. 'The bank paid better,' he admits, 'but nobody at the bank ever gave me a jar of homemade jam.'",
+    "The deliveries are only part of what he does. The islanders rely on him for a good deal more than letters. {{3}} Last winter, he brought a doctor to an elderly woman who had fallen and could not reach a telephone, and in the autumn he carried a sheep to the mainland for a farmer whose own boat had broken down. Several residents say that he is part postman, part ambulance and part newspaper.",
+    "Most days, however, are made of small rituals rather than dramas. At the second island, Callum always stops to talk to Mrs Dunn, who is ninety-one and waits at her gate with a flask of tea in all weathers. {{4}} At the fourth, a six-year-old boy runs down to the jetty to hand over his latest drawings, which Callum pins up inside the cabin of the boat, where there is now hardly a bare inch of wall. He claims that these stops add an hour to the round, and that he would not shorten them for anything.",
+    "The future of the route, however, is uncertain. The Post Office has announced that it will review all island deliveries next year, and some officials have suggested that a drone would be cheaper than a boat. {{5}} Callum is polite when the subject is raised, but he looks out at the water for a moment before he answers. He knows the figures as well as anybody: the route costs the Post Office more than it earns, and it has done so for forty years.",
+    "'A drone would deliver the letters,' he says at last. 'It would not deliver the news.' {{6}} Then he starts the engine, waves to the harbour master and heads out into the grey morning, a small blue shape on a very large sea. By the time he reaches the first jetty, the sky has begun to clear, and a dog is barking at the boat."
+  ],
+  "sentences": [
+    "The islanders find the idea hilarious, since a drone can neither fetch a doctor nor drink a cup of tea.",
+    "Both men always assumed that it would pass, in time, to Callum's elder brother, Iain.",
+    "His brother Iain, who now runs a restaurant in Vancouver, still telephones every Sunday to ask about the weather.",
+    "He says this quietly, as if he were explaining something obvious to a child.",
+    "At the third, he leaves a small bag of flour and a note on a flat stone, because the owner, a shy retired fisherman, prefers not to meet anyone.",
+    "It is a job that has been in his family for three generations.",
+    "He also carries medicine, newspapers and newly baked bread, and he is often the only person that some residents will speak to all week."
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "answer": 5,
+      "explanationEs": "La frase cierra la idea del 'job' que el cartero hace y prepara el párrafo siguiente, que empieza con 'His grandfather began it in 1948': 'it' es ese trabajo, que ya viene de generaciones."
+    },
+    {
+      "n": 2,
+      "answer": 1,
+      "explanationEs": "'Both men' son el abuelo y el padre del párrafo, y 'Iain, however' introduce el contraste: se esperaba que el trabajo pasara a Iain, pero este se fue a Canadá y volvió Callum. La frase sobrante repite a Iain, y entonces 'however' no tendría contraste."
+    },
+    {
+      "n": 3,
+      "answer": 6,
+      "explanationEs": "El párrafo habla de que los isleños dependen de él 'por mucho más que cartas'. La frase da ese 'más' (medicinas, pan, compañía) y el ejemplo del invierno pasado lo ilustra."
+    },
+    {
+      "n": 4,
+      "answer": 4,
+      "explanationEs": "Por la secuencia de ordinales ('At the second island... At the fourth'), falta la tercera isla. La frase continúa con el tono de pequeños rituales y con la costumbre de la gente de cada isla."
+    },
+    {
+      "n": 5,
+      "answer": 0,
+      "explanationEs": "La frase responde a la sugerencia del dron: los isleños la encuentran absurda. Después, 'when the subject is raised' (cuando se saca el tema) enlaza con la idea del dron."
+    },
+    {
+      "n": 6,
+      "answer": 3,
+      "explanationEs": "'Says this quietly' retoma lo que Callum acaba de decir ('It would not deliver the news') y 'Then he starts the engine' marca el paso a la acción final."
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mock1-writing-p2a",
+  "pool": "mock",
+  "title": "Article: relaxing after a stressful week",
+  "difficulty": 2,
+  "tags": [
+    "health",
+    "relationships"
+  ],
+  "type": "writing.p2",
+  "genre": "article",
+  "instructions": "Write your answer in 140–190 words in an appropriate style.",
+  "instructionsEs": "Escribe entre 140 y 190 palabras, con el formato y el registro que pide la tarea.",
+  "context": "You see this announcement in your school's English-language magazine.\n\nHOW DO YOU SWITCH OFF?\nEveryone needs to relax after a busy or stressful week. Write an article telling us how you like to relax, why it works for you and what advice you would give to students who find it hard to switch off.\n\nWrite your article.",
+  "targetReader": "school magazine readers",
+  "register": "neutral",
+  "wordRange": [
+    140,
+    190
+  ],
+  "modelAnswer": {
+    "text": "How I Learnt to Switch Off\n\nDo you ever feel that your head is still at school on Saturday morning? For years, that was my problem. Then I discovered a very simple cure: the swimming pool.\n\nEvery Friday evening I swim thirty lengths, slowly and without music. The water makes it impossible to check my phone, and the rhythm of breathing seems to empty my mind. By the time I climb out, exams and homework feel strangely distant.\n\nThe reason this works for me is that it uses my body, not my brain. When we are tired of thinking, resting usually means doing something different, rather than doing nothing at all. A walk, a bike ride or a dance class can have the same effect.\n\nMy advice is to choose something that you enjoy, and to protect that time as you would an important lesson. Switch your phone off, tell your family, and do not feel guilty. Your best ideas often arrive while you are relaxing.",
+    "commentaryEs": "Content: explica cómo se relaja, por qué funciona y da consejos, con una idea interesante (descansar es cambiar de actividad, no hacer nada). Communicative Achievement: título y primera pregunta atractivos, tono cercano y consejos directos con imperativos. Organisation: gancho, descripción de la rutina, explicación, consejos y cierre con una idea final. Language: uso de 'it is impossible to', 'rather than', 'as you would…', 'the reason this works for me is that…' y léxico variado.",
+    "scores": {
+      "content": 5,
+      "communicativeAchievement": 5,
+      "organisation": 5,
+      "language": 5
+    }
+  },
+  "usefulLanguage": [
+    "Do you ever feel that…?",
+    "For years, that was my problem.",
+    "The reason this works for me is that…",
+    "rather than doing nothing at all",
+    "My advice is to…",
+    "do not feel guilty",
+    "Your best ideas often arrive while…"
+  ],
+  "checklistEs": [
+    "Título atractivo y primera frase que capte al lector (una pregunta, un dato, una escena).",
+    "Tratas todos los puntos que pide la tarea, cada uno en su párrafo.",
+    "Tono cercano al lector: puedes dirigirte a él con \"you\" y usar alguna pregunta retórica.",
+    "Cierras con una frase que invite a hacer algo o deje una idea final.",
+    "Cuentas las palabras: entre 140 y 190.",
+    "Revisas concordancia, tiempos verbales y ortografía antes de entregar."
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "writing-p2-014",
+  "pool": "practice",
+  "title": "Review: a language-learning app",
+  "difficulty": 2,
+  "tags": [
+    "technology",
+    "education"
+  ],
+  "type": "writing.p2",
+  "genre": "review",
+  "instructions": "Write your answer in 140–190 words in an appropriate style.",
+  "instructionsEs": "Escribe entre 140 y 190 palabras, con el formato y el registro que pide la tarea.",
+  "context": "Your student magazine is publishing reviews of apps and websites that help people learn languages.\n\nWrite a review of an app or website that you have used. Explain what it does, say what is good and bad about it, and say whether you would recommend it to other learners.\n\nWrite your review.",
+  "targetReader": "readers of a student magazine",
+  "register": "neutral",
+  "wordRange": [
+    140,
+    190
+  ],
+  "modelAnswer": {
+    "text": "Learn Little, Learn Often?\n\nPocket Words is a language-learning app that promises to teach you new vocabulary in just ten minutes a day. After using it for two months, I can say that it largely keeps its promise.\n\nThe app's best feature is its design. Lessons are short, colourful and easy to follow, and the reminders are gentle rather than annoying. It also uses pictures and short audio clips, which help new words stick in your memory far better than lists.\n\nHowever, it is not perfect. Grammar is barely covered, so users who want to write correct sentences will need another source. In addition, the free version contains frequent advertisements, which break your concentration.\n\nAll in all, Pocket Words is an excellent way to build a habit and expand your vocabulary, especially for beginners. If you pair it with a good grammar book, it could take you a long way. I would certainly recommend giving it a try.",
+    "commentaryEs": "Content: explica qué hace la aplicación, sus puntos fuertes (diseño, imágenes y audio), sus puntos débiles (gramática, publicidad) y recomienda. Communicative Achievement: opinión sincera apoyada en dos meses de uso y consejo útil al final ('pair it with a good grammar book'). Organisation: el título ya plantea una pregunta; luego presentación, ventajas, desventajas y recomendación. Language: estructuras variadas ('promises to teach', 'gentle rather than annoying', 'recommend giving it a try'), colocaciones ('build a habit', 'stick in your memory').",
+    "scores": {
+      "content": 5,
+      "communicativeAchievement": 5,
+      "organisation": 5,
+      "language": 5
+    }
+  },
+  "usefulLanguage": [
+    "promises to teach you…",
+    "largely keeps its promise",
+    "rather than…",
+    "However, it is not perfect.",
+    "barely covered",
+    "All in all, …",
+    "I would recommend giving it a try."
+  ],
+  "checklistEs": [
+    "Título atractivo y una breve presentación de lo que reseñas.",
+    "Describes qué es o de qué trata, sin contar toda la historia.",
+    "Das opinión equilibrada: puntos fuertes y débiles, con razones.",
+    "Terminas con una recomendación clara y dices a quién va dirigida.",
+    "Cuentas las palabras: entre 140 y 190.",
+    "Revisas concordancia, tiempos verbales y ortografía antes de entregar."
+  ]
+}

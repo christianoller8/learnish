@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "rue-p6-003",
+  "pool": "practice",
+  "title": "Night shift at Fenwick's bakery",
+  "difficulty": 3,
+  "tags": [
+    "work",
+    "food"
+  ],
+  "instructions": "You are going to read a magazine article about people who work night shifts in a bakery. Six sentences have been removed from the text. Choose from the sentences A–G the one which fits each gap (1–6). There is one extra sentence which you do not need to use.",
+  "instructionsEs": "Seis frases se han quitado del texto. Elige de entre las frases A–G la que encaja en cada hueco (1–6). Sobra una frase.",
+  "type": "rue.p6",
+  "text": [
+    "At half past one in the morning, when most of the town is asleep, the lights come on at Fenwick's bakery. Three people are already waiting at the back door, stamping their feet against the cold and holding paper cups of tea. The street behind them is empty except for a delivery van and a cat on a wall. {{1}}",
+    "Irene Walsh, the oldest of the three, has been making bread at night for nineteen years. Her husband works days, so they meet at weekends and over a late supper on Wednesdays. 'People assume it must be lonely,' she says, tying her apron. {{2}} 'You're never alone with fifty kilos of dough.'",
+    "The first task is the sourdough, which has to be mixed before anything else because it takes the longest to rise. Irene and the youngest member of the team, an eighteen-year-old called Kofi, tip flour into the enormous steel mixer while the third baker, Anna, weighs out the salt. {{3}} Even a small mistake, Irene explains, can ruin an entire batch, and a ruined batch means empty shelves by seven.",
+    "By three o'clock the ovens are hot, and the room fills with a heat that makes the cold outside seem like a rumour. {{4}} It is the hardest part of the night, because the loaves must come out at precisely the right moment, and there is no second chance if they do not. Kofi checks the temperature dials every few minutes, though Irene claims that she can judge the heat of an oven with the back of her hand.",
+    "Irene learnt the trade from her father, who ran a small bakery in the north of England when she was a child. {{5}} Irene still does this a hundred times a night, and she claims that she can tell when a loaf is two minutes underdone. The scales she uses to weigh the dough were his, and they are older than she is. Her younger brother went into banking, which she regards as a waste of a good pair of hands.",
+    "By six o'clock the shop floor is covered with racks of warm bread, and the first customers are knocking on the glass, cheerful and wide awake. {{6}} 'The worst moment is when the sun comes up,' Anna says. 'Everyone else is starting their day, and all I want to do is go to bed.' Behind the counter the smell is so strong, Anna says, that customers often forget what they came to buy.",
+    "Yet none of the three would swap their hours for a daytime job. Kofi, who is saving for university, admits that he joined for the money, but says he stayed for the smell. 'There's a moment, just before we open the door at seven, when the whole shop smells of fresh bread and everything we made in the dark is lined up waiting,' Irene says. 'That's worth the lost sleep.' She says she will retire when her father's scales finally stop being accurate, which, judging by how well they are holding up, may be never."
+  ],
+  "sentences": [
+    "For the bakers, by contrast, this is the hour when the tiredness they have been holding off finally catches up with them.",
+    "Nobody talks much during this stage, since the quantities have to be exactly right.",
+    "Her father had never trusted machines, and he mixed every batch by hand.",
+    "These are the night bakers, and for the next seven hours the shop will belong to them.",
+    "He taught her to judge a loaf by sound, tapping the base with a knuckle to hear whether it was baked through.",
+    "In fact, she insists, it is the most sociable job she has ever had.",
+    "Then comes the moment that all the careful mixing has been leading to: the first trays slide into the ovens."
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "answer": 3,
+      "explanationEs": "'Three people' del final del párrafo se retoman como 'These are the night bakers', y justo después Irene aparece como 'the oldest of the three'. La frase presenta al equipo y prepara el siguiente párrafo."
+    },
+    {
+      "n": 2,
+      "answer": 5,
+      "explanationEs": "'People assume it must be lonely' pide una réplica: 'In fact, she insists, it is the most sociable job'. La cita siguiente la justifica: nunca estás solo con tanta masa."
+    },
+    {
+      "n": 3,
+      "answer": 1,
+      "explanationEs": "'Even a small mistake' habla de errores, y la frase explica por qué: las cantidades deben ser exactas. 'This stage' se refiere a la fase de mezclar que se acaba de describir."
+    },
+    {
+      "n": 4,
+      "answer": 6,
+      "explanationEs": "'It is the hardest part of the night' necesita un momento concreto como antecedente: 'the moment ... the first trays slide into the ovens'. Además va después de calentar los hornos, que es lo lógico."
+    },
+    {
+      "n": 5,
+      "answer": 4,
+      "explanationEs": "'Irene still does this a hundred times a night' solo cuadra si lo anterior describe algo que se repite: golpear el pan con el nudillo. La frase sobrante habla de mezclar a mano, y eso no se hace cien veces cada noche con una amasadora de acero."
+    },
+    {
+      "n": 6,
+      "answer": 0,
+      "explanationEs": "'By contrast' exige un contraste con los clientes 'cheerful and wide awake': los panaderos, en cambio, están agotados. Y esto prepara la queja de Anna sobre el amanecer."
+    }
+  ]
+}

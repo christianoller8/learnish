@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "rue-p7-002",
+  "pool": "practice",
+  "title": "Six evening classes reviewed",
+  "difficulty": 2,
+  "tags": [
+    "education",
+    "culture"
+  ],
+  "instructions": "You are going to read a magazine feature in which six students review evening classes in their town. For questions 1–10, choose from the sections (A–F). The sections may be chosen more than once.",
+  "instructionsEs": "Lee los textos y decide en qué sección (A–F) aparece cada afirmación. Una sección puede ser la respuesta de más de una pregunta, pero todas se usan.",
+  "type": "rue.p7",
+  "intro": "Six students talk about the evening classes they have taken in their town this year.",
+  "sections": [
+    {
+      "label": "A",
+      "title": "Pottery at Mill Street Studio",
+      "text": [
+        "Nobody warns you how humbling wet clay is. My first six bowls collapsed before they reached the kiln, and the teacher, Hilda, did not pretend otherwise. 'That one is a hat,' she said kindly, 'not a bowl.' I have never had feedback so honest, and I have never improved so quickly. Most of us were hopeless at the beginning, which probably explains why we have become such good friends: we meet for coffee on Sundays, and there is a group message that never stops. The kiln firings cost a little extra, but nobody minds."
+      ]
+    },
+    {
+      "label": "B",
+      "title": "Salsa at the Town Hall",
+      "text": [
+        "I only went because my sister bet me that I would walk out after ten minutes. I stayed for the whole two hours, and I have not missed a Tuesday since. The teacher, a retired dancer from Havana, makes us change partners every few minutes, so nobody has time to feel embarrassed. What I did not expect was how tiring it is. After one lesson, my watch claimed I had burned more calories than in a morning at the gym, and my legs ached for two days. The hall is always packed, so arrive early if you want to stand anywhere near the front."
+      ]
+    },
+    {
+      "label": "C",
+      "title": "Cooking with Marco",
+      "text": [
+        "Our group is limited to six, which is exactly why this class works: there is no hiding at the back. The fee covers all the ingredients, so you do not waste time shopping or counting pennies, and you take your finished meal home in a box. The chef, Marco, talks very fast and assumes you already know what 'fold' means, but you soon learn to watch his hands instead. The best lesson, though, was not a recipe: it was how to use every part of a vegetable, so I now throw away almost nothing."
+      ]
+    },
+    {
+      "label": "D",
+      "title": "Photography in the old town",
+      "text": [
+        "This class meets in the library but spends most of its time outside, walking around the old town with a different task each week: shadows one week, reflections the next. You do not need an expensive camera; I used my phone for the first month and nobody laughed. Each week we are given a short piece of homework, and I will admit I have often finished it on the bus on Monday morning. At the end of term, a selection of our pictures goes on the library walls for a fortnight, and seeing my work framed beside strangers' was a moment of real pride."
+      ]
+    },
+    {
+      "label": "E",
+      "title": "Spanish conversation at the Café Lune",
+      "text": [
+        "There is no grammar book in this class, just a tutor from Madrid and a table in a café. For the first hour I could hardly speak, but she is very good at making silence feel normal. By the second month I was ordering food in Spanish without thinking. When I went to Seville in June, I managed to book a room, argue politely about a bill and ask for directions, none of which I could have done in the spring. It is the most useful money I have spent in years."
+      ]
+    },
+    {
+      "label": "F",
+      "title": "Introduction to astronomy",
+      "text": [
+        "The class meets on the hill behind the school, which means anoraks, flasks and a great deal of waiting. Telescopes are lent to us, and our teacher, a retired physicist called Arvind, can find any planet in the sky within seconds. The only trouble is the weather: if the sky is cloudy, he cancels by text message and the lesson is moved to the following week, which has happened four times this term. Several of the regular students bring their children, who are better than the adults at spotting satellites."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "prompt": "was surprised by how physically demanding the activity turned out to be",
+      "answer": 1,
+      "evidence": "my watch claimed I had burned more calories than in a morning at the gym",
+      "explanationEs": "Lo que no esperaba la autora de la sección de salsa era lo agotador que resulta: su reloj marcó más calorías que una mañana de gimnasio."
+    },
+    {
+      "n": 2,
+      "prompt": "appreciates the teacher's frank comments on their work",
+      "answer": 0,
+      "evidence": "I have never had feedback so honest",
+      "explanationEs": "En cerámica, Hilda no finge ('That one is a hat'), y la autora dice que nunca ha recibido una opinión tan sincera."
+    },
+    {
+      "n": 3,
+      "prompt": "does not have to pay separately for materials used in class",
+      "answer": 2,
+      "evidence": "The fee covers all the ingredients",
+      "explanationEs": "En cocina la cuota incluye todos los ingredientes. En cerámica, en cambio, la cocción cuesta un poco más aparte."
+    },
+    {
+      "n": 4,
+      "prompt": "had the opportunity to show their work to other people",
+      "answer": 3,
+      "evidence": "a selection of our pictures goes on the library walls for a fortnight",
+      "explanationEs": "Las fotos de los alumnos se exponen dos semanas en las paredes de la biblioteca."
+    },
+    {
+      "n": 5,
+      "prompt": "has had lessons rearranged because of the conditions outside",
+      "answer": 5,
+      "evidence": "he cancels by text message and the lesson is moved to the following week",
+      "explanationEs": "En astronomía se cancela la clase si hay nubes y se pasa a la semana siguiente, cuatro veces este trimestre."
+    },
+    {
+      "n": 6,
+      "prompt": "has already been able to use what they learnt while travelling",
+      "answer": 4,
+      "evidence": "When I went to Seville in June",
+      "explanationEs": "Tras las clases de español, la autora pudo reservar habitación, discutir una cuenta y pedir indicaciones en Sevilla."
+    },
+    {
+      "n": 7,
+      "prompt": "mentions that young people also take part in the class",
+      "answer": 5,
+      "evidence": "bring their children",
+      "explanationEs": "En astronomía, varios alumnos habituales llevan a sus hijos."
+    },
+    {
+      "n": 8,
+      "prompt": "has made friendships that continue outside the class",
+      "answer": 0,
+      "evidence": "we meet for coffee on Sundays",
+      "explanationEs": "En cerámica los compañeros quedan para tomar café los domingos y tienen un grupo de mensajes."
+    },
+    {
+      "n": 9,
+      "prompt": "says the number of participants is restricted",
+      "answer": 2,
+      "evidence": "Our group is limited to six",
+      "explanationEs": "La clase de cocina está limitada a seis personas. En salsa, al contrario, el salón siempre está lleno."
+    },
+    {
+      "n": 10,
+      "prompt": "found that something they already owned was good enough for the activity",
+      "answer": 3,
+      "evidence": "I used my phone for the first month and nobody laughed",
+      "explanationEs": "En fotografía no hace falta cámara cara: la autora usó su propio móvil. En astronomía prestan los telescopios, así que no usan nada propio."
+    }
+  ]
+}

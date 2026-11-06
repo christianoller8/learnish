@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "writing-p1-001",
+  "pool": "practice",
+  "title": "Practical skills in school",
+  "difficulty": 2,
+  "tags": [
+    "education",
+    "linkers"
+  ],
+  "type": "writing.p1",
+  "genre": "essay",
+  "instructions": "Write an essay using ALL the notes and give reasons for your point of view. Write your answer in 140–190 words in an appropriate style.",
+  "instructionsEs": "Escribe un ensayo que trate las dos ideas dadas y añada una tercera idea tuya (your own idea). Justifica tu opinión y escribe entre 140 y 190 palabras.",
+  "context": "In your English class you have been talking about what schools should teach. Now your English teacher has asked you to write an essay.",
+  "question": "Should schools teach students practical life skills such as cooking and managing money?",
+  "notes": [
+    "preparing students for adult life",
+    "the time available in the school timetable"
+  ],
+  "targetReader": "teacher",
+  "register": "neutral",
+  "wordRange": [
+    140,
+    190
+  ],
+  "modelAnswer": {
+    "text": "Many people believe that schools concentrate too heavily on exams and do too little to prepare students for ordinary adult life. In my opinion, practical skills such as cooking and managing money deserve a place in the timetable.\n\nThe most obvious argument in favour is that these skills are needed by everybody. Young adults who have never planned a budget often find themselves in debt within months of leaving home, whereas a few well-taught lessons could easily prevent this.\n\nOn the other hand, time is limited, and teachers are already under pressure to cover a demanding curriculum. If practical subjects were added, something else would have to be reduced, which many parents would find unacceptable.\n\nThere is also a third point that is rarely mentioned. Practical lessons are often more enjoyable than traditional ones, so they could motivate students who feel bored in class and might otherwise lose interest in school altogether.\n\nOverall, I believe the benefits outweigh the drawbacks, provided that these lessons are short and taught by qualified people.",
+    "commentaryEs": "Content: trata las dos notas (preparar para la vida adulta en el segundo párrafo y falta de tiempo en el tercero) y añade una idea propia clara en el cuarto: las clases prácticas motivan a los alumnos que se aburren. Communicative Achievement: registro neutro-formal, opinión clara y lector (el profesor) bien tenido en cuenta. Organisation: introducción con postura, un párrafo por idea y conclusión; conectores como 'whereas', 'on the other hand' y 'there is also a third point'. Language: buena variedad (condicional 'would have to be', 'might otherwise lose', relativas, 'provided that'). Es un 4-5: para llegar al 5 en Language, añade alguna estructura más compleja.",
+    "scores": {
+      "content": 5,
+      "communicativeAchievement": 4,
+      "organisation": 5,
+      "language": 4
+    }
+  },
+  "usefulLanguage": [
+    "In my opinion / I firmly believe that…",
+    "The most obvious argument in favour is that…",
+    "On the other hand, …",
+    "There is also a third point that is rarely mentioned.",
+    "Overall, the benefits outweigh the drawbacks, provided that…",
+    "whereas / although / however"
+  ],
+  "checklistEs": [
+    "Tratas las dos ideas dadas y añades una tercera idea propia, desarrollada con una razón o un ejemplo.",
+    "Empiezas con una introducción que da tu postura y cierras con una conclusión que la retoma.",
+    "Cada idea va en su propio párrafo y empieza con un conector claro.",
+    "Usas un registro neutro o formal: sin contracciones ni expresiones coloquiales.",
+    "Cuentas las palabras: entre 140 y 190.",
+    "Revisas concordancia, tiempos verbales y ortografía antes de entregar."
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "rue-p5-002",
+  "type": "rue.p5",
+  "pool": "practice",
+  "title": "The watchmaker's last month",
+  "difficulty": 3,
+  "tags": [
+    "relationships",
+    "culture"
+  ],
+  "instructions": "You are going to read an extract from a novel. For questions 1–6, choose the answer (A, B, C or D) which you think fits best according to the text.",
+  "instructionsEs": "Lee el texto y elige la opción (A–D) que mejor responde a cada pregunta según lo que dice el texto.",
+  "textType": "novel-extract",
+  "text": [
+    "On the last Saturday of the month, Nell arrived at the shop earlier than usual and found the door already unlocked. Her grandfather was standing at the workbench in his shirtsleeves, with the small round glass screwed into his eye, bent over a watch so tiny that it looked like a coin someone had dropped. He did not look up. For fifty-one years he had greeted every visitor with a nod and a single word, 'Time?', as if the whole business of the world could be reduced to that question. This morning he said nothing at all.",
+    "'The Hendersons' repair is ready,' he said eventually, pointing at a shelf with his screwdriver. 'You can take it round on your way home.' Nell nodded, though she knew perfectly well that she would not be going home by way of the Hendersons, who lived at the opposite end of town. He knew it too. It was a game they had played since she was nine: he invented small errands so that she would not see how slowly the day was passing for him.",
+    "She hung her coat on the hook and looked around the room. The shop had always seemed enormous to her as a child, a cave of ticking and glittering in which every clock disagreed with every other by a minute or two. Now, with half the shelves bare and the wall clocks sold to a dealer from the city, it looked like what it was: a narrow room with a cracked floor and a window that needed cleaning. Her mother had said that the landlord would double the rent in the spring. Her mother said many things, most of them sensible, and Nell agreed with all of them, which did not make any of it easier.",
+    "'You think I am foolish,' her grandfather said suddenly, still without looking up. 'No,' said Nell, too quickly. He smiled at the watch. 'Everybody thinks it. Nobody repairs things any more. A man comes in with a watch that cost him forty pounds and asks me how much to mend it, and I tell him thirty, and he looks at me as if I had asked for his house.' He put down the tweezers carefully. 'But I tell you what bothers me, Nell. It is not the money. It is that when the watch stops, he does not even wonder why.'",
+    "She did not know what to say, so she made the tea. It was the one task in the shop that she could do without being corrected. When she turned round with the two cups, he had put the watch aside and was holding something out to her on his open palm: a small brass key, dull with age. 'The cabinet in the back,' he said. 'Bottom drawer. I was going to wait until the end of the month, but I am not as patient as I used to be.'",
+    "Nell took the key and weighed it in her hand. It was lighter than she had expected. For a moment she had the strange feeling that if she opened the drawer, something would begin that she would not be able to stop, and that the sensible thing, the thing her mother would have wanted, was to put the key on the counter and say nothing. Instead she closed her fingers around it, and walked to the back of the shop, and heard behind her, very softly, the sound of her grandfather starting to whistle."
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "stem": "Why does the writer mention the grandfather's usual greeting in the first paragraph?",
+      "options": [
+        "To explain why the shop had become famous.",
+        "To suggest that his customers found him unfriendly.",
+        "To show that his silence this morning is unusual for him.",
+        "To give an example of his old-fashioned manners."
+      ],
+      "answer": 2,
+      "evidence": "This morning he said nothing at all.",
+      "explanationEs": "Se describe el saludo de cincuenta y un años para que contraste con 'esta mañana no dijo nada': su silencio es raro en él. Nada indica que fuera antipático ni famoso."
+    },
+    {
+      "n": 2,
+      "stem": "What does 'He knew it too' in the second paragraph show?",
+      "options": [
+        "The Hendersons' watch was not really ready.",
+        "The errand was not really necessary.",
+        "The Hendersons would not be at home.",
+        "Nell was not telling the truth about her plans."
+      ],
+      "answer": 1,
+      "evidence": "she would not be going home by way of the Hendersons",
+      "explanationEs": "Ella sabe que los Henderson no le caen de camino y él también lo sabe: el encargo es una excusa, un 'juego'. Nell no miente; simplemente no lo dice en voz alta."
+    },
+    {
+      "n": 3,
+      "stem": "What is Nell's attitude to her mother's opinions?",
+      "options": [
+        "She feels she has been forced to agree with them.",
+        "She is irritated that her mother talks so much.",
+        "She believes they are unfair to her grandfather.",
+        "She accepts that they are reasonable, but this does not comfort her."
+      ],
+      "answer": 3,
+      "evidence": "Nell agreed with all of them, which did not make any of it easier.",
+      "explanationEs": "Está de acuerdo con su madre (son opiniones sensatas), pero eso no hace la situación más fácil. No hay rastro de resentimiento ni de imposición."
+    },
+    {
+      "n": 4,
+      "stem": "What is the grandfather's main complaint about his customers?",
+      "options": [
+        "They do not show any curiosity about why things stop working.",
+        "They do not respect his experience.",
+        "They are unwilling to pay a fair price.",
+        "They prefer to buy new watches from other shops."
+      ],
+      "answer": 0,
+      "evidence": "when the watch stops, he does not even wonder why",
+      "explanationEs": "Él mismo aclara que no es cuestión de dinero ('It is not the money'): lo que le molesta es que el cliente ni se pregunta por qué se paró el reloj."
+    },
+    {
+      "n": 5,
+      "stem": "Why does Nell make the tea?",
+      "options": [
+        "Because her grandfather has asked her to.",
+        "To give her grandfather a chance to rest.",
+        "To avoid answering a question she finds upsetting.",
+        "Because it is a job she can do confidently when she has no reply."
+      ],
+      "answer": 3,
+      "evidence": "She did not know what to say, so she made the tea. It was the one task in the shop that she could do without being corrected.",
+      "explanationEs": "No sabe qué decir y hace lo único que sabe hacer sin que la corrijan. Es una salida a la incomodidad, pero el texto no dice que la pregunta la angustie ni que él se lo pida."
+    },
+    {
+      "n": 6,
+      "stem": "How does Nell feel as she takes the key?",
+      "options": [
+        "Certain that opening the drawer would be a mistake.",
+        "Torn between what is sensible and what she feels drawn to do.",
+        "Excited at the prospect of finding something valuable.",
+        "Afraid that her grandfather will be angry with her."
+      ],
+      "answer": 1,
+      "evidence": "the sensible thing, the thing her mother would have wanted, was to put the key on the counter and say nothing",
+      "explanationEs": "Siente que lo sensato sería dejar la llave, pero la agarra igualmente: está dividida. No está segura de que sea un error y él, de hecho, silba contento."
+    }
+  ]
+}

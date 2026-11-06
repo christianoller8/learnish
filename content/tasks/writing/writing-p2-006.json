@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "writing-p2-006",
+  "pool": "practice",
+  "title": "Email: lost property at a hotel",
+  "difficulty": 2,
+  "tags": [
+    "travel",
+    "work"
+  ],
+  "type": "writing.p2",
+  "genre": "email",
+  "instructions": "Write your answer in 140–190 words in an appropriate style.",
+  "instructionsEs": "Escribe entre 140 y 190 palabras, con el formato y el registro que pide la tarea.",
+  "context": "You recently stayed at the Grand Marina Hotel while attending a conference. When you got home, you realised that you had left a laptop charger and a blue notebook in your room.\n\nWrite an email to the hotel manager, Ms Brooks. In your email, you should:\n- describe the items and say when you stayed\n- explain why you need them\n- ask how you can get them back.\n\nWrite your email.",
+  "targetReader": "the hotel manager, Ms Brooks",
+  "register": "formal",
+  "wordRange": [
+    140,
+    190
+  ],
+  "modelAnswer": {
+    "text": "Dear Ms Brooks,\n\nI am writing to enquire about two items that I believe I left behind during my recent stay at your hotel.\n\nI was a guest in Room 214 from 12 to 15 May, while attending a conference. When I returned home, I realised that I no longer had my laptop charger, which is black and has a small red label on the cable, or a blue notebook containing notes that I urgently need for work.\n\nI would be extremely grateful if you could ask the housekeeping staff to check whether either item has been found. If so, please let me know how I can recover them. I would be happy to pay for postage, or I could collect them in person when I am next in the city, which will be at the end of June.\n\nPlease do not hesitate to contact me if you require any further details.\n\nThank you very much for your help.\n\nYours sincerely,\nMarta Gil",
+    "commentaryEs": "Content: incluye todos los puntos: descripción de los objetos, fechas de la estancia, motivo por el que los necesita y cómo recuperarlos. Communicative Achievement: registro formal constante ('I would be extremely grateful if you could…') y petición cortés. Organisation: motivo en la primera frase, detalles, solicitud y cierre estándar. Language: precisión léxica ('enquire', 'recover', 'housekeeping staff'), oraciones de relativo y condicionales formales. No usa contracciones, algo esencial en este registro.",
+    "scores": {
+      "content": 5,
+      "communicativeAchievement": 5,
+      "organisation": 5,
+      "language": 5
+    }
+  },
+  "usefulLanguage": [
+    "I am writing to enquire about…",
+    "I believe I left behind…",
+    "I would be extremely grateful if you could…",
+    "please let me know how I can…",
+    "Please do not hesitate to contact me",
+    "Yours sincerely,"
+  ],
+  "checklistEs": [
+    "Saludo y despedida adecuados al registro (informal: \"Hi Sam,\" y \"Best wishes\"; formal: \"Dear Ms Brooks,\" y \"Yours sincerely\").",
+    "Respondes a todas las preguntas o puntos de la tarea.",
+    "Explicas con claridad el motivo del correo en la primera frase.",
+    "Registro coherente de principio a fin: contracciones solo si es informal.",
+    "Cuentas las palabras: entre 140 y 190.",
+    "Revisas concordancia, tiempos verbales y ortografía antes de entregar."
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mock1-writing-p2b",
+  "pool": "mock",
+  "title": "Email: advice on getting fit",
+  "difficulty": 2,
+  "tags": [
+    "sport",
+    "health"
+  ],
+  "type": "writing.p2",
+  "genre": "email",
+  "instructions": "Write your answer in 140–190 words in an appropriate style.",
+  "instructionsEs": "Escribe entre 140 y 190 palabras, con el formato y el registro que pide la tarea.",
+  "context": "You have received an email from your English-speaking friend, Jo.\n\n---\nI've decided to get fitter this year, but I hate the gym! I'm thinking about joining a club or doing something on my own. You're always so active. What would you suggest? And how can I stay motivated?\n---\n\nWrite your email to Jo, giving advice.",
+  "targetReader": "your friend Jo",
+  "register": "informal",
+  "wordRange": [
+    140,
+    190
+  ],
+  "modelAnswer": {
+    "text": "Hi Jo,\n\nWhat a great decision! I'm sure you'll feel much better in a few weeks.\n\nSince you dislike the gym, why don't you try a team activity? I joined a local running group last year, and it has completely changed my attitude. We meet three times a week, and the others make it so enjoyable that I almost forget I'm exercising. If you prefer to be on your own, cycling or swimming are good options because you can set your own pace.\n\nAs for motivation, my best tip is to make a plan with another person. When a friend is waiting for you at seven in the morning, you simply can't stay in bed! It also helps to set small goals, like running for twenty minutes without stopping, and to celebrate each time you reach one.\n\nLet me know what you decide. If you like, I could take you to my running group next Saturday.\n\nBest wishes,\nLaura",
+    "commentaryEs": "Content: responde a las dos preguntas (qué actividad y cómo mantener la motivación) con razones y ejemplos propios, y ofrece una invitación concreta. Communicative Achievement: tono animado e informal con contracciones y exclamaciones, adecuado para un amigo. Organisation: saludo, un párrafo por pregunta y cierre con propuesta. Language: 'why don't you…?', 'it has completely changed', 'so enjoyable that', condicionales ('If you like, I could…') y phrasal verbs sencillos. En Language, un 5 pediría más estructuras avanzadas.",
+    "scores": {
+      "content": 5,
+      "communicativeAchievement": 5,
+      "organisation": 5,
+      "language": 4
+    }
+  },
+  "usefulLanguage": [
+    "What a great decision!",
+    "Why don't you try…?",
+    "it has completely changed my attitude",
+    "so enjoyable that…",
+    "my best tip is to…",
+    "It also helps to…",
+    "If you like, I could…"
+  ],
+  "checklistEs": [
+    "Saludo y despedida adecuados al registro (informal: \"Hi Sam,\" y \"Best wishes\"; formal: \"Dear Ms Brooks,\" y \"Yours sincerely\").",
+    "Respondes a todas las preguntas o puntos de la tarea.",
+    "Explicas con claridad el motivo del correo en la primera frase.",
+    "Registro coherente de principio a fin: contracciones solo si es informal.",
+    "Cuentas las palabras: entre 140 y 190.",
+    "Revisas concordancia, tiempos verbales y ortografía antes de entregar."
+  ]
+}

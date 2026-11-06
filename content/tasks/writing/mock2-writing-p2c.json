@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mock2-writing-p2c",
+  "pool": "mock",
+  "title": "Article: city life or village life?",
+  "difficulty": 2,
+  "tags": [
+    "home",
+    "culture"
+  ],
+  "type": "writing.p2",
+  "genre": "article",
+  "instructions": "Write your answer in 140–190 words in an appropriate style.",
+  "instructionsEs": "Escribe entre 140 y 190 palabras, con el formato y el registro que pide la tarea.",
+  "context": "You see this announcement in an English-language magazine.\n\nWHERE WOULD YOU RATHER LIVE?\nSome people love the buzz of the city, while others prefer the peace of a village. Write an article saying where you would rather live in the future and why. Mention at least one advantage and one disadvantage of the place you choose.\n\nWrite your article.",
+  "targetReader": "magazine readers",
+  "register": "neutral",
+  "wordRange": [
+    140,
+    190
+  ],
+  "modelAnswer": {
+    "text": "City Lights or Village Nights?\n\nImagine waking up to birdsong instead of traffic. For many people, that sounds like paradise, but I am not one of them. When I am older, I would much rather live in a city.\n\nThe main attraction, for me, is variety. In a city I could visit a different museum every weekend, try restaurants from all over the world and meet people with completely different backgrounds. Public transport also means I would not need a car, which saves money and is better for the planet.\n\nOf course, city life has its drawbacks. Flats are expensive and small, the air is often polluted, and it can be difficult to find a quiet moment. I would deal with this by choosing a flat near a park and escaping to the countryside on holidays.\n\nIn the end, it depends on what energises you. For me, the excitement of the city outweighs its noise. Where would you rather be?",
+    "commentaryEs": "Content: dice dónde preferiría vivir, da razones y menciona una ventaja y una desventaja, con una solución personal. Communicative Achievement: arranque con imperativo imaginativo, opinión clara y pregunta final que implica al lector. Organisation: introducción, ventajas, desventajas con solución y conclusión. Language: estructuras como 'would much rather', 'it depends on what energises you', 'outweighs' y buen vocabulario contrastivo. Mejora posible: añadir una expresión idiomática más.",
+    "scores": {
+      "content": 5,
+      "communicativeAchievement": 5,
+      "organisation": 5,
+      "language": 4
+    }
+  },
+  "usefulLanguage": [
+    "Imagine + -ing…",
+    "I would much rather live in…",
+    "The main attraction, for me, is…",
+    "Of course, … has its drawbacks.",
+    "I would deal with this by + -ing",
+    "it depends on what…",
+    "Where would you rather be?"
+  ],
+  "checklistEs": [
+    "Título atractivo y primera frase que capte al lector (una pregunta, un dato, una escena).",
+    "Tratas todos los puntos que pide la tarea, cada uno en su párrafo.",
+    "Tono cercano al lector: puedes dirigirte a él con \"you\" y usar alguna pregunta retórica.",
+    "Cierras con una frase que invite a hacer algo o deje una idea final.",
+    "Cuentas las palabras: entre 140 y 190.",
+    "Revisas concordancia, tiempos verbales y ortografía antes de entregar."
+  ]
+}

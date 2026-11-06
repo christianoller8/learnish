@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "rue-p6-001",
+  "pool": "practice",
+  "title": "The tram that came back",
+  "difficulty": 2,
+  "tags": [
+    "culture",
+    "work"
+  ],
+  "instructions": "You are going to read a magazine article about a group of volunteers who restored an old tram. Six sentences have been removed from the text. Choose from the sentences A–G the one which fits each gap (1–6). There is one extra sentence which you do not need to use.",
+  "instructionsEs": "Seis frases se han quitado del texto. Elige de entre las frases A–G la que encaja en cada hueco (1–6). Sobra una frase.",
+  "type": "rue.p6",
+  "text": [
+    "In 1962, the last tram in the city of Marlow rattled back to its depot and was never taken out again. The council had decided that buses were cheaper and more flexible, and few people argued. Within a year the rails had been covered with tarmac and the overhead wires had been taken down. {{1}}",
+    "For almost sixty years the building served as a warehouse for a carpet company, and later as a store for a local theatre. Nobody thought much about the dark corner at the back, where old scenery and boxes of costumes had been piled up for decades. It was there, in 2016, that Ruth Okafor, a retired engineer who had come to help sort out the theatre's belongings, found something she had not expected to find. {{2}} 'It was like discovering a dinosaur in a garage,' Ruth says.",
+    "Ruth is not the kind of person who leaves a problem alone. Within a month she had gathered a group of twelve volunteers, most of them retired, who agreed to meet every Saturday morning. {{3}} The answer, after weeks of careful measuring, was a cautious yes. The frame was sound, but the wooden floor had rotted away, and nearly every moving part would need to be replaced.",
+    "Money was the next obstacle. A full restoration, according to the first estimate, would cost more than £400,000. {{4}} So the volunteers did what such groups usually do: they began to sell things. They sold tea and cake outside the depot, ran quiz nights in the pub on the corner and, one memorable weekend, persuaded a hundred and forty local people to sponsor a single rivet each. Slowly, the figure on the noticeboard began to rise.",
+    "The work itself turned out to be slower and stranger than anyone had imagined. {{5}} Dev, a retired teacher, spent two winters making copies of the wooden seats from the only one that had survived. The electrician, a quiet man called Pablo, rebuilt the controls with the help of photographs sent by a museum in Lisbon. At one point the whole team spent a month arguing about the correct shade of green, until a flake of original paint was found under a window frame and settled the matter.",
+    "By the spring of 2023, the tram was ready for its first journey. Ruth had refused to invite the press until she was certain that it would move under its own power. {{6}} A small crowd of neighbours, who had gathered without being invited, began to cheer, and one of the volunteers, a burly man who had barely spoken in seven years, was seen wiping his eyes.",
+    "Today the tram carries passengers on the first Sunday of every month, along a track of just under a kilometre. Tickets sell out within minutes of going online, and the waiting list for volunteers is now longer than the original team. Ruth, who is seventy-eight, still rides on every open day, standing at the front like a proud captain. 'People ask whether it is worth all that effort for something so short,' she says. 'But that isn't the point. The point is that it's there again.'"
+  ],
+  "sentences": [
+    "This was far more than the group could raise on its own, and the council made it clear that it had no money to offer.",
+    "Only the old depot, a long brick shed on Fennel Road, was left to remind people of what had gone.",
+    "The council, however, was delighted by the news and offered to pay for the whole project.",
+    "Early one March morning it finally did, with a long, shuddering groan, and rolled forward some ten metres along a short stretch of track in the depot yard.",
+    "Their first job was simply to discover whether the tram could be saved at all.",
+    "Because the original drawings had been lost, the team had to work out how everything fitted together by studying the parts that remained.",
+    "Under a stack of old theatre curtains stood a single tram, its green paint faded and its windows cracked, but otherwise almost complete."
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "answer": 1,
+      "explanationEs": "El párrafo siguiente empieza con 'the building', que solo puede ser el depósito ('depot') mencionado en esta frase. Además cierra la idea de que todo desapareció menos eso."
+    },
+    {
+      "n": 2,
+      "answer": 6,
+      "explanationEs": "Antes se dice que Ruth 'encontró algo que no esperaba'; la frase nombra qué es ('a single tram'). Después, 'It was like discovering a dinosaur' solo tiene sentido si ya se ha mencionado el tranvía."
+    },
+    {
+      "n": 3,
+      "answer": 4,
+      "explanationEs": "'Their' se refiere a los voluntarios del párrafo, y la frase plantea una duda ('whether the tram could be saved') que responde la siguiente: 'The answer ... was a cautious yes'."
+    },
+    {
+      "n": 4,
+      "answer": 0,
+      "explanationEs": "'This' se refiere a la cifra de 400.000 libras, y 'So the volunteers did what such groups usually do' es la consecuencia: como no hay dinero ni del ayuntamiento, empiezan a vender cosas. La frase sobrante dice que el ayuntamiento paga todo, y eso haría absurdo ese 'So'."
+    },
+    {
+      "n": 5,
+      "answer": 5,
+      "explanationEs": "La frase explica el motivo de que el trabajo fuera 'slower and stranger' (los planos se habían perdido) y las siguientes dan ejemplos de cómo reconstruyeron las piezas, como copiar el único asiento superviviente."
+    },
+    {
+      "n": 6,
+      "answer": 3,
+      "explanationEs": "'It finally did' retoma 'it would move under its own power' (el tranvía se movió por fin), y justo después aparece un grupo de vecinos que empieza a aplaudir al verlo moverse."
+    }
+  ]
+}

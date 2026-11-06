@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "mock1-writing-p1",
+  "pool": "mock",
+  "title": "Do we still need newspapers?",
+  "difficulty": 2,
+  "tags": [
+    "media",
+    "linkers"
+  ],
+  "type": "writing.p1",
+  "genre": "essay",
+  "instructions": "Write an essay using ALL the notes and give reasons for your point of view. Write your answer in 140–190 words in an appropriate style.",
+  "instructionsEs": "Escribe un ensayo que trate las dos ideas dadas y añada una tercera idea tuya (your own idea). Justifica tu opinión y escribe entre 140 y 190 palabras.",
+  "context": "In your English class you have been talking about how people get their news. Now your English teacher has asked you to write an essay.",
+  "question": "Do we still need printed newspapers?",
+  "notes": [
+    "how reliable the information is",
+    "convenience and cost"
+  ],
+  "targetReader": "teacher",
+  "register": "neutral",
+  "wordRange": [
+    140,
+    190
+  ],
+  "modelAnswer": {
+    "text": "Nowadays most people read the news on their phones, and some say that printed newspapers will soon disappear. However, I am not convinced that society can afford to lose them.\n\nOne strong argument for traditional newspapers is reliability. Professional journalists check their facts and must correct their mistakes, whereas information on social media spreads quickly even when it is false. Readers who depend only on the internet may therefore end up misinformed.\n\nOn the other hand, online news is undeniably more convenient and often free. A newspaper costs money, takes up space and is out of date by the evening, which explains why young people rarely buy one.\n\nThere is, however, something more important than convenience. Newspapers pay reporters to investigate local councils and powerful companies, and this kind of work is expensive. If newspapers vanished, nobody would have the resources to expose corruption, and ordinary citizens would suffer.\n\nIn short, printed newspapers may become less common, but the quality journalism they provide must be protected in some form.",
+    "commentaryEs": "Content: desarrolla las dos notas (fiabilidad, y comodidad y coste) con razones concretas. La idea propia es el periodismo de investigación, que necesita financiación y protege a los ciudadanos de la corrupción (cuarto párrafo). Communicative Achievement: se posiciona sin ser radical y distingue entre 'periódicos en papel' y 'periodismo de calidad', un matiz que demuestra madurez. Organisation: introducción, párrafos temáticos y conclusión, con conectores variados. Language: buen uso de 'whereas', 'end up misinformed', 'is out of date' y condicional ('If newspapers vanished, nobody would have…'). Cuida las repeticiones de 'newspapers'.",
+    "scores": {
+      "content": 5,
+      "communicativeAchievement": 4,
+      "organisation": 5,
+      "language": 4
+    }
+  },
+  "usefulLanguage": [
+    "some say that… However, I am not convinced that…",
+    "One strong argument for… is…",
+    "whereas / on the other hand",
+    "There is, however, something more important than…",
+    "If … vanished, nobody would have…",
+    "In short, …"
+  ],
+  "checklistEs": [
+    "Tratas las dos ideas dadas y añades una tercera idea propia, desarrollada con una razón o un ejemplo.",
+    "Empiezas con una introducción que da tu postura y cierras con una conclusión que la retoma.",
+    "Cada idea va en su propio párrafo y empieza con un conector claro.",
+    "Usas un registro neutro o formal: sin contracciones ni expresiones coloquiales.",
+    "Cuentas las palabras: entre 140 y 190.",
+    "Revisas concordancia, tiempos verbales y ortografía antes de entregar."
+  ]
+}
