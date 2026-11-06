@@ -1,0 +1,22 @@
+{
+  "name": "Learnish · B2 First",
+  "short_name": "Learnish",
+  "description": "Preparación del Cambridge B2 First con un álbum de cromos.",
+  "lang": "es-ES",
+  "id": "/",
+  "scope": "/",
+  "start_url": "/#/",
+  "display": "standalone",
+  "background_color": "#07277D",
+  "theme_color": "#07277D",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "shortcuts": [
+    { "name": "Plan de hoy", "url": "/#/plan", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Repaso", "url": "/#/review", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ]
+}
