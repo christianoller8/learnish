@@ -20,7 +20,8 @@
  * @property {Function} getExam `getExam(id: string): ExamRecord | null`
  * @property {Function} listExams `listExams(): ExamRecord[]`
  * @property {Function} search `search(q: string, opts: {limit: number, kinds?: SearchKind[]}): SearchHit[]` - the adapter sanitises q
+ * @property {Function} listSearchTerms `listSearchTerms(): {term: string, docs: number}[]` - every indexed word (lower case, no accents) with the number of documents holding it, ordered by term; feeds the typo-tolerant search (MEJORAS R20)
  */
 
 /** Method names every implementation of ContentRepository must provide. */
-export const contentRepositoryMethods = ["replaceAll","getMeta","getTask","listTasks","getQuestion","listQuestions","getTheory","listTheory","listDecks","listVocabCards","getVocabCard","getExam","listExams","search"];
+export const contentRepositoryMethods = ["replaceAll","getMeta","getTask","listTasks","getQuestion","listQuestions","getTheory","listTheory","listDecks","listVocabCards","getVocabCard","getExam","listExams","search","listSearchTerms"];

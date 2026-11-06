@@ -98,6 +98,9 @@ export function createContentService({ adapters, clock, gamification }) {
     return {
       task: task.publicPayload,
       progress: { status: state.status, bestScore: state.bestScore, maxScore: maxScoreOf(task), sessions: state.sessions },
+      // R18: generated exercises answer with origin 'generated' and their own block; SRV-AI fills that in.
+      origin: 'content',
+      generated: null,
     };
   }
 

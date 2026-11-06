@@ -42,8 +42,8 @@ export function emptyBundle() {
 export function contractSuite(title, makeAdapters, define) {
   describe(title, () => {
     const open = [];
-    const use = () => {
-      const made = makeAdapters();
+    const use = (options) => {
+      const made = makeAdapters(options);
       open.push(made);
       return made;
     };
@@ -52,6 +52,28 @@ export function contractSuite(title, makeAdapters, define) {
     });
     define(use);
   });
+}
+
+/**
+ * Reversible cipher for the secret contracts. `calls` counts the decrypt calls, so a suite can tell a cached read.
+ * @param {'dpapi'|'aes-gcm'} [name]
+ */
+export function createTestCipher(name = 'aes-gcm') {
+  const cipher = {
+    name,
+    calls: { encrypt: 0, decrypt: 0 },
+    failDecrypt: false,
+    encrypt(plain) {
+      cipher.calls.encrypt += 1;
+      return `${name}:${[...plain].reverse().join('')}`;
+    },
+    decrypt(stored) {
+      cipher.calls.decrypt += 1;
+      if (cipher.failDecrypt || !stored.startsWith(`${name}:`)) throw new Error('cannot decrypt');
+      return [...stored.slice(name.length + 1)].reverse().join('');
+    },
+  };
+  return cipher;
 }
 
 /** Passes a fixed set of YYYY-MM-DD strings, handy for day-range tests. */

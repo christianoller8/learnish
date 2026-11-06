@@ -65,7 +65,7 @@ describe.each(drivers)('backupDatabase (%s)', (driver) => {
 
   it('writes a pre-migration copy named after the schema version', () => {
     const path = backupDatabase({ db, dir, label: 'pre-migration', today: '2026-11-05', now: Date.UTC(2026, 10, 5, 14, 30, 15) });
-    expect(path).toBe(join(dir, 'pre-migration-v1-20261105T143015Z.db'));
+    expect(path).toBe(join(dir, 'pre-migration-v2-20261105T143015Z.db'));
     expect(existsSync(path)).toBe(true);
   });
 

@@ -16,7 +16,7 @@ export function runSpeakingContract(label, makeAdapters) {
       it('inserts a recording and derives the file name from its id and mime type', () => {
         const { speaking } = use().adapters;
         const rec = speaking.insertRecording(recording());
-        expect(rec).toEqual({ ...recording(), id: expect.any(Number), fileName: `${rec.id}.webm` });
+        expect(rec).toEqual({ ...recording(), id: expect.any(Number), fileName: `${rec.id}.webm`, transcript: null, transcriptMeta: null });
         expect(speaking.getRecording(rec.id)).toEqual(rec);
         expect(speaking.getRecording(999)).toBeNull();
       });
@@ -157,6 +157,71 @@ export function runSpeakingContract(label, makeAdapters) {
           { scope: 'exam', taskId: null, examSessionId: exam.id, createdAt: 300, dayKey: day(8), scores: scores(), rawTotal: 40 },
         ]);
         expect(speaking.listFirstAssessments({ sinceDay: day(5) }).map((a) => a.scope)).toEqual(['exam']);
+      });
+    });
+
+    describe('transcripts', () => {
+      const meta = (over = {}) => ({ lang: 'en-GB', engine: 'web-speech', edited: false, confidence: 0.91, wordCount: 5, savedAt: 777, ...over });
+
+      it('saves the transcript and its metadata on the recording', () => {
+        const { speaking } = use().adapters;
+        const rec = speaking.insertRecording(recording());
+        const saved = speaking.saveTranscript(rec.id, { text: 'I really like walking', meta: meta() });
+        expect(saved).toEqual({ ...rec, transcript: 'I really like walking', transcriptMeta: meta() });
+        expect(speaking.getRecording(rec.id)).toEqual(saved);
+        expect(speaking.listRecordings({ taskId: rec.taskId })[0].transcript).toBe('I really like walking');
+      });
+
+      it('replaces an earlier transcript, including a manual one without confidence', () => {
+        const { speaking } = use().adapters;
+        const rec = speaking.insertRecording(recording());
+        speaking.saveTranscript(rec.id, { text: 'first', meta: meta() });
+        const saved = speaking.saveTranscript(rec.id, { text: 'second take', meta: meta({ engine: 'manual', edited: true, confidence: null, wordCount: 2, savedAt: 900 }) });
+        expect(saved).toMatchObject({ transcript: 'second take', transcriptMeta: { engine: 'manual', edited: true, confidence: null, wordCount: 2, savedAt: 900 } });
+      });
+
+      it('returns null for an unknown recording', () => {
+        expect(use().adapters.speaking.saveTranscript(999, { text: 'x', meta: meta() })).toBeNull();
+      });
+
+      it('does not touch the other recordings', () => {
+        const { speaking } = use().adapters;
+        const a = speaking.insertRecording(recording());
+        const b = speaking.insertRecording(recording({ createdAt: 200 }));
+        speaking.saveTranscript(a.id, { text: 'hello', meta: meta() });
+        expect(speaking.getRecording(b.id)).toMatchObject({ transcript: null, transcriptMeta: null });
+      });
+    });
+
+    describe('ai feedback', () => {
+      const feedbackInput = (over = {}) => ({
+        taskId: 'speaking-p1-001', recordingIds: [12, 13],
+        transcripts: [{ recordingId: 12, promptIndex: 0, text: 'I like it', wordCount: 3 }, { recordingId: 13, promptIndex: 1, text: 'Maybe later', wordCount: 2 }],
+        feedback: { overallEs: 'Bien', tipsEs: ['a', 'b'] }, model: 'claude-opus-5-5', createdAt: 1000, dayKey: day(3), ...over,
+      });
+
+      it('stores a review and reads it back with its id', () => {
+        const { speaking } = use().adapters;
+        const stored = speaking.insertAiFeedback(feedbackInput());
+        expect(stored).toEqual({ ...feedbackInput(), id: expect.any(Number) });
+        expect(speaking.listAiFeedback({ taskId: 'speaking-p1-001' })).toEqual([stored]);
+      });
+
+      it('lists the newest first and only for the given task', () => {
+        const { speaking } = use().adapters;
+        const old = speaking.insertAiFeedback(feedbackInput({ createdAt: 100 }));
+        const recent = speaking.insertAiFeedback(feedbackInput({ createdAt: 300 }));
+        const tie = speaking.insertAiFeedback(feedbackInput({ createdAt: 300 }));
+        speaking.insertAiFeedback(feedbackInput({ taskId: 'speaking-p2-001' }));
+        expect(speaking.listAiFeedback({ taskId: 'speaking-p1-001' }).map((f) => f.id)).toEqual([tie.id, recent.id, old.id]);
+        expect(speaking.listAiFeedback({ taskId: 'speaking-p4-001' })).toEqual([]);
+      });
+
+      it('keeps the transcripts exactly as they were sent', () => {
+        const { speaking } = use().adapters;
+        const stored = speaking.insertAiFeedback(feedbackInput());
+        speaking.deleteRecording(12);
+        expect(speaking.listAiFeedback({ taskId: 'speaking-p1-001' })[0].transcripts).toEqual(stored.transcripts);
       });
     });
   });

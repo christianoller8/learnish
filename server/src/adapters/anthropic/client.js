@@ -1,5 +1,6 @@
 // Claude client for the Writing review (ARCHITECTURE §6.11).
 import Ajv from 'ajv';
+import { AI_MODELS, AI_TIMEOUTS_MS } from '../../config.js';
 import { AiError as DefaultAiError } from '../errors.js';
 import { AI_MESSAGES_ES, classifySdkError } from './map-error.js';
 import { buildUserMessage, SYSTEM_PROMPT } from './prompt.js';
@@ -21,12 +22,20 @@ async function defaultCreateSdkClient({ apiKey, timeoutMs }) {
 }
 
 /**
- * @param {{ model: string, timeoutMs?: number,
+ * `models` and `timeouts` have one entry per feature (writing, explain, generate, speaking); Writing uses `models.writing`.
+ * @param {{ models?: Record<string, string>, timeouts?: Record<string, number>,
  *   createSdkClient?: (options: { apiKey: string, timeoutMs: number }) => any,
- *   AiError?: new (code: string, options?: { retryAfterSeconds?: number, message?: string }) => Error }} options
+ *   AiError?: new (code: string, options?: { retryAfterSeconds?: number, message?: string }) => Error }} [options]
  * @returns {import('../../ports/ai.js').AiFeedbackClient}
  */
-export function createAnthropicClient({ model, timeoutMs = 120000, createSdkClient = defaultCreateSdkClient, AiError = DefaultAiError }) {
+export function createAnthropicClient({ models = AI_MODELS, timeouts = AI_TIMEOUTS_MS, createSdkClient = defaultCreateSdkClient, AiError = DefaultAiError } = {}) {
+  const model = models.writing;
+  const timeoutMs = timeouts.writing;
+  // The prompts and requests of the v2.1 features (R10, R18, R19) belong to SRV-AI; until then they answer "unavailable".
+  const notYet = async () => {
+    throw new AiError('AI_UNAVAILABLE', { message: 'Esta función de IA todavía no está disponible.' });
+  };
+
   const fail = (error) => {
     const { code, message, retryAfterSeconds } = classifySdkError(error);
     return new AiError(code, { message, ...(retryAfterSeconds !== undefined ? { retryAfterSeconds } : {}) });
@@ -78,11 +87,15 @@ export function createAnthropicClient({ model, timeoutMs = 120000, createSdkClie
       };
     },
 
+    explainMistake: notYet,
+    generateTask: notYet,
+    reviewSpeaking: notYet,
+
     async testKey(apiKey) {
       try {
         const sdk = await createSdkClient({ apiKey, timeoutMs });
         await sdk.models.retrieve(model);
-        return { ok: true };
+        return { ok: true, unavailableModels: [] };
       } catch (error) {
         const { code, message } = classifySdkError(error);
         return { ok: false, code, message };

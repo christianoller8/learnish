@@ -29,6 +29,43 @@ describe('PracticeService.createSession', () => {
   });
 });
 
+describe('PracticeService: reading evidence', () => {
+  const answerP5 = (env, choice) => {
+    const session = start(env, 'rue-p5-001');
+    return env.services.practice.submitAnswers(session.id, [{ questionId: 'rue-p5-001.1', response: { choice } }]);
+  };
+
+  it('returns the evidence of a graded Part 5 question, right or wrong', () => {
+    const wrong = answerP5(makeEnv(), 3);
+    expect(wrong.results[0]).toMatchObject({ correct: false, evidence: 'She trained as an accountant' });
+    const right = answerP5(makeEnv(), makeEnv().adapters.content.getQuestion('rue-p5-001.1').key.answer);
+    expect(right.results[0]).toMatchObject({ correct: true, evidence: 'She trained as an accountant' });
+  });
+
+  it('returns no evidence for the other parts', () => {
+    const env = makeEnv();
+    const session = start(env);
+    expect(env.services.practice.submitAnswers(session.id, allCorrect('rue-p2-001').slice(0, 1)).results[0]).not.toHaveProperty('evidence');
+  });
+
+  it('never ships the evidence with the task before an answer is graded', () => {
+    const env = makeEnv();
+    const hasEvidence = (value) => (value && typeof value === 'object' ? Object.entries(value).some(([key, inner]) => key === 'evidence' || hasEvidence(inner)) : false);
+    for (const id of ['rue-p5-001', 'rue-p7-001']) {
+      const body = env.services.content.getTask(id);
+      expect(hasEvidence(body), id).toBe(false);
+    }
+  });
+
+  it('returns the evidence when a Part 5 error is answered in review', () => {
+    const env = makeEnv();
+    answerP5(env, 3);
+    env.clock.advanceMinutes(60 * 24 * 2); // the error card comes due
+    const answer = env.services.review.answerError(env.adapters.srs.get('error', 'rue-p5-001.1').id, { choice: 3 });
+    expect(answer.result).toMatchObject({ questionId: 'rue-p5-001.1', evidence: 'She trained as an accountant' });
+  });
+});
+
 describe('PracticeService.submitAnswers: first attempt rule', () => {
   it('grades answers and gives first attempt XP', () => {
     const env = makeEnv();

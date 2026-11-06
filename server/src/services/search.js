@@ -37,7 +37,8 @@ export function createSearchService({ adapters }) {
         return { id: hit.refId, title: hit.title, snippet: hit.snippet, route: routeOf(hit, task), meta };
       }),
     })).filter((group) => group.items.length > 0);
-    return { query, total: groups.reduce((total, g) => total + g.items.length, 0), groups };
+    // `correctedQuery` is the spelling the typo-tolerant search fell back to (R20); null until SRV-CORE fills it in.
+    return { query, total: groups.reduce((total, g) => total + g.items.length, 0), groups, correctedQuery: null };
   }
 
   return { search };

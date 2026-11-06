@@ -32,9 +32,9 @@ describe('fakes: shape of the ports', () => {
 const suiteFiles = existsSync(CONTRACTS_DIR) ? readdirSync(CONTRACTS_DIR).filter((f) => f.endsWith('.contract.js')).sort() : [];
 const suites = await Promise.all(suiteFiles.map(async (file) => ({ file, module: await import(pathToFileURL(join(CONTRACTS_DIR, file)).href) })));
 
-const makeAdapters = () => {
-  const { adapters, clock } = createFakeAdapters();
-  return { adapters, clock };
+const makeAdapters = (options = {}) => {
+  const { adapters, clock, reopen, peekSecret } = createFakeAdapters({ cipher: options.cipher });
+  return { adapters, clock, reopen, peekSecret };
 };
 
 describe('fakes: contract suites of DB', () => {

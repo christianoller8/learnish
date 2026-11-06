@@ -39,12 +39,21 @@ const constructors = {
 export async function sqliteMakeAdapters(driverName) {
   const Ctor = await constructors[driverName]();
   fixtureBundle(); // validate and project the fixtures once, outside any test timeout
-  return function makeAdapters() {
+  return function makeAdapters({ cipher } = {}) {
     const db = openWithConstructor({ driverName, Ctor, filename: ':memory:' });
     migrate(db);
     const clock = createTestClock();
-    const adapters = createSqliteAdapters(db, { clock });
+    const adapters = createSqliteAdapters(db, { clock, ...(cipher ? { cipher } : {}) });
     seedFixtureContent(adapters);
-    return { adapters, clock, db, close: () => db.close() };
+    return {
+      adapters,
+      clock,
+      db,
+      close: () => db.close(),
+      /** The same database seen through repositories built with another cipher (a later start of the app). */
+      reopen: (options = {}) => createSqliteAdapters(db, { clock, ...options }),
+      /** What is stored for the API key, as the database holds it. */
+      peekSecret: () => db.prepare("SELECT value, cipher, last4 FROM app_secret WHERE name = 'anthropic_api_key'").get() ?? null,
+    };
   };
 }
