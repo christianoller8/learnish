@@ -1,6 +1,9 @@
 // Public entry points of the SQLite adapters (ARCHITECTURE §3.1).
+import { createAttemptRepository } from './repositories/attempts.js';
 import { createContentRepository } from './repositories/content.js';
 import { createKvRepository, createUnitOfWork } from './repositories/kv.js';
+import { createProfileRepository, createSecretRepository } from './repositories/profile.js';
+import { createFlagRepository, createPlanRepository, createTheoryProgressRepository } from './repositories/small.js';
 
 export { openDatabase } from './driver.js';
 export { migrate, hasPendingMigrations, latestMigrationVersion, schemaVersion } from './migrate.js';
@@ -13,10 +16,15 @@ export { backupDatabase } from './backup.js';
  * @returns {import('../../types.js').Adapters}
  */
 export function createSqliteAdapters(db, { clock }) {
-  void clock;
   return {
     uow: createUnitOfWork(db),
     kv: createKvRepository(db),
     content: createContentRepository(db),
+    profile: createProfileRepository(db, { clock }),
+    secrets: createSecretRepository(db),
+    attempts: createAttemptRepository(db),
+    theory: createTheoryProgressRepository(db),
+    plans: createPlanRepository(db),
+    flags: createFlagRepository(db),
   };
 }

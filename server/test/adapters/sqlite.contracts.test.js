@@ -1,6 +1,10 @@
 // Runs every contract suite against SQLite with each available driver (WORKPLAN §7 task 6).
+import { runAttemptsContract } from '../contracts/attempts.contract.js';
 import { runContentContract } from '../contracts/content.contract.js';
 import { runKvContract, runUnitOfWorkContract } from '../contracts/kv.contract.js';
+import { runProfileContract } from '../contracts/profile.contract.js';
+import { runSecretsContract } from '../contracts/secrets.contract.js';
+import { runFlagsContract, runPlansContract, runTheoryContract } from '../contracts/small.contract.js';
 import { availableDrivers } from './drivers.js';
 import { sqliteMakeAdapters } from './harness.js';
 
@@ -12,4 +16,10 @@ for (const driver of drivers) {
   runKvContract(label, makeAdapters);
   runUnitOfWorkContract(label, makeAdapters);
   runContentContract(label, makeAdapters);
+  runProfileContract(label, makeAdapters);
+  runSecretsContract(label, makeAdapters);
+  runAttemptsContract(label, makeAdapters);
+  runTheoryContract(label, makeAdapters);
+  runFlagsContract(label, makeAdapters);
+  runPlansContract(label, makeAdapters);
 }
