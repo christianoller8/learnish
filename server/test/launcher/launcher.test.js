@@ -1,0 +1,221 @@
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { afterAll, describe, expect, it } from 'vitest';
+import { MESSAGES, browserCommand, checkNodeVersion, isLearnishRunning, needsBuild, needsInstall, newestMtime } from '../../../scripts/launch.mjs';
+
+const root = mkdtempSync(join(tmpdir(), 'learnish-launcher-'));
+afterAll(() => rmSync(root, { recursive: true, force: true }));
+
+const REPO = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
+let counter = 0;
+const fresh = () => {
+  counter += 1;
+  const dir = join(root, `case-${counter}`);
+  mkdirSync(dir, { recursive: true });
+  return dir;
+};
+const touch = (path, secondsAgo = 0) => {
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, 'x');
+  const when = new Date(Date.now() - secondsAgo * 1000);
+  utimesSync(path, when, when);
+};
+
+describe('checkNodeVersion', () => {
+  it.each([['24.16.0', true], ['v22.12.0', true], ['22.11.9', false], ['22.12.1', true], ['20.19.0', false], ['23.0.0', true]])('%s -> %s', (version, ok) => {
+    expect(checkNodeVersion(version)).toBe(ok);
+  });
+});
+
+describe('needsInstall', () => {
+  it('needs an install when node_modules is missing', () => {
+    expect(needsInstall(fresh())).toBe(true);
+  });
+
+  it('does not when the install is newer than the lockfile', () => {
+    const dir = fresh();
+    touch(join(dir, 'package-lock.json'), 100);
+    touch(join(dir, 'node_modules', '.package-lock.json'), 10);
+    expect(needsInstall(dir)).toBe(false);
+  });
+
+  it('does when the lockfile is newer than the install', () => {
+    const dir = fresh();
+    touch(join(dir, 'node_modules', '.package-lock.json'), 100);
+    touch(join(dir, 'package-lock.json'), 10);
+    expect(needsInstall(dir)).toBe(true);
+  });
+
+  it('does not require a lockfile', () => {
+    const dir = fresh();
+    touch(join(dir, 'node_modules', '.package-lock.json'));
+    expect(needsInstall(dir)).toBe(false);
+  });
+});
+
+describe('needsBuild', () => {
+  const built = (dir) => {
+    touch(join(dir, 'client', 'dist', 'index.html'), 100);
+    touch(join(dir, 'client', 'dist', '.build-stamp'), 50);
+  };
+
+  it('needs a build without dist or without a stamp', () => {
+    const dir = fresh();
+    expect(needsBuild(dir)).toBe(true);
+    touch(join(dir, 'client', 'dist', 'index.html'));
+    expect(needsBuild(dir)).toBe(true);
+  });
+
+  it('is up to date when nothing changed after the stamp', () => {
+    const dir = fresh();
+    touch(join(dir, 'client', 'src', 'main.jsx'), 200);
+    touch(join(dir, 'client', 'index.html'), 200);
+    built(dir);
+    expect(needsBuild(dir)).toBe(false);
+  });
+
+  it.each([['src/app/App.jsx'], ['public/theme-init.js'], ['index.html'], ['vite.config.js'], ['package.json']])('needs a build when client/%s is newer', (file) => {
+    const dir = fresh();
+    built(dir);
+    touch(join(dir, 'client', file), 5);
+    expect(needsBuild(dir)).toBe(true);
+  });
+
+  it('ignores node_modules inside the client', () => {
+    const dir = fresh();
+    built(dir);
+    touch(join(dir, 'client', 'src', 'node_modules', 'x.js'), 5);
+    expect(needsBuild(dir)).toBe(false);
+  });
+});
+
+describe('newestMtime', () => {
+  it('is 0 for a missing path and the newest file of a folder', () => {
+    const dir = fresh();
+    expect(newestMtime(join(dir, 'nope'))).toBe(0);
+    touch(join(dir, 'a', 'old.txt'), 100);
+    touch(join(dir, 'a', 'sub', 'new.txt'), 1);
+    expect(Date.now() - newestMtime(join(dir, 'a'))).toBeLessThan(5000);
+  });
+});
+
+describe('isLearnishRunning', () => {
+  const serve = (handler) => new Promise((resolve) => {
+    const server = createServer(handler);
+    server.listen(0, '127.0.0.1', () => resolve(server));
+  });
+  const closeAll = (server) => new Promise((resolve) => server.close(resolve));
+
+  it('recognises LEARNISH by its health endpoint', async () => {
+    const server = await serve((req, res) => {
+      res.setHeader('content-type', 'application/json');
+      res.end(JSON.stringify({ status: 'ok', app: 'learnish' }));
+    });
+    try {
+      expect(await isLearnishRunning(server.address().port)).toBe(true);
+    } finally {
+      await closeAll(server);
+    }
+  });
+
+  it('ignores other programs on the port', async () => {
+    const other = await serve((req, res) => res.end(JSON.stringify({ app: 'something-else' })));
+    const html = await serve((req, res) => res.end('<html>'));
+    const broken = await serve((req, res) => {
+      res.statusCode = 500;
+      res.end('{}');
+    });
+    try {
+      expect(await isLearnishRunning(other.address().port)).toBe(false);
+      expect(await isLearnishRunning(html.address().port)).toBe(false);
+      expect(await isLearnishRunning(broken.address().port)).toBe(false);
+    } finally {
+      await Promise.all([closeAll(other), closeAll(html), closeAll(broken)]);
+    }
+  });
+
+  it('is false when nothing listens, and gives up after the time limit', async () => {
+    const free = await serve(() => {});
+    const { port } = free.address();
+    await closeAll(free);
+    expect(await isLearnishRunning(port)).toBe(false);
+    const slow = await serve(() => {});
+    try {
+      const started = Date.now();
+      expect(await isLearnishRunning(slow.address().port, fetch, 100)).toBe(false);
+      expect(Date.now() - started).toBeLessThan(2000);
+    } finally {
+      slow.closeAllConnections();
+      await closeAll(slow);
+    }
+  });
+
+  it('works with an injected fetch', async () => {
+    expect(await isLearnishRunning(1, async () => ({ ok: true, json: async () => ({ app: 'learnish' }) }))).toBe(true);
+    expect(await isLearnishRunning(1, async () => { throw new Error('refused'); })).toBe(false);
+  });
+});
+
+describe('browserCommand', () => {
+  it('uses start on Windows, open on macOS and xdg-open elsewhere', () => {
+    expect(browserCommand('win32', 'http://x')).toEqual({ command: 'cmd', args: ['/c', 'start', '""', 'http://x'], options: { windowsVerbatimArguments: true } });
+    expect(browserCommand('darwin', 'http://x')).toEqual({ command: 'open', args: ['http://x'], options: {} });
+    expect(browserCommand('linux', 'http://x')).toEqual({ command: 'xdg-open', args: ['http://x'], options: {} });
+  });
+});
+
+describe('messages', () => {
+  it('has the texts of ARCHITECTURE §9.2', () => {
+    expect(MESSAGES.header).toBe('LEARNISH 2.0 · tu entrenador del B2 First');
+    expect(MESSAGES.nodeTooOld('20.1.0')).toBe('Necesitas Node 22.12 o superior (tienes 20.1.0).');
+    expect(MESSAGES.alreadyRunning).toBe('LEARNISH ya estaba abierto. Te lo enseño en el navegador.');
+    expect(MESSAGES.installing).toContain('solo la primera vez');
+    expect(MESSAGES.building).toBe('Preparando la app…');
+    expect(MESSAGES.database(412)).toBe('Base de datos al día · 412 preguntas cargadas');
+    expect(MESSAGES.bye).toBe('Hasta pronto. Tu progreso está guardado.');
+  });
+
+  it('explains how to change the port when it is busy', () => {
+    const text = MESSAGES.portBusy(5317);
+    expect(text).toContain('El puerto 5317 lo está usando otro programa');
+    expect(text).toContain('set LEARNISH_PORT=5320');
+    expect(text).toContain('LEARNISH.bat');
+  });
+
+  it('shows the address and the data folder when ready', () => {
+    const text = MESSAGES.ready('http://127.0.0.1:5317', 'C:\\learnish\\data');
+    expect(text).toContain('✔ LEARNISH está en marcha en http://127.0.0.1:5317');
+    expect(text).toContain('Deja esta ventana abierta');
+    expect(text).toContain('C:\\learnish\\data');
+    expect(MESSAGES.contentWarning(3)).toContain('3 problemas');
+  });
+});
+
+describe('LEARNISH.bat', () => {
+  const bytes = readFileSync(join(REPO, 'LEARNISH.bat'));
+  const text = bytes.toString('latin1');
+
+  it('uses CRLF line endings only', () => {
+    expect(text.includes('\r\n')).toBe(true);
+    expect(text.replace(/\r\n/g, '').includes('\n')).toBe(false);
+    expect(text.replace(/\r\n/g, '').includes('\r')).toBe(false);
+  });
+
+  it('has no accents or non-ASCII characters', () => {
+    expect([...bytes].every((b) => b < 128)).toBe(true);
+  });
+
+  it('matches ARCHITECTURE §9.1', () => {
+    expect(text.split('\r\n')).toEqual([
+      '@echo off', 'setlocal', 'title LEARNISH', 'cd /d "%~dp0"', 'where node >nul 2>nul', 'if errorlevel 1 (', '  echo.',
+      '  echo   [LEARNISH] No encuentro Node.js en este PC.',
+      '  echo   Instala Node.js 24 LTS desde https://nodejs.org y vuelve a abrir este archivo.',
+      '  echo.', '  pause', '  exit /b 1', ')',
+      'node --disable-warning=ExperimentalWarning scripts\\launch.mjs %*',
+      'if errorlevel 1 (', '  echo.', '  echo   [LEARNISH] Algo ha fallado. Lee el mensaje de arriba.', '  pause', ')', 'endlocal', '',
+    ]);
+  });
+});
