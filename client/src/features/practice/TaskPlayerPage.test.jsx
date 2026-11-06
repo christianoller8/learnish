@@ -146,6 +146,38 @@ describe('TaskPlayerPage: multiple choice', () => {
   });
 });
 
+describe('TaskPlayerPage: mini-test mode', () => {
+  const miniTest = {
+    task: {
+      id: 'mt-conditionals',
+      type: 'drill',
+      title: 'Conditionals',
+      instructions: 'Choose the best option.',
+      questions: [
+        { id: 'mt-conditionals.1', n: 1, format: 'mcq', prompt: 'If I ___ rich, I would travel.', options: ['am', 'were', 'will be'] },
+        { id: 'mt-conditionals.2', n: 2, format: 'mcq', prompt: 'She would help if she ___ time.', options: ['has', 'had', 'will have'] },
+      ],
+    },
+    progress: { status: 'new', bestScore: null, maxScore: 2, sessions: 0 },
+  };
+
+  it('creates the session in minitest mode and congratulates a pass of 80 % or more', async () => {
+    const api = makeApi(miniTest, {
+      submitAnswers: vi.fn(async (_s, answers) => ({ results: [grade(answers[0].questionId, true, { correctAnswer: { choice: 1 }, canAccept: false })], rewards: { xpGained: 10 } })),
+      finishPracticeSession: vi.fn(async () => ({ session: { id: 7, score: 2, maxScore: 2 }, rewards: { xpGained: 15, items: [{ labelEs: 'Mini-test aprobado', amount: 15 }] } })),
+    });
+    renderWithApp(<TaskPlayerPage />, { api, path: '/practice/task/mt-conditionals?mode=minitest&return=%2Ftheory%2Fgrammar-conditionals' });
+    const user = userEvent.setup();
+    const first = await screen.findByRole('radiogroup', { name: 'Opciones de la pregunta 1' });
+    await user.click(within(first).getByRole('radio', { name: /^B\. were/ }));
+    await user.click(within(screen.getByRole('radiogroup', { name: 'Opciones de la pregunta 2' })).getByRole('radio', { name: /^B\. had/ }));
+    await user.click(await screen.findByRole('button', { name: 'Ver resultados' }));
+    expect(api.createPracticeSession).toHaveBeenCalledWith({ taskId: 'mt-conditionals', mode: 'minitest' });
+    expect(await screen.findByText('Aprobado: has llegado al 80 %')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Volver a la ficha' })).toHaveAttribute('href', '#/theory/grammar-conditionals');
+  });
+});
+
 describe('TaskPlayerPage: load errors', () => {
   it('explains a missing task', async () => {
     const { ApiError } = await import('../../lib/api/errors.js');
