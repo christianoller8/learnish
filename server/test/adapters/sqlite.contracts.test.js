@@ -6,7 +6,11 @@ import { runKvContract, runUnitOfWorkContract } from '../contracts/kv.contract.j
 import { runProfileContract } from '../contracts/profile.contract.js';
 import { runSecretsContract } from '../contracts/secrets.contract.js';
 import { runFlagsContract, runPlansContract, runTheoryContract } from '../contracts/small.contract.js';
+import { runExamsContract, runMigrationContract } from '../contracts/exams.contract.js';
+import { runPortShapeContract } from '../contracts/shape.contract.js';
+import { runSpeakingContract } from '../contracts/speaking.contract.js';
 import { runSrsContract } from '../contracts/srs.contract.js';
+import { runWritingContract } from '../contracts/writing.contract.js';
 import { availableDrivers } from './drivers.js';
 import { sqliteMakeAdapters } from './harness.js';
 
@@ -15,6 +19,7 @@ const drivers = await availableDrivers();
 for (const driver of drivers) {
   const makeAdapters = await sqliteMakeAdapters(driver);
   const label = `sqlite (${driver})`;
+  runPortShapeContract(label, makeAdapters);
   runKvContract(label, makeAdapters);
   runUnitOfWorkContract(label, makeAdapters);
   runContentContract(label, makeAdapters);
@@ -28,4 +33,8 @@ for (const driver of drivers) {
   runXpContract(label, makeAdapters);
   runBadgesContract(label, makeAdapters);
   runSrsContract(label, makeAdapters);
+  runWritingContract(label, makeAdapters);
+  runSpeakingContract(label, makeAdapters);
+  runExamsContract(label, makeAdapters);
+  runMigrationContract(label, makeAdapters);
 }
