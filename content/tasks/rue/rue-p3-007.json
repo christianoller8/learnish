@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "rue-p3-007",
+  "type": "rue.p3",
+  "pool": "practice",
+  "title": "Living with earthquakes",
+  "difficulty": 3,
+  "tags": [
+    "word-formation",
+    "science"
+  ],
+  "instructions": "For questions 1–8, read the text below. Use the word given in capitals at the end of some of the lines to form a word that fits in the gap in the same line.",
+  "instructionsEs": "Forma una palabra a partir de la palabra en mayúsculas para que encaje en el hueco.",
+  "text": [
+    "Earthquakes remain among the most frightening natural events, partly because there is still no reliable {{1}} of when they will happen. However, scientists can identify regions that are especially {{2}}, and this knowledge saves lives. Cities such as Tokyo and San Francisco lie on major fault lines. Buildings that are {{3}} constructed are likely to collapse, whereas modern structures can be made far more {{4}} to violent shaking by using flexible steel frames.",
+    "In places such as Japan, schoolchildren take part in regular {{5}} drills, and everyone knows what to do when an alarm sounds. Experts say it is extremely {{6}} to run outside during the shaking, as falling glass and bricks cause many injuries. Every family should keep basic {{7}}, such as bottled water, tinned food and a torch, in a place that is easy to reach. Above all, people should avoid {{8}}, since a calm response is the best protection. Practising what to do really does make a difference."
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "stem": "PREDICT",
+      "answers": [
+        "prediction",
+        "predictions"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Tras 'reliable' hace falta un sustantivo: PREDICT + -ion = 'prediction'. El plural 'predictions' también es correcto."
+    },
+    {
+      "n": 2,
+      "stem": "DANGER",
+      "answers": [
+        "dangerous"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Tras 'especially' y con 'are' hace falta un adjetivo: DANGER + -ous = 'dangerous'."
+    },
+    {
+      "n": 3,
+      "stem": "PROPER",
+      "answers": [
+        "improperly"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Delante de 'constructed' hace falta un adverbio con sentido negativo (los edificios mal construidos se derrumban): im- + proper + -ly = 'improperly'. Ojo: el prefijo es im-, no un-."
+    },
+    {
+      "n": 4,
+      "stem": "RESIST",
+      "answers": [
+        "resistant"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Tras 'more' y antes de 'to violent shaking' hace falta un adjetivo: RESIST + -ant = 'resistant'."
+    },
+    {
+      "n": 5,
+      "stem": "EVACUATE",
+      "answers": [
+        "evacuation"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Delante de 'drills' hace falta un sustantivo que funcione como modificador: EVACUATE + -ion = 'evacuation' (simulacros de evacuación)."
+    },
+    {
+      "n": 6,
+      "stem": "SAFE",
+      "answers": [
+        "unsafe"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Se explica por qué correr fuera es mala idea ('falling glass and bricks cause many injuries'), así que el adjetivo es negativo: un- + safe = 'unsafe'."
+    },
+    {
+      "n": 7,
+      "stem": "SUPPLY",
+      "answers": [
+        "supplies"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Tras 'basic' y sin artículo, la enumeración (agua, comida, linterna) exige un sustantivo plural: SUPPLY → 'supplies' (la y cambia a ies)."
+    },
+    {
+      "n": 8,
+      "stem": "PANIC",
+      "answers": [
+        "panicking"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Tras 'avoid' va un gerundio: PANIC → 'panicking' (se añade k antes de -ing). La raíz 'panic' sola no es válida."
+    }
+  ]
+}

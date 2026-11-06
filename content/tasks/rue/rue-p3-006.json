@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "rue-p3-006",
+  "type": "rue.p3",
+  "pool": "practice",
+  "title": "Behind the curtain",
+  "difficulty": 2,
+  "tags": [
+    "word-formation",
+    "culture"
+  ],
+  "instructions": "For questions 1–8, read the text below. Use the word given in capitals at the end of some of the lines to form a word that fits in the gap in the same line.",
+  "instructionsEs": "Forma una palabra a partir de la palabra en mayúsculas para que encaje en el hueco.",
+  "text": [
+    "Months of preparation lie behind every evening at the theatre, and the audience never sees any of it. Most people see only the finished {{1}}, but the work begins months before the curtain rises. First, the director meets the actors and {{2}} to agree on the general look of the production. Rehearsals are often {{3}}, and actors must learn hundreds of lines with great {{4}}.",
+    "Behind the stage, there is just as much activity. An {{5}} member of the crew can make a serious mistake, so everyone relies on the stage manager, who calls each lighting and sound cue. A costume that is too tight is not only {{6}} but can also ruin a scene. Even the smallest props, such as a cup or a letter, are checked before every performance. Scenery must be moved in complete darkness and {{7}}, and a single error could be {{8}}. No wonder that many theatre workers say they rarely watch the play themselves."
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "stem": "PERFORM",
+      "answers": [
+        "performance",
+        "performances"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Tras 'the finished' hace falta un sustantivo: PERFORM + -ance = 'performance'. El plural también vale en este contexto."
+    },
+    {
+      "n": 2,
+      "stem": "DESIGN",
+      "answers": [
+        "designers"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Sin artículo y tras 'the actors and' hace falta un sustantivo de persona en plural: DESIGN + -er + -s = 'designers'."
+    },
+    {
+      "n": 3,
+      "stem": "TIRE",
+      "answers": [
+        "tiring",
+        "tiresome"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Tras 'are often' hace falta un adjetivo que describa los ensayos, no a quien los hace: 'tiring' (agotadores). 'Tiresome' (pesados) también encaja."
+    },
+    {
+      "n": 4,
+      "stem": "DETERMINE",
+      "answers": [
+        "determination"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Tras 'great' hace falta un sustantivo: DETERMINE + -ation = 'determination' (perseverancia, se pierde la -e)."
+    },
+    {
+      "n": 5,
+      "stem": "EXPERIENCE",
+      "answers": [
+        "inexperienced"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Se habla de un error grave, así que el adjetivo es negativo: in- + experience + -d = 'inexperienced'."
+    },
+    {
+      "n": 6,
+      "stem": "COMFORT",
+      "answers": [
+        "uncomfortable"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Un traje demasiado ajustado resulta incómodo: un- + comfort + -able = 'uncomfortable'. Hace falta el sentido negativo."
+    },
+    {
+      "n": 7,
+      "stem": "SILENT",
+      "answers": [
+        "silence",
+        "silently"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Va unido a 'darkness' como sustantivo: 'in complete darkness and silence'. El adverbio 'silently' (moverse en silencio) también es posible."
+    },
+    {
+      "n": 8,
+      "stem": "DISASTER",
+      "answers": [
+        "disastrous"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "explanationEs": "Tras 'could be' hace falta un adjetivo: DISASTER → 'disastrous' (desastroso); se pierde la -e y se añade -ous."
+    }
+  ]
+}
