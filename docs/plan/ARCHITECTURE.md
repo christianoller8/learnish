@@ -1970,7 +1970,7 @@ El fichero se llama `<id>.<ext>` (`webm`, `ogg` o `m4a`) y el nombre lo genera e
 | `GET /api/exam-sessions/:id` | — | `{ session }` (aplica `settleOnLoad` y entrega papers caducados) | 404 |
 | `POST /api/exam-sessions/:id/papers/:paper/start` | `{ part2TaskId? }` (obligatorio en `writing`) | `{ session }` | 409 si el paper anterior no está entregado |
 | `PUT /api/exam-sessions/:id/answers` | `{ answers: [{ questionId, response }] }` (1–60) | `{ saved }` | 409 si el paper no está en curso o la pregunta no es suya |
-| `POST /api/exam-sessions/:id/timer` | `{ action: 'heartbeat'\|'pause'\|'resume' }` | `{ timer }` | 409 `CONFLICT` en `pause`/`resume` si `allowPause = false` |
+| `POST /api/exam-sessions/:id/timer` | `{ action: 'heartbeat'\|'pause'\|'resume'\|'settle' }` | `{ timer }` | 409 `CONFLICT` en `pause`/`resume` si `allowPause = false`. `settle` (revisión doble, ronda 2) pausa un paper en marcha cobrando solo hasta el último latido; está permitido también en modo examen y el runner lo llama una vez al montarse sobre un paper en marcha, para que recargar o volver a la pantalla de «Reanudar» nunca descuente tiempo. Si un latido responde `running: false` mientras el cliente cree que corre, el cliente se resincroniza (pantalla de reanudar). |
 | `POST /api/exam-sessions/:id/papers/:paper/submit` | — | `{ session, paperResult, rewards }` | 409 si no está en curso |
 | `POST /api/exam-sessions/:id/abandon` | — | `{ session }` | 409 si no está en curso |
 | `GET /api/exam-sessions/:id/report` | — | `{ session, components: [{ id, raw, max, scale, label }], overall, parts: [{ paper, part, type, score, max }], wrong: [{ questionId, taskId, n, response, correctAnswer, explanationEs }] }` | 404 |
