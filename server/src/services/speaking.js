@@ -10,6 +10,28 @@ export const MAX_RECORDING_BYTES = 10 * 1024 * 1024;
 export const STORAGE_LIMIT_BYTES = 1024 * 1024 * 1024;
 export const AUDIO_TYPES = { 'audio/webm': 'webm', 'audio/ogg': 'ogg', 'audio/mp4': 'm4a' };
 
+/**
+ * Parses a single `bytes=a-b` range. Returns undefined when the header is not a single byte range
+ * (the whole file is sent) and null when it cannot be satisfied.
+ */
+export function parseRange(header, size) {
+  const match = /^bytes=(\d*)-(\d*)$/.exec(String(header).trim());
+  if (!match || (match[1] === '' && match[2] === '')) return undefined;
+  let start;
+  let end;
+  if (match[1] === '') {
+    const suffix = Number(match[2]);
+    if (suffix === 0) return null;
+    start = Math.max(0, size - suffix);
+    end = size - 1;
+  } else {
+    start = Number(match[1]);
+    end = match[2] === '' ? size - 1 : Math.min(Number(match[2]), size - 1);
+  }
+  if (start >= size || start > end) return null;
+  return { start, end };
+}
+
 export function createSpeakingService({ adapters, clock, storage, gamification }) {
   const { uow, content, speaking, exams } = adapters;
 
@@ -79,6 +101,26 @@ export function createSpeakingService({ adapters, clock, storage, gamification }
     await storage.remove(row.fileName);
   }
 
+  /**
+   * Opens the audio of a recording, honouring a `Range: bytes=a-b` header.
+   * @returns {Promise<{ status: 200|206|416, headers: Record<string, string|number>, stream?: import('node:stream').Readable }>}
+   */
+  async function audio(id, rangeHeader) {
+    const row = getRecording(id);
+    const info = await storage.stat(row.fileName);
+    if (!info) throw notFound('El archivo de audio ya no existe.');
+    const { size } = info;
+    const headers = { 'Content-Type': String(row.mimeType).split(';')[0], 'Accept-Ranges': 'bytes' };
+    const range = rangeHeader ? parseRange(rangeHeader, size) : undefined;
+    if (range === null) return { status: 416, headers: { ...headers, 'Content-Range': `bytes */${size}` } };
+    if (!range) return { status: 200, headers: { ...headers, 'Content-Length': size }, stream: storage.createReadStream(row.fileName) };
+    return {
+      status: 206,
+      headers: { ...headers, 'Content-Range': `bytes ${range.start}-${range.end}/${size}`, 'Content-Length': range.end - range.start + 1 },
+      stream: storage.createReadStream(row.fileName, range),
+    };
+  }
+
   function createAssessment({ taskId = null, examSessionId = null, scores, notes = '' }) {
     if ((taskId === null) === (examSessionId === null)) throw invalid('Indica la tarea o la sesión de simulacro, pero no las dos.');
     return uow.transaction(() => {
@@ -114,5 +156,5 @@ export function createSpeakingService({ adapters, clock, storage, gamification }
     return { items: speaking.listAssessments(query) };
   }
 
-  return { tasks, uploadRecording, listRecordings, getRecording, deleteRecording, createAssessment, listAssessments, recordingView };
+  return { tasks, audio, uploadRecording, listRecordings, getRecording, deleteRecording, createAssessment, listAssessments, recordingView };
 }

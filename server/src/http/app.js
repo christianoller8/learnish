@@ -1,13 +1,11 @@
 // Fastify application: localhost defences, JSON Schema validation, error envelope and routes.
 import Fastify from 'fastify';
 import { errorBody, errorHandler } from './errors.js';
+import { AUDIO_LIMIT, AUDIO_TYPES, JSON_LIMIT } from './limits.js';
 import { registerRoutes } from './routes/index.js';
 import { registerSecurity } from './security.js';
 import { registerStatic } from './static.js';
 
-export const JSON_LIMIT = 1024 * 1024;
-export const AUDIO_LIMIT = 10 * 1024 * 1024;
-export const AUDIO_TYPES = ['audio/webm', 'audio/ogg', 'audio/mp4'];
 
 /** Logger options that never record bodies and redact any API key. */
 export function loggerOptions({ level = 'warn', stream } = {}) {
