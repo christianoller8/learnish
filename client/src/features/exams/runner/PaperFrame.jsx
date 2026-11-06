@@ -96,6 +96,14 @@ export function PaperFrame({ session, paper, examTitle, label, navigator, extras
 
   const togglePause = async () => {
     try {
+      if (paused && !session.allowPause) {
+        // Exam mode: the server rejects timer resume, but starting an already started paper resumes its stopped timer.
+        const data = await api.startExamPaper(session.id, paper.paper);
+        const timer = data?.session?.papers?.find((p) => p.paper === paper.paper)?.timer;
+        if (timer) sync.current(timer.remainingMs);
+        setPaused(false);
+        return;
+      }
       await api.examTimer(session.id, paused ? 'resume' : 'pause');
       setPaused(!paused);
     } catch (error) {
