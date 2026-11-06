@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "examFormat": "fce-2015",
+  "id": "rue-p4-007",
+  "type": "rue.p4",
+  "pool": "practice",
+  "title": "Key word transformations: set 7",
+  "difficulty": 2,
+  "tags": [
+    "comparison",
+    "verb-patterns",
+    "phrasal-verbs",
+    "quantifiers"
+  ],
+  "instructions": "For questions 1–6, complete the second sentence so that it has a similar meaning to the first sentence, using the word given. Do not change the word given. You must use between two and five words, including the word given.",
+  "instructionsEs": "Completa la segunda frase con 2 a 5 palabras, incluida la palabra clave, que no puedes cambiar.",
+  "questions": [
+    {
+      "n": 1,
+      "sentence": "Nobody in the team is as tall as Marco.",
+      "keyword": "TALLEST",
+      "before": "Marco",
+      "after": "in the team.",
+      "answers": [
+        "is the tallest",
+        "is the tallest person",
+        "is the tallest member"
+      ],
+      "chunks": [
+        [
+          "is the"
+        ],
+        [
+          "tallest",
+          "tallest person",
+          "tallest member"
+        ]
+      ],
+      "explanationEs": "Si nadie es tan alto como Marco, él es el más alto: superlativo 'the tallest'. Los superlativos llevan 'the'."
+    },
+    {
+      "n": 2,
+      "sentence": "I'm not accustomed to working at night.",
+      "keyword": "USED",
+      "before": "I",
+      "after": "at night.",
+      "answers": [
+        "am not used to working"
+      ],
+      "chunks": [
+        [
+          "am not used to"
+        ],
+        [
+          "working"
+        ]
+      ],
+      "explanationEs": "'Be used to + gerundio' = estar acostumbrado a. Aquí la forma negativa: 'I am not used to working'. No confundir con 'used to + infinitivo' (hábito pasado)."
+    },
+    {
+      "n": 3,
+      "sentence": "'Shall I carry your bag?' the porter asked me.",
+      "keyword": "OFFERED",
+      "before": "The porter",
+      "after": "my bag.",
+      "answers": [
+        "offered to carry",
+        "offered to take",
+        "offered to help me with"
+      ],
+      "chunks": [
+        [
+          "offered to"
+        ],
+        [
+          "carry",
+          "take",
+          "help me with"
+        ]
+      ],
+      "explanationEs": "'Offer' se construye con infinitivo con 'to': 'offered to carry my bag'. Un 'Shall I...?' es una oferta de ayuda."
+    },
+    {
+      "n": 4,
+      "sentence": "I can't tolerate his rudeness any longer.",
+      "keyword": "PUT",
+      "before": "I",
+      "after": "his rudeness any longer.",
+      "answers": [
+        "can't put up with",
+        "will not put up with"
+      ],
+      "chunks": [
+        [
+          "can't",
+          "will not"
+        ],
+        [
+          "put up with"
+        ]
+      ],
+      "explanationEs": "'Put up with' = tolerar, aguantar. La frase original es negativa, así que se mantiene la negación en 'can't' o 'will not'."
+    },
+    {
+      "n": 5,
+      "sentence": "There are hardly any seats left.",
+      "keyword": "FEW",
+      "before": "There are",
+      "after": "left.",
+      "answers": [
+        "very few seats",
+        "few seats"
+      ],
+      "chunks": [
+        [
+          "very few",
+          "few"
+        ],
+        [
+          "seats"
+        ]
+      ],
+      "explanationEs": "'Hardly any' + sustantivo contable equivale a 'very few' / 'few'. 'Few' tiene valor casi negativo (quedan muy pocos), no el de 'a few'."
+    },
+    {
+      "n": 6,
+      "sentence": "My new flat is much cheaper than my old one.",
+      "keyword": "EXPENSIVE",
+      "before": "My new flat",
+      "after": "my old one.",
+      "answers": [
+        "is not as expensive as",
+        "is not so expensive as",
+        "is much less expensive than",
+        "is far less expensive than",
+        "is less expensive than"
+      ],
+      "chunks": [
+        [
+          "is not as",
+          "is not so",
+          "is much less",
+          "is far less",
+          "is less"
+        ],
+        [
+          "expensive as",
+          "expensive than"
+        ]
+      ],
+      "explanationEs": "Si el piso nuevo es más barato, es 'less expensive than' el antiguo o 'not as expensive as' él. Ojo: 'as ... as' en negativa y 'less ... than', nunca 'more expensive'."
+    }
+  ]
+}
