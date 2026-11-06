@@ -1,6 +1,7 @@
 import { forwardRef, useId } from 'react';
 import { Icon } from '../icons/Icon.jsx';
 import { cx } from '../../lib/utils/cx.js';
+import { nextSegmentIndex, tabStopIndex } from './segmented.js';
 import styles from './Field.module.css';
 
 /**
@@ -92,15 +93,15 @@ export function Switch({ checked, onChange, label, disabled, ...rest }) {
 
 /**
  * Segmented control (`role="radiogroup"`): 2-6 mutually exclusive options.
- * Arrow keys move the selection.
+ * Arrow keys move the selection, Home and End go to the first and the last option. The group always has one tab
+ * stop: the selected option, or the first one when the value matches nothing.
  * @param {{ label: string, value: string, onChange: (value: string) => void, options: { value: string, label: string, icon?: string, hint?: string }[], className?: string, size?: 'md'|'sm' }} props
  */
 export function SegmentedControl({ label, value, onChange, options, className, size = 'md' }) {
+  const selectedIndex = options.findIndex((o) => o.value === value);
+  const tabStop = tabStopIndex(selectedIndex, options.length);
   const onKeyDown = (event) => {
-    const index = options.findIndex((o) => o.value === value);
-    let next = -1;
-    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (index + 1) % options.length;
-    if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (index - 1 + options.length) % options.length;
+    const next = nextSegmentIndex(event.key, selectedIndex, options.length);
     if (next >= 0) {
       event.preventDefault();
       onChange(options[next].value);
@@ -111,7 +112,7 @@ export function SegmentedControl({ label, value, onChange, options, className, s
   return (
     // eslint-disable-next-line jsx-a11y/interactive-supports-focus -- the radios inside are the tab stops (roving tabindex)
     <div role="radiogroup" aria-label={label} className={cx(styles.seg, size === 'sm' && styles.segSm, className)} onKeyDown={onKeyDown}>
-      {options.map((option) => {
+      {options.map((option, index) => {
         const selected = option.value === value;
         return (
           <button
@@ -119,7 +120,7 @@ export function SegmentedControl({ label, value, onChange, options, className, s
             type="button"
             role="radio"
             aria-checked={selected}
-            tabIndex={selected ? 0 : -1}
+            tabIndex={index === tabStop ? 0 : -1}
             title={option.hint}
             onClick={() => onChange(option.value)}
           >
