@@ -16,7 +16,7 @@
   "examinerPrompt": "Now I'd like you to talk about something together for about two minutes. A community group wants local families to use less energy at home. Here are some ideas, and a question for you to discuss.",
   "centralQuestion": "How could each of these ideas help families to save energy?",
   "prompts": [
-    "a free lesson on cheaper heating",
+    "a free lesson on how to heat your home more cheaply",
     "a competition between neighbouring streets",
     "lower prices for energy-saving light bulbs",
     "a phone app that shows how much energy you use",
@@ -34,6 +34,8 @@
     "That could work because...",
     "Shall we move on to the next one?",
     "So, which one shall we choose?",
-    "I think we agree that..."
+    "I think we agree that...",
+    "Families would save money because...",
+    "It is easy to forget about... so..."
   ]
 }

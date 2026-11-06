@@ -24,7 +24,7 @@
   ],
   "decisionQuestion": "Now decide which activity would be the most useful.",
   "partnerLines": [
-    "A party is fun, but shy students might not enjoy it, do you agree?",
+    "A party is fun, but shy students might not enjoy it. Do you agree?",
     "I like the buddy idea. What would be the best way to organise it?",
     "Which one would help students who stay for only two weeks?"
   ],
@@ -34,6 +34,8 @@
     "That could work because...",
     "Shall we move on to the next one?",
     "So, which one shall we choose?",
-    "I think we agree that..."
+    "I think we agree that...",
+    "New students would feel more relaxed if...",
+    "It would break the ice because..."
   ]
 }
