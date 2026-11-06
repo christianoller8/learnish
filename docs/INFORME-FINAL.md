@@ -1,6 +1,6 @@
 # Learnish v2: informe final
 
-La app está terminada y en la rama `main`. Tiene servidor local con base de datos, la identidad visual «El álbum» con animaciones y gamificación, contenido original del B2 First revisado pregunta a pregunta, y todas las funciones que pediste en el cuestionario. La verifican 1.810 tests automáticos, una prueba del lanzador de punta a punta, una revisión visual en el navegador y una revisión doble ciega en tres rondas.
+La app está terminada y en la rama `main`. Tiene servidor local con base de datos, la identidad visual «El álbum» con animaciones y gamificación, contenido original del B2 First revisado pregunta a pregunta, y todas las funciones que pediste en el cuestionario. La verifican 1.816 tests automáticos, una prueba del lanzador de punta a punta, una revisión visual en el navegador y una revisión doble ciega en tres rondas.
 
 ## Cómo empezar
 
@@ -30,13 +30,13 @@ Deja abierta la ventana negra mientras estudias. Para salir, ciérrala: la app s
 | Verificación | Resultado |
 |---|---|
 | Tests del servidor (dominio, servicios, API, base de datos, contenido, lanzador) | 1.226 en verde |
-| Tests del cliente (componentes, lógica, celebraciones, reproductores) | 569 en verde |
+| Tests del cliente (componentes, lógica, celebraciones, reproductores) | 575 en verde |
 | E2E con Playwright y Edge contra el servidor real | 15/15 |
 | Lint y validación estricta del contenido | 0 errores |
 | `LEARNISH.bat` de punta a punta | Instala, compila, arranca en unos 3 s y sirve la app |
 | Revisión visual en el navegador, en claro y oscuro | Bienvenida, armazón, Ctrl+K, Ajustes, Inicio, Logros, práctica con XP e insignias en vivo, Listening con la voz sonando y simulacros |
 | Revisión de contenido | 6 revisores resolvieron cada pregunta sin mirar la clave. Encontraron 2 claves mal planteadas y muchas respuestas válidas que faltaban; todo está corregido y re-revisado. El registro de revisión está en `content/review-ledger.json`. |
-| Revisión doble ciega del código (Judgment Day) | **Aprobado.** Dos jueces independientes revisaron todo el código en tres rondas. En la ronda 1 hubo 6 problemas confirmados por ambos y 8 encontrados por uno solo; se corrigieron los 14 con tests de regresión. En la ronda 2 quedó 1 confirmado (la pantalla de «Reanudar» descontaba tiempo tras recargar), que también se corrigió. En la ronda 3 no quedó ningún problema crítico ni real confirmado por ambos. |
+| Revisión doble ciega del código (Judgment Day) | **Aprobado.** Dos jueces independientes revisaron todo el código en tres rondas. En la ronda 1 hubo 6 problemas confirmados por ambos y 8 encontrados por uno solo; se corrigieron los 14 con tests de regresión. En la ronda 2 quedó 1 confirmado (la pantalla de «Reanudar» descontaba tiempo tras recargar), que también se corrigió. En la ronda 3 no quedó ningún problema crítico ni real confirmado por ambos. Después, a petición tuya, se corrigieron los dos últimos detalles: el cursor que volvía a la pregunta 1 al reanudar el Listening y la pausa que se atascaba en modo examen con dos pestañas. Los dos jueces los verificaron y salió aprobado, sin regresiones. |
 
 ## Decisiones que tomé por mi cuenta
 
@@ -63,8 +63,6 @@ Deja abierta la ventana negra mientras estudias. Para salir, ciérrala: la app s
 | Pruebas con hardware real | El micrófono se probó con simulaciones. La corrección con IA se probó con tests, sin una clave real porque tiene coste. Conviene que hagas una prueba manual de ambas. |
 | Copias de seguridad | La copia diaria se hace al arrancar la app, no a medianoche. |
 | Límite de tiempo del simulacro | Lo controla la app en el navegador; el servidor no lo impone. Para una app personal es suficiente. |
-| Pausa en un simulacro en modo práctica | Al reanudar el Listening, el cursor vuelve a la pregunta 1. Las respuestas se conservan. Lo detectó un solo juez en la ronda 3 y es de bajo impacto. |
-| El mismo simulacro en dos pestañas | En modo examen, si abres el mismo simulacro en dos pestañas, la primera puede quedarse en «Paper en pausa» y no te deja reanudar hasta que la recargas. No es un uso normal, pero conviene saberlo. |
 | Detalles menores | Hay algunos casos teóricos que no se pueden alcanzar desde la interfaz, como repasar una tarjeta varias veces por la API o validar el formato real del audio subido. Están documentados en la revisión. |
 
 ## Próximos pasos sugeridos
