@@ -1,0 +1,57 @@
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: var(--space-8);
+  align-items: start;
+  padding: 20px 0 8px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-8) var(--space-7);
+  margin-top: var(--space-9);
+}
+.col8 {
+  grid-column: span 8;
+  min-width: 0;
+}
+.col4 {
+  grid-column: span 4;
+  min-width: 0;
+}
+.col12 {
+  grid-column: span 12;
+  min-width: 0;
+}
+.activity {
+  min-width: 0;
+}
+.chartSkeleton {
+  margin-top: var(--space-5);
+  width: 100%;
+}
+@media (max-width: 1023px) {
+  .head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-7);
+  }
+  /* Twelve columns with 32 px gaps do not fit a narrow screen: one column, in the order of DESIGN.md §8.1. */
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .col8,
+  .col4,
+  .col12 {
+    grid-column: auto;
+  }
+}
+@media (max-width: 767px) {
+  .grid {
+    gap: var(--space-8);
+    margin-top: var(--space-8);
+  }
+}

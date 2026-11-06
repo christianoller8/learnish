@@ -1,0 +1,132 @@
+.card {
+  --h: 280px;
+  position: relative;
+  width: min(440px, 100%);
+  height: var(--h);
+  perspective: 1200px;
+  cursor: pointer;
+  border-radius: 18px;
+  outline-offset: 4px;
+  animation: enter 240ms var(--ease-out) both;
+  -webkit-tap-highlight-color: transparent;
+}
+.card:focus-visible {
+  outline: 2px solid var(--color-focus);
+}
+.inner {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform var(--dur-flip) var(--ease-in-out);
+}
+.flipped .inner {
+  transform: rotateY(180deg);
+}
+.face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px 28px;
+  border-radius: 18px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-raise), 0 0 0 1px var(--color-line);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+.back {
+  transform: rotateY(180deg);
+  background: var(--color-surface);
+}
+.back::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 6px;
+  background: var(--foil-gold);
+}
+.tags {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.deck {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--color-text-3);
+}
+.word {
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.hint {
+  position: absolute;
+  bottom: 14px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-3);
+}
+.answer {
+  font-family: var(--font-en);
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--color-text-2);
+}
+.meaning {
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 700;
+}
+.example {
+  color: var(--color-text-2);
+  font-size: 17px;
+  line-height: 26px;
+}
+.note {
+  font-size: 13px;
+  color: var(--color-text-3);
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+}
+@media (max-width: 479px) {
+  .card {
+    --h: 320px;
+  }
+}
+/* Reduced motion: the same information, a cross-fade instead of the 3D turn (DESIGN.md §6.3). */
+:global(.rm) .card {
+  animation: none;
+}
+:global(.rm) .inner {
+  transform: none;
+  transform-style: flat;
+  transition: none;
+}
+:global(.rm) .face {
+  backface-visibility: visible;
+  transition: opacity 150ms linear;
+}
+:global(.rm) .back {
+  transform: none;
+  opacity: 0;
+}
+:global(.rm) .flipped .back {
+  opacity: 1;
+}
+:global(.rm) .flipped .front {
+  opacity: 0;
+}

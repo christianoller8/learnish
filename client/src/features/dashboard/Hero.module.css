@@ -1,0 +1,84 @@
+.hero {
+  min-width: 0;
+  animation: heroIn 360ms var(--ease-out) both;
+}
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.lead {
+  margin-top: 18px;
+  font-size: 21px;
+  line-height: 30px;
+  color: var(--color-text-2);
+  max-width: 34ch;
+  font-weight: 450;
+}
+.meta {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: baseline;
+  font-size: 14px;
+  color: var(--color-text-3);
+}
+.linkBtn {
+  font: inherit;
+  font-weight: 650;
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: none;
+  border: 0;
+  padding: 6px 0;
+  cursor: pointer;
+  border-radius: 4px;
+}
+.linkBtn:hover {
+  text-decoration-thickness: 2px;
+}
+.dateBox {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.editor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px;
+}
+.dateField {
+  width: 220px;
+}
+.editorActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 22px;
+}
+.actions {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+@keyframes heroIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+:global(.rm) .hero {
+  animation: none;
+}
+@media (max-width: 767px) {
+  .lead {
+    font-size: 18px;
+    line-height: 26px;
+  }
+}

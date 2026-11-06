@@ -1,0 +1,33 @@
+.section {
+  min-width: 0;
+}
+.well {
+  margin-top: var(--space-5);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--color-text);
+}
+.well p {
+  font-size: 15px;
+}
+.name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+.shape {
+  display: inline-flex;
+}
+.value {
+  font-weight: 900;
+}
+.skeleton {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}

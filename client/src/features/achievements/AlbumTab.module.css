@@ -1,0 +1,219 @@
+.album {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+.summary {
+  max-width: 420px;
+}
+.total {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.total b {
+  font-weight: 900;
+}
+.total > span {
+  color: var(--color-text-2);
+  font-size: 15px;
+}
+.totalBar {
+  margin-top: 8px;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: start;
+}
+.index {
+  position: sticky;
+  top: 80px;
+}
+.index ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.group {
+  margin-bottom: var(--space-3);
+}
+.groupLabel {
+  padding: 6px 10px 2px;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  color: var(--color-text-3);
+}
+.indexItem {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--color-text-2);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, transform var(--dur-press) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .indexItem:hover {
+    background: var(--color-surface-2);
+    color: var(--color-text);
+  }
+}
+.indexItem:active {
+  transform: scale(0.98);
+}
+.indexItem:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.current {
+  background: var(--color-surface-3);
+  color: var(--color-text);
+}
+.indexTitle {
+  min-width: 0;
+}
+.indexCount {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--color-text-3);
+  white-space: nowrap;
+}
+.done {
+  color: var(--color-success);
+}
+.page {
+  min-width: 0;
+}
+.pageHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-line);
+}
+.pageHead h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.complete {
+  display: inline-flex;
+  color: var(--color-success);
+  animation: pop 420ms var(--ease-snap) both;
+}
+.pageMeta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.count {
+  font-size: 14px;
+  color: var(--color-text-2);
+  font-weight: 600;
+}
+.emptyNote {
+  margin-top: var(--space-5);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-2);
+}
+.emptyNote p:last-child {
+  color: var(--color-text-2);
+  font-size: 14px;
+  margin-top: 2px;
+}
+.grid {
+  list-style: none;
+  margin: var(--space-6) 0 0;
+  padding: 0 6px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 132px);
+  gap: var(--space-6) var(--space-5);
+}
+.cell {
+  animation: stick 360ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 40ms);
+}
+.loading {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 132px);
+  gap: var(--space-5);
+}
+@keyframes stick {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes pop {
+  from {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+}
+:global(.rm) .cell,
+:global(.rm) .complete {
+  animation: none;
+}
+@media (max-width: 899px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+  .index {
+    position: static;
+    margin: 0 calc(var(--space-4) * -1);
+    padding: 0 var(--space-4);
+    overflow-x: auto;
+  }
+  .index ul {
+    flex-direction: row;
+    gap: 6px;
+    padding-bottom: 6px;
+  }
+  .group,
+  .group ul {
+    display: contents;
+  }
+  .groupLabel {
+    display: none;
+  }
+  .indexItem {
+    width: auto;
+    white-space: nowrap;
+    background: var(--color-surface-2);
+  }
+  .current {
+    background: var(--color-text);
+    color: var(--color-bg);
+  }
+  .current .indexCount {
+    color: inherit;
+  }
+}

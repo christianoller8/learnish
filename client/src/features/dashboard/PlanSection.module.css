@@ -1,0 +1,22 @@
+.section {
+  min-width: 0;
+}
+.list {
+  display: flex;
+  flex-direction: column;
+}
+.skeletons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 12px;
+}
+.allDone {
+  margin-top: var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-success);
+  font-weight: 650;
+  padding: var(--space-3) var(--space-4);
+}

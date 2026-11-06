@@ -1,0 +1,152 @@
+.wrap {
+  margin-top: var(--space-5);
+}
+.chartArea {
+  position: relative;
+  width: 100%;
+}
+.chart {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+}
+.chart text {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  fill: var(--color-text-3);
+  font-weight: 600;
+}
+.grid {
+  stroke: var(--color-line);
+  stroke-width: 1;
+}
+.base {
+  stroke: var(--color-line-strong);
+  stroke-width: 1;
+}
+.goal {
+  stroke: var(--color-xp-strong);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+.chart .goalText {
+  fill: var(--color-xp-ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+.bar {
+  fill: var(--color-data);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: opacity var(--dur-fast) ease;
+  animation: grow 520ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 30ms);
+}
+.zero {
+  fill: var(--color-line-strong);
+  animation-name: fade;
+}
+.hovering .bar {
+  opacity: 0.45;
+}
+.hovering .bar.active {
+  opacity: 1;
+}
+.chart .axis {
+  font-size: 12px;
+}
+.chart .axisToday {
+  fill: var(--color-text);
+  font-weight: 800;
+}
+.hit {
+  fill: transparent;
+  cursor: default;
+  outline: none;
+}
+.hit:focus-visible {
+  stroke: var(--color-focus);
+  stroke-width: 2;
+  rx: 6;
+}
+.tip {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-size: 13px;
+  line-height: 18px;
+  box-shadow: var(--shadow-pop);
+  opacity: 0;
+  transform: translate(-50%, calc(-100% - 8px)) scale(0.97);
+  transition: opacity 125ms ease-out, transform 125ms ease-out;
+  white-space: nowrap;
+}
+.tipOn {
+  opacity: 1;
+  transform: translate(-50%, calc(-100% - 10px)) scale(1);
+}
+.tip b {
+  font-weight: 700;
+}
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.note {
+  font-size: 14px;
+  color: var(--color-text-2);
+}
+.table {
+  width: 100%;
+  margin-top: var(--space-3);
+  border-collapse: collapse;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.table th,
+.table td {
+  padding: 8px 4px;
+  text-align: right;
+  border-bottom: 1px solid var(--color-line);
+}
+.table thead th {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-3);
+}
+.table th:first-child {
+  text-align: left;
+  font-weight: 600;
+}
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+:global(.rm) .bar {
+  animation: none;
+}
+:global(.rm) .tip {
+  transition: opacity 120ms linear;
+  transform: translate(-50%, calc(-100% - 10px));
+}
+@media (forced-colors: active) {
+  .bar {
+    fill: Highlight;
+  }
+}
