@@ -91,7 +91,7 @@ function ComponentRows({ summary, selected }) {
                   <small>{cambridgeBand(c.estimatedScale)}</small>
                 </>
               ) : (
-                <small>Estimación a partir de 10 respuestas</small>
+                <small>Sin estimación todavía</small>
               )}
             </span>
           </li>

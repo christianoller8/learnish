@@ -15,7 +15,7 @@ describe('trendSummary', () => {
     expect(trendSummary([day('1', 7, 10), day('2', 7, 10)]).kind).toBe('flat');
   });
   it('needs answers in both halves', () => {
-    expect(trendSummary([day('1', 0, 0), day('2', 7, 10)])).toMatchObject({ kind: 'none', title: 'Aún no hay datos suficientes para ver tu tendencia' });
+    expect(trendSummary([day('1', 0, 0), day('2', 7, 10)])).toMatchObject({ kind: 'none', title: 'Aún no hay datos para ver tu tendencia' });
     expect(trendSummary([]).kind).toBe('none');
   });
   it('uses singular for one point', () => {

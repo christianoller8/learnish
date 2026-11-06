@@ -14,7 +14,7 @@ import { useQueryParams } from '../../lib/router/useQueryParams.js';
 import { cx } from '../../lib/utils/cx.js';
 import { dayKey, formatShortDate } from '../../lib/utils/dates.js';
 import { useSkeletonGate } from '../../lib/utils/useSkeletonGate.js';
-import { cleanTitle, defaultPageId, isObtained, newNumbers, pageStats, stickerProps, taskRoute } from './albumUtils.js';
+import { cleanTitle, defaultPageId, groupAlbumPages, isObtained, newNumbers, pageStats, stickerProps, taskRoute } from './albumUtils.js';
 import { useAlbum } from './queries.js';
 import styles from './AlbumTab.module.css';
 
@@ -73,27 +73,35 @@ function AlbumBody({ album, badgeSummary }) {
       <div className={styles.layout}>
         <nav className={styles.index} aria-label="Páginas del álbum">
           <ul>
-            {album.pages.map((p) => {
-              const s = pageStats(p);
-              return (
-                <li key={p.id}>
-                  <button
-                    type="button"
-                    className={cx(styles.indexItem, p.id === pageId && styles.current)}
-                    aria-current={p.id === pageId ? 'page' : undefined}
-                    onClick={() => setParams({ page: p.id })}
-                  >
-                    <span className={styles.indexTitle}>{cleanTitle(p.titleEs)}</span>
-                    <span className={styles.indexCount}>
-                      {s.complete ? <Icon name="check" size={16} className={styles.done} /> : null}
-                      <span className="num">
-                        {s.obtained} de {s.total}
-                      </span>
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
+            {groupAlbumPages(album.pages).map((group) => (
+              <li key={group.label ?? 'extras'} className={styles.group}>
+                {group.label ? <p className={styles.groupLabel}>{group.label}</p> : null}
+                <ul>
+                  {group.items.map(({ page: p, label }) => {
+                    const s = pageStats(p);
+                    return (
+                      <li key={p.id}>
+                        <button
+                          type="button"
+                          className={cx(styles.indexItem, p.id === pageId && styles.current)}
+                          aria-current={p.id === pageId ? 'page' : undefined}
+                          aria-label={`${cleanTitle(p.titleEs)}, ${s.obtained} de ${s.total}`}
+                          onClick={() => setParams({ page: p.id })}
+                        >
+                          <span className={styles.indexTitle}>{label}</span>
+                          <span className={styles.indexCount}>
+                            {s.complete ? <Icon name="check" size={16} className={styles.done} /> : null}
+                            <span className="num" aria-hidden="true">
+                              {s.obtained} de {s.total}
+                            </span>
+                          </span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </li>
+            ))}
             <li>
               <Link href="/achievements?tab=badges" className={styles.indexItem}>
                 <span className={styles.indexTitle}>Insignias</span>

@@ -60,7 +60,7 @@ export function WeakSpot({ query, focusComponent, nextRoute }) {
                 </div>
                 <p>Aún no hay datos para señalar un punto débil. Termina un par de tareas y aquí verás dónde sumar más.</p>
                 <Button variant="secondary" href={nextRoute ?? '/practice'}>
-                  {nextRoute ? 'Empezar el plan de hoy' : 'Ir a Práctica'}
+                  {nextRoute ? 'Hacer la primera tarea' : 'Ir a Práctica'}
                 </Button>
               </>
             )}

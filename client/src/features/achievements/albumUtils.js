@@ -84,6 +84,26 @@ export function defaultPageId(album) {
   return (pages.find((p) => !pageStats(p).complete) ?? pages[0]).id;
 }
 
+/**
+ * Groups album pages by paper for the side index: "Reading y Use of English · Parte 1" becomes the group
+ * "Reading y Use of English" with the item "Parte 1". Pages without a dot (Teoría, Simulacros) share a headless group.
+ * @param {{ id: string, titleEs: string }[]} pages
+ * @returns {{ label: string|null, items: { page: object, label: string }[] }[]}
+ */
+export function groupAlbumPages(pages) {
+  const groups = [];
+  for (const page of pages) {
+    const [head, tail] = page.titleEs.includes(' · ') ? page.titleEs.split(' · ') : [null, page.titleEs];
+    let group = groups.find((g) => g.label === head);
+    if (!group) {
+      group = { label: head, items: [] };
+      groups.push(group);
+    }
+    group.items.push({ page, label: tail });
+  }
+  return groups;
+}
+
 /** Numbers flagged `isNew` (not yet seen), as a Set. */
 export function newNumbers(album) {
   const result = new Set();

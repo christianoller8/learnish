@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { badgeEntries, defaultPageId, filterBadges, findSticker, newNumbers, pageStats, partLabel, stickerProps, stripFor, taskRoute } from './albumUtils.js';
+import { badgeEntries, defaultPageId, filterBadges, findSticker, groupAlbumPages, newNumbers, pageStats, partLabel, stickerProps, stripFor, taskRoute } from './albumUtils.js';
 
 const page = (id, component, stickers) => ({ id, titleEs: id, component, stickers });
 const st = (number, taskId, extra = {}) => ({ number, taskId, title: `T${number}`, obtainedAt: null, score: null, maxScore: null, variant: 'reading', component: 'reading', isNew: false, ...extra });
@@ -72,6 +72,22 @@ describe('defaultPageId', () => {
     expect(defaultPageId(album)).toBe('rue.p2');
     expect(defaultPageId({ pages: [album.pages[0]] })).toBe('rue.p1');
     expect(defaultPageId({ pages: [] })).toBeNull();
+  });
+});
+
+describe('groupAlbumPages', () => {
+  it('groups pages by paper using the title before the middle dot and labels each with its part', () => {
+    const pages = [
+      { id: 'rue.p1', titleEs: 'Reading y Use of English · Parte 1' },
+      { id: 'rue.p2', titleEs: 'Reading y Use of English · Parte 2' },
+      { id: 'listening.p1', titleEs: 'Listening · Parte 1' },
+      { id: 'drill', titleEs: 'Teoría' },
+      { id: 'exam', titleEs: 'Simulacros' },
+    ];
+    const groups = groupAlbumPages(pages);
+    expect(groups.map((g) => g.label)).toEqual(['Reading y Use of English', 'Listening', null]);
+    expect(groups[0].items.map((i) => i.label)).toEqual(['Parte 1', 'Parte 2']);
+    expect(groups[2].items.map((i) => i.label)).toEqual(['Teoría', 'Simulacros']);
   });
 });
 

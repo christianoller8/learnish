@@ -19,7 +19,7 @@ export function trendSummary(days) {
   const before = ratio(days.slice(0, mid));
   const after = ratio(days.slice(mid));
   if (before == null || after == null) {
-    return { kind: 'none', points: 0, title: 'Aún no hay datos suficientes para ver tu tendencia' };
+    return { kind: 'none', points: 0, title: 'Aún no hay datos para ver tu tendencia' };
   }
   const points = Math.round((after - before) * 100);
   if (points === 0) return { kind: 'flat', points: 0, title: 'Tu acierto se mantiene estable' };

@@ -39,7 +39,7 @@ describe('ProgressPage', () => {
 
   it('writes the trend as the chart title', async () => {
     renderWithApp(<ProgressPage />, { api: makeApi(), route: '/progress' });
-    expect(await screen.findByRole('heading', { name: /Tu acierto (sube|baja|se mantiene)|Aún no hay datos suficientes/ })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: /Tu acierto (sube|baja|se mantiene)|Aún no hay datos para ver tu tendencia/ })).toBeInTheDocument();
   });
 
   it('filters the type table by component from ?component=', async () => {

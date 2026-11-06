@@ -18,7 +18,7 @@
 .count b {
   font-weight: 900;
 }
-.count span {
+.count > span {
   color: var(--color-text-2);
   font-size: 15px;
 }
