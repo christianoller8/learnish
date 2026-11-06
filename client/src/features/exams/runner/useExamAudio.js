@@ -14,7 +14,9 @@ const wait = (ms, signal) =>
 /**
  * Automatic audio of the Listening paper (ARCHITECTURE §8.13): plays the plan of `buildExamAudioPlan` one
  * segment after another with the gaps it defines, with no controls. When `enabled` goes false (pause) it stops
- * and, on resuming, starts again from the beginning of the segment it was in.
+ * and, on resuming, starts again from the beginning of the segment it was in (never after it finished). The
+ * effect depends on the content of the plan, not on its identity, and the voice and rate are read when each
+ * segment starts: changing them mid-play never restarts the current segment.
  *
  * @param {{ plan: ReturnType<typeof import('../logic.js').buildExamAudioPlan>, enabled: boolean, onSegment?: (segment: any, index: number) => void }} options
  * @returns {{ status: 'waiting'|'playing'|'gap'|'done'|'unavailable'|'error', segment: any|null, index: number, total: number, voices: ReturnType<typeof useVoices> }}
@@ -24,40 +26,49 @@ export function useExamAudio({ plan, enabled, onSegment }) {
   const [state, setState] = useState({ status: 'waiting', index: 0 });
   const position = useRef(0);
   const callback = useRef(onSegment);
+  const latest = useRef({ plan, picked: voices.picked, rate: voices.rate });
   useEffect(() => {
     callback.current = onSegment;
+    latest.current = { plan, picked: voices.picked, rate: voices.rate };
   });
+  const planKey = plan.map((s) => `${s.taskIndex}.${s.part}.${s.pass}.${s.label}.${s.gapAfterMs}`).join('|');
+  const total = plan.length;
   const player = useMemo(() => createSpeechPlayer({ onState: () => {} }), []);
   const unavailable = voices.ready && (!voices.supported || voices.picked.quality === 'none');
 
   useEffect(() => {
-    if (!enabled || !voices.ready || unavailable || plan.length === 0) return undefined;
+    if (!enabled || !voices.ready || unavailable || total === 0) return undefined;
     const controller = new AbortController();
     (async () => {
-      for (let i = position.current; i < plan.length; i += 1) {
+      for (let i = position.current; i < total; i += 1) {
+        const { plan: segments } = latest.current;
         if (controller.signal.aborted) return;
         position.current = i;
         setState({ status: 'playing', index: i });
-        callback.current?.(plan[i], i);
-        const result = await player.play(buildQueue(plan[i].turns, voices.picked, { rate: voices.rate }));
+        callback.current?.(segments[i], i);
+        const result = await player.play(buildQueue(segments[i].turns, latest.current.picked, { rate: latest.current.rate }));
         if (controller.signal.aborted || result === 'stopped') return;
         if (result === 'error') {
           setState({ status: 'error', index: i });
           return;
         }
-        if (plan[i].gapAfterMs > 0 && i < plan.length - 1) {
+        position.current = i + 1;
+        if (segments[i].gapAfterMs > 0 && i < total - 1) {
           setState({ status: 'gap', index: i });
-          await wait(plan[i].gapAfterMs, controller.signal);
+          await wait(segments[i].gapAfterMs, controller.signal);
         }
       }
-      if (!controller.signal.aborted) setState({ status: 'done', index: plan.length - 1 });
+      if (!controller.signal.aborted) {
+        position.current = total;
+        setState({ status: 'done', index: total - 1 });
+      }
     })();
     return () => {
       controller.abort();
       player.stop();
     };
-  }, [enabled, voices.ready, voices.picked, voices.rate, unavailable, plan, player]);
+  }, [enabled, voices.ready, unavailable, planKey, total, player]);
 
   const status = unavailable ? 'unavailable' : state.status;
-  return { status, segment: plan[state.index] ?? null, index: state.index, total: plan.length, voices };
+  return { status, segment: plan[state.index] ?? null, index: state.index, total, voices };
 }

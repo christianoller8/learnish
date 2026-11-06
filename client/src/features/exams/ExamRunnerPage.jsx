@@ -157,13 +157,8 @@ function Runner({ initial, exam }) {
 export default function ExamRunnerPage() {
   const [, route] = useRoute('/exams/session/:sessionId');
   const id = Number(route?.sessionId);
-  const [loaded, setLoaded] = useState(false);
-  // Once the session is loaded it is the runner's: invalidations must not read it again (the server settles timers on read).
-  const session = useExamSession(Number.isInteger(id) ? id : null, { enabled: !loaded });
-  const hasSession = Boolean(session.data);
-  useEffect(() => {
-    if (hasSession) setLoaded(true);
-  }, [hasSession]);
+  // Once loaded the session is the runner's: invalidations must not read it again (the server settles timers on read).
+  const session = useExamSession(Number.isInteger(id) ? id : null, { loadOnce: true });
   const exam = useExam(session.data?.session.examId);
   const showSkeleton = useSkeletonGate(session.isPending || exam.isPending);
   const error = session.error ?? exam.error;
