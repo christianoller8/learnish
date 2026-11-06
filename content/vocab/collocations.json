@@ -1,0 +1,457 @@
+{
+  "schemaVersion": 1,
+  "deck": "collocations",
+  "title": "Collocations",
+  "titleEs": "Colocaciones",
+  "descriptionEs": "Verbos y adjetivos que van juntos con ciertos sustantivos: make a decision, do homework, break a record. Son la base de la Parte 1.",
+  "cards": [
+    {
+      "id": "col-001",
+      "front": "___ a decision",
+      "back": "make",
+      "meaningEs": "tomar una decisión",
+      "example": "It took her a week to make a decision about the job.",
+      "notesEs": "Con 'decision' se usa 'make', no 'do' ni 'take'.",
+      "tags": [
+        "collocations"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "col-002",
+      "front": "___ a mistake",
+      "back": "make",
+      "meaningEs": "cometer un error",
+      "example": "Everyone makes a mistake now and then.",
+      "tags": [
+        "collocations"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "col-003",
+      "front": "___ an effort",
+      "back": "make",
+      "meaningEs": "esforzarse",
+      "example": "He made an effort to arrive on time.",
+      "tags": [
+        "collocations"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "col-004",
+      "front": "___ homework",
+      "back": "do",
+      "meaningEs": "hacer los deberes",
+      "example": "I usually do my homework after dinner.",
+      "notesEs": "Las tareas y trabajos se 'do'; las creaciones se 'make'.",
+      "tags": [
+        "collocations"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "col-005",
+      "front": "___ somebody a favour",
+      "back": "do",
+      "meaningEs": "hacerle un favor a alguien",
+      "example": "Could you do me a favour and post this letter?",
+      "tags": [
+        "collocations"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "col-006",
+      "front": "___ the shopping",
+      "back": "do",
+      "meaningEs": "hacer la compra",
+      "example": "My dad does the shopping on Saturdays.",
+      "tags": [
+        "collocations"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "col-007",
+      "front": "___ a risk",
+      "back": "take",
+      "meaningEs": "correr un riesgo",
+      "example": "She took a risk when she quit her job.",
+      "tags": [
+        "collocations"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "col-008",
+      "front": "___ place",
+      "back": "take",
+      "meaningEs": "tener lugar, celebrarse",
+      "example": "The concert will take place in the park.",
+      "notesEs": "'Take place' no se usa en pasiva.",
+      "tags": [
+        "collocations"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "col-009",
+      "front": "___ advantage of",
+      "back": "take",
+      "meaningEs": "aprovechar",
+      "example": "We took advantage of the good weather to go hiking.",
+      "tags": [
+        "collocations"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "col-010",
+      "front": "___ attention to",
+      "back": "pay",
+      "meaningEs": "prestar atención a",
+      "example": "Please pay attention to the instructions.",
+      "tags": [
+        "collocations"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "col-011",
+      "front": "___ a visit",
+      "back": "pay",
+      "meaningEs": "hacer una visita",
+      "example": "We paid a visit to my grandparents on Sunday.",
+      "tags": [
+        "collocations"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "col-012",
+      "front": "___ somebody a compliment",
+      "back": "pay",
+      "meaningEs": "hacerle un cumplido a alguien",
+      "example": "He paid her a compliment on her presentation.",
+      "tags": [
+        "collocations"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "col-013",
+      "front": "___ a break",
+      "back": "take",
+      "meaningEs": "hacer una pausa",
+      "example": "Let's take a break for ten minutes.",
+      "tags": [
+        "collocations"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "col-014",
+      "front": "___ a photo",
+      "back": "take",
+      "meaningEs": "hacer una foto",
+      "example": "Could you take a photo of us?",
+      "tags": [
+        "collocations"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "col-015",
+      "front": "___ a joke",
+      "back": "tell",
+      "meaningEs": "contar un chiste",
+      "example": "My uncle always tells the same joke at dinner.",
+      "tags": [
+        "collocations"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "col-016",
+      "front": "___ the truth",
+      "back": "tell",
+      "meaningEs": "decir la verdad",
+      "example": "You should always tell the truth.",
+      "tags": [
+        "collocations"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "col-017",
+      "front": "___ a lie",
+      "back": "tell",
+      "meaningEs": "decir una mentira",
+      "example": "She never tells a lie, even a small one.",
+      "tags": [
+        "collocations"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "col-018",
+      "front": "___ a secret",
+      "back": "keep",
+      "meaningEs": "guardar un secreto",
+      "example": "Can you keep a secret?",
+      "tags": [
+        "collocations"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "col-019",
+      "front": "___ a promise",
+      "back": "keep",
+      "meaningEs": "cumplir una promesa",
+      "example": "He kept his promise and came back the next day.",
+      "notesEs": "Lo contrario es 'break a promise'.",
+      "tags": [
+        "collocations"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "col-020",
+      "front": "___ in touch",
+      "back": "keep",
+      "meaningEs": "mantener el contacto",
+      "example": "We keep in touch by email.",
+      "tags": [
+        "collocations"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "col-021",
+      "front": "___ a chance",
+      "back": "take",
+      "meaningEs": "arriesgarse, aprovechar la ocasión",
+      "example": "I decided to take a chance and apply anyway.",
+      "tags": [
+        "collocations"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "col-022",
+      "front": "___ an exam",
+      "back": "take",
+      "meaningEs": "presentarse a un examen",
+      "example": "She is taking her final exam in June.",
+      "notesEs": "'Take an exam' no implica aprobarlo.",
+      "tags": [
+        "collocations"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "col-023",
+      "front": "heavy ___",
+      "back": "traffic; rain",
+      "meaningEs": "tráfico denso; lluvia fuerte",
+      "example": "We were late because of the heavy traffic.",
+      "notesEs": "No se dice 'strong rain' ni 'big traffic'.",
+      "tags": [
+        "collocations"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "col-024",
+      "front": "strong ___",
+      "back": "coffee; wind",
+      "meaningEs": "café fuerte; viento fuerte",
+      "example": "A strong wind blew the umbrella away.",
+      "tags": [
+        "collocations"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "col-025",
+      "front": "___ an aim",
+      "back": "achieve",
+      "meaningEs": "lograr un objetivo",
+      "example": "She worked hard to achieve her aim.",
+      "tags": [
+        "collocations"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "col-026",
+      "front": "___ a conclusion",
+      "back": "reach",
+      "meaningEs": "llegar a una conclusión",
+      "example": "After a long discussion, they reached a conclusion.",
+      "notesEs": "También se acepta 'come to a conclusion'.",
+      "tags": [
+        "collocations"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "col-027",
+      "front": "___ a living",
+      "back": "earn",
+      "meaningEs": "ganarse la vida",
+      "example": "He earns a living as a taxi driver.",
+      "tags": [
+        "collocations"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "col-028",
+      "front": "___ a profit",
+      "back": "make",
+      "meaningEs": "obtener beneficios",
+      "example": "The company made a profit for the first time.",
+      "tags": [
+        "collocations"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "col-029",
+      "front": "___ a speech",
+      "back": "give",
+      "meaningEs": "dar un discurso",
+      "example": "The mayor gave a speech at the opening.",
+      "tags": [
+        "collocations"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "col-030",
+      "front": "___ somebody a hand",
+      "back": "lend",
+      "meaningEs": "echar una mano",
+      "example": "Could you lend me a hand with these boxes?",
+      "tags": [
+        "collocations"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "col-031",
+      "front": "___ the rules",
+      "back": "break",
+      "meaningEs": "incumplir las normas",
+      "example": "Players who break the rules are sent off.",
+      "tags": [
+        "collocations"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "col-032",
+      "front": "___ the law",
+      "back": "break",
+      "meaningEs": "infringir la ley",
+      "example": "Driving without a licence breaks the law.",
+      "tags": [
+        "collocations"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "col-033",
+      "front": "___ a record",
+      "back": "break",
+      "meaningEs": "batir un récord",
+      "example": "She broke the world record in the 400 metres.",
+      "tags": [
+        "collocations"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "col-034",
+      "front": "___ a habit",
+      "back": "break",
+      "meaningEs": "dejar un hábito",
+      "example": "It is hard to break a habit like biting your nails.",
+      "tags": [
+        "collocations"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "col-035",
+      "front": "___ a meeting",
+      "back": "hold",
+      "meaningEs": "celebrar una reunión",
+      "example": "The committee will hold a meeting on Tuesday.",
+      "tags": [
+        "collocations"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "col-036",
+      "front": "___ a grudge",
+      "back": "hold",
+      "meaningEs": "guardar rencor",
+      "example": "She still holds a grudge against her old boss.",
+      "tags": [
+        "collocations"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "col-037",
+      "front": "___ a deadline",
+      "back": "meet",
+      "meaningEs": "cumplir un plazo",
+      "example": "We worked all night to meet the deadline.",
+      "tags": [
+        "collocations"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "col-038",
+      "front": "___ somebody's attention",
+      "back": "catch",
+      "meaningEs": "captar la atención de alguien",
+      "example": "The headline caught everyone's attention.",
+      "tags": [
+        "collocations"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "col-039",
+      "front": "___ a party",
+      "back": "throw",
+      "meaningEs": "dar una fiesta",
+      "example": "They threw a party to celebrate her birthday.",
+      "notesEs": "'Throw a party' es informal; 'give' o 'have' también se oyen.",
+      "tags": [
+        "collocations"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "col-040",
+      "front": "___ an interest in",
+      "back": "take",
+      "meaningEs": "interesarse por",
+      "example": "He has taken an interest in photography.",
+      "tags": [
+        "collocations"
+      ],
+      "difficulty": 2
+    }
+  ]
+}

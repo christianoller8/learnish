@@ -1,0 +1,698 @@
+{
+  "schemaVersion": 1,
+  "deck": "word-formation",
+  "title": "Word formation",
+  "titleEs": "Formación de palabras",
+  "descriptionEs": "Palabras raíz y sus derivados más frecuentes: sustantivos, adjetivos, adverbios, verbos y formas negativas. Base de la Parte 3.",
+  "cards": [
+    {
+      "id": "wf-001",
+      "front": "DECIDE (noun)",
+      "back": "decision",
+      "meaningEs": "decisión",
+      "example": "It was a difficult decision to make.",
+      "family": [
+        "decide",
+        "decision",
+        "decisive",
+        "indecisive"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "wf-002",
+      "front": "SUCCEED (adjective)",
+      "back": "successful",
+      "meaningEs": "exitoso",
+      "example": "She is a successful businesswoman.",
+      "family": [
+        "succeed",
+        "success",
+        "successful",
+        "unsuccessful"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "wf-003",
+      "front": "ACTIVE (noun)",
+      "back": "activity",
+      "meaningEs": "actividad",
+      "example": "Swimming is a popular outdoor activity.",
+      "family": [
+        "act",
+        "active",
+        "activity",
+        "inactive"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "wf-004",
+      "front": "HAPPY (noun)",
+      "back": "happiness",
+      "meaningEs": "felicidad",
+      "example": "Money does not always bring happiness.",
+      "family": [
+        "happy",
+        "happily",
+        "happiness",
+        "unhappy"
+      ],
+      "notesEs": "Se cambia la y por i antes de -ness.",
+      "tags": [
+        "word-formation"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "wf-005",
+      "front": "EMPLOY (person who employs)",
+      "back": "employer",
+      "meaningEs": "empleador",
+      "example": "My employer offers flexible hours.",
+      "family": [
+        "employ",
+        "employer",
+        "employee",
+        "employment"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "wf-006",
+      "front": "EMPLOY (negative noun)",
+      "back": "unemployment",
+      "meaningEs": "desempleo",
+      "example": "Unemployment has fallen this year.",
+      "family": [
+        "employ",
+        "employment",
+        "unemployment",
+        "unemployed"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "wf-007",
+      "front": "POSSIBLE (negative adjective)",
+      "back": "impossible",
+      "meaningEs": "imposible",
+      "example": "It is impossible to finish by Friday.",
+      "family": [
+        "possible",
+        "impossible",
+        "possibility",
+        "possibly"
+      ],
+      "notesEs": "El prefijo es im- ante p y m.",
+      "tags": [
+        "word-formation"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "wf-008",
+      "front": "RESPONSIBLE (noun)",
+      "back": "responsibility",
+      "meaningEs": "responsabilidad",
+      "example": "She takes her responsibilities seriously.",
+      "family": [
+        "responsible",
+        "responsibility",
+        "irresponsible",
+        "responsibly"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "wf-009",
+      "front": "PRODUCE (noun, process)",
+      "back": "production",
+      "meaningEs": "producción",
+      "example": "Production of the new model starts in May.",
+      "family": [
+        "produce",
+        "product",
+        "production",
+        "productive"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "wf-010",
+      "front": "CHOOSE (noun)",
+      "back": "choice",
+      "meaningEs": "elección",
+      "example": "You have a choice between tea and coffee.",
+      "family": [
+        "choose",
+        "choice",
+        "chosen",
+        "choosy"
+      ],
+      "notesEs": "Cambio interno: choose → choice.",
+      "tags": [
+        "word-formation"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "wf-011",
+      "front": "STRONG (noun)",
+      "back": "strength",
+      "meaningEs": "fuerza",
+      "example": "Strength and speed are both important.",
+      "family": [
+        "strong",
+        "strength",
+        "strengthen",
+        "strongly"
+      ],
+      "notesEs": "Cambio interno: strong → strength.",
+      "tags": [
+        "word-formation"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "wf-012",
+      "front": "LONG (noun)",
+      "back": "length",
+      "meaningEs": "longitud, duración",
+      "example": "The length of the film is three hours.",
+      "family": [
+        "long",
+        "length",
+        "lengthen",
+        "lengthy"
+      ],
+      "notesEs": "Cambio interno: long → length.",
+      "tags": [
+        "word-formation"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "wf-013",
+      "front": "DEEP (noun)",
+      "back": "depth",
+      "meaningEs": "profundidad",
+      "example": "The depth of the lake is 40 metres.",
+      "family": [
+        "deep",
+        "depth",
+        "deepen",
+        "deeply"
+      ],
+      "notesEs": "Cambio interno: deep → depth.",
+      "tags": [
+        "word-formation"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "wf-014",
+      "front": "PROUD (noun)",
+      "back": "pride",
+      "meaningEs": "orgullo",
+      "example": "She spoke of her son with great pride.",
+      "family": [
+        "proud",
+        "pride",
+        "proudly"
+      ],
+      "notesEs": "Cambio interno: proud → pride.",
+      "tags": [
+        "word-formation"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "wf-015",
+      "front": "BELIEVE (adjective, cannot be believed)",
+      "back": "unbelievable",
+      "meaningEs": "increíble",
+      "example": "The view from the top was unbelievable.",
+      "family": [
+        "believe",
+        "belief",
+        "believable",
+        "unbelievable"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "wf-016",
+      "front": "HELP (adjective)",
+      "back": "helpful",
+      "meaningEs": "servicial, útil",
+      "example": "The staff were very helpful.",
+      "family": [
+        "help",
+        "helpful",
+        "helpless",
+        "helpfully"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "wf-017",
+      "front": "CARE (adjective, negative)",
+      "back": "careless",
+      "meaningEs": "descuidado",
+      "example": "A careless mistake cost him the match.",
+      "family": [
+        "care",
+        "careful",
+        "careless",
+        "carefully"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "wf-018",
+      "front": "USE (adjective, without value)",
+      "back": "useless",
+      "meaningEs": "inútil",
+      "example": "The map was useless without a compass.",
+      "family": [
+        "use",
+        "useful",
+        "useless",
+        "user"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "wf-019",
+      "front": "DANGER (adjective)",
+      "back": "dangerous",
+      "meaningEs": "peligroso",
+      "example": "It is dangerous to swim here.",
+      "family": [
+        "danger",
+        "dangerous",
+        "endanger",
+        "dangerously"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "wf-020",
+      "front": "FAME (adjective)",
+      "back": "famous",
+      "meaningEs": "famoso",
+      "example": "The town is famous for its cheese.",
+      "family": [
+        "fame",
+        "famous",
+        "infamous"
+      ],
+      "notesEs": "Se pierde la e final de fame.",
+      "tags": [
+        "word-formation"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "wf-021",
+      "front": "TRADITION (adjective)",
+      "back": "traditional",
+      "meaningEs": "tradicional",
+      "example": "We had a traditional Sunday lunch.",
+      "family": [
+        "tradition",
+        "traditional",
+        "traditionally"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "wf-022",
+      "front": "ENVIRONMENT (adjective)",
+      "back": "environmental",
+      "meaningEs": "medioambiental",
+      "example": "Environmental problems affect us all.",
+      "family": [
+        "environment",
+        "environmental",
+        "environmentally"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "wf-023",
+      "front": "CRITICISE (noun)",
+      "back": "criticism",
+      "meaningEs": "crítica",
+      "example": "The film received a lot of criticism.",
+      "family": [
+        "critic",
+        "criticise",
+        "criticism",
+        "critical"
+      ],
+      "notesEs": "Cambio interno: criticise → criticism.",
+      "tags": [
+        "word-formation"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "wf-024",
+      "front": "ADVERTISE (noun)",
+      "back": "advertisement",
+      "meaningEs": "anuncio",
+      "example": "I saw an advertisement for the job online.",
+      "family": [
+        "advertise",
+        "advertisement",
+        "advertiser",
+        "advertising"
+      ],
+      "notesEs": "En conversación se abrevia 'advert' o 'ad'.",
+      "tags": [
+        "word-formation"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "wf-025",
+      "front": "ENJOY (adjective)",
+      "back": "enjoyable",
+      "meaningEs": "agradable, divertido",
+      "example": "It was a very enjoyable evening.",
+      "family": [
+        "enjoy",
+        "enjoyable",
+        "enjoyment",
+        "unenjoyable"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "wf-026",
+      "front": "PATIENT (noun)",
+      "back": "patience",
+      "meaningEs": "paciencia",
+      "example": "Teaching requires a lot of patience.",
+      "family": [
+        "patient",
+        "patience",
+        "impatient",
+        "patiently"
+      ],
+      "notesEs": "Cambio interno: -ent → -ence.",
+      "tags": [
+        "word-formation"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "wf-027",
+      "front": "DIFFERENT (noun)",
+      "back": "difference",
+      "meaningEs": "diferencia",
+      "example": "There is a big difference between the two.",
+      "family": [
+        "different",
+        "difference",
+        "differ",
+        "differently"
+      ],
+      "notesEs": "Cambio interno: -ent → -ence.",
+      "tags": [
+        "word-formation"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "wf-028",
+      "front": "IMPORTANT (noun)",
+      "back": "importance",
+      "meaningEs": "importancia",
+      "example": "Teachers stress the importance of revision.",
+      "family": [
+        "important",
+        "importance",
+        "importantly"
+      ],
+      "notesEs": "Cambio interno: -ant → -ance.",
+      "tags": [
+        "word-formation"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "wf-029",
+      "front": "SAFE (noun)",
+      "back": "safety",
+      "meaningEs": "seguridad",
+      "example": "Safety is our main concern.",
+      "family": [
+        "safe",
+        "safety",
+        "safely",
+        "unsafe"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "wf-030",
+      "front": "KNOW (noun)",
+      "back": "knowledge",
+      "meaningEs": "conocimiento",
+      "example": "Her knowledge of history is impressive.",
+      "family": [
+        "know",
+        "knowledge",
+        "knowledgeable",
+        "unknown"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "wf-031",
+      "front": "ENTER (noun)",
+      "back": "entrance",
+      "meaningEs": "entrada",
+      "example": "Meet me at the entrance of the museum.",
+      "family": [
+        "enter",
+        "entrance",
+        "entry"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "wf-032",
+      "front": "COMPETE (person)",
+      "back": "competitor",
+      "meaningEs": "competidor",
+      "example": "He is our main competitor in the market.",
+      "family": [
+        "compete",
+        "competitor",
+        "competition",
+        "competitive"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "wf-033",
+      "front": "ORGANISE (noun)",
+      "back": "organisation",
+      "meaningEs": "organización",
+      "example": "The organisation was excellent.",
+      "family": [
+        "organise",
+        "organisation",
+        "organiser",
+        "disorganised"
+      ],
+      "notesEs": "Ortografía británica: -isation.",
+      "tags": [
+        "word-formation"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "wf-034",
+      "front": "REAL (verb)",
+      "back": "realise",
+      "meaningEs": "darse cuenta",
+      "example": "I suddenly realised I had left my wallet.",
+      "family": [
+        "real",
+        "realise",
+        "really",
+        "reality"
+      ],
+      "notesEs": "Ortografía británica: -ise.",
+      "tags": [
+        "word-formation"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "wf-035",
+      "front": "BROAD (verb)",
+      "back": "broaden",
+      "meaningEs": "ampliar",
+      "example": "Travel can broaden your mind.",
+      "family": [
+        "broad",
+        "broaden",
+        "breadth",
+        "broadly"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "wf-036",
+      "front": "SIMPLE (verb)",
+      "back": "simplify",
+      "meaningEs": "simplificar",
+      "example": "The new form will simplify the process.",
+      "family": [
+        "simple",
+        "simplify",
+        "simplicity",
+        "simply"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "wf-037",
+      "front": "APPEAR (negative verb)",
+      "back": "disappear",
+      "meaningEs": "desaparecer",
+      "example": "The sun disappeared behind the clouds.",
+      "family": [
+        "appear",
+        "appearance",
+        "disappear",
+        "disappearance"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "wf-038",
+      "front": "HONEST (negative adjective)",
+      "back": "dishonest",
+      "meaningEs": "deshonesto",
+      "example": "It is dishonest to copy someone else's work.",
+      "family": [
+        "honest",
+        "honesty",
+        "dishonest",
+        "honestly"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "wf-039",
+      "front": "EXPECT (adverb, negative)",
+      "back": "unexpectedly",
+      "meaningEs": "inesperadamente",
+      "example": "The train arrived unexpectedly early.",
+      "family": [
+        "expect",
+        "expectation",
+        "unexpected",
+        "unexpectedly"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "wf-040",
+      "front": "ATTRACT (adjective)",
+      "back": "attractive",
+      "meaningEs": "atractivo",
+      "example": "The village is attractive to tourists.",
+      "family": [
+        "attract",
+        "attraction",
+        "attractive",
+        "unattractive"
+      ],
+      "tags": [
+        "word-formation"
+      ],
+      "difficulty": 1
+    }
+  ]
+}
