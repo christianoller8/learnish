@@ -28,7 +28,10 @@
         "until I came",
         "until I returned",
         "until I was",
-        "until getting"
+        "until getting",
+        "until arriving",
+        "until reaching",
+        "until returning"
       ],
       "chunks": [
         [
@@ -41,7 +44,10 @@
           "I came",
           "I returned",
           "I was",
-          "getting"
+          "getting",
+          "arriving",
+          "reaching",
+          "returning"
         ]
       ],
       "explanationEs": "'Only when' se transforma en una negación con 'until': 'I didn't realise ... until I got home'."
@@ -55,7 +61,10 @@
       "answers": [
         "too hot for me",
         "far too hot for me",
-        "much too hot for me"
+        "much too hot for me",
+        "too hot",
+        "far too hot",
+        "much too hot"
       ],
       "chunks": [
         [

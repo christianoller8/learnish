@@ -58,7 +58,9 @@
       "prompt": "She ___ me that the meeting was cancelled.",
       "answers": [
         "told",
-        "informed"
+        "informed",
+        "notified",
+        "advised"
       ],
       "explanationEs": "'Tell' (o 'inform') lleva persona como objeto. 'Say' no admite 'me' directamente."
     },

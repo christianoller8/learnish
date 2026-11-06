@@ -90,15 +90,20 @@
       "after": "when we got to the cinema.",
       "answers": [
         "had already started",
-        "had already begun"
+        "had already begun",
+        "had started already",
+        "had begun already"
       ],
       "chunks": [
         [
-          "had already"
+          "had already",
+          "had"
         ],
         [
           "started",
-          "begun"
+          "begun",
+          "started already",
+          "begun already"
         ]
       ],
       "explanationEs": "Hecho anterior a otro pasado: past perfect, con 'already' entre 'had' y el participio."

@@ -57,7 +57,8 @@
       "format": "gap",
       "prompt": "It's time you ___ to bed.",
       "answers": [
-        "went"
+        "went",
+        "got"
       ],
       "explanationEs": "Tras 'It's time + sujeto' va past simple, aunque se hable del presente."
     },

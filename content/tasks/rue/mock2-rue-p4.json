@@ -49,7 +49,10 @@
         "has every chance of",
         "has a high chance of",
         "has a great chance of",
-        "stands a strong chance of"
+        "stands a strong chance of",
+        "stands a great chance of",
+        "has a real chance of",
+        "stands a real chance of"
       ],
       "chunks": [
         [
@@ -59,7 +62,10 @@
           "has every",
           "has a high",
           "has a great",
-          "stands a strong"
+          "stands a strong",
+          "stands a great",
+          "has a real",
+          "stands a real"
         ],
         [
           "chance of"

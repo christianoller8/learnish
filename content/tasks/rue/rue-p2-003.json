@@ -34,7 +34,8 @@
       "answers": [
         "as",
         "because",
-        "since"
+        "since",
+        "for"
       ],
       "tags": [
         "linkers"
@@ -70,7 +71,8 @@
         "whilst",
         "but",
         "although",
-        "though"
+        "though",
+        "yet"
       ],
       "tags": [
         "linkers"

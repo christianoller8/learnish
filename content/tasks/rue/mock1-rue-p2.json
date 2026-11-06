@@ -16,7 +16,7 @@
   "text": [
     "Parents of teenagers often complain that their children never seem {{1}} get out of bed before midday at weekends, yet stay awake until the early hours. Scientists now believe that this is not laziness. During adolescence the body's internal clock shifts, {{2}} that teenagers feel sleepy later in the evening than either children or adults.",
     "Unfortunately, school timetables take no account {{3}} this change. In most countries, lessons begin early in the morning, which means that many teenagers are tired {{4}} the first class even starts. A number of studies have shown that students who get {{5}} sleep than they need find it harder to concentrate and are more likely to make mistakes.",
-    "Some schools have experimented with starting the day an hour or two later. The results have been encouraging: attendance went up, and students reported feeling happier and healthier. Not everyone is convinced, {{6}}. Critics argue that later starts would disturb family routines and make it difficult for parents to get to work. Even so, {{7}} the evidence continues to support the idea, more schools will soon follow. In the meantime, doctors recommend switching off screens an hour before bed, because screens give off a kind of light {{8}} can delay the release of the hormone that makes us sleepy."
+    "Some schools have experimented with starting the day an hour or two later. The results have been encouraging: attendance went up, and students reported feeling happier and healthier. Not everyone is convinced, {{6}}. Critics argue that later starts would disturb family routines and make it difficult for parents to get to work. Even so, as {{7}} as the evidence continues to support the idea, more schools will soon follow. In the meantime, doctors recommend switching off screens an hour before bed, because screens give off a kind of light {{8}} can delay the release of the hormone that makes us sleepy."
   ],
   "questions": [
     {
@@ -38,7 +38,7 @@
       "tags": [
         "linkers"
       ],
-      "explanationEs": "'So that' expresa resultado o finalidad: el reloj interno se desplaza y por eso los adolescentes tienen sueño más tarde."
+      "explanationEs": "'So that' (o 'such that', más formal) expresa resultado o finalidad: el reloj interno se desplaza y por eso los adolescentes tienen sueño más tarde."
     },
     {
       "n": 3,
@@ -84,17 +84,12 @@
     {
       "n": 7,
       "answers": [
-        "if",
-        "provided",
-        "providing",
-        "assuming",
-        "supposing",
-        "as"
+        "long"
       ],
       "tags": [
         "conditionals"
       ],
-      "explanationEs": "Se plantea una condición para el futuro: 'if' (o 'provided / providing / assuming') + presente simple, y 'will' en la otra parte."
+      "explanationEs": "'As long as' significa 'siempre que' y expresa una condición. Tras él se usa presente simple (continues) y 'will' en la otra parte."
     },
     {
       "n": 8,
