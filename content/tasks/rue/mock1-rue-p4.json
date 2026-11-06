@@ -25,7 +25,13 @@
         "until I got",
         "until I arrived",
         "until I reached",
-        "until I came"
+        "until I came",
+        "until I returned",
+        "until I was",
+        "until getting",
+        "until arriving",
+        "until reaching",
+        "until returning"
       ],
       "chunks": [
         [
@@ -35,7 +41,13 @@
           "I got",
           "I arrived",
           "I reached",
-          "I came"
+          "I came",
+          "I returned",
+          "I was",
+          "getting",
+          "arriving",
+          "reaching",
+          "returning"
         ]
       ],
       "explanationEs": "'Only when' se transforma en una negación con 'until': 'I didn't realise ... until I got home'."
@@ -49,7 +61,10 @@
       "answers": [
         "too hot for me",
         "far too hot for me",
-        "much too hot for me"
+        "much too hot for me",
+        "too hot",
+        "far too hot",
+        "much too hot"
       ],
       "chunks": [
         [
@@ -73,14 +88,16 @@
         "must be",
         "has to be",
         "needs to be",
-        "has got to be"
+        "has got to be",
+        "will have to be"
       ],
       "chunks": [
         [
           "must",
           "has to",
           "needs to",
-          "has got to"
+          "has got to",
+          "will have to"
         ],
         [
           "be"
@@ -99,7 +116,9 @@
         "suggested that we go",
         "suggested we go",
         "suggested we should go",
-        "suggested that we should go"
+        "suggested that we should go",
+        "suggested we could go",
+        "suggested that we could go"
       ],
       "chunks": [
         [
@@ -110,7 +129,9 @@
           "that we go",
           "we go",
           "we should go",
-          "that we should go"
+          "that we should go",
+          "we could go",
+          "that we could go"
         ]
       ],
       "explanationEs": "'Suggest' lleva gerundio o una subordinada con 'that we go / should go'. No se usa 'suggest to + infinitivo'."

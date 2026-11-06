@@ -42,7 +42,8 @@
       "after": "the tickets earlier.",
       "answers": [
         "wish I had bought",
-        "wish I'd bought"
+        "wish I'd bought",
+        "wish I had got"
       ],
       "chunks": [
         [
@@ -50,7 +51,8 @@
         ],
         [
           "I had bought",
-          "I'd bought"
+          "I'd bought",
+          "I had got"
         ]
       ],
       "explanationEs": "Para expresar arrepentimiento por el pasado se usa 'wish + past perfect': 'I wish I had bought ...'."
@@ -62,14 +64,16 @@
       "before": "The guard told the visitors",
       "after": "the paintings.",
       "answers": [
-        "not to touch"
+        "not to touch",
+        "to not touch"
       ],
       "chunks": [
         [
-          "not"
+          "not to",
+          "to not"
         ],
         [
-          "to touch"
+          "touch"
         ]
       ],
       "explanationEs": "En estilo indirecto, una orden negativa se expresa con 'tell + persona + not to + infinitivo'."
@@ -123,14 +127,16 @@
       "before": "She",
       "after": "on time.",
       "answers": [
-        "is bound to arrive"
+        "is bound to arrive",
+        "is bound to be"
       ],
       "chunks": [
         [
           "is bound"
         ],
         [
-          "to arrive"
+          "to arrive",
+          "to be"
         ]
       ],
       "explanationEs": "'Be bound to + infinitivo' expresa certeza sobre el futuro: es seguro que llegará."

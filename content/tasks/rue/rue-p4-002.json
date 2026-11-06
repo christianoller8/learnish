@@ -43,14 +43,16 @@
       "before": "We",
       "after": "repaired last week.",
       "answers": [
-        "had our car"
+        "had our car",
+        "had the car"
       ],
       "chunks": [
         [
           "had"
         ],
         [
-          "our car"
+          "our car",
+          "the car"
         ]
       ],
       "explanationEs": "Estructura causativa: 'have + objeto + participio' indica que alguien hace algo por nosotros: 'We had our car repaired'."
@@ -104,13 +106,23 @@
       "answers": [
         "easier than",
         "less difficult than",
-        "much easier than"
+        "much easier than",
+        "far easier than",
+        "a lot easier than",
+        "simpler than",
+        "less demanding than",
+        "less hard than"
       ],
       "chunks": [
         [
           "easier",
           "less difficult",
-          "much easier"
+          "much easier",
+          "far easier",
+          "a lot easier",
+          "simpler",
+          "less demanding",
+          "less hard"
         ],
         [
           "than"

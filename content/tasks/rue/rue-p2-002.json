@@ -42,7 +42,10 @@
     {
       "n": 3,
       "answers": [
-        "into"
+        "into",
+        "beyond",
+        "past",
+        "after"
       ],
       "tags": [
         "prepositions"
@@ -73,7 +76,8 @@
     {
       "n": 6,
       "answers": [
-        "others"
+        "others",
+        "some"
       ],
       "tags": [
         "pronouns"
@@ -83,7 +87,8 @@
     {
       "n": 7,
       "answers": [
-        "all"
+        "all",
+        "even"
       ],
       "tags": [
         "quantifiers"

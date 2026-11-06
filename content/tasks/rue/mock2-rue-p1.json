@@ -65,7 +65,7 @@
       "n": 4,
       "options": [
         "boost",
-        "bump",
+        "bunch",
         "bounce",
         "build"
       ],
@@ -73,13 +73,13 @@
       "tags": [
         "collocations"
       ],
-      "explanationEs": "'A welcome boost' es una colocación habitual: un impulso bienvenido. 'Bump' es un golpe o bulto, 'bounce' un rebote y 'build' no es un sustantivo en este contexto."
+      "explanationEs": "'A welcome boost' es una colocación habitual: un impulso bienvenido. 'Bunch' es un manojo, 'bounce' un rebote y 'build' no se usa como sustantivo en este contexto."
     },
     {
       "n": 5,
       "options": [
         "weight",
-        "load",
+        "task",
         "pressure",
         "burden"
       ],
@@ -87,7 +87,7 @@
       "tags": [
         "collocations"
       ],
-      "explanationEs": "'A heavy burden' es la colocación para una carga económica o moral. 'Weight' y 'load' suenan a peso físico, y 'pressure' no lleva 'a heavy' en este uso."
+      "explanationEs": "'A heavy burden' es la colocación para una carga económica o moral. 'Weight' suena a peso físico, 'a heavy task' no se dice para costes y 'pressure' no lleva 'a heavy' en este uso."
     },
     {
       "n": 6,

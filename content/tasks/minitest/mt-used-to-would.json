@@ -64,11 +64,11 @@
     {
       "n": 5,
       "format": "gap",
-      "prompt": "When we were students, we ___ stay up all night talking.",
+      "prompt": "There ___ to be a cinema on this corner, but it was demolished years ago.",
       "answers": [
-        "would"
+        "used"
       ],
-      "explanationEs": "Acción repetida en el pasado: 'would' vale. Con 'used' faltaría 'to'."
+      "explanationEs": "Estado del pasado que ya no es verdad: 'used to + infinitivo'. Como 'to' ya está escrito, falta 'used'. 'Would' no vale con estados."
     },
     {
       "n": 6,

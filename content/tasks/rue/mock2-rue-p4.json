@@ -46,20 +46,32 @@
         "has a good chance of",
         "stands a good chance of",
         "has a strong chance of",
-        "has every chance of"
+        "has every chance of",
+        "has a high chance of",
+        "has a great chance of",
+        "stands a strong chance of",
+        "stands a great chance of",
+        "has a real chance of",
+        "stands a real chance of"
       ],
       "chunks": [
         [
           "has a good",
           "stands a good",
           "has a strong",
-          "has every"
+          "has every",
+          "has a high",
+          "has a great",
+          "stands a strong",
+          "stands a great",
+          "has a real",
+          "stands a real"
         ],
         [
           "chance of"
         ]
       ],
-      "explanationEs": "'Have a good chance of + gerundio' expresa probabilidad. Después de 'of' siempre va un gerundio."
+      "explanationEs": "'Have a good chance of + gerundio' expresa probabilidad. Después de 'of' va un sustantivo o un gerundio."
     },
     {
       "n": 3,
@@ -69,7 +81,8 @@
       "after": "when it began to rain.",
       "answers": [
         "hardly left",
-        "hardly set off"
+        "hardly set off",
+        "hardly set out"
       ],
       "chunks": [
         [
@@ -77,7 +90,8 @@
         ],
         [
           "left",
-          "set off"
+          "set off",
+          "set out"
         ]
       ],
       "explanationEs": "'Hardly + past perfect ... when' expresa que una acción ocurre justo después de otra."
@@ -133,7 +147,9 @@
         "in case it should",
         "just in case it might",
         "just in case it should",
-        "in case it were to"
+        "in case it were to",
+        "in case of",
+        "just in case of"
       ],
       "chunks": [
         [
@@ -143,10 +159,11 @@
         [
           "it might",
           "it should",
-          "it were to"
+          "it were to",
+          "of"
         ]
       ],
-      "explanationEs": "'In case' introduce una precaución ante algo posible. Después se usa presente, o 'should / might' para mayor duda."
+      "explanationEs": "'In case' introduce una precaución ante algo posible. Después se usa presente, o 'should / might' para mayor duda. Con un sustantivo directo se dice 'in case of rain'."
     }
   ]
 }

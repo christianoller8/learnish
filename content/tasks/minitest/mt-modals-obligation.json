@@ -67,9 +67,10 @@
       "prompt": "Children aren't ___ to enter the building without an adult.",
       "answers": [
         "allowed",
-        "permitted"
+        "permitted",
+        "supposed"
       ],
-      "explanationEs": "'Be allowed to' expresa lo que las reglas permiten. En negativa, prohibición."
+      "explanationEs": "'Be allowed to' expresa lo que las reglas permiten; también vale 'permitted' y, de modo más suave, 'supposed to'."
     },
     {
       "n": 6,
@@ -110,12 +111,14 @@
       "after": "shouted at her.",
       "answers": [
         "shouldn't have",
-        "ought not to have"
+        "ought not to have",
+        "should never have"
       ],
       "chunks": [
         [
           "shouldn't",
-          "ought not to"
+          "ought not to",
+          "should never"
         ],
         [
           "have"

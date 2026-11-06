@@ -45,13 +45,17 @@
       "answers": [
         "am not used to",
         "am not yet used to",
-        "am still not used to"
+        "am still not used to",
+        "have not got used to",
+        "am still getting used to"
       ],
       "chunks": [
         [
           "am not",
           "am not yet",
-          "am still not"
+          "am still not",
+          "have not got",
+          "am still getting"
         ],
         [
           "used to"
@@ -67,7 +71,10 @@
       "after": "a picnic by the lake?",
       "answers": [
         "about having",
-        "about going on"
+        "about going on",
+        "about going for",
+        "about us having",
+        "about we have"
       ],
       "chunks": [
         [
@@ -75,7 +82,10 @@
         ],
         [
           "having",
-          "going on"
+          "going on",
+          "going for",
+          "us having",
+          "we have"
         ]
       ],
       "explanationEs": "'Why don't we ...?' y 'How about + gerundio?' sirven ambas para hacer una sugerencia."
@@ -128,7 +138,11 @@
       "answers": [
         "without the help of",
         "without help from",
-        "without any help from"
+        "without any help from",
+        "without the help from",
+        "without the assistance of",
+        "without the aid of",
+        "without the support of"
       ],
       "chunks": [
         [
@@ -137,7 +151,11 @@
         [
           "the help of",
           "help from",
-          "any help from"
+          "any help from",
+          "the help from",
+          "the assistance of",
+          "the aid of",
+          "the support of"
         ]
       ],
       "explanationEs": "'Only ... because he helped' se expresa con un condicional pasado y 'without the help of': sin su ayuda no habría aprobado."

@@ -26,7 +26,7 @@
       "id": "wf-002",
       "front": "SUCCEED (adjective)",
       "back": "successful",
-      "meaningEs": "exitoso",
+      "meaningEs": "de éxito",
       "example": "She is a successful businesswoman.",
       "family": [
         "succeed",
@@ -403,7 +403,7 @@
     },
     {
       "id": "wf-024",
-      "front": "ADVERTISE (noun)",
+      "front": "ADVERTISE (noun: a single announcement)",
       "back": "advertisement",
       "meaningEs": "anuncio",
       "example": "I saw an advertisement for the job online.",
@@ -525,7 +525,7 @@
     },
     {
       "id": "wf-031",
-      "front": "ENTER (noun)",
+      "front": "ENTER (noun: the place where you go in)",
       "back": "entrance",
       "meaningEs": "entrada",
       "example": "Meet me at the entrance of the museum.",

@@ -42,7 +42,7 @@
     {
       "n": 3,
       "format": "mcq",
-      "prompt": "I wish you ___ leaving your dirty plates in the sink.",
+      "prompt": "I wish you ___ leaving your dirty plates in the sink every day.",
       "options": [
         "stop",
         "would have stopped",
@@ -57,7 +57,8 @@
       "format": "gap",
       "prompt": "It's time you ___ to bed.",
       "answers": [
-        "went"
+        "went",
+        "got"
       ],
       "explanationEs": "Tras 'It's time + sujeto' va past simple, aunque se hable del presente."
     },
@@ -73,12 +74,12 @@
     {
       "n": 6,
       "format": "wordform",
-      "prompt": "I'd rather you ___ me the truth.",
+      "prompt": "I'd rather you ___ me the truth from now on.",
       "stem": "TELL",
       "answers": [
         "told"
       ],
-      "explanationEs": "'Would rather + otro sujeto' pide past simple: 'told'."
+      "explanationEs": "'Would rather + otro sujeto' pide past simple ('told') para el presente o el futuro."
     },
     {
       "n": 7,

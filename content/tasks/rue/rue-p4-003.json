@@ -90,7 +90,9 @@
         "who sat next to",
         "who was sitting next to",
         "who sat beside",
-        "who was sitting beside"
+        "who was sitting beside",
+        "who sat by",
+        "who was seated next to"
       ],
       "chunks": [
         [
@@ -100,7 +102,9 @@
           "sat next to",
           "was sitting next to",
           "sat beside",
-          "was sitting beside"
+          "was sitting beside",
+          "sat by",
+          "was seated next to"
         ]
       ],
       "explanationEs": "El participio 'sitting' se reescribe como oración de relativo con 'who': 'who sat / was sitting next to me'."
@@ -114,16 +118,21 @@
       "answers": [
         "wasn't big enough",
         "wasn't large enough",
-        "wasn't spacious enough"
+        "wasn't spacious enough",
+        "didn't have enough room",
+        "didn't have enough space"
       ],
       "chunks": [
         [
-          "wasn't"
+          "wasn't",
+          "didn't have"
         ],
         [
           "big enough",
           "large enough",
-          "spacious enough"
+          "spacious enough",
+          "enough room",
+          "enough space"
         ]
       ],
       "explanationEs": "'Too + adjetivo' equivale a 'not + adjetivo opuesto + enough'. Ojo: 'enough' va detrás del adjetivo."
@@ -136,6 +145,8 @@
       "after": "the doctor's advice.",
       "answers": [
         "should have followed",
+        "should have taken",
+        "should have listened to",
         "should not have ignored"
       ],
       "chunks": [
@@ -145,6 +156,8 @@
         ],
         [
           "followed",
+          "taken",
+          "listened to",
           "ignored"
         ]
       ],
