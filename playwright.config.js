@@ -28,6 +28,8 @@ export default defineConfig({
     baseURL: `http://127.0.0.1:${port}`,
     trace: 'retain-on-failure',
     locale: 'es-ES',
+    // A synthetic microphone for the Speaking recorder (no prompt, no real device).
+    launchOptions: { args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] },
   },
   webServer: {
     command: useMock ? 'node e2e/support/mock-server.mjs' : 'node --disable-warning=ExperimentalWarning server/src/main.js',

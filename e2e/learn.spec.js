@@ -228,6 +228,10 @@ test.describe('v2.1 learning flows', () => {
   });
 
   test.describe('Speaking with a fake microphone and no speech recognition', () => {
+    // playwright.config.js starts Edge with a synthetic audio device; this grants the permission so the recorder
+    // really starts without a prompt.
+    test.use({ permissions: ['microphone'] });
+
     test('manual transcript and simulated feedback with the fixed Pronunciation row', { tag: ['@v21', '@e2e', '@speaking', '@ai', '@R19'] }, async ({ page, request }) => {
       await enableAi(request);
       // No SpeechRecognition API: the manual mode is the way to a transcript.
@@ -261,8 +265,8 @@ test.describe('v2.1 learning flows', () => {
 
       await page.getByRole('button', { name: 'Feedback con IA' }).click();
       await expect(page.getByText('Grammar and Vocabulary').first()).toBeVisible({ timeout: 15_000 });
-      await expect(page.getByText('Pronunciation', { exact: true })).toBeVisible();
-      await expect(page.getByText(/no se evalúa a partir de un texto/)).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Pronunciation', exact: true })).toBeVisible();
+      await expect(page.getByText(/^Pronunciation: no se evalúa a partir de un texto/)).toBeVisible();
     });
   });
 
