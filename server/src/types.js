@@ -59,7 +59,8 @@
 
 /**
  * Seals the API key at rest. Synchronous; `decrypt` throws when the stored text cannot be opened (MEJORAS R16).
- * @typedef {{ name: 'plain'|'dpapi'|'aes-gcm', encrypt(plain: string): string, decrypt(stored: string): string }} SecretCipher
+ * `forName` (optional) returns the cipher called `name`, so a key is opened with the cipher that sealed it.
+ * @typedef {{ name: 'plain'|'dpapi'|'aes-gcm', encrypt(plain: string): string, decrypt(stored: string): string, forName?(name: string): SecretCipher | null }} SecretCipher
  */
 
 /**

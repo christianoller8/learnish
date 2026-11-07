@@ -94,4 +94,32 @@ describe('R16: the key at rest', () => {
     }
     expect(filesWithKey(dataDir)).toEqual([]);
   });
+
+  it('starts with a warning when the cipher cannot seal the key', async () => {
+    const dataDir = await v1Install('rest-broken');
+    const warnings = [];
+    const broken = { ...testCipher(), encrypt() { throw new Error('secret.key roto'); } };
+    const server = await startServer(options('rest-broken', { cipher: broken, log: { info() {}, warn: (m) => warnings.push(m), error() {} } }));
+    try {
+      expect((await fetch(`${server.url}/api/health`)).status).toBe(200);
+      expect(warnings.some((m) => m.includes('secret.key roto'))).toBe(true);
+    } finally {
+      await server.close();
+    }
+    expect(dataDir).toBeTruthy();
+  });
+
+  it('warns once when a stored key cannot be opened', async () => {
+    await v1Install('rest-warn');
+    await (await startServer(options('rest-warn', { cipher: testCipher() }))).close();
+    const warnings = [];
+    const server = await startServer(options('rest-warn', { cipher: testCipher(), log: { info() {}, warn: (m) => warnings.push(m), error() {} } }));
+    try {
+      await fetch(`${server.url}/api/settings/ai`);
+      await fetch(`${server.url}/api/settings/ai`);
+      expect(warnings.filter((m) => m.includes('No puedo abrir la clave'))).toHaveLength(1);
+    } finally {
+      await server.close();
+    }
+  });
 });

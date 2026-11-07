@@ -108,6 +108,29 @@ export function runSecretsContract(label, makeAdapters) {
         expect(other.secrets.getApiKeyMeta()).toMatchObject({ cipher: 'dpapi', readable: false });
       });
 
+      it('opens a key with the cipher named in its row when the cipher can look it up', () => {
+        const dpapi = createTestCipher('dpapi');
+        const aes = createTestCipher('aes-gcm');
+        const { adapters, reopen } = use({ cipher: dpapi });
+        adapters.secrets.setApiKey(KEY, 100);
+        // A later start whose DPAPI self-test failed: new keys would be sealed with AES, but the stored one is still DPAPI.
+        const flipped = reopen({ cipher: { ...aes, forName: (name) => ({ dpapi, 'aes-gcm': aes })[name] ?? null } });
+        expect(flipped.secrets.getApiKey()).toBe(KEY);
+        expect(flipped.secrets.getApiKeyMeta()).toMatchObject({ cipher: 'dpapi', readable: true });
+      });
+
+      it('does not cache a failed read', () => {
+        const cipher = createTestCipher();
+        const { adapters, reopen } = use({ cipher });
+        adapters.secrets.setApiKey(KEY, 100);
+        const fresh = reopen({ cipher });
+        cipher.failDecrypt = true;
+        expect(fresh.secrets.getApiKey()).toBeNull();
+        cipher.failDecrypt = false;
+        expect(fresh.secrets.getApiKey()).toBe(KEY);
+        expect(fresh.secrets.getApiKeyMeta().readable).toBe(true);
+      });
+
       it('reads a key stored in the clear whatever the configured cipher', () => {
         const { adapters, reopen } = use();
         adapters.secrets.setApiKey(KEY, 100);

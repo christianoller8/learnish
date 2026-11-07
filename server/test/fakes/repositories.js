@@ -180,13 +180,15 @@ export function createRepositories(state, clock, { cipher = plainCipher } = {}) 
     if (secretCache && secretCache.stored === row.value && secretCache.cipher === row.cipher) return secretCache.plain;
     let plain = null;
     if (row.cipher === 'plain') plain = row.value;
-    else if (row.cipher === cipher.name) {
+    else {
+      const sealer = cipher.forName ? cipher.forName(row.cipher) : cipher.name === row.cipher ? cipher : null;
       try {
-        plain = cipher.decrypt(row.value);
+        plain = sealer ? sealer.decrypt(row.value) : null;
       } catch {
         plain = null;
       }
     }
+    if (plain === null) return null; // only successes are cached
     secretCache = { stored: row.value, cipher: row.cipher, plain };
     return plain;
   };

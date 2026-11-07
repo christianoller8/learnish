@@ -29,17 +29,17 @@ export { extensionForMime } from './repositories/speaking.js';
  * with the same `code` / `message` / `details` fields is used.
  * @param {import('./driver.js').Db} db
  * `cipher` seals the API key at rest; it defaults to `plainCipher` (see cipher.js).
- * @param {{ clock: import('../../ports/clock.js').Clock, DomainError?: new (code: string, message: string, details?: object) => Error, cipher?: import('../../types.js').SecretCipher }} options
+ * @param {{ clock: import('../../ports/clock.js').Clock, DomainError?: new (code: string, message: string, details?: object) => Error, cipher?: import('../../types.js').SecretCipher, warn?: (message: string) => void }} options
  * @returns {import('../../types.js').Adapters}
  */
-export function createSqliteAdapters(db, { clock, DomainError, cipher = plainCipher }) {
+export function createSqliteAdapters(db, { clock, DomainError, cipher = plainCipher, warn }) {
   const errors = DomainError ? { DomainError } : {};
   return {
     uow: createUnitOfWork(db),
     kv: createKvRepository(db),
     content: createContentRepository(db),
     profile: createProfileRepository(db, { clock }),
-    secrets: createSecretRepository(db, { cipher }),
+    secrets: createSecretRepository(db, { cipher, ...(warn ? { warn } : {}) }),
     attempts: createAttemptRepository(db),
     theory: createTheoryProgressRepository(db),
     studyDays: createStudyDayRepository(db),

@@ -181,4 +181,32 @@ describe('createSecretCipher', () => {
     expect(createSecretCipher({ platform: 'win32', env: {}, dataDir: dir, execFileSync, warn }).name).toBe('aes-gcm');
     expect(warn).toHaveBeenCalled();
   });
+
+  it('is lazy: no self-test until something is sealed or the name is read', () => {
+    const execFileSync = vi.fn((file, args, options) => `${options.input.trim()}
+`);
+    const cipher = createSecretCipher({ platform: 'win32', env: {}, dataDir: dir, execFileSync });
+    expect(cipher.forName('dpapi').name).toBe('dpapi');
+    expect(execFileSync).not.toHaveBeenCalled();
+    cipher.encrypt(KEY);
+    cipher.encrypt(KEY);
+    expect(execFileSync).toHaveBeenCalledTimes(4); // the self-test (2 spawns) runs once, then one spawn per seal
+  });
+
+  it('opens a DPAPI key with DPAPI even when the self-test fell back to aes-gcm', () => {
+    const calls = [];
+    let fail = true;
+    const execFileSync = (file, args, options) => {
+      calls.push(1);
+      if (fail) throw new Error('slow powershell');
+      return `${options.input.trim()}
+`;
+    };
+    const cipher = createSecretCipher({ platform: 'win32', env: {}, dataDir: dir, execFileSync, warn: () => {} });
+    expect(cipher.name).toBe('aes-gcm');
+    fail = false;
+    const sealed = cipher.forName('dpapi').encrypt(KEY);
+    expect(cipher.forName('dpapi').decrypt(sealed)).toBe(KEY);
+    expect(cipher.forName('unknown')).toBeNull();
+  });
 });

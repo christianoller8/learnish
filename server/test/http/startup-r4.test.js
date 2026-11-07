@@ -39,18 +39,42 @@ describe('R4: the daily copy while the app stays open', () => {
 
   it('a failing tick does not take the server down', async () => {
     const clock = new FakeClock('2026-11-05T10:00:00');
-    const errors = [];
-    const server = await startServer(options('daily-error', { clock, cipher: plainCipher, log: { info() {}, warn() {}, error: (m) => errors.push(m) } }));
+    const warnings = [];
+    const server = await startServer(options('daily-error', { clock, cipher: plainCipher, log: { info() {}, warn: (m) => warnings.push(m), error() {} } }));
     try {
       rmSync(join(tmp, 'daily-error', 'backups'), { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
       clock.advanceDays(1);
       writeBlocker(join(tmp, 'daily-error', 'backups'));
       await server.dayTicker.tick();
-      expect(errors.some((m) => m.includes('Tarea diaria'))).toBe(true);
+      expect(warnings.some((m) => m.includes('copia diaria'))).toBe(true); // a failed copy is a warning, not a failed tick
       expect((await fetch(`${server.url}/api/health`)).status).toBe(200);
     } finally {
       await server.close();
     }
+  });
+});
+
+describe('one instance per data folder', () => {
+  it('refuses a second start on the same data and frees the lock on close', async () => {
+    const first = await startServer(options('lock', { cipher: plainCipher }));
+    await expect(startServer(options('lock', { cipher: plainCipher }))).rejects.toMatchObject({ code: 'LEARNISH_ALREADY_RUNNING' });
+    await first.close();
+    await (await startServer(options('lock', { cipher: plainCipher }))).close();
+  });
+
+  it('frees the lock when the start fails', async () => {
+    const blocker = await startServer(options('lock-fail', { cipher: plainCipher, port: 0 }));
+    const port = blocker.port;
+    await blocker.close();
+    const net = await import('node:net');
+    const busy = net.createServer().listen(port, '127.0.0.1');
+    await new Promise((done) => busy.once('listening', done));
+    try {
+      await expect(startServer(options('lock-fail', { cipher: plainCipher, port }))).rejects.toMatchObject({ code: 'EADDRINUSE' });
+    } finally {
+      busy.close();
+    }
+    await (await startServer(options('lock-fail', { cipher: plainCipher }))).close();
   });
 });
 
