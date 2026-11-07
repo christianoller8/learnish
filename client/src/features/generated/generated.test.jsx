@@ -60,7 +60,8 @@ describe('GeneratedListPage', () => {
     expect(api.deleteGeneratedTask).not.toHaveBeenCalled();
     await userEvent.click(within(dialog).getByRole('button', { name: 'Cancelar' }));
     expect(api.deleteGeneratedTask).not.toHaveBeenCalled();
-    await userEvent.click(screen.getByRole('button', { name: /^Borrar/ }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    await userEvent.click(screen.getAllByRole('button', { hidden: true }).find((b) => b.textContent.startsWith('Borrar')));
     await userEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Borrar ejercicio' }));
     await waitFor(() => expect(api.deleteGeneratedTask).toHaveBeenCalledWith('rue-p2-ai-0001'));
   });

@@ -6,6 +6,8 @@ import { AppPage } from './support/app.js';
 
 const daysFromNow = (days) => new Date(Date.now() + days * 86_400_000).toISOString().slice(0, 10);
 
+const API = { 'X-Learnish-Client': '1' };
+
 test.describe.configure({ mode: 'serial' });
 
 test.describe('Study', () => {
@@ -62,6 +64,15 @@ test.describe('Study', () => {
     await expect(page.getByLabel(/XP en esta sesión$/)).toHaveAttribute('aria-label', /^[1-9]\d* XP en esta sesión$/);
   });
 
+  test('a vocabulary card has an accessible pronunciation button', { tag: ['@high', '@e2e', '@flashcards', '@v21'] }, async ({ page }) => {
+    const app = new AppPage(page);
+    await app.goto('/flashcards');
+    await page.getByRole('link', { name: /^Estudiar \d+ tarjetas?$/ }).first().click();
+    // The audio itself depends on the voices of the machine; the button must exist either way.
+    await expect(page.getByRole('button', { name: 'Escuchar la pronunciación' })).toBeVisible();
+    await expect(page.getByText('para escuchar')).toBeVisible();
+  });
+
   test('marking a theory sheet as read', { tag: ['@critical', '@e2e', '@theory'] }, async ({ page }) => {
     const app = new AppPage(page);
     await app.goto('/theory/grammar-conditionals');
@@ -95,5 +106,66 @@ test.describe('Study', () => {
     await page.getByRole('tab', { name: 'Niveles' }).click();
     await expect(page.getByRole('list', { name: 'Niveles' }).getByRole('listitem')).toHaveCount(20);
     await expect(page.getByText('Estás aquí')).toBeVisible();
+  });
+
+  test('Progreso shows five weekly panels, the answer strip and the readiness card', { tag: ['@critical', '@e2e', '@progress', '@v21'] }, async ({ page, request }) => {
+    // Progreso hides everything until there is a first attempt: answer one task through the API.
+    const open = await request.post('/api/practice/sessions', { data: { taskId: 'rue-p2-001', mode: 'practice' }, headers: API });
+    const { session } = await open.json();
+    const answers = ['to', 'since', 'how', 'that', 'any', 'for', 'despite', 'whose'].map((text, i) => ({ questionId: `rue-p2-001.${i + 1}`, response: { text } }));
+    expect((await request.post(`/api/practice/sessions/${session.id}/answers`, { data: { answers }, headers: API })).ok()).toBe(true);
+    expect((await request.post(`/api/practice/sessions/${session.id}/finish`, { headers: API })).ok()).toBe(true);
+
+    const app = new AppPage(page);
+    await app.goto('/progress');
+    await expect(page.getByRole('heading', { name: '¿Llegas al examen?' })).toBeVisible();
+    await expect(page.getByText('Estimación orientativa', { exact: true }).first()).toBeVisible();
+    await expect(page.getByRole('list', { name: 'Acierto semanal por componente' }).getByRole('listitem')).toHaveCount(5);
+    await expect(page.getByRole('application', { name: /^Tira de \d+ respuestas? en primer intento/ })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /simulacro/i }).first()).toBeVisible();
+  });
+
+  test('Inicio and Logros list the three weekly challenges', { tag: ['@high', '@e2e', '@challenges', '@v21'] }, async ({ page }) => {
+    const app = new AppPage(page);
+    await app.goto('/');
+    const home = page.getByRole('region', { name: 'Retos de la semana' });
+    await expect(home.getByRole('listitem')).toHaveCount(3);
+    await expect(home.getByText(/^(Quedan \d+ días|Queda 1 día|Termina hoy)$/)).toBeVisible();
+
+    await app.goto('/achievements');
+    await page.getByRole('tab', { name: 'Retos' }).click();
+    await expect(page.getByRole('list', { name: 'Retos de esta semana' }).getByRole('listitem')).toHaveCount(3);
+  });
+
+  test('a generated task can be written, played without a sticker or statistics, and deleted', { tag: ['@critical', '@e2e', '@generated', '@v21'] }, async ({ page, request }) => {
+    const summaryBefore = await (await request.get('/api/progress/summary')).json();
+    const albumBefore = await (await request.get('/api/album')).json();
+
+    const app = new AppPage(page);
+    await app.goto('/practice/generated/new');
+    await page.getByRole('radio', { name: /Parte 2 · Cloze abierto/ }).check();
+    await page.getByRole('button', { name: 'Generar ejercicio' }).click();
+    await expect(page).toHaveURL(/#\/practice\/task\/rue-p2-ai-0001$/, { timeout: 20_000 });
+
+    // Play it through the API (the player UI belongs to another screen): it must give neither a sticker nor a first attempt.
+    const open = await request.post('/api/practice/sessions', { data: { taskId: 'rue-p2-ai-0001', mode: 'practice' }, headers: API });
+    expect(open.ok()).toBe(true);
+    const { session } = await open.json();
+    const answers = Array.from({ length: 8 }, (_, i) => ({ questionId: `rue-p2-ai-0001.${i + 1}`, response: { text: 'to' } }));
+    expect((await request.post(`/api/practice/sessions/${session.id}/answers`, { data: { answers }, headers: API })).ok()).toBe(true);
+    const done = await (await request.post(`/api/practice/sessions/${session.id}/finish`, { headers: API })).json();
+    expect(done.rewards.sticker).toBeNull();
+
+    const summaryAfter = await (await request.get('/api/progress/summary')).json();
+    const albumAfter = await (await request.get('/api/album')).json();
+    expect(summaryAfter.totals.firstAttempts).toBe(summaryBefore.totals.firstAttempts);
+    expect(albumAfter.obtained).toBe(albumBefore.obtained);
+
+    await app.goto('/practice/generated');
+    const card = page.getByRole('article').filter({ hasText: 'Generado por IA · sin revisar' }).first();
+    await expect(card).toBeVisible();
+    await card.getByRole('button', { name: /^Borrar/ }).click();
+    await page.getByRole('dialog').getByRole('button', { name: 'Borrar ejercicio' }).click();
+    await expect(page.getByText('Aún no has generado ejercicios')).toBeVisible();
   });
 });
