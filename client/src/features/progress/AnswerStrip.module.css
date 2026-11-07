@@ -6,6 +6,28 @@
   flex-wrap: wrap;
   gap: var(--space-2);
 }
+.all {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--color-line-strong);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text);
+  cursor: pointer;
+}
+.all:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.allOn {
+  box-shadow: inset 0 0 0 2px var(--color-text);
+}
 .sum {
   display: flex;
   flex-wrap: wrap;

@@ -47,7 +47,9 @@ export function AnswerStrip({ items, component, onComponent }) {
   return (
     <div className={styles.wrap}>
       <div className={styles.filters} role="group" aria-label="Componente de la tira">
-        <ComponentChip component="reading" label="Todos" selected={component == null} onClick={() => onComponent(null)} className={styles.allChip} />
+        <button type="button" className={cx(styles.all, component == null && styles.allOn)} aria-pressed={component == null} onClick={() => onComponent(null)}>
+          Todos
+        </button>
         {STRIP_COMPONENTS.map((id) => (
           <ComponentChip key={id} component={id} selected={component === id} onClick={() => onComponent(component === id ? null : id)} />
         ))}

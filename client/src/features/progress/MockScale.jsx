@@ -35,7 +35,7 @@ export function MockScale({ mocks }) {
           <li key={m.sessionId} className={styles.row} style={{ '--i': i }}>
             <span className={styles.when}>
               {formatShortDate(dayKey(new Date(m.finishedAt)))}
-              <small>{m.examId}</small>
+              <small>{m.examTitle ?? m.examId}</small>
             </span>
             <span className={styles.track} aria-hidden="true">
               <span className={styles.marker} style={{ left: `${scalePosition(m.overall) * 100}%` }} />

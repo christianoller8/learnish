@@ -10,7 +10,7 @@ import { MOCK_AXIS, mockAxisLines, mockTrendPoints, mockTrendTitle } from './cha
 import { cambridgeBand, segmentPath } from './progressUtils.js';
 import styles from './MockTrend.module.css';
 
-const HEIGHT = 260;
+const HEIGHT = 230;
 const PADDING = { top: 14, right: 16, bottom: 32, left: 44 };
 
 const dateOf = (ms) => formatShortDate(dayKey(new Date(ms))).replace(/^\p{L}+,\s/u, '');
@@ -137,7 +137,14 @@ export function MockTrend({ mocks }) {
           </div>
 
           <div className={styles.foot}>
-            {present.length > 0 ? <Switch checked={byComponent} onChange={setByComponent} label="Ver por componente" /> : <span />}
+            {present.length > 0 ? (
+              <span className={styles.toggle}>
+                <Switch checked={byComponent} onChange={setByComponent} label="Ver por componente" />
+                <span aria-hidden="true">Ver por componente</span>
+              </span>
+            ) : (
+              <span />
+            )}
             <Button size="sm" variant="ghost" icon={table ? 'eye-off' : 'eye'} aria-expanded={table} aria-controls={tableId} onClick={() => setTable((v) => !v)}>
               {table ? 'Ocultar tabla' : 'Ver como tabla'}
             </Button>
