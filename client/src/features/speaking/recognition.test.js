@@ -88,6 +88,7 @@ function fakeCtor() {
     }
     abort() {
       this.stopped += 1;
+      this.aborted = (this.aborted ?? 0) + 1;
     }
   }
   return { Ctor: FakeRecognition, instances };
@@ -155,6 +156,35 @@ describe('createRecognition', () => {
     const recognition = createRecognition({ Ctor, onEvent });
     recognition.start();
     recognition.stop();
+    vi.advanceTimersByTime(2000);
+    expect(onEvent).toHaveBeenLastCalledWith({ type: 'stop' });
+    vi.useRealTimers();
+  });
+
+  it('aborts the browser session and detaches its handlers when the grace period runs out', () => {
+    vi.useFakeTimers();
+    const { Ctor, instances } = fakeCtor();
+    const recognition = createRecognition({ Ctor, onEvent: vi.fn() });
+    recognition.start();
+    recognition.stop();
+    vi.advanceTimersByTime(2000);
+    expect(instances[0].aborted).toBe(1);
+    expect(instances[0].onresult).toBeNull();
+    expect(instances[0].onerror).toBeNull();
+    expect(instances[0].onend).toBeNull();
+    vi.useRealTimers();
+  });
+
+  it('still reports the stop when the browser throws on stop()', () => {
+    vi.useFakeTimers();
+    const { Ctor, instances } = fakeCtor();
+    const onEvent = vi.fn();
+    const recognition = createRecognition({ Ctor, onEvent });
+    recognition.start();
+    instances[0].stop = () => {
+      throw new Error('InvalidStateError');
+    };
+    expect(() => recognition.stop()).not.toThrow();
     vi.advanceTimersByTime(2000);
     expect(onEvent).toHaveBeenLastCalledWith({ type: 'stop' });
     vi.useRealTimers();

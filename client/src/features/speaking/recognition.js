@@ -80,7 +80,7 @@ export function getRecognitionCtor() {
   return globalThis.SpeechRecognition ?? globalThis.webkitSpeechRecognition ?? null;
 }
 
-const STOP_GRACE_MS = 1500;
+const STOP_GRACE_MS = 2000;
 const MAX_EMPTY_RESTARTS = 8;
 
 /**
@@ -163,13 +163,24 @@ export function createRecognition({ Ctor = getRecognitionCtor(), lang = 'en-GB',
     stop() {
       if (!current) return;
       wanted = false;
-      current.stop();
+      try {
+        current.stop();
+      } catch {
+        /* InvalidStateError: the grace timer still closes the take */
+      }
       clearTimeout(stopTimer);
       stopTimer = setTimeout(() => {
         if (current) {
           const recognition = current;
           current = null;
           recognition.onend = null;
+          recognition.onresult = null;
+          recognition.onerror = null;
+          try {
+            recognition.abort?.();
+          } catch {
+            /* already closed */
+          }
           onEvent({ type: 'stop' });
         }
       }, STOP_GRACE_MS);
