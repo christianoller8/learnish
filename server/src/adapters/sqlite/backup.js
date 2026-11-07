@@ -50,3 +50,39 @@ export function backupDatabase({ db, dir, label, today, keep = 7, now = Date.now
   prune(dir, PRE_MIGRATION_PATTERN, keep);
   return target;
 }
+
+/**
+ * Removes the Anthropic key from every backup that still holds it in the clear (MEJORAS R16): copies made before
+ * v2.1 (no `cipher` column, which includes the `pre-migration-v1-...` copy) and any row with `cipher = 'plain'`.
+ * The row is deleted, the file is vacuumed and switched back to a single file (no `-wal`). Backups with an encrypted
+ * key or no key are not touched. A file that cannot be opened is reported to `onError` and skipped.
+ * @param {{ dir: string, openDatabase: (options: { filename: string }) => Promise<import('./driver.js').Db>, onError?: (file: string, error: Error) => void }} options
+ * @returns {Promise<string[]>} the files that were scrubbed
+ */
+export async function scrubBackupSecrets({ dir, openDatabase, onError = () => {} }) {
+  if (!existsSync(dir)) return [];
+  const scrubbed = [];
+  for (const name of readdirSync(dir).filter((entry) => entry.endsWith('.db')).sort()) {
+    const filename = join(dir, name);
+    let db = null;
+    try {
+      db = await openDatabase({ filename });
+      const columns = db.prepare('PRAGMA table_info(app_secret)').all().map((column) => column.name);
+      if (columns.length > 0) {
+        const where = columns.includes('cipher') ? " WHERE cipher = 'plain'" : '';
+        if (db.prepare(`SELECT COUNT(*) AS n FROM app_secret${where}`).get().n > 0) {
+          db.exec('DELETE FROM app_secret');
+          db.exec('VACUUM');
+          db.exec('PRAGMA journal_mode = DELETE');
+          scrubbed.push(filename);
+        }
+      }
+    } catch (error) {
+      onError(filename, error);
+    } finally {
+      db?.close();
+    }
+    if (scrubbed.at(-1) === filename) for (const suffix of ['-wal', '-shm']) rmSync(`${filename}${suffix}`, { force: true });
+  }
+  return scrubbed;
+}

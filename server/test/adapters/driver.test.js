@@ -33,6 +33,10 @@ describe.each(drivers)('sqlite driver (%s)', (driver) => {
     expect(db.prepare('PRAGMA synchronous').get().synchronous).toBe(1);
   });
 
+  it('overwrites deleted content with zeros (secure_delete) so a removed secret does not linger', async () => {
+    expect((await open(driver)).prepare('PRAGMA secure_delete').get().secure_delete).toBe(1);
+  });
+
   it('runs, gets and alls with named parameters', async () => {
     const db = await open(driver);
     db.exec('CREATE TABLE t (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, flag INTEGER, note TEXT)');
