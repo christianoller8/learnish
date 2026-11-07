@@ -1,8 +1,10 @@
 // Common log of AI calls and the cached explanations over SQLite (MEJORAS §2.2 tables ai_call, ai_explanation).
+import { TIMEOUT_BILLED_FEATURES } from '../../../domain/ai-billing.js';
 
 /**
  * Failed calls that still cost money: the model answered but the answer was refused or unusable, or the call timed out
- * (or expired while pending) and Anthropic may have charged it. AI_TIMEOUT is only ever stored by the service.
+ * (or expired while pending) and Anthropic may have charged it. AI_TIMEOUT is stored by the service and by
+ * `expirePending` only for the features in TIMEOUT_BILLED_FEATURES.
  */
 const BILLED = "(status IN ('pending','ok') OR (status = 'error' AND error_code IN ('AI_REFUSED','AI_BAD_RESPONSE','AI_TIMEOUT')))";
 
@@ -41,8 +43,12 @@ export function createAiUsageRepository(db) {
     },
 
     expirePending({ olderThan, finishedAt }) {
+      // A lost call of a feature whose timeout is billed becomes AI_TIMEOUT; any other (explain) was never charged by the service: AI_UNAVAILABLE.
+      const billed = TIMEOUT_BILLED_FEATURES.map((f) => `'${f}'`).join(',');
       return db.prepare(
-        "UPDATE ai_call SET status = 'error', error_code = 'AI_TIMEOUT', finished_at = @finishedAt WHERE status = 'pending' AND requested_at < @olderThan",
+        `UPDATE ai_call SET status = 'error', finished_at = @finishedAt,
+           error_code = CASE WHEN feature IN (${billed}) THEN 'AI_TIMEOUT' ELSE 'AI_UNAVAILABLE' END
+         WHERE status = 'pending' AND requested_at < @olderThan`,
       ).run({ olderThan, finishedAt }).changes;
     },
 

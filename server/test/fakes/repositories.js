@@ -1,5 +1,6 @@
 // In-memory implementations of the synchronous ports (ARCHITECTURE §3.2). Everything lives in one
 // plain `state` object so a transaction can snapshot and restore it.
+import { timeoutIsBilled } from '../../src/domain/ai-billing.js';
 import { DomainError } from '../../src/domain/errors.js';
 import { countWords, normalize } from '../../src/domain/text.js';
 import { plainCipher } from '../../src/adapters/sqlite/cipher.js';
@@ -769,7 +770,7 @@ export function createRepositories(state, clock, { cipher = plainCipher } = {}) 
     hasPending: (feature, sinceAt) => state.aiCalls.some((c) => c.feature === feature && c.status === 'pending' && c.requestedAt >= sinceAt),
     expirePending({ olderThan, finishedAt }) {
       const stale = state.aiCalls.filter((c) => c.status === 'pending' && c.requestedAt < olderThan);
-      for (const c of stale) Object.assign(c, { status: 'error', errorCode: 'AI_TIMEOUT', finishedAt });
+      for (const c of stale) Object.assign(c, { status: 'error', errorCode: timeoutIsBilled(c.feature) ? 'AI_TIMEOUT' : 'AI_UNAVAILABLE', finishedAt });
       return stale.length;
     },
     usageForDay(day) {

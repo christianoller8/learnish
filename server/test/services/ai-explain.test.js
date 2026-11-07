@@ -217,7 +217,7 @@ describe('explain: the ai_call log', () => {
     expect(env.adapters.aiUsage.getExplanation('rue-p2-001.1', 'text:zzz')).toBeNull();
   });
 
-  it('turns calls left pending by a stopped server into errors that still count (they may have been charged)', async () => {
+  it('turns an explain left pending by a stopped server into an error that is not billed (only the generation features bill a lost call)', async () => {
     const env = aiEnv();
     const attemptId = wrongAttempt(env);
     env.adapters.aiUsage.insertCall({ feature: 'explain', dayKey: DAY, model: 'claude-haiku-5-5', requestedAt: env.clock.now() - 11 * 60_000 });
@@ -225,7 +225,7 @@ describe('explain: the ai_call log', () => {
     await env.services.aiStudy.explain(attemptId);
     expect(env.adapters.aiUsage.usageForDay(DAY)[0]).toMatchObject({ calls: 2 });
     expect(env.adapters.aiUsage.hasPending('explain', 0)).toBe(false);
-    expect(env.adapters.aiUsage.countBilledForDay('explain', DAY)).toBe(2);
+    expect(env.adapters.aiUsage.countBilledForDay('explain', DAY)).toBe(1); // only the call that answered
   });
 });
 

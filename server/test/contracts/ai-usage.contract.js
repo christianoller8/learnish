@@ -91,17 +91,26 @@ export function runAiUsageContract(label, makeAdapters) {
         expect(aiUsage.hasPending('explain', 0)).toBe(false);
       });
 
-      it('expires old pending calls as AI_TIMEOUT without touching finished or newer ones', () => {
+      it('expires old pending calls without touching finished or newer ones', () => {
         const { aiUsage } = use().adapters;
-        aiUsage.insertCall(call({ requestedAt: 100 }));
-        aiUsage.insertCall(call({ requestedAt: 200 }));
-        aiUsage.finishCall(aiUsage.insertCall(call({ requestedAt: 50 })), { status: 'ok', finishedAt: 60 });
+        aiUsage.insertCall(call({ feature: 'generate', model: 'claude-opus-5-5', requestedAt: 100 }));
+        aiUsage.insertCall(call({ feature: 'generate', model: 'claude-opus-5-5', requestedAt: 200 }));
+        aiUsage.finishCall(aiUsage.insertCall(call({ feature: 'generate', model: 'claude-opus-5-5', requestedAt: 50 })), { status: 'ok', finishedAt: 60 });
         expect(aiUsage.expirePending({ olderThan: 150, finishedAt: 500 })).toBe(1);
-        expect(aiUsage.hasPending('explain', 0)).toBe(true); // the one at 200
+        expect(aiUsage.hasPending('generate', 0)).toBe(true); // the one at 200
         expect(aiUsage.expirePending({ olderThan: Number.MAX_SAFE_INTEGER, finishedAt: 600 })).toBe(1);
-        expect(aiUsage.hasPending('explain', 0)).toBe(false);
-        // an expired call may have been charged, so it still counts against the cap, like the finished one
-        expect(aiUsage.countBilledForDay('explain', day(1))).toBe(3);
+        expect(aiUsage.hasPending('generate', 0)).toBe(false);
+        // an expired generate may have been charged, so it still counts against the cap, like the finished one
+        expect(aiUsage.countBilledForDay('generate', day(1))).toBe(3);
+      });
+
+      it('expires a lost call as billed AI_TIMEOUT only for the features whose timeout is billed', () => {
+        const { aiUsage } = use().adapters;
+        const models = { explain: 'claude-haiku-5-5', generate: 'claude-opus-5-5', generate_repair: 'claude-opus-5-5', speaking: 'claude-opus-5-5' };
+        for (const [feature, model] of Object.entries(models)) aiUsage.insertCall(call({ feature, model }));
+        expect(aiUsage.expirePending({ olderThan: Number.MAX_SAFE_INTEGER, finishedAt: 2000 })).toBe(4);
+        expect(aiUsage.countBilledForDay('explain', day(1))).toBe(0); // AI_UNAVAILABLE: never charged by the service
+        for (const feature of ['generate', 'generate_repair', 'speaking']) expect(aiUsage.countBilledForDay(feature, day(1))).toBe(1);
       });
     });
 

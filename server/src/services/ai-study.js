@@ -5,6 +5,7 @@ import { AI_LIMITS, AI_MODELS } from '../config.js';
 import { GENERATION_TYPES } from '../content-schema/generation.js';
 import { projectContent } from '../content-schema/project.js';
 import { validateContent } from '../content-schema/validate.js';
+import { timeoutIsBilled } from '../domain/ai-billing.js';
 import { DomainError } from '../domain/errors.js';
 import { buildExplainInput, keyHash, responseKey, trimToSentence } from '../domain/explain.js';
 import { assembleTask, generatedId, generatedPath } from '../domain/generation.js';
@@ -25,8 +26,6 @@ const MAX_SHOWN_ISSUES = 5;
  * most once (generate: none), and each try can repeat once more without the fallback beta (adapters/anthropic/client.js).
  */
 const GENERATION_WINDOW_MS = AI_PENDING_TIMEOUT_MS;
-/** Features whose timeouts count against the daily cap: the model may have worked (and been charged) until the cut. */
-const TIMEOUT_IS_BILLED = new Set(['generate', 'generate_repair', 'speaking']);
 const MAX_TRANSCRIPT = 5000;
 const MIN_FEEDBACK_WORDS = 20;
 const MAX_FEEDBACK_TAKES = 8;
@@ -103,7 +102,7 @@ export function createAiStudyService({ adapters, clock, ai, gamification, config
       const usage = error?.usage;
       aiUsage.finishCall(callId, {
         status: 'error',
-        errorCode: error?.timedOut === true && TIMEOUT_IS_BILLED.has(feature) ? 'AI_TIMEOUT' : code,
+        errorCode: error?.timedOut === true && timeoutIsBilled(feature) ? 'AI_TIMEOUT' : code,
         ...(usage ? { inputTokens: usage.inputTokens, outputTokens: usage.outputTokens, cacheReadTokens: usage.cacheReadTokens ?? 0, cacheWriteTokens: usage.cacheWriteTokens ?? 0 } : {}),
         finishedAt: clock.now(),
       });
