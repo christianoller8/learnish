@@ -13,12 +13,13 @@ import { AiError, DomainError } from './domain/errors.js';
 import { buildApp, loggerOptions } from './http/app.js';
 import { startLegacyBridge } from './legacy-bridge/index.js';
 import { createServices } from './services/index.js';
+import { createDayTicker } from './scheduler.js';
 import { installShutdown } from './shutdown.js';
 
 /**
  * Starts LEARNISH: database, content, services, HTTP server and (when it applies) the migration bridge.
- * @param {Parameters<typeof loadConfig>[0] & { clock?: object, logger?: object|boolean, bridge?: object|false, cipher?: import('./types.js').SecretCipher }} [options]
- * @returns {Promise<{ app: import('fastify').FastifyInstance, url: string, port: number, config: object, contentReport: object, bridge: object|null, driver: string, adapters: object, close: () => Promise<void> }>}
+ * @param {Parameters<typeof loadConfig>[0] & { clock?: object, logger?: object|boolean, bridge?: object|false, cipher?: import('./types.js').SecretCipher, tickIntervalMs?: number }} [options]
+ * @returns {Promise<{ app: import('fastify').FastifyInstance, url: string, port: number, config: object, contentReport: object, bridge: object|null, driver: string, adapters: object, dayTicker: ReturnType<typeof createDayTicker>, close: () => Promise<void> }>}
  */
 export async function startServer(options = {}) {
   const config = loadConfig(options);
@@ -72,6 +73,23 @@ export async function startServer(options = {}) {
     config: { aiModel: AI_MODEL, aiModels: AI_MODELS, aiLimits: AI_LIMITS, aiFake: config.aiFake, version: config.version, sqliteDriver: driver },
     contentReport,
   });
+  // A protector can only be spent on a day that is already over: settle once now and again on every day change (R11).
+  const settle = (day) => services.gamification.settleStreak(day);
+  try {
+    settle(today);
+  } catch (error) {
+    log.error(`No he podido ajustar la racha: ${error.message}`);
+  }
+  // R4: the daily copy also happens when the app stays open across midnight (the copy is idempotent per day).
+  const dayTicker = createDayTicker({
+    clock,
+    intervalMs: options.tickIntervalMs,
+    onTick: (day) => {
+      backupDatabase({ db, dir: dirs.backups, label: 'daily', today: day });
+      settle(day);
+    },
+    onError: (error) => log.error(`Tarea diaria fallida: ${error.message}`),
+  });
   const app = await buildApp({ services, config, logger: options.logger ?? false });
   await app.listen({ host: HOST, port: config.port });
   config.port = app.server.address().port;
@@ -79,16 +97,19 @@ export async function startServer(options = {}) {
 
   const bridge = options.bridge === false ? null : await startLegacyBridge({ services, adapters, config, clock, logger: log, ...(options.bridge ?? {}) });
 
+  dayTicker.start();
+
   let closing = null;
   const close = () => {
     closing ??= (async () => {
+      dayTicker.stop();
       await bridge?.close();
       await app.close();
       db.close();
     })();
     return closing;
   };
-  return { app, url, port: config.port, config, contentReport, report, bridge, driver, adapters, close };
+  return { app, url, port: config.port, config, contentReport, report, bridge, driver, adapters, dayTicker, close };
 }
 
 /**
