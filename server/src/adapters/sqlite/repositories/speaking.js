@@ -19,6 +19,19 @@ const recordingFromRow = (row) => ({
   durationMs: row.duration_ms,
   sizeBytes: row.size_bytes,
   createdAt: row.created_at,
+  transcript: row.transcript,
+  transcriptMeta: row.transcript_json === null ? null : JSON.parse(row.transcript_json),
+});
+
+const aiFeedbackFromRow = (row) => ({
+  id: row.id,
+  taskId: row.task_id,
+  recordingIds: JSON.parse(row.recording_ids_json),
+  transcripts: JSON.parse(row.transcripts_json),
+  feedback: JSON.parse(row.feedback_json),
+  model: row.model,
+  createdAt: row.created_at,
+  dayKey: row.day_key,
 });
 
 const assessmentFromRow = (row) => ({
@@ -82,6 +95,28 @@ export function createSpeakingRepository(db) {
     listRecordings(q) {
       const { clause, params } = filterBy(q);
       return db.prepare(`SELECT * FROM speaking_recording ${clause} ORDER BY created_at, id`).all(params).map(recordingFromRow);
+    },
+
+    saveTranscript(recordingId, { text, meta }) {
+      const changes = db.prepare('UPDATE speaking_recording SET transcript = @text, transcript_json = @meta WHERE id = @recordingId').run({
+        recordingId, text, meta: JSON.stringify(meta),
+      }).changes;
+      return changes > 0 ? recordingFromRow(recording(recordingId)) : null;
+    },
+
+    insertAiFeedback(f) {
+      const id = db.prepare(
+        `INSERT INTO speaking_ai_feedback (task_id, recording_ids_json, transcripts_json, feedback_json, model, created_at, day_key)
+         VALUES (@taskId, @recordingIds, @transcripts, @feedback, @model, @createdAt, @dayKey)`,
+      ).run({
+        taskId: f.taskId, recordingIds: JSON.stringify(f.recordingIds), transcripts: JSON.stringify(f.transcripts), feedback: JSON.stringify(f.feedback),
+        model: f.model, createdAt: f.createdAt, dayKey: f.dayKey,
+      }).lastInsertRowid;
+      return aiFeedbackFromRow(db.prepare('SELECT * FROM speaking_ai_feedback WHERE id = @id').get({ id }));
+    },
+
+    listAiFeedback({ taskId }) {
+      return db.prepare('SELECT * FROM speaking_ai_feedback WHERE task_id = @taskId ORDER BY created_at DESC, id DESC').all({ taskId }).map(aiFeedbackFromRow);
     },
 
     deleteRecording(id) {

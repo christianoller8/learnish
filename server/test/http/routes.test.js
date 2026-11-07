@@ -14,7 +14,7 @@ describe('catalogue and content', () => {
   it('reports health', async () => {
     const { get } = await makeApp();
     const body = (await get('/api/health')).json();
-    expect(body).toMatchObject({ status: 'ok', app: 'learnish', sqliteDriver: 'fake', content: { ok: true, errorCount: 0 } });
+    expect(body).toMatchObject({ status: 'ok', app: 'learnish', version: '2.1.0', sqliteDriver: 'fake', lastBackupDay: null, aiFake: false, content: { ok: true, errorCount: 0 } });
   });
 
   it('serves the catalogue, task lists and a public task', async () => {
@@ -77,6 +77,35 @@ describe('practice and review', () => {
     const done = await ctx.post(`/api/practice/sessions/${session.id}/finish`);
     expect(done.json().rewards.sticker.taskId).toBe('rue-p2-001');
     expect((await ctx.post(`/api/practice/sessions/${session.id}/finish`)).json().error.code).toBe('SESSION_FINISHED');
+  });
+
+  describe('reading evidence', () => {
+    const hasKey = (value, name) => (value && typeof value === 'object' ? Object.entries(value).some(([key, inner]) => key === name || hasKey(inner, name)) : false);
+
+    it('is not in the task, at any depth, for any reading part', async () => {
+      const ctx = await makeApp();
+      for (const id of ['rue-p5-001', 'rue-p7-001', 'rue-p2-001']) {
+        const response = await ctx.get(`/api/tasks/${id}`);
+        expect(response.statusCode).toBe(200);
+        expect(hasKey(response.json(), 'evidence'), id).toBe(false);
+      }
+    });
+
+    it('arrives with the graded answer of Part 5 and only then', async () => {
+      const ctx = await makeApp();
+      const session = await openSession(ctx, 'rue-p5-001');
+      expect(hasKey(session, 'evidence')).toBe(false);
+      const graded = await ctx.post(`/api/practice/sessions/${session.id}/answers`, { answers: [{ questionId: 'rue-p5-001.1', response: { choice: 3 } }] });
+      expect(graded.statusCode).toBe(200);
+      expect(graded.json().results[0]).toMatchObject({ correct: false, evidence: 'She trained as an accountant' });
+    });
+
+    it('is left out of the answers of the other parts', async () => {
+      const ctx = await makeApp();
+      const session = await openSession(ctx);
+      const graded = await ctx.post(`/api/practice/sessions/${session.id}/answers`, { answers: [{ questionId: 'rue-p2-001.1', response: { text: 'to' } }] });
+      expect(hasKey(graded.json(), 'evidence')).toBe(false);
+    });
   });
 
   it('rejects malformed bodies', async () => {
@@ -152,13 +181,31 @@ describe('progress, gamification and plan', () => {
 describe('profile and settings', () => {
   it('reads and patches the profile', async () => {
     const ctx = await makeApp();
-    expect((await ctx.get('/api/profile')).json()).toMatchObject({ dailyGoalXp: 50, confetti: true, aiConsent: false });
+    expect((await ctx.get('/api/profile')).json()).toMatchObject({
+      dailyGoalXp: 50, confetti: true, aiConsent: false, readingSize: 'm', contrast: 'system', sounds: false, reminderEnabled: false, reminderTime: '19:00',
+      speechConsent: false, tourDone: false, targetScale: 160, weeklySeenWeek: null,
+    });
+    const v21 = await patch(ctx, '/api/profile', { readingSize: 'l', contrast: 'more', sounds: true, reminderEnabled: true, reminderTime: '08:30', speechConsent: true, tourDone: true, targetScale: 173, weeklySeenWeek: '2026-11-02' });
+    expect(v21.statusCode).toBe(200);
+    expect(v21.json()).toMatchObject({ readingSize: 'l', contrast: 'more', sounds: true, reminderEnabled: true, reminderTime: '08:30', speechConsent: true, tourDone: true, targetScale: 173, weeklySeenWeek: '2026-11-02' });
+    for (const bad of [{ readingSize: 'xxl' }, { contrast: 'low' }, { sounds: 'on' }, { reminderTime: '24:00' }, { reminderTime: '7:00' }, { targetScale: 170 }, { weeklySeenWeek: '2026-11-03' }, { weeklySeenWeek: '2026-11-09' }, { speechConsent: 'perhaps' }, { tourDone: 'yes' }, { extra: 1 }]) {
+      expect((await patch(ctx, '/api/profile', bad)).statusCode, JSON.stringify(bad)).toBe(400);
+    }
+    expect((await patch(ctx, '/api/profile', { weeklySeenWeek: null })).json().weeklySeenWeek).toBeNull();
     const updated = await patch(ctx, '/api/profile', { name: 'Ana', dailyGoalXp: 80, confetti: false, examDate: '2027-03-01' });
     expect(updated.json()).toMatchObject({ name: 'Ana', dailyGoalXp: 80, confetti: false, examDate: '2027-03-01' });
     expect((await patch(ctx, '/api/profile', { examDate: null })).json().examDate).toBeNull();
     for (const bad of [{ dailyGoalXp: 55 }, { dailyGoalXp: 500 }, { theme: 'blue' }, { name: 'x'.repeat(61) }, { unknown: 1 }, { examDate: '2027-02-30' }]) {
       expect((await patch(ctx, '/api/profile', bad)).statusCode, JSON.stringify(bad)).toBe(400);
     }
+  });
+
+  it('shows the AI features, where the key is kept and the spend of the day', async () => {
+    const ctx = await makeApp();
+    await put(ctx, '/api/settings/ai/key', { apiKey: KEY });
+    const settings = (await ctx.get('/api/settings/ai')).json();
+    expect(settings.features.map((f) => f.id)).toEqual(['writing', 'explain', 'generate', 'speaking']);
+    expect(settings).toMatchObject({ keyStorage: 'plain', keyReadable: true, spentTodayUsd: 0, dailyLimit: 20 });
   });
 
   it('never returns the API key', async () => {

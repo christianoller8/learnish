@@ -126,6 +126,47 @@ export function createAttemptRepository(db) {
         .map((r) => ({ questionId: r.question_id, isCorrect: r.is_correct === 1, answeredAt: r.answered_at }));
     },
 
+    listFirstAttempts({ component, sinceDay, limit }) {
+      const where = ['a.is_first_attempt = 1'];
+      const params = { limit };
+      if (component) {
+        where.push('a.component = @component');
+        params.component = component;
+      }
+      if (sinceDay) {
+        where.push('a.day_key >= @sinceDay');
+        params.sinceDay = sinceDay;
+      }
+      const rows = db.prepare(
+        `SELECT a.id, a.question_id, a.task_id, t.title AS task_title, q.n AS question_n, a.component, a.score, a.max_score, a.answered_at, a.day_key
+         FROM question_attempt a
+         LEFT JOIN content_task t ON t.id = a.task_id
+         LEFT JOIN content_question q ON q.id = a.question_id
+         WHERE ${where.join(' AND ')} ORDER BY a.answered_at DESC, a.id DESC LIMIT @limit`,
+      ).all(params);
+      return rows.reverse().map((r) => ({
+        attemptId: r.id,
+        questionId: r.question_id,
+        taskId: r.task_id,
+        taskTitle: r.task_title ?? null,
+        n: r.question_n ?? (Number(r.question_id.split('.').pop()) || 0),
+        component: r.component,
+        isCorrect: r.score === r.max_score,
+        partial: r.score > 0 && r.score < r.max_score,
+        answeredAt: r.answered_at,
+        dayKey: r.day_key,
+      }));
+    },
+
+    firstAttemptsByWeek({ sinceDay } = {}) {
+      const monday = "date(day_key, '-' || ((CAST(strftime('%w', day_key) AS INTEGER) + 6) % 7) || ' days')";
+      return db.prepare(
+        `SELECT ${monday} AS week_start, component, SUM(score) AS score, SUM(max_score) AS max_score, COUNT(*) AS count
+         FROM question_attempt WHERE is_first_attempt = 1 ${sinceDay ? 'AND day_key >= @sinceDay' : ''}
+         GROUP BY week_start, component ORDER BY week_start, component`,
+      ).all(sinceDay ? { sinceDay } : undefined).map((r) => ({ weekStart: r.week_start, component: r.component, score: r.score, maxScore: r.max_score, count: r.count }));
+    },
+
     countFirstAttempts({ type, fullOnly } = {}) {
       const where = ['is_first_attempt = 1'];
       const params = {};

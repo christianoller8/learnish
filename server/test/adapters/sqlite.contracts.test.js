@@ -11,6 +11,10 @@ import { runPortShapeContract } from '../contracts/shape.contract.js';
 import { runSpeakingContract } from '../contracts/speaking.contract.js';
 import { runSrsContract } from '../contracts/srs.contract.js';
 import { runWritingContract } from '../contracts/writing.contract.js';
+import { runAiUsageContract } from '../contracts/ai-usage.contract.js';
+import { runChallengesContract } from '../contracts/challenges.contract.js';
+import { runGeneratedContract } from '../contracts/generated.contract.js';
+import { runStreakFreezesContract } from '../contracts/streak-freezes.contract.js';
 import { availableDrivers } from './drivers.js';
 import { sqliteMakeAdapters } from './harness.js';
 
@@ -37,4 +41,8 @@ for (const driver of drivers) {
   runSpeakingContract(label, makeAdapters);
   runExamsContract(label, makeAdapters);
   runMigrationContract(label, makeAdapters);
+  runStreakFreezesContract(label, makeAdapters);
+  runChallengesContract(label, makeAdapters);
+  runAiUsageContract(label, makeAdapters);
+  runGeneratedContract(label, makeAdapters);
 }

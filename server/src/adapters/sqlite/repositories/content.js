@@ -44,6 +44,7 @@ const questionFromRow = (row) => ({
   tags: JSON.parse(row.tags_json),
   reviewMode: row.review_mode,
   context: row.context_json === null ? null : JSON.parse(row.context_json),
+  evidence: row.evidence,
 });
 
 const theoryFromRow = (row) => ({ id: row.id, kind: row.kind, title: row.title, payload: JSON.parse(row.payload_json), sortOrder: row.sort_order });
@@ -87,13 +88,14 @@ export function createContentRepository(db) {
           });
         }
         const insertQuestion = db.prepare(
-          `INSERT INTO content_question (id, task_id, n, component, format, marks, key_json, explanation_es, tags_json, review_mode, context_json)
-           VALUES (@id, @taskId, @n, @component, @format, @marks, @keyJson, @explanationEs, @tags, @reviewMode, @contextJson)`,
+          `INSERT INTO content_question (id, task_id, n, component, format, marks, key_json, explanation_es, tags_json, review_mode, context_json, evidence)
+           VALUES (@id, @taskId, @n, @component, @format, @marks, @keyJson, @explanationEs, @tags, @reviewMode, @contextJson, @evidence)`,
         );
         for (const q of bundle.questions) {
           insertQuestion.run({
             id: q.id, taskId: q.taskId, n: q.n, component: q.component, format: q.format, marks: q.marks, keyJson: json(q.key),
             explanationEs: q.explanationEs, tags: json(q.tags ?? []), reviewMode: q.reviewMode, contextJson: q.context == null ? null : json(q.context),
+            evidence: q.evidence ?? null,
           });
         }
         const insertTheory = db.prepare('INSERT INTO content_theory (id, kind, title, payload_json, sort_order) VALUES (@id, @kind, @title, @payload, @sortOrder)');
@@ -179,6 +181,10 @@ export function createContentRepository(db) {
 
     listExams() {
       return db.prepare('SELECT * FROM content_exam ORDER BY sort_order, rowid').all().map(examFromRow);
+    },
+
+    listSearchTerms() {
+      return db.prepare('SELECT term, doc FROM content_search_terms ORDER BY term').all().map((r) => ({ term: r.term, docs: r.doc }));
     },
 
     search(q, { limit, kinds } = {}) {

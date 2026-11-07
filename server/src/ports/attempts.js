@@ -19,6 +19,8 @@
  * @property {Function} addUserAcceptedAnswer `addUserAcceptedAnswer(questionId: string, answerNorm: string, at: number): void`
  * @property {Function} listUserAcceptedAnswers `listUserAcceptedAnswers(questionId: string): string[]`
  * @property {Function} aggregateFirstAttempts `aggregateFirstAttempts(q: {by: 'component' | 'type', sinceDay?: DayKey}): {key: string, score: number, maxScore: number, count: number, fullCount: number}[]`
+ * @property {Function} listFirstAttempts `listFirstAttempts(q: {component?: Component, sinceDay?: DayKey, limit: number}): FirstAttemptRow[]` - the `limit` most recent first attempts, returned oldest first; joins content_task for the title
+ * @property {Function} firstAttemptsByWeek `firstAttemptsByWeek(q?: {sinceDay?: DayKey}): {weekStart: DayKey, component: Component, score: number, maxScore: number, count: number}[]` - Monday of each week computed in SQL from day_key; ordered by week then component
  * @property {Function} recentFirstAttempts `recentFirstAttempts(limit: number): {questionId: string, isCorrect: boolean, answeredAt: number}[]` - most recent first
  * @property {Function} countFirstAttempts `countFirstAttempts(q?: {type?: TaskType, fullOnly?: boolean}): number`
  * @property {Function} taskProgress `taskProgress(taskIds: string[]): TaskProgressRow[]` - review-mode sessions are ignored; {taskId, sessions, completedSessions, bestScore, bestMax, lastAt, firstCompletedAt}
@@ -31,4 +33,4 @@
  */
 
 /** Method names every implementation of AttemptRepository must provide. */
-export const attemptRepositoryMethods = ["createSession","latestReviewSession","getSession","finishSession","hasAnyAttempt","getSessionAttempt","insertAttempt","getAttempt","listSessionAttempts","acceptAttempt","addUserAcceptedAnswer","listUserAcceptedAnswers","aggregateFirstAttempts","recentFirstAttempts","countFirstAttempts","taskProgress","recentTypeAccuracy","practiceTypeStats","nextPracticeTask","completedTaskTypes","countPassedMinitests","topWrongTags"];
+export const attemptRepositoryMethods = ["createSession","latestReviewSession","getSession","finishSession","hasAnyAttempt","getSessionAttempt","insertAttempt","getAttempt","listSessionAttempts","acceptAttempt","addUserAcceptedAnswer","listUserAcceptedAnswers","aggregateFirstAttempts","listFirstAttempts","firstAttemptsByWeek","recentFirstAttempts","countFirstAttempts","taskProgress","recentTypeAccuracy","practiceTypeStats","nextPracticeTask","completedTaskTypes","countPassedMinitests","topWrongTags"];

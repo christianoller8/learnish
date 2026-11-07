@@ -156,9 +156,22 @@ export function createGamificationService({ adapters, clock }) {
       level: { ...level, leveledUp: level.level > previousLevel, previousLevel },
       badgesUnlocked,
       sticker,
-      streak: { current: streak.current, longest: streak.longest, extendedToday: streak.extendedToday },
+      // Neutral until SRV-CORE adds the streak protectors and the weekly challenges (R11, R20).
+      streak: { current: streak.current, longest: streak.longest, extendedToday: streak.extendedToday, freezes: 0, freezeEarned: false },
+      challengesCompleted: [],
       dailyGoal: { goalXp: profileRow.dailyGoalXp, todayXp: xpTodayAfter, met: goal.met || goal.justMet, justMet: goal.justMet },
     };
+  }
+
+  /**
+   * Spends streak protectors on the days without study that they can cover (R11). Neutral until SRV-CORE:
+   * it never uses one.
+   * @param {string} day
+   * @returns {{ used: string[] }}
+   */
+  // eslint-disable-next-line no-unused-vars -- the signature is the contract SRV-CORE implements
+  function settleStreak(day) {
+    return { used: [] };
   }
 
   function overview() {
@@ -186,9 +199,14 @@ export function createGamificationService({ adapters, clock }) {
         unlockedAt: unlocked.get(badge.id) ?? null,
         progress: unlocked.has(badge.id) ? null : badgeProgress(badge.id, stats),
       })),
-      streak: { current: info.current, longest: info.longest, studiedToday: info.studiedToday },
+      streak: {
+        current: info.current,
+        longest: info.longest,
+        studiedToday: info.studiedToday,
+        freezes: { available: 0, max: 2, nextAtStreak: null, frozenDays: [], lastUsedDay: null },
+      },
       dailyGoal: { goalXp: profileRow.dailyGoalXp, todayXp, met: goalMet, bonusXp: GOAL_BONUS },
-      week,
+      week: { ...week, days: week.days.map((d) => ({ ...d, frozen: false })) },
     };
   }
 
@@ -229,5 +247,5 @@ export function createGamificationService({ adapters, clock }) {
     return { items: xp.listRecent(limit).map((e) => ({ id: e.id, occurredAt: e.occurredAt, source: e.source, labelEs: labelEs(e.source), amount: e.amount })) };
   }
 
-  return { apply, overview, album, markAlbumSeen, listXpEvents };
+  return { apply, overview, album, markAlbumSeen, listXpEvents, settleStreak };
 }

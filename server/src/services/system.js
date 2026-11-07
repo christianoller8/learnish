@@ -9,7 +9,7 @@ const HOUR_MS = 3_600_000;
 const ERRORS_PER_HOUR = 50;
 
 export function createHealthService({ adapters, clock, config, contentReport }) {
-  const { content } = adapters;
+  const { content, kv } = adapters;
   function health() {
     const meta = content.getMeta();
     return {
@@ -19,6 +19,8 @@ export function createHealthService({ adapters, clock, config, contentReport }) 
       time: clock.now(),
       today: clock.today(),
       sqliteDriver: config.sqliteDriver,
+      lastBackupDay: kv.get('last_backup_day'),
+      aiFake: Boolean(config.aiFake),
       content: {
         ok: Boolean(contentReport?.ok ?? true) && meta !== null,
         errorCount: contentReport?.errorCount ?? 0,

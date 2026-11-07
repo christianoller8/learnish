@@ -1,4 +1,5 @@
 // Route registration. Each module owns one area of the REST contract (ARCHITECTURE §7).
+import { aiRoutes } from './ai.js';
 import { contentRoutes } from './content.js';
 import { practiceRoutes } from './practice.js';
 import { productionRoutes } from './production.js';
@@ -10,4 +11,5 @@ export function registerRoutes(app, services) {
   practiceRoutes(app, services);
   progressRoutes(app, services);
   productionRoutes(app, services);
+  aiRoutes(app, services);
 }

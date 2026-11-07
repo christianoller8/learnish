@@ -2,12 +2,12 @@
 import { existsSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { createAnthropicClient } from './adapters/anthropic/index.js';
+import { createAnthropicClient, createFakeAnthropicClient } from './adapters/anthropic/index.js';
 import { loadContent } from './adapters/content/index.js';
-import { backupDatabase, createSqliteAdapters, hasPendingMigrations, migrate, openDatabase } from './adapters/sqlite/index.js';
+import { backupDatabase, createSqliteAdapters, hasPendingMigrations, migrate, openDatabase, plainCipher } from './adapters/sqlite/index.js';
 import { createClientErrorLog, createRecordingStorage } from './adapters/storage/index.js';
 import { systemClock } from './clock.js';
-import { AI_MODEL, HOST, loadConfig } from './config.js';
+import { AI_LIMITS, AI_MODEL, AI_MODELS, AI_TIMEOUTS_MS, HOST, loadConfig } from './config.js';
 import { AiError, DomainError } from './domain/errors.js';
 import { buildApp, loggerOptions } from './http/app.js';
 import { startLegacyBridge } from './legacy-bridge/index.js';
@@ -35,12 +35,15 @@ export async function startServer(options = {}) {
   migrate(db);
   backupDatabase({ db, dir: dirs.backups, label: 'daily', today });
 
-  const adapters = createSqliteAdapters(db, { clock, DomainError });
+  // SRV-CORE swaps `plainCipher` for the DPAPI / AES-GCM cipher chosen by `config.secretCipher` (R16).
+  const adapters = createSqliteAdapters(db, { clock, DomainError, cipher: plainCipher });
   // No AI call survives a restart: anything still pending would otherwise block retries forever.
   adapters.writing.expirePendingAi({ olderThan: Number.MAX_SAFE_INTEGER, errorCode: 'AI_UNAVAILABLE', finishedAt: clock.now() });
+  adapters.aiUsage.expirePending({ olderThan: Number.MAX_SAFE_INTEGER, finishedAt: clock.now() });
   const storage = createRecordingStorage({ dir: dirs.recordings });
   const errorLog = createClientErrorLog({ dir: dirs.logs });
-  const ai = createAnthropicClient({ model: AI_MODEL, AiError });
+  const ai = config.aiFake ? createFakeAnthropicClient({ AiError }) : createAnthropicClient({ models: AI_MODELS, timeouts: AI_TIMEOUTS_MS, AiError });
+  if (config.aiFake) log.warn('IA simulada (solo pruebas)');
 
   const report = loadContent({ contentDir: config.contentDir, adapters, clock, logger: log });
   const contentReport = { ok: report.ok, errorCount: report.errorCount };
@@ -52,7 +55,7 @@ export async function startServer(options = {}) {
     storage,
     errorLog,
     ai,
-    config: { aiModel: AI_MODEL, version: config.version, sqliteDriver: driver },
+    config: { aiModel: AI_MODEL, aiModels: AI_MODELS, aiLimits: AI_LIMITS, aiFake: config.aiFake, version: config.version, sqliteDriver: driver },
     contentReport,
   });
   const app = await buildApp({ services, config, logger: options.logger ?? false });

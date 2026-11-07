@@ -1,0 +1,97 @@
+// Client signature and stubs of the v2.1 AI features, plus the simulated client (MEJORAS §2.7).
+import Ajv from 'ajv';
+import { describe, expect, it, vi } from 'vitest';
+import { AI_MODELS, AI_TIMEOUTS_MS } from '../../src/config.js';
+import { createAnthropicClient } from '../../src/adapters/anthropic/index.js';
+import { createFakeAnthropicClient, SAMPLE_FEEDBACK } from '../../src/adapters/anthropic/fake.js';
+import { FEEDBACK_SCHEMA } from '../../src/adapters/anthropic/schema.js';
+import { AiError } from '../../src/adapters/errors.js';
+
+const KEY = 'sk-ant-test-0000';
+
+describe('createAnthropicClient: v2.1 signature', () => {
+  it('exposes every method of the AI port', () => {
+    const client = createAnthropicClient({ createSdkClient: vi.fn() });
+    expect(Object.keys(client).sort()).toEqual(['explainMistake', 'generateTask', 'reviewSpeaking', 'reviewWriting', 'testKey']);
+  });
+
+  it('works with the default models and timeouts', () => {
+    expect(() => createAnthropicClient()).not.toThrow();
+  });
+
+  it('asks Writing for the Writing model with the Writing timeout', async () => {
+    const stream = vi.fn(() => ({ finalMessage: async () => ({ stop_reason: 'refusal', content: [], usage: {} }) }));
+    const createSdkClient = vi.fn(() => ({ beta: { messages: { stream } }, models: { retrieve: vi.fn() } }));
+    const client = createAnthropicClient({
+      models: { ...AI_MODELS, writing: 'claude-test-writing' },
+      timeouts: { ...AI_TIMEOUTS_MS, writing: 4321 },
+      createSdkClient,
+      AiError,
+    });
+    await expect(client.reviewWriting({ part: 1, genre: 'essay', text: 'x', wordCount: 1, notes: [], wordRange: [1, 2], selfScores: null }, KEY)).rejects.toMatchObject({ code: 'AI_REFUSED' });
+    expect(createSdkClient).toHaveBeenCalledWith({ apiKey: KEY, timeoutMs: 4321 });
+    expect(stream.mock.calls[0][0].model).toBe('claude-test-writing');
+  });
+
+  it('tests the key against the Writing model and reports no unavailable model yet', async () => {
+    const retrieve = vi.fn(async () => ({}));
+    const client = createAnthropicClient({ createSdkClient: () => ({ models: { retrieve } }) });
+    expect(await client.testKey(KEY)).toEqual({ ok: true, unavailableModels: [] });
+    expect(retrieve).toHaveBeenCalledWith(AI_MODELS.writing);
+  });
+
+  it.each([
+    ['explainMistake', { question: {} }],
+    ['generateTask', { type: 'rue.p2' }],
+    ['reviewSpeaking', { part: 1 }],
+  ])('%s is a stub that answers AI_UNAVAILABLE without calling Claude', async (method, input) => {
+    const createSdkClient = vi.fn();
+    const client = createAnthropicClient({ createSdkClient, AiError });
+    await expect(client[method](input, KEY)).rejects.toMatchObject({ name: 'AiError', code: 'AI_UNAVAILABLE' });
+    expect(createSdkClient).not.toHaveBeenCalled();
+  });
+
+  it('throws the error class it was given', async () => {
+    class Mine extends Error {
+      constructor(code, options) {
+        super(options?.message ?? code);
+        this.code = code;
+      }
+    }
+    const client = createAnthropicClient({ AiError: Mine });
+    await expect(client.generateTask({}, KEY)).rejects.toBeInstanceOf(Mine);
+  });
+});
+
+describe('createFakeAnthropicClient (LEARNISH_AI_FAKE=1)', () => {
+  it('exposes the same methods as the real client', () => {
+    expect(Object.keys(createFakeAnthropicClient({ AiError })).sort()).toEqual(Object.keys(createAnthropicClient()).sort());
+  });
+
+  it('returns a sample Writing feedback that fits the schema, and never needs a key', async () => {
+    const client = createFakeAnthropicClient({ AiError });
+    const result = await client.reviewWriting({ text: 'anything' }, '');
+    expect(result.model).toBe(AI_MODELS.writing);
+    expect(result.usage).toEqual({ inputTokens: expect.any(Number), outputTokens: expect.any(Number) });
+    expect(result.feedback).toEqual(SAMPLE_FEEDBACK);
+    expect(new Ajv({ strict: true }).validate(FEEDBACK_SCHEMA, result.feedback)).toBe(true);
+  });
+
+  it('returns a copy, so a caller cannot change the sample', async () => {
+    const client = createFakeAnthropicClient({ AiError });
+    const first = await client.reviewWriting({}, '');
+    first.feedback.overallEs = 'changed';
+    expect((await client.reviewWriting({}, '')).feedback.overallEs).toBe(SAMPLE_FEEDBACK.overallEs);
+  });
+
+  it('answers AI_UNAVAILABLE for everything else', async () => {
+    const client = createFakeAnthropicClient({ AiError });
+    for (const method of ['explainMistake', 'generateTask', 'reviewSpeaking']) {
+      await expect(client[method]({}, KEY), method).rejects.toMatchObject({ name: 'AiError', code: 'AI_UNAVAILABLE' });
+    }
+  });
+
+  it('accepts any key in testKey', async () => {
+    expect(await createFakeAnthropicClient({ AiError }).testKey('nope')).toEqual({ ok: true, unavailableModels: [] });
+  });
+});

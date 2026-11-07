@@ -35,7 +35,7 @@ export function runContentContract(label, makeAdapters) {
         const questionIds = bundle.questions.filter((q) => q.taskId === expected.id).map((q) => q.id);
         expect(content.getTask(expected.id)).toEqual({ ...expected, questionIds });
       }
-      for (const expected of bundle.questions) expect(content.getQuestion(expected.id)).toEqual(expected);
+      for (const expected of bundle.questions) expect(content.getQuestion(expected.id)).toEqual({ ...expected, evidence: expected.evidence ?? null });
       for (const expected of bundle.theory) expect(content.getTheory(expected.id)).toEqual(expected);
       for (const expected of bundle.exams) expect(content.getExam(expected.id)).toEqual(expected);
     });
@@ -84,7 +84,7 @@ export function runContentContract(label, makeAdapters) {
       const bundle = fixtureBundle();
       const questions = content.listQuestions('rue-p1-001');
       expect(questions.map((q) => q.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
-      expect(questions).toEqual(bundle.questions.filter((q) => q.taskId === 'rue-p1-001'));
+      expect(questions).toEqual(bundle.questions.filter((q) => q.taskId === 'rue-p1-001').map((q) => ({ ...q, evidence: q.evidence ?? null })));
       expect(content.getTask('rue-p1-001').questionIds).toEqual(questions.map((q) => q.id));
       expect(content.listQuestions('nope')).toEqual([]);
     });
@@ -158,6 +158,78 @@ export function runContentContract(label, makeAdapters) {
       expect(() => content.replaceAll(broken, META)).toThrow();
       expect(content.listTasks()).toHaveLength(before);
       expect(content.getMeta().hash).not.toBe(META.hash);
+    });
+
+    describe('evidence', () => {
+      const questionWith = (evidence) => ({
+        id: 'ev.1', taskId: 'ev', n: 1, component: 'reading', format: 'choice', marks: 2, key: { kind: 'choice', answer: 1, optionCount: 4 },
+        explanationEs: 'Porque lo dice el texto.', tags: [], reviewMode: 'task', context: null, ...(evidence === undefined ? {} : { evidence }),
+      });
+
+      it('stores the evidence quote and returns it from both reads', () => {
+        const { content } = use().adapters;
+        const bundle = emptyBundle();
+        bundle.tasks = [task('ev', { type: 'rue.p5', part: 5, questionIds: ['ev.1'] })];
+        bundle.questions = [questionWith('the old bridge')];
+        content.replaceAll(bundle, META);
+        expect(content.getQuestion('ev.1').evidence).toBe('the old bridge');
+        expect(content.listQuestions('ev')[0].evidence).toBe('the old bridge');
+      });
+
+      it('returns null when the question has no evidence', () => {
+        const { content } = use().adapters;
+        const bundle = emptyBundle();
+        bundle.tasks = [task('ev', { questionIds: ['ev.1'] })];
+        bundle.questions = [questionWith(undefined)];
+        content.replaceAll(bundle, META);
+        expect(content.getQuestion('ev.1').evidence).toBeNull();
+        bundle.questions = [questionWith(null)];
+        content.replaceAll(bundle, META);
+        expect(content.getQuestion('ev.1').evidence).toBeNull();
+      });
+    });
+
+    describe('search terms', () => {
+      const withDocs = (content, docs) => {
+        const bundle = emptyBundle();
+        bundle.searchDocs = docs.map((d, i) => ({ kind: 'task', refId: `d${i}`, tags: '', ...d }));
+        content.replaceAll(bundle, META);
+      };
+
+      it('lists every indexed word once with the number of documents holding it', () => {
+        const { content } = use().adapters;
+        withDocs(content, [
+          { title: 'Only task', body: 'quokka habitat quokka', tags: 'zebra' },
+          { title: 'Another task', body: 'habitat of the zebra', tags: '' },
+        ]);
+        expect(content.listSearchTerms()).toEqual([
+          { term: 'another', docs: 1 },
+          { term: 'habitat', docs: 2 },
+          { term: 'of', docs: 1 },
+          { term: 'only', docs: 1 },
+          { term: 'quokka', docs: 1 },
+          { term: 'task', docs: 2 },
+          { term: 'the', docs: 1 },
+          { term: 'zebra', docs: 2 },
+        ]);
+      });
+
+      it('folds case and accents like the index does', () => {
+        const { content } = use().adapters;
+        withDocs(content, [{ title: 'Condición', body: 'CONDICIÓN y Condicional', tags: '' }]);
+        expect(content.listSearchTerms()).toEqual([
+          { term: 'condicion', docs: 1 },
+          { term: 'condicional', docs: 1 },
+          { term: 'y', docs: 1 },
+        ]);
+      });
+
+      it('is empty without documents and follows replaceAll', () => {
+        const { content } = use().adapters;
+        expect(content.listSearchTerms().length).toBeGreaterThan(0);
+        content.replaceAll(emptyBundle(), META);
+        expect(content.listSearchTerms()).toEqual([]);
+      });
     });
 
     describe('search', () => {

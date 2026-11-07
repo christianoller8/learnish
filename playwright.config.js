@@ -40,6 +40,9 @@ export default defineConfig({
       LEARNISH_DATA_DIR: dataDir,
       LEARNISH_CONTENT_DIR: 'server/test/fixtures/content',
       LEARNISH_NO_BROWSER: '1',
+      // Deterministic end-to-end runs: a simulated Claude (never calls Anthropic) and AES instead of PowerShell for the key.
+      LEARNISH_AI_FAKE: '1',
+      LEARNISH_SECRET_CIPHER: 'aes-gcm',
     },
   },
 });
