@@ -20,10 +20,11 @@ export const MESSAGES = {
   installing: 'Instalando dependencias (solo la primera vez; puede tardar unos minutos)…',
   building: 'Preparando la app…',
   lockUnreadable: 'LEARNISH no puede leer el archivo data\\learnish.lock (puede que lo esté bloqueando un antivirus). Cierra las demás ventanas de LEARNISH e inténtalo de nuevo. Solo si no hay ninguna abierta, borra ese archivo y vuelve a abrir LEARNISH.',
-  lockNotWritable: 'LEARNISH no puede escribir en la carpeta data. Revisa sus permisos, o si otro usuario de Windows tiene LEARNISH abierto.',
-  lockBusy: 'Windows o el antivirus están bloqueando el archivo data\\learnish.lock. Espera un momento y vuelve a abrir LEARNISH. Si sigue pasando, cierra las demás ventanas de LEARNISH y, solo si no hay ninguna abierta, borra ese archivo.',
+  lockNotWritable: 'LEARNISH no puede escribir en la carpeta data. Revisa sus permisos y comprueba si LEARNISH está abierto con otro usuario de Windows.',
+  lockBusy: 'No puedo usar el archivo data\\learnish.lock: Windows o el antivirus pueden estar reteniéndolo, o puede faltar permiso en la carpeta data. Espera un momento y vuelve a abrir LEARNISH. Si sigue pasando, revisa los permisos de la carpeta data y, solo si no hay ninguna ventana de LEARNISH abierta, borra data\\learnish.lock.',
+  lockFailed: (code) => `No he podido crear data\\learnish.lock (${code ?? 'error desconocido'}). Comprueba que queda espacio libre en el disco y que la carpeta data es accesible, y vuelve a abrir LEARNISH.`,
   restartsExhausted: 'LEARNISH no ha podido tomar el archivo data\\learnish.lock. Si hay una ventana de LEARNISH abierta, usa esa. Si no hay ninguna abierta, cierra todo, borra ese archivo y vuelve a abrir LEARNISH.',
-  waitTimeout: 'LEARNISH lleva más de 10 minutos arrancando en otra ventana. Espera a que termine, o ciérrala e inténtalo de nuevo. No borres data\\learnish.lock mientras esa ventana siga abierta.',
+  waitTimeout: 'LEARNISH lleva mucho tiempo arrancando en otra ventana. Espera a que termine, o ciérrala e inténtalo de nuevo. No borres data\\learnish.lock mientras esa ventana siga abierta.',
   portBusy: (port) => `El puerto ${port} lo está usando otro programa. Ciérralo o arranca LEARNISH con otro puerto: abre una consola en esta carpeta y escribe \`set LEARNISH_PORT=5320\` y después \`LEARNISH.bat\`.`,
   database: (questions) => `Base de datos al día · ${questions} preguntas cargadas`,
   contentWarning: (count) => `Aviso: ${count} problemas en el contenido. Revisa Ajustes o ejecuta npm run validate:content.`,
@@ -264,11 +265,7 @@ export async function main(env = process.env, deps = {}) {
       if (error?.code === 'LEARNISH_ALREADY_RUNNING') {
         // A double click: the first instance is still starting. Watch its lock (and its port, which may differ from ours) until it
         // answers, dies (then we start ourselves) or stops giving signs of life.
-        if (starts >= MAX_START_ATTEMPTS) {
-          // Every restart found the lock taken but nobody behind it (it inspects as free or stale): no wait ran out, so say so.
-          console.error(MESSAGES.restartsExhausted);
-          return 1;
-        }
+        // On the last attempt it still looks once more: a genuine LEARNISH may have started behind the lock meanwhile.
         deadline ??= now() + MAX_WAIT_MS;
         const holderPort = error.port ?? port;
         const result = await wait(holderPort, {
@@ -286,6 +283,11 @@ export async function main(env = process.env, deps = {}) {
           return 0;
         }
         if (result.outcome === 'free') {
+          if (starts >= MAX_START_ATTEMPTS) {
+            // Every restart found the lock taken but nobody behind it (it inspects as free or stale): no wait ran out, so say so.
+            console.error(MESSAGES.restartsExhausted);
+            return 1;
+          }
           await sleep(RESTART_PAUSES_MS[Math.min(starts, RESTART_PAUSES_MS.length) - 1]); // the holder is gone: a normal first start, after a short pause
           continue;
         }
@@ -293,8 +295,11 @@ export async function main(env = process.env, deps = {}) {
         return 1;
       }
       if (error?.learnishLock) {
-        // EPERM/EBUSY is the usual antivirus hold on Windows; permissions (EACCES, EROFS) and anything else are the folder's.
-        console.error(error.code === 'EPERM' || error.code === 'EBUSY' ? MESSAGES.lockBusy : MESSAGES.lockNotWritable);
+        // Each code gets the message of what it can really mean: EPERM/EBUSY is a hold OR missing permissions (Windows reports
+        // both that way), EACCES/EROFS are permissions, and anything else is named without guessing a cause.
+        if (error.code === 'EPERM' || error.code === 'EBUSY') console.error(MESSAGES.lockBusy);
+        else if (error.code === 'EACCES' || error.code === 'EROFS') console.error(MESSAGES.lockNotWritable);
+        else console.error(MESSAGES.lockFailed(error.code));
         return 1;
       }
       if (error?.code === 'EADDRINUSE') {

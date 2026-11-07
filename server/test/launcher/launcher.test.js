@@ -8,6 +8,7 @@ import { SHUTDOWN_SIGNALS, installShutdown } from '../../src/shutdown.js';
 import { safePort } from '../safe-port.js';
 import { EventEmitter } from 'node:events';
 import { DEFAULT_PORT, MAX_WAIT_MS, MESSAGES, launcherLog, appWindowCommand, browserCommand, checkNodeVersion, findEdge, openLearnish, portFromEnv, isLearnishRunning, main, waitForInstance, needsBuild, needsInstall, newestMtime } from '../../../scripts/launch.mjs';
+import { acquireInstanceLock, inspectInstanceLock } from '../../src/instance-lock.js';
 import { removeTempDir } from '../support/temp-dir.js';
 
 const root = mkdtempSync(join(tmpdir(), 'learnish-launcher-'));
@@ -427,9 +428,9 @@ describe('main() after LEARNISH_ALREADY_RUNNING', () => {
   const alreadyRunning = (port) => Object.assign(new Error('running'), { code: 'LEARNISH_ALREADY_RUNNING', ...(port ? { port } : {}) });
   const fakeServer = { url: 'http://127.0.0.1:5400', report: { counts: { questions: 3 } }, contentReport: { errorCount: 0 }, config: { dataDir: 'D' }, close: async () => {} };
   /** `starts` is what each call of startServer does: an error to throw or a server to return. `outcomes` are what each wait returns. */
-  const run = async ({ starts, outcomes = [], env = {}, clock = fakeClock(), advance = 0 }) => {
+  const run = async ({ starts, outcomes = [], env = {}, clock = fakeClock(), advance = 0, waitWith }) => {
     const waits = [...outcomes];
-    const wait = vi.fn(async (_port, { onWaiting } = {}) => {
+    const wait = waitWith ?? vi.fn(async (_port, { onWaiting } = {}) => {
       onWaiting?.();
       if (advance > 0) await clock.sleep(advance); // time that passes while it waits
       return waits.shift();
@@ -440,7 +441,7 @@ describe('main() after LEARNISH_ALREADY_RUNNING', () => {
     const startServer = vi.fn(async () => {
       const next = queue.shift();
       if (next instanceof Error) throw next;
-      return next;
+      return typeof next === 'function' ? next() : next;
     });
     const logs = [];
     const errors = [];
@@ -492,6 +493,57 @@ describe('main() after LEARNISH_ALREADY_RUNNING', () => {
     expect(clock.elapsed()).toBe(7500); // growing pauses between the restarts: 0.5 + 1 + 2 + 4 seconds
   });
 
+  it('on the last attempt it still looks once more and follows a holder that answers instead of telling to delete the lock (F1)', async () => {
+    const starts = Array.from({ length: 5 }, () => alreadyRunning(6123));
+    const outcomes = [...Array.from({ length: 4 }, () => ({ outcome: 'free' })), { outcome: 'running', port: 6123 }];
+    const { code, errors, wait, open } = await run({ starts, outcomes });
+    expect(code).toBe(0);
+    expect(wait).toHaveBeenCalledTimes(5);
+    expect(errors).toEqual([]);
+    expect(open).toHaveBeenCalledWith('http://127.0.0.1:6123', expect.anything());
+  });
+
+  it('on the last attempt a holder that is still starting ends in the timeout message, not in the delete-the-lock one (F1)', async () => {
+    const starts = Array.from({ length: 5 }, () => alreadyRunning(6123));
+    const outcomes = [...Array.from({ length: 4 }, () => ({ outcome: 'free' })), { outcome: 'timeout' }];
+    const { code, errors } = await run({ starts, outcomes });
+    expect(code).toBe(1);
+    expect(errors).toEqual([MESSAGES.waitTimeout]);
+  });
+
+  it('pauses 0.5, 1, 2 and 4 seconds when the lock inspects as stale on every restart (F5)', async () => {
+    const clock = fakeClock();
+    const waitWith = (port, options) => waitForInstance(port, { ...options, isRunning: async () => false, inspectLock: async () => ({ state: 'stale' }), sleep: clock.sleep, now: clock.now });
+    const { code, errors, startServer } = await run({ starts: Array.from({ length: 5 }, () => alreadyRunning(6123)), clock, waitWith });
+    expect(code).toBe(1);
+    expect(errors).toEqual([MESSAGES.restartsExhausted]);
+    expect(startServer).toHaveBeenCalledTimes(5);
+    expect(clock.sleep.mock.calls.map(([ms]) => ms)).toEqual([500, 1000, 2000, 4000]);
+  });
+
+  it('does not restart in a loop on a real old-format lock (pid only, no port) whose holder answers on the configured port (M4)', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'learnish-oldlock-'));
+    try {
+      const file = join(dir, 'learnish.lock');
+      writeFileSync(file, '4242'); // the old format: just the pid
+      const hourAgo = (Date.now() - 3_600_000) / 1000;
+      utimesSync(file, hourAgo, hourAgo);
+      const probes = { isAlive: () => true, checkHealth: async (port) => port === 5400, sleep: async () => {}, uptimeSeconds: () => 10 * 3600 };
+      const clock = fakeClock();
+      const waitWith = (port, options) => waitForInstance(port, {
+        ...options, dataDir: dir, isRunning: async () => false, sleep: clock.sleep, now: clock.now,
+        inspect: (folder, inspectOptions) => inspectInstanceLock(folder, { ...inspectOptions, ...probes }),
+      });
+      const acquire = () => acquireInstanceLock(dir, { port: 5400, ...probes });
+      const { code, errors, startServer } = await run({ starts: [acquire, acquire, acquire, acquire, acquire], env: { LEARNISH_PORT: '5400' }, clock, waitWith });
+      expect(startServer).toHaveBeenCalledTimes(1); // it waits for the holder instead of restarting
+      expect(code).toBe(1);
+      expect(errors).toEqual([MESSAGES.waitTimeout]);
+    } finally {
+      removeTempDir(dir);
+    }
+  });
+
   it('pauses a little longer before each restart so a transient antivirus hold can clear', async () => {
     const { clock } = await run({ starts: Array.from({ length: 5 }, () => alreadyRunning(6123)), outcomes: Array.from({ length: 5 }, () => ({ outcome: 'free' })) });
     expect(clock.sleep.mock.calls.map(([ms]) => ms)).toEqual([500, 1000, 2000, 4000]);
@@ -539,17 +591,19 @@ describe('main() after LEARNISH_ALREADY_RUNNING', () => {
     expect(MESSAGES.waitTimeout).toContain('No borres');
   });
 
-  it('maps a lock that cannot be written (permissions, read-only folder) to a clear message and exit 1 (W5)', async () => {
-    const denied = Object.assign(new Error('EACCES: permission denied'), { code: 'EACCES', learnishLock: true });
-    const { code, errors, wait } = await run({ starts: [denied] });
-    expect(code).toBe(1);
-    expect(wait).not.toHaveBeenCalled();
-    expect(errors).toEqual([MESSAGES.lockNotWritable]);
+  it('maps EACCES and EROFS to the permissions message (F3)', async () => {
+    for (const code of ['EACCES', 'EROFS']) {
+      const denied = Object.assign(new Error(code), { code, learnishLock: true });
+      const { code: exit, errors, wait } = await run({ starts: [denied] });
+      expect(exit).toBe(1);
+      expect(wait).not.toHaveBeenCalled();
+      expect(errors).toEqual([MESSAGES.lockNotWritable]);
+    }
     expect(MESSAGES.lockNotWritable).toContain('carpeta data');
     expect(MESSAGES.lockNotWritable).toContain('otro usuario de Windows');
   });
 
-  it('maps EPERM and EBUSY on the lock (antivirus, Windows) to an antivirus-aware message, not to permissions (M2)', async () => {
+  it('maps EPERM and EBUSY to a message that names both causes: a hold and missing permissions (F3)', async () => {
     for (const code of ['EPERM', 'EBUSY']) {
       const held = Object.assign(new Error(code), { code, learnishLock: true });
       const { code: exit, errors, wait } = await run({ starts: [held] });
@@ -558,20 +612,26 @@ describe('main() after LEARNISH_ALREADY_RUNNING', () => {
       expect(errors).toEqual([MESSAGES.lockBusy]);
     }
     expect(MESSAGES.lockBusy).toContain('antivirus');
+    expect(MESSAGES.lockBusy).toContain('permiso');
     expect(MESSAGES.lockBusy).toContain('data\\learnish.lock');
-    expect(MESSAGES.lockBusy).not.toContain('permisos');
   });
 
-  it('maps EACCES and EROFS to the permissions message, and any other lock failure too (M2)', async () => {
-    for (const code of ['EACCES', 'EROFS', 'ENOSPC']) {
+  it('gives any other lock failure a neutral message with the code and the path (F3)', async () => {
+    for (const code of ['ENOSPC', 'ENAMETOOLONG', 'EMFILE']) {
       const { errors } = await run({ starts: [Object.assign(new Error(code), { code, learnishLock: true })] });
-      expect(errors).toEqual([MESSAGES.lockNotWritable]);
+      expect(errors).toEqual([MESSAGES.lockFailed(code)]);
+      expect(errors[0]).toContain(`(${code})`);
+      expect(errors[0]).toContain('data\\learnish.lock');
+      expect(errors[0]).not.toContain('permisos');
+      expect(errors[0]).not.toContain('otro usuario');
+      expect(errors[0]).not.toMatch(/\bborra\b/);
     }
+    expect(MESSAGES.lockFailed(undefined)).toContain('error desconocido');
   });
 
   it('never tells to delete the lock unless it is conditioned on no LEARNISH window being open', () => {
     for (const text of [MESSAGES.lockBusy, MESSAGES.restartsExhausted, MESSAGES.lockUnreadable]) {
-      expect(text).toMatch(/si no hay ninguna abierta/i);
+      expect(text).toMatch(/si no hay ninguna (ventana de LEARNISH )?abierta/i);
       expect(text.indexOf('borra')).toBeGreaterThan(text.search(/si no hay ninguna/i));
     }
     expect(MESSAGES.restartsExhausted).toContain('data\\learnish.lock');
@@ -602,7 +662,8 @@ describe('messages', () => {
   it('has distinct Spanish messages for an unreadable lock, a lock that cannot be written and a wait that ran out', () => {
     expect(MESSAGES.lockUnreadable).toContain('antivirus');
     expect(MESSAGES.lockNotWritable).toContain('Revisa sus permisos');
-    expect(MESSAGES.waitTimeout).toContain('10 minutos');
+    expect(MESSAGES.waitTimeout).not.toContain('10 minutos'); // the deadline is shared: it cannot claim how long this holder took
+    expect(MESSAGES.waitTimeout).toContain('mucho tiempo');
     expect(MESSAGES).not.toHaveProperty('holderSilent');
   });
 
