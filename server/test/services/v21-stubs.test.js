@@ -47,9 +47,10 @@ describe('neutral values of the v2.1 responses', () => {
   });
 });
 
-describe('aiStudy stub', () => {
-  const calls = [
-    ['explain', [1]],
+describe('aiStudy service', () => {
+  const methods = ['explain', 'generate', 'listGenerated', 'updateGenerated', 'removeGenerated', 'saveTranscript', 'requestSpeakingFeedback', 'listSpeakingFeedback'];
+  // Methods whose work unit has not landed yet still answer that the feature is on its way.
+  const stubs = [
     ['generate', [{ type: 'rue.p2' }]],
     ['listGenerated', [{}]],
     ['updateGenerated', ['rue-p2-ai-0001', { status: 'flagged' }]],
@@ -61,10 +62,10 @@ describe('aiStudy stub', () => {
 
   it('is registered with the services', () => {
     const env = makeEnv();
-    expect(Object.keys(env.services.aiStudy).sort()).toEqual(calls.map(([name]) => name).sort());
+    expect(Object.keys(env.services.aiStudy).sort()).toEqual([...methods].sort());
   });
 
-  it.each(calls)('%s answers that the feature is on its way', async (name, args) => {
+  it.each(stubs)('%s answers that the feature is on its way', async (name, args) => {
     const env = makeEnv();
     const error = await errorOf(() => env.services.aiStudy[name](...args));
     expect(error).toMatchObject({ name: 'DomainError', code: 'NOT_FOUND', message: 'Esta función está en camino.' });

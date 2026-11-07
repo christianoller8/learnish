@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { AI_MODELS, AI_TIMEOUTS_MS } from '../../src/config.js';
 import { createAnthropicClient } from '../../src/adapters/anthropic/index.js';
 import { createFakeAnthropicClient, SAMPLE_FEEDBACK } from '../../src/adapters/anthropic/fake.js';
-import { FEEDBACK_SCHEMA } from '../../src/adapters/anthropic/schema.js';
+import { EXPLAIN_SCHEMA, FEEDBACK_SCHEMA } from '../../src/adapters/anthropic/schema.js';
 import { AiError } from '../../src/adapters/errors.js';
 
 const KEY = 'sk-ant-test-0000';
@@ -33,7 +33,7 @@ describe('createAnthropicClient: v2.1 signature', () => {
     expect(stream.mock.calls[0][0].model).toBe('claude-test-writing');
   });
 
-  it('tests the key against the Writing model and reports no unavailable model yet', async () => {
+  it('tests the key against the Writing model first', async () => {
     const retrieve = vi.fn(async () => ({}));
     const client = createAnthropicClient({ createSdkClient: () => ({ models: { retrieve } }) });
     expect(await client.testKey(KEY)).toEqual({ ok: true, unavailableModels: [] });
@@ -41,7 +41,6 @@ describe('createAnthropicClient: v2.1 signature', () => {
   });
 
   it.each([
-    ['explainMistake', { question: {} }],
     ['generateTask', { type: 'rue.p2' }],
     ['reviewSpeaking', { part: 1 }],
   ])('%s is a stub that answers AI_UNAVAILABLE without calling Claude', async (method, input) => {
@@ -84,9 +83,17 @@ describe('createFakeAnthropicClient (LEARNISH_AI_FAKE=1)', () => {
     expect((await client.reviewWriting({}, '')).feedback.overallEs).toBe(SAMPLE_FEEDBACK.overallEs);
   });
 
-  it('answers AI_UNAVAILABLE for everything else', async () => {
+  it('returns a sample explanation that fits the schema', async () => {
     const client = createFakeAnthropicClient({ AiError });
-    for (const method of ['explainMistake', 'generateTask', 'reviewSpeaking']) {
+    const result = await client.explainMistake({}, '');
+    expect(result.model).toBe(AI_MODELS.explain);
+    expect(result.usage).toEqual({ inputTokens: expect.any(Number), outputTokens: expect.any(Number), cacheReadTokens: 0, cacheWriteTokens: 0 });
+    expect(new Ajv({ strict: true }).validate(EXPLAIN_SCHEMA, result.explanation)).toBe(true);
+  });
+
+  it('answers AI_UNAVAILABLE for the features that are not ready', async () => {
+    const client = createFakeAnthropicClient({ AiError });
+    for (const method of ['generateTask', 'reviewSpeaking']) {
       await expect(client[method]({}, KEY), method).rejects.toMatchObject({ name: 'AiError', code: 'AI_UNAVAILABLE' });
     }
   });

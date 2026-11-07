@@ -55,3 +55,15 @@ export const FEEDBACK_SCHEMA = {
   },
   $defs: { criterion },
 };
+
+/** R10: why the answer does not fit, why the key does, and a memory trick. The server trims each field to 600 characters. */
+export const EXPLAIN_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['whyWrongEs', 'whyRightEs', 'tipEs'],
+  properties: {
+    whyWrongEs: { type: 'string' },
+    whyRightEs: { type: 'string' },
+    tipEs: { type: 'string' },
+  },
+};

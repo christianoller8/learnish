@@ -1,5 +1,5 @@
 // Simulated Claude client for end-to-end tests (`LEARNISH_AI_FAKE=1`, MEJORAS §2.7): it never reaches the network.
-// Writing answers with a fixed sample feedback; every other feature answers AI_UNAVAILABLE.
+// Every feature answers with a fixed, valid output and plausible token usage; Speaking and generation arrive later.
 import { AI_MODELS } from '../../config.js';
 import { AiError as DefaultAiError } from '../errors.js';
 
@@ -20,6 +20,13 @@ export const SAMPLE_FEEDBACK = Object.freeze({
   estimatedLevel: 'B2',
 });
 
+/** Sample explanation of a mistake; it satisfies EXPLAIN_SCHEMA. */
+export const SAMPLE_EXPLANATION = Object.freeze({
+  whyWrongEs: 'Tu respuesta no encaja en esta frase: el hueco pide otra estructura.',
+  whyRightEs: 'La respuesta correcta es la que completa la expresión fija, por ejemplo *take part in*.',
+  tipEs: 'Aprende la expresión completa, no solo la palabra suelta.',
+});
+
 /**
  * @param {{ AiError?: new (code: string, options?: { retryAfterSeconds?: number, message?: string }) => Error }} [options]
  * @returns {import('../../ports/ai.js').AiFeedbackClient}
@@ -33,7 +40,9 @@ export function createFakeAnthropicClient({ AiError = DefaultAiError } = {}) {
     async reviewWriting() {
       return { feedback: structuredClone(SAMPLE_FEEDBACK), model: AI_MODELS.writing, usage: { inputTokens: 2500, outputTokens: 4000 } };
     },
-    explainMistake: unavailable,
+    async explainMistake() {
+      return { explanation: structuredClone(SAMPLE_EXPLANATION), model: AI_MODELS.explain, usage: { inputTokens: 1200, outputTokens: 600, cacheReadTokens: 0, cacheWriteTokens: 0 } };
+    },
     generateTask: unavailable,
     reviewSpeaking: unavailable,
     async testKey() {
