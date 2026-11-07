@@ -1,6 +1,7 @@
 // Prompt of the exercise generator (MEJORAS R18). English prompt; explanations for the student are in Spanish.
 import { CONTROLLED_TAGS } from '../../content-schema/constants.js';
 import { GENERATION_TYPES } from '../../content-schema/generation.js';
+import { escapeJson, escapeTag } from './escape.js';
 
 const MAX_AVOID_TITLES = 30;
 const MAX_REPAIR_ISSUES = 10;
@@ -55,8 +56,6 @@ const PART_RULES = {
 
 const DIFFICULTY = { 1: 'B1+, accessible', 2: 'B2, standard', 3: 'B2+, demanding' };
 
-const escapeTag = (value) => String(value).replace(/</g, '&lt;').replace(/>/g, '&gt;');
-
 /**
  * User message of generateTask.
  * @param {import('../../types.js').GenerateInput} input
@@ -71,7 +70,7 @@ export function buildGenerateMessage({ type, difficulty, topic, avoidTitles, rep
   if (repair) {
     const issues = repair.issues.slice(0, MAX_REPAIR_ISSUES);
     parts.push(
-      `Your previous draft was checked and has problems. Fix them and return the complete corrected draft (the whole JSON object, not only the changed parts). Keep everything that was already valid.\n<previous_draft>\n${JSON.stringify(repair.previous, null, 2)}\n</previous_draft>\n<problems>\n${issues.map((issue) => `- ${escapeTag(issue)}`).join('\n')}\n</problems>`,
+      `Your previous draft was checked and has problems. Fix them and return the complete corrected draft (the whole JSON object, not only the changed parts). Keep everything that was already valid.\n<previous_draft>\n${escapeJson(repair.previous, 2)}\n</previous_draft>\n<problems>\n${issues.map((issue) => `- ${escapeTag(issue)}`).join('\n')}\n</problems>`,
     );
   }
   return parts.join('\n\n');
