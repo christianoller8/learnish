@@ -1,12 +1,12 @@
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { dirname, join, win32 } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { SHUTDOWN_SIGNALS, installShutdown } from '../../src/shutdown.js';
 import { EventEmitter } from 'node:events';
-import { DEFAULT_PORT, MESSAGES, browserCommand, checkNodeVersion, portFromEnv, isLearnishRunning, needsBuild, needsInstall, newestMtime } from '../../../scripts/launch.mjs';
+import { DEFAULT_PORT, MESSAGES, appWindowCommand, browserCommand, checkNodeVersion, findEdge, openLearnish, portFromEnv, isLearnishRunning, needsBuild, needsInstall, newestMtime } from '../../../scripts/launch.mjs';
 
 const root = mkdtempSync(join(tmpdir(), 'learnish-launcher-'));
 afterAll(() => rmSync(root, { recursive: true, force: true }));
@@ -194,9 +194,123 @@ describe('browserCommand', () => {
   });
 });
 
+// Windows paths are written with "/" and normalized by win32.join, as findEdge does, so the tests do not depend on escapes.
+const EDGE_ENV = { 'ProgramFiles(x86)': 'C:/PF86', ProgramFiles: 'C:/PF', LOCALAPPDATA: 'C:/Users/me/AppData/Local' };
+const edgeUnder = (base) => win32.join(base, 'Microsoft', 'Edge', 'Application', 'msedge.exe');
+const EDGE_PATHS = [EDGE_ENV['ProgramFiles(x86)'], EDGE_ENV.ProgramFiles, EDGE_ENV.LOCALAPPDATA].map(edgeUnder);
+
+describe('findEdge (R1)', () => {
+  const existing = (...paths) => (path) => paths.includes(path);
+
+  it('tries Program Files (x86), Program Files and the local app data, in that order', () => {
+    expect(findEdge({ env: EDGE_ENV, existsSync: existing(...EDGE_PATHS) })).toBe(EDGE_PATHS[0]);
+    expect(findEdge({ env: EDGE_ENV, existsSync: existing(EDGE_PATHS[1], EDGE_PATHS[2]) })).toBe(EDGE_PATHS[1]);
+    expect(findEdge({ env: EDGE_ENV, existsSync: existing(EDGE_PATHS[2]) })).toBe(EDGE_PATHS[2]);
+  });
+
+  it('is null when Edge is nowhere', () => {
+    expect(findEdge({ env: EDGE_ENV, existsSync: () => false })).toBeNull();
+  });
+
+  it('skips the folders whose environment variable is missing', () => {
+    const asked = [];
+    expect(findEdge({ env: { LOCALAPPDATA: 'C:/L' }, existsSync: (p) => { asked.push(p); return false; } })).toBeNull();
+    expect(asked).toEqual([edgeUnder('C:/L')]);
+    expect(findEdge({ env: {}, existsSync: () => true })).toBeNull();
+  });
+});
+
+describe('appWindowCommand (R1)', () => {
+  const edgePath = EDGE_PATHS[0];
+  it('opens an Edge app window on Windows when Edge is there', () => {
+    expect(appWindowCommand('win32', 'http://127.0.0.1:5317', { edgePath })).toEqual({ command: edgePath, args: ['--app=http://127.0.0.1:5317', '--window-size=1360,900'] });
+    expect(appWindowCommand('win32', 'http://x', { edgePath, mode: 'app' }).command).toBe(edgePath);
+  });
+
+  it('falls back to the default browser without Edge, with mode browser or outside Windows', () => {
+    const fallback = browserCommand('win32', 'http://x');
+    expect(appWindowCommand('win32', 'http://x', { edgePath: null })).toEqual(fallback);
+    expect(appWindowCommand('win32', 'http://x', { edgePath, mode: 'browser' })).toEqual(fallback);
+    expect(appWindowCommand('darwin', 'http://x', { edgePath })).toEqual(browserCommand('darwin', 'http://x'));
+    expect(appWindowCommand('linux', 'http://x', { edgePath })).toEqual(browserCommand('linux', 'http://x'));
+    expect(appWindowCommand('win32', 'http://x')).toEqual(fallback);
+  });
+});
+
+describe('openLearnish (R1)', () => {
+  const fakeChild = () => Object.assign(new EventEmitter(), { unref: vi.fn() });
+  const setup = (over = {}) => {
+    const children = [];
+    const spawnFn = vi.fn(() => { const child = fakeChild(); children.push(child); return child; });
+    const log = vi.fn();
+    const base = { env: {}, platform: 'win32', existsSync: (p) => p === EDGE_PATHS[0], spawnFn, log, edgeEnv: EDGE_ENV };
+    return { children, spawnFn, log, open: (url = 'http://127.0.0.1:5317', extra = {}) => openLearnish(url, { ...base, ...over, ...extra }) };
+  };
+
+  it('opens the Edge app window and says so', () => {
+    const { open, spawnFn, log } = setup();
+    open();
+    expect(spawnFn).toHaveBeenCalledTimes(1);
+    expect(spawnFn.mock.calls[0][0]).toBe(EDGE_PATHS[0]);
+    expect(spawnFn.mock.calls[0][1]).toEqual(['--app=http://127.0.0.1:5317', '--window-size=1360,900']);
+    expect(spawnFn.mock.calls[0][2]).toMatchObject({ stdio: 'ignore', detached: true });
+    expect(log).toHaveBeenCalledWith(MESSAGES.openingApp);
+  });
+
+  it('opens the default browser with LEARNISH_OPEN=browser, without any Edge message', () => {
+    const { open, spawnFn, log } = setup({ env: { LEARNISH_OPEN: 'browser' } });
+    open();
+    expect(spawnFn.mock.calls[0][0]).toBe('cmd');
+    expect(log).not.toHaveBeenCalled();
+  });
+
+  it('tells the user when Edge is missing and opens the default browser', () => {
+    const { open, spawnFn, log } = setup({ existsSync: () => false });
+    open();
+    expect(spawnFn.mock.calls[0][0]).toBe('cmd');
+    expect(log).toHaveBeenCalledWith(MESSAGES.noEdge);
+  });
+
+  it('does not talk about Edge outside Windows', () => {
+    const { open, spawnFn, log } = setup({ platform: 'linux' });
+    open();
+    expect(spawnFn.mock.calls[0][0]).toBe('xdg-open');
+    expect(log).not.toHaveBeenCalled();
+  });
+
+  it('LEARNISH_NO_BROWSER=1 wins over everything', () => {
+    const { open, spawnFn } = setup({ env: { LEARNISH_NO_BROWSER: '1', LEARNISH_OPEN: 'app' } });
+    expect(open()).toBeNull();
+    expect(spawnFn).not.toHaveBeenCalled();
+  });
+
+  it('falls back to the default browser when spawning Edge emits an error', () => {
+    const { open, spawnFn, children, log } = setup();
+    open();
+    children[0].emit('error', new Error('spawn failed'));
+    expect(spawnFn).toHaveBeenCalledTimes(2);
+    expect(spawnFn.mock.calls[1][0]).toBe('cmd');
+    expect(log).toHaveBeenCalledWith(MESSAGES.noEdge);
+    children[1].emit('error', new Error('no browser either')); // never throws
+  });
+
+  it('falls back when spawn itself throws', () => {
+    const calls = [];
+    const spawnFn = vi.fn((command) => {
+      calls.push(command);
+      if (command === EDGE_PATHS[0]) throw new Error('EACCES');
+      return fakeChild();
+    });
+    openLearnish('http://x', { env: {}, platform: 'win32', existsSync: (p) => p === EDGE_PATHS[0], spawnFn, log: () => {}, edgeEnv: EDGE_ENV });
+    expect(calls).toEqual([EDGE_PATHS[0], 'cmd']);
+  });
+});
+
 describe('messages', () => {
   it('has the texts of ARCHITECTURE §9.2', () => {
-    expect(MESSAGES.header).toBe('LEARNISH 2.0 · tu entrenador del B2 First');
+    expect(MESSAGES.header).toBe('LEARNISH 2.1 · tu entrenador del B2 First');
+    expect(MESSAGES.openingApp).toBe('Abriendo Learnish en su propia ventana…');
+    expect(MESSAGES.noEdge).toBe('No encuentro Microsoft Edge: lo abro en tu navegador.');
     expect(MESSAGES.nodeTooOld('20.1.0')).toBe('Necesitas Node 22.12 o superior (tienes 20.1.0).');
     expect(MESSAGES.alreadyRunning).toBe('LEARNISH ya estaba abierto. Te lo enseño en el navegador.');
     expect(MESSAGES.installing).toContain('solo la primera vez');

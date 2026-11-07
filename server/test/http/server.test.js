@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterAll, describe, expect, it, vi } from 'vitest';
-import { migrate, openDatabase } from '../../src/adapters/sqlite/index.js';
+import { migrate, openDatabase, plainCipher } from '../../src/adapters/sqlite/index.js';
 import { buildApp } from '../../src/http/app.js';
 import { FIXTURES_DIR } from '../content/helpers.js';
 import { makeEnv } from '../services/helpers.js';
@@ -46,7 +46,7 @@ describe('the application over a real socket', () => {
 });
 
 describe('startServer', () => {
-  const options = (name) => ({ port: 0, dataDir: join(tmp, name), contentDir: FIXTURES_DIR, clientDist: join(tmp, 'no-dist'), bridge: false });
+  const options = (name) => ({ port: 0, dataDir: join(tmp, name), contentDir: FIXTURES_DIR, clientDist: join(tmp, 'no-dist'), bridge: false, cipher: plainCipher });
 
   it('opens the database, loads the content, serves the API and closes cleanly', async () => {
     const server = await startServer(options('first'));

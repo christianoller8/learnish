@@ -12,7 +12,8 @@
 
 const DRIVERS = ['better-sqlite3', 'node:sqlite'];
 
-const PRAGMAS = ['journal_mode = WAL', 'foreign_keys = ON', 'busy_timeout = 5000', 'synchronous = NORMAL'];
+// `secure_delete` makes SQLite overwrite deleted content with zeros, so a removed API key does not linger in free pages (R16).
+const PRAGMAS = ['journal_mode = WAL', 'foreign_keys = ON', 'busy_timeout = 5000', 'synchronous = NORMAL', 'secure_delete = ON'];
 
 const defaultLoaders = {
   'better-sqlite3': async () => {
@@ -107,7 +108,13 @@ function wrap(raw, driverName) {
  */
 export function openWithConstructor({ driverName, Ctor, filename }) {
   const raw = new Ctor(filename);
-  for (const pragma of PRAGMAS) raw.exec(`PRAGMA ${pragma}`);
+  try {
+    for (const pragma of PRAGMAS) raw.exec(`PRAGMA ${pragma}`);
+  } catch (error) {
+    // A file that is not a database fails here: do not leave its handle open (Windows would then refuse to delete it).
+    raw.close();
+    throw error;
+  }
   return wrap(raw, driverName);
 }
 

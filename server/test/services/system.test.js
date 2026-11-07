@@ -108,9 +108,37 @@ describe('SearchService', () => {
         expect(env.services.search.search('nowadays').groups.find((g) => g.kind === 'task').items[0].route).toBe('/speaking/task/speaking-p1-001');
   });
 
+  it('corrects a typo when the exact search finds nothing (R20)', () => {
+    const env = makeEnv();
+    const spanish = env.services.search.search('condicinales');
+    expect(spanish.correctedQuery).toBe('condicionales');
+    expect(spanish.groups.find((g) => g.kind === 'theory').items[0]).toMatchObject({ id: 'grammar-conditionals', route: '/theory/grammar-conditionals' });
+    expect(env.services.search.search('conditinals')).toMatchObject({ correctedQuery: 'conditionals', query: 'conditinals' });
+  });
+
+  it('does not correct what already finds results, and leaves the unrelated alone', () => {
+    const env = makeEnv();
+    expect(env.services.search.search('conditionals').correctedQuery).toBeNull();
+    expect(env.services.search.search('condicion').correctedQuery).toBeNull();
+    expect(env.services.search.search('xyzq')).toMatchObject({ total: 0, correctedQuery: null });
+  });
+
+  it('reads the index vocabulary once per content hash', () => {
+    const env = makeEnv();
+    let reads = 0;
+    const original = env.adapters.content.listSearchTerms;
+    env.adapters.content.listSearchTerms = () => {
+      reads += 1;
+      return original();
+    };
+    env.services.search.search('condicinales');
+    env.services.search.search('conditinals');
+    expect(reads).toBe(1);
+  });
+
   it('is safe with quotes and operators, and validates the length', async () => {
     const env = makeEnv();
-    expect(env.services.search.search('"NEAR* OR').total).toBe(0);
+    expect(env.services.search.search('"XYZQ* OR')).toMatchObject({ total: 0, correctedQuery: null });
     expect(await codeOf(() => env.services.search.search('a'))).toBe('VALIDATION_ERROR');
     expect(await codeOf(() => env.services.search.search('x'.repeat(101)))).toBe('VALIDATION_ERROR');
   });

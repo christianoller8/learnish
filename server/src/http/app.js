@@ -21,9 +21,10 @@ export function loggerOptions({ level = 'warn', stream } = {}) {
 }
 
 /**
- * @param {{ services: object, config: { port: number, dev: boolean, clientDist?: string }, logger?: object|boolean }} options
+ * `beforeRoutes(app)` runs right before the routes are registered: tests use it to attach an `onRoute` hook that sees every route.
+ * @param {{ services: object, config: { port: number, dev: boolean, clientDist?: string }, logger?: object|boolean, beforeRoutes?: (app: import('fastify').FastifyInstance) => void }} options
  */
-export async function buildApp({ services, config, logger = false }) {
+export async function buildApp({ services, config, logger = false, beforeRoutes }) {
   const app = Fastify({
     logger,
     bodyLimit: AUDIO_LIMIT,
@@ -57,6 +58,7 @@ export async function buildApp({ services, config, logger = false }) {
     return undefined;
   });
 
+  beforeRoutes?.(app);
   registerRoutes(app, services);
   await registerStatic(app, config);
 

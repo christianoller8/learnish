@@ -12,10 +12,10 @@ const errorOf = async (fn) => {
 };
 
 describe('neutral values of the v2.1 responses', () => {
-  it('gamification overview has no freezes and no frozen days', () => {
+  it('gamification overview starts with no protectors and no frozen days', () => {
     const env = makeEnv();
     const overview = env.services.gamification.overview();
-    expect(overview.streak.freezes).toEqual({ available: 0, max: 2, nextAtStreak: null, frozenDays: [], lastUsedDay: null });
+    expect(overview.streak.freezes).toEqual({ available: 0, max: 2, nextAtStreak: 7, frozenDays: [], lastUsedDay: null });
     expect(overview.week.days.length).toBeGreaterThan(0);
     for (const day of overview.week.days) expect(day.frozen).toBe(false);
   });

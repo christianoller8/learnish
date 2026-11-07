@@ -39,3 +39,10 @@ export function weekDays(day) {
   const monday = mondayOf(day);
   return Array.from({ length: 7 }, (_, i) => addDays(monday, i));
 }
+
+/** Local calendar day ('YYYY-MM-DD') of an epoch in ms, the same day the clock reports. */
+export function localDayOf(ms) {
+  const date = new Date(ms);
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}

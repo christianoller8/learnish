@@ -1,8 +1,8 @@
-import { existsSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { backupDatabase } from '../../src/adapters/sqlite/backup.js';
+import { backupDatabase, scrubBackupSecrets } from '../../src/adapters/sqlite/backup.js';
 import { openDatabase } from '../../src/adapters/sqlite/driver.js';
 import { migrate } from '../../src/adapters/sqlite/migrate.js';
 import { availableDrivers } from './drivers.js';
@@ -84,5 +84,103 @@ describe.each(drivers)('backupDatabase (%s)', (driver) => {
 
   it('rejects an unknown label', () => {
     expect(() => backupDatabase({ db, dir, label: 'weekly', today: '2026-11-05' })).toThrow(/label/);
+  });
+});
+
+const KEY = 'sk-ant-api03-SCRUB-ME-abcdefghijklmnop';
+
+const containsKey = (path) => readFileSync(path).includes(Buffer.from(KEY));
+
+describe.each(drivers)('scrubBackupSecrets (%s)', (driver) => {
+  let root;
+  let dir;
+  const open = ({ filename }) => openDatabase({ filename, driver });
+  const scrub = (extra = {}) => scrubBackupSecrets({ dir, openDatabase: open, ...extra });
+
+  beforeEach(() => {
+    root = mkdtempSync(join(tmpdir(), 'learnish-scrub-'));
+    dir = join(root, 'backups');
+    mkdirSync(dir, { recursive: true });
+  });
+  afterEach(() => rmSync(root, { recursive: true, force: true }));
+
+  /** A backup written the way a v1 database looked: `app_secret` without the `cipher` column. */
+  async function oldBackup(name, { withKey = true } = {}) {
+    const file = join(dir, name);
+    const db = await open({ filename: file });
+    db.exec('CREATE TABLE app_secret (name TEXT PRIMARY KEY, value TEXT NOT NULL, updated_at INTEGER NOT NULL)');
+    db.exec('CREATE TABLE app_kv (key TEXT PRIMARY KEY, value TEXT NOT NULL)');
+    db.prepare("INSERT INTO app_kv (key, value) VALUES ('marker', 'kept')").run();
+    if (withKey) db.prepare("INSERT INTO app_secret (name, value, updated_at) VALUES ('anthropic_api_key', @key, 1)").run({ key: KEY });
+    db.exec('PRAGMA wal_checkpoint(TRUNCATE)');
+    db.close();
+    return file;
+  }
+
+  /** A current backup: `app_secret` with `cipher`. */
+  async function currentBackup(name, cipher, value) {
+    const file = join(dir, name);
+    const db = await open({ filename: file });
+    migrate(db);
+    db.prepare("INSERT INTO app_secret (name, value, cipher, last4, updated_at) VALUES ('anthropic_api_key', @value, @cipher, 'mnop', 1)").run({ value, cipher });
+    db.exec('PRAGMA wal_checkpoint(TRUNCATE)');
+    db.close();
+    return file;
+  }
+
+  it('removes a plaintext key from a backup made before v2.1, bytes included', async () => {
+    const file = await oldBackup('pre-migration-v1-20261105T143015Z.db');
+    expect(containsKey(file)).toBe(true);
+    expect(await scrub()).toEqual([file]);
+    expect(containsKey(file)).toBe(false);
+    expect(readdirSync(dir)).toEqual(['pre-migration-v1-20261105T143015Z.db']); // no -wal, no -shm
+    const check = await open({ filename: file });
+    expect(check.prepare('SELECT COUNT(*) AS n FROM app_secret').get().n).toBe(0);
+    expect(check.prepare("SELECT value FROM app_kv WHERE key = 'marker'").get()).toEqual({ value: 'kept' });
+    check.close();
+  });
+
+  it('removes a key stored with cipher plain from a current backup', async () => {
+    const file = await currentBackup('learnish-2026-11-04.db', 'plain', KEY);
+    expect(containsKey(file)).toBe(true);
+    expect(await scrub()).toEqual([file]);
+    expect(containsKey(file)).toBe(false);
+  });
+
+  it('leaves a backup with an encrypted key untouched', async () => {
+    const file = await currentBackup('learnish-2026-11-04.db', 'aes-gcm', 'v1.AAAA.BBBB.CCCC');
+    const before = readFileSync(file);
+    expect(await scrub()).toEqual([]);
+    expect(readFileSync(file).equals(before)).toBe(true);
+  });
+
+  it('leaves a backup without any key untouched', async () => {
+    const file = await oldBackup('learnish-2026-11-03.db', { withKey: false });
+    const before = readFileSync(file);
+    expect(await scrub()).toEqual([]);
+    expect(readFileSync(file).equals(before)).toBe(true);
+  });
+
+  it('is idempotent: a second pass finds nothing', async () => {
+    await oldBackup('learnish-2026-11-03.db');
+    expect(await scrub()).toHaveLength(1);
+    expect(await scrub()).toEqual([]);
+  });
+
+  it('handles several backups, skips files that are not databases and ignores other files', async () => {
+    const a = await oldBackup('learnish-2026-11-03.db');
+    const b = await currentBackup('learnish-2026-11-04.db', 'plain', KEY);
+    writeFileSync(join(dir, 'learnish-2026-11-02.db'), 'this is not a database');
+    writeFileSync(join(dir, 'notes.txt'), KEY);
+    const errors = [];
+    const result = await scrub({ onError: (file, error) => errors.push([file, error.message]) });
+    expect(result.sort()).toEqual([a, b].sort());
+    expect(errors).toHaveLength(1);
+    expect(errors[0][0]).toBe(join(dir, 'learnish-2026-11-02.db'));
+    expect(readFileSync(join(dir, 'notes.txt'), 'utf8')).toBe(KEY);
+  });
+
+  it('does nothing when the folder does not exist', async () => {
+    expect(await scrubBackupSecrets({ dir: join(root, 'missing'), openDatabase: open })).toEqual([]);
   });
 });
