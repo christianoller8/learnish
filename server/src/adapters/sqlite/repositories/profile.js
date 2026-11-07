@@ -82,7 +82,8 @@ export function createProfileRepository(db, { clock }) {
 /**
  * The key is sealed with `cipher` before it reaches the table (MEJORAS R16); the decrypted value lives in memory for
  * the life of the repository, so a slow cipher (DPAPI through PowerShell) is only paid for once. A stored key is opened
- * with the cipher named in its row (`cipher.forName`), whatever cipher seals new keys. Only successes are cached.
+ * with the cipher named in its row (`cipher.forName`), whatever cipher seals new keys. Successes are cached, and so
+ * is a failure (by the stored value): an unreadable key is not decrypted again on every call, only after the row changes.
  * @param {import('../driver.js').Db} db
  * @param {{ cipher?: import('../../../types.js').SecretCipher, warn?: (message: string) => void }} [options]
  * @returns {import('../../../ports/secrets.js').SecretRepository}
@@ -92,13 +93,15 @@ export function createSecretRepository(db, { cipher = plainCipher, warn = () => 
   const row = () => db.prepare('SELECT * FROM app_secret WHERE name = @name').get({ name: NAME });
   /** @type {{ stored: string, cipher: string, plain: string } | null} */
   let cache = null;
-  let lastWarned = null;
+  /** @type {{ stored: string, cipher: string } | null} the row that could not be opened (warned once) */
+  let failed = null;
 
   const sealerFor = (name) => (cipher.forName ? cipher.forName(name) : cipher.name === name ? cipher : null);
 
   /** The key in the clear, or null when the stored value cannot be opened. */
   const open = (r) => {
     if (cache && cache.stored === r.value && cache.cipher === r.cipher) return cache.plain;
+    if (failed && failed.stored === r.value && failed.cipher === r.cipher) return null;
     let plain = null;
     let reason = null;
     if (r.cipher === 'plain') plain = r.value;
@@ -112,11 +115,8 @@ export function createSecretRepository(db, { cipher = plainCipher, warn = () => 
       }
     }
     if (plain === null) {
-      const signature = `${r.cipher}:${r.value}`;
-      if (lastWarned !== signature) {
-        lastWarned = signature;
-        warn(`No puedo abrir la clave de Anthropic guardada (${r.cipher}): ${reason}. Vuelve a pegarla en Ajustes.`);
-      }
+      failed = { stored: r.value, cipher: r.cipher };
+      warn(`No puedo abrir la clave de Anthropic guardada (${r.cipher}): ${reason}. Vuelve a pegarla en Ajustes.`);
       return null;
     }
     cache = { stored: r.value, cipher: r.cipher, plain };
@@ -136,10 +136,12 @@ export function createSecretRepository(db, { cipher = plainCipher, warn = () => 
            last_tested_at = NULL, last_test_ok = NULL`,
       ).run({ name: NAME, stored, cipher: cipher.name, last4: key.slice(-4), at });
       cache = { stored, cipher: cipher.name, plain: key };
+      failed = null;
     },
     clearApiKey() {
       db.prepare('DELETE FROM app_secret WHERE name = @name').run({ name: NAME });
       cache = null;
+      failed = null;
     },
     ensureEncrypted() {
       const r = row();

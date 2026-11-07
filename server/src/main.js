@@ -16,6 +16,7 @@ import { startLegacyBridge } from './legacy-bridge/index.js';
 import { createServices } from './services/index.js';
 import { createDayTicker } from './scheduler.js';
 import { acquireInstanceLock } from './instance-lock.js';
+import { sealApiKey } from './key-seal.js';
 import { installShutdown } from './shutdown.js';
 
 /**
@@ -25,10 +26,11 @@ import { installShutdown } from './shutdown.js';
  */
 export async function startServer(options = {}) {
   // One instance per data folder, taken before any database work (a second one fails with LEARNISH_ALREADY_RUNNING).
-  const lock = acquireInstanceLock(loadConfig(options).dataDir);
+  const config = loadConfig(options);
+  const lock = await acquireInstanceLock(config.dataDir, { port: config.port });
   const undo = [];
   try {
-    const started = await boot(options, undo);
+    const started = await boot(options, undo, lock);
     const close = started.close;
     started.close = () => close().finally(() => lock.release());
     return started;
@@ -45,8 +47,8 @@ export async function startServer(options = {}) {
   }
 }
 
-/** @param {object} options @param {Array<() => unknown>} undo cleanup steps to run if the start fails */
-async function boot(options, undo) {
+/** @param {object} options @param {Array<() => unknown>} undo cleanup steps to run if the start fails @param {{ setPort: (port: number) => void }} lock */
+async function boot(options, undo, lock) {
   const config = loadConfig(options);
   const clock = options.clock ?? systemClock;
   const log = options.log ?? { info: () => {}, warn: () => {}, error: () => {} };
@@ -66,16 +68,7 @@ async function boot(options, undo) {
   // are purged, and every older copy that still holds it is scrubbed BEFORE the first daily copy of this run is made.
   const cipher = options.cipher ?? createCipher({ config, log });
   const adapters = createSqliteAdapters(db, { clock, DomainError, cipher, warn: (message) => log.warn(message) });
-  try {
-    if (adapters.secrets.ensureEncrypted()) {
-      db.exec('PRAGMA wal_checkpoint(TRUNCATE)');
-      db.exec('VACUUM');
-      db.exec('PRAGMA wal_checkpoint(TRUNCATE)'); // VACUUM goes through the WAL: this writes the clean pages over the old ones
-    }
-  } catch (error) {
-    // A broken cipher (bad secret.key, PowerShell error) must not stop the app: the key stays as it is and the AI reports it.
-    log.warn(`No he podido cifrar la clave de Anthropic: ${error.message}. La IA no estará disponible hasta que vuelvas a guardarla en Ajustes.`);
-  }
+  sealApiKey({ db, adapters, log });
   await scrubBackupSecrets({
     dir: dirs.backups,
     openDatabase: ({ filename: file }) => openDatabase({ filename: file, driver: config.sqliteDriver, wal: false }), // inspect without rewriting the header of untouched copies
@@ -139,6 +132,7 @@ async function boot(options, undo) {
   undo.push(() => app.close());
   await app.listen({ host: HOST, port: config.port });
   config.port = app.server.address().port;
+  lock.setPort(config.port); // other starts check this port to tell a live instance from a stale lock
   const url = `http://${HOST}:${config.port}`;
 
   const bridge = options.bridge === false ? null : await startLegacyBridge({ services, adapters, config, clock, logger: log, ...(options.bridge ?? {}) });

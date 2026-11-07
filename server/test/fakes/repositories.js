@@ -1,5 +1,6 @@
 // In-memory implementations of the synchronous ports (ARCHITECTURE §3.2). Everything lives in one
 // plain `state` object so a transaction can snapshot and restore it.
+import { timeoutIsBilled } from '../../src/domain/ai-billing.js';
 import { DomainError } from '../../src/domain/errors.js';
 import { countWords, normalize } from '../../src/domain/text.js';
 import { plainCipher } from '../../src/adapters/sqlite/cipher.js';
@@ -176,8 +177,10 @@ export function createRepositories(state, clock, { cipher = plainCipher } = {}) 
 
   // Same behaviour as the SQLite repository: the key is sealed with the cipher and opened once per "process".
   let secretCache = null;
+  let secretFailed = null;
   const openSecret = (row) => {
     if (secretCache && secretCache.stored === row.value && secretCache.cipher === row.cipher) return secretCache.plain;
+    if (secretFailed && secretFailed.stored === row.value && secretFailed.cipher === row.cipher) return null;
     let plain = null;
     if (row.cipher === 'plain') plain = row.value;
     else {
@@ -188,7 +191,10 @@ export function createRepositories(state, clock, { cipher = plainCipher } = {}) 
         plain = null;
       }
     }
-    if (plain === null) return null; // only successes are cached
+    if (plain === null) {
+      secretFailed = { stored: row.value, cipher: row.cipher }; // a failure is remembered until the row changes
+      return null;
+    }
     secretCache = { stored: row.value, cipher: row.cipher, plain };
     return plain;
   };
@@ -198,10 +204,12 @@ export function createRepositories(state, clock, { cipher = plainCipher } = {}) 
       const stored = cipher.encrypt(key);
       state.secret = { value: stored, cipher: cipher.name, last4: key.slice(-4), updatedAt: at, lastTestedAt: null, lastTestOk: null };
       secretCache = { stored, cipher: cipher.name, plain: key };
+      secretFailed = null;
     },
     clearApiKey() {
       state.secret = null;
       secretCache = null;
+      secretFailed = null;
     },
     ensureEncrypted() {
       if (!state.secret || state.secret.cipher !== 'plain' || cipher.name === 'plain') return false;
@@ -769,7 +777,7 @@ export function createRepositories(state, clock, { cipher = plainCipher } = {}) 
     hasPending: (feature, sinceAt) => state.aiCalls.some((c) => c.feature === feature && c.status === 'pending' && c.requestedAt >= sinceAt),
     expirePending({ olderThan, finishedAt }) {
       const stale = state.aiCalls.filter((c) => c.status === 'pending' && c.requestedAt < olderThan);
-      for (const c of stale) Object.assign(c, { status: 'error', errorCode: 'AI_TIMEOUT', finishedAt });
+      for (const c of stale) Object.assign(c, { status: 'error', errorCode: timeoutIsBilled(c.feature) ? 'AI_TIMEOUT' : 'AI_UNAVAILABLE', finishedAt });
       return stale.length;
     },
     usageForDay(day) {
