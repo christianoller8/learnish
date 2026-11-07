@@ -460,14 +460,111 @@ describe('acquireInstanceLock', () => {
       expect(readLock(dir).pid).toBe(OTHER_PID);
     });
 
-    it('leaves an empty lock alone on the first tick and restores it, with an accurate warning, if it is still empty on the next (X3)', async () => {
+    const unsupportedLink = (code) => () => {
+      throw Object.assign(new Error(code), { code });
+    };
+
+    it.each(['EPERM', 'ENOSYS', 'EINVAL', 'UNKNOWN'])('recreates a deleted lock without hard links (%s) through an exclusive create (Z1)', async (code) => {
       const dir = fresh();
       const warn = vi.fn();
-      const lock = await acquireInstanceLock(dir, { ...alive, port: 5317, log: { warn } });
+      const link = vi.fn(unsupportedLink(code));
+      const lock = await acquireInstanceLock(dir, { ...alive, port: 5317, log: { warn }, link });
+      unlinkSync(lockFile(dir));
+      lock.setPort(5400);
+      expect(link).toHaveBeenCalledTimes(1);
+      expect(readLock(dir)).toMatchObject({ pid: process.pid, port: 5400 });
+      expect(warn).toHaveBeenCalledTimes(1);
+      expect(warn.mock.calls[0][0]).toMatch(/vuelto a crear/);
+      expect(leftovers(dir)).toEqual([]);
+      lock.release();
+      expect(existsSync(lockFile(dir))).toBe(false);
+    });
+
+    it('says the lock is still missing when neither the link nor the exclusive create works, and warns again after a later success (Z1)', async () => {
+      const dir = fresh();
+      const warn = vi.fn();
+      let failing = true;
+      const fail = (code) => Object.assign(new Error(code), { code });
+      const link = () => {
+        throw fail('EPERM');
+      };
+      const createExclusive = (file, text) => {
+        if (failing) throw fail('EIO');
+        writeFileSync(file, text, { flag: 'wx' });
+      };
+      const lock = await acquireInstanceLock(dir, { ...alive, port: 5317, log: { warn }, link, createExclusive });
+      unlinkSync(lockFile(dir));
+      lock.refresh();
+      lock.refresh();
+      expect(warn).toHaveBeenCalledTimes(1);
+      expect(warn.mock.calls[0][0]).toMatch(/sigue sin existir/);
+      expect(warn.mock.calls[0][0]).not.toMatch(/vuelto a crear/);
+      expect(existsSync(lockFile(dir))).toBe(false);
+      expect(leftovers(dir)).toEqual([]);
+      failing = false;
+      lock.refresh();
+      expect(readLock(dir)).toMatchObject({ pid: process.pid });
+      expect(warn).toHaveBeenCalledTimes(2);
+      expect(warn.mock.calls[1][0]).toMatch(/vuelto a crear/);
+      expect(leftovers(dir)).toEqual([]);
+      lock.release();
+    });
+
+    it('does not let the sticky update warning hide a later failure to recreate the lock (Z1)', async () => {
+      const dir = fresh();
+      const warn = vi.fn();
+      let renameFails = true;
+      const rename = (from, to) => {
+        if (renameFails) throw Object.assign(new Error('EPERM'), { code: 'EPERM' });
+        renameSync(from, to);
+      };
+      const fail = () => {
+        throw Object.assign(new Error('EIO'), { code: 'EIO' });
+      };
+      const lock = await acquireInstanceLock(dir, { ...alive, port: 5317, log: { warn }, rename, link: fail, createExclusive: fail });
+      lock.refresh(); // an ordinary update failure: warned
+      expect(warn).toHaveBeenCalledTimes(1);
+      unlinkSync(lockFile(dir));
+      lock.refresh();
+      expect(warn).toHaveBeenCalledTimes(2);
+      expect(warn.mock.calls[1][0]).toMatch(/sigue sin existir/);
+      renameFails = false;
+      lock.release();
+    });
+
+    it('treats EEXIST from the exclusive create as a lock that another instance created, never overwriting it (Z1)', async () => {
+      const dir = fresh();
+      const warn = vi.fn();
+      const link = unsupportedLink('ENOSYS');
+      const createExclusive = (file) => {
+        writeFileSync(file, JSON.stringify(foreignLock({ port: 6000 })));
+        throw Object.assign(new Error('EEXIST'), { code: 'EEXIST' });
+      };
+      const lock = await acquireInstanceLock(dir, { ...alive, port: 5317, log: { warn }, link, createExclusive });
+      unlinkSync(lockFile(dir));
+      lock.refresh();
+      expect(readLock(dir).pid).toBe(OTHER_PID);
+      expect(warn).toHaveBeenCalledTimes(1);
+      expect(warn.mock.calls[0][0]).toMatch(/reemplazado/);
+      expect(leftovers(dir)).toEqual([]);
+      lock.refresh();
+      expect(warn).toHaveBeenCalledTimes(1);
+      lock.release();
+      expect(readLock(dir).pid).toBe(OTHER_PID);
+    });
+
+    it('leaves an empty lock alone until it has been empty for 5 s and then restores it, with an accurate warning (Z2)', async () => {
+      const dir = fresh();
+      const warn = vi.fn();
+      const clock = { t: 1_000_000 };
+      const lock = await acquireInstanceLock(dir, { ...alive, port: 5317, log: { warn }, now: () => clock.t });
       writeFileSync(lockFile(dir), '');
+      lock.refresh();
+      clock.t += 10; // back-to-back refreshes during boot must not count as a second sighting
       lock.refresh();
       expect(warn).not.toHaveBeenCalled();
       expect(readFileSync(lockFile(dir), 'utf8')).toBe('');
+      clock.t += 6000;
       lock.refresh();
       expect(readLock(dir)).toMatchObject({ pid: process.pid, port: 5317 });
       expect(warn).toHaveBeenCalledTimes(1);
@@ -479,18 +576,38 @@ describe('acquireInstanceLock', () => {
       expect(existsSync(lockFile(dir))).toBe(false);
     });
 
-    it('does not restore an empty lock that was filled by the next tick (X3)', async () => {
+    it('restarts the empty-file wait when the file stops being empty or goes missing in between (Z2)', async () => {
+      const dir = fresh();
+      const clock = { t: 1_000_000 };
+      const lock = await acquireInstanceLock(dir, { ...alive, port: 5317, log: { warn: () => {} }, now: () => clock.t });
+      writeFileSync(lockFile(dir), '');
+      lock.refresh(); // first sighting at t
+      unlinkSync(lockFile(dir));
+      clock.t += 1000;
+      lock.refresh(); // missing: recreated, and the empty state is reset
+      expect(readLock(dir)).toMatchObject({ pid: process.pid });
+      writeFileSync(lockFile(dir), '');
+      clock.t += 5500; // 6.5 s after the FIRST sighting, but only 0 s after the new one
+      lock.refresh();
+      expect(readFileSync(lockFile(dir), 'utf8')).toBe('');
+      lock.release();
+    });
+
+    it('does not overwrite a lock that was filled between the first sighting and the restore (Z2)', async () => {
       const dir = fresh();
       const warn = vi.fn();
-      const lock = await acquireInstanceLock(dir, { ...alive, port: 5317, log: { warn } });
+      const clock = { t: 1_000_000 };
+      const lock = await acquireInstanceLock(dir, { ...alive, port: 5317, log: { warn }, now: () => clock.t });
       writeFileSync(lockFile(dir), '');
       lock.refresh();
       writeLock(dir, foreignLock());
+      clock.t += 6000;
       lock.refresh();
       expect(readLock(dir).pid).toBe(OTHER_PID);
       expect(warn).toHaveBeenCalledTimes(1);
       expect(warn.mock.calls[0][0]).toMatch(/reemplazado/);
       lock.release();
+      expect(readLock(dir).pid).toBe(OTHER_PID);
     });
 
     it('keeps the replaced warning for a file that exists with other content (F2)', async () => {

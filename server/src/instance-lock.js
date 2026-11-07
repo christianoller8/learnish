@@ -186,14 +186,21 @@ export async function inspectInstanceLock(dataDir, options = {}) {
  * @param {{ port?: number, isAlive?: (pid: number) => boolean, checkHealth?: (port: number) => Promise<boolean>, pid?: number,
  *   now?: () => number, uptimeSeconds?: () => number, sleep?: (ms: number) => Promise<void>, afterTakeover?: () => void,
  *   readFile?: (file: string, encoding: 'utf8') => string, statFile?: (file: string) => { mtimeMs: number },
- *   unlink?: (file: string) => void, rename?: (from: string, to: string) => void, link?: (existing: string, created: string) => void, writeFile?: (file: string, text: string) => void,
+ *   unlink?: (file: string) => void, rename?: (from: string, to: string) => void, link?: (existing: string, created: string) => void, createExclusive?: (file: string, text: string) => void, writeFile?: (file: string, text: string) => void,
  *   log?: { warn: (message: string) => void } }} [options]
  * @returns {Promise<{ release: () => void, setPort: (port: number) => void, refresh: () => void }>}
  */
 export async function acquireInstanceLock(dataDir, options = {}) {
   const deps = judgeDefaults(options);
   const { port, pid, now, sleep, readFile } = deps;
-  const { afterTakeover, unlink = unlinkSync, rename = renameSync, link = linkSync, writeFile = writeFileSync, log = { warn: () => {} } } = options;
+  const { afterTakeover, unlink = unlinkSync, rename = renameSync, link = linkSync, createExclusive = (target, text) => {
+    const fd = openSync(target, 'wx');
+    try {
+      writeSync(fd, text);
+    } finally {
+      closeSync(fd);
+    }
+  }, writeFile = writeFileSync, log = { warn: () => {} } } = options;
   mkdirSync(dataDir, { recursive: true });
   const file = join(dataDir, FILE);
   let state = { pid, port, startedAt: now() };
@@ -313,8 +320,9 @@ export async function acquireInstanceLock(dataDir, options = {}) {
   let warned = false;
   let replacedWarned = false;
   let missingWarned = false;
+  let recreateFailWarned = false; // "missing and could not recreate", tracked apart from `warned` so neither hides the other
   let emptyWarned = false;
-  let emptySeen = false; // the previous refresh already found the lock file empty
+  let emptySince = null; // when the lock file was first seen empty (null: not empty at the last refresh)
   /** True only when the lock file does not exist (an empty or unreadable file is not missing). */
   const isMissing = () => {
     try {
@@ -332,24 +340,29 @@ export async function acquireInstanceLock(dataDir, options = {}) {
   /**
    * Rewrites our lock with `patch` and a fresh refreshedAt, atomically (temp file + rename). Does nothing once released or
    * taken over by someone else. A failed write leaves the lock as it was and is reported once.
-   * A deleted lock is recreated exclusively (temp file + link, which fails if the file exists), so a lock that a new instance
-   * created meanwhile is never overwritten. An empty lock may be a new instance between its create and its write, so it is
-   * left alone once and restored only if it is still empty at the next refresh.
+   * A deleted lock is recreated exclusively so a lock that a new instance created meanwhile is never overwritten: first a
+   * temp file + link (atomic content), and where hard links are unsupported (FAT32, exFAT, some network or cloud drives) an
+   * exclusive `wx` create. An empty lock may be a new instance between its create and its write, so it is restored only if
+   * it has stayed empty for WRITING_MS and is still empty when we look again just before restoring it.
    */
   const rewrite = (patch) => {
     if (released) return;
-    const onDisk = readRaw();
+    let onDisk = readRaw();
     let recreate = false;
     let restoreEmpty = false;
-    if (onDisk !== '') emptySeen = false;
+    if (onDisk !== '') emptySince = null;
     if (onDisk !== content) {
       if (onDisk === '' && isMissing()) {
         // Deleted while we run (someone followed advice to delete it, or an antivirus quarantined it): put ours back, because
         // without the file a second launcher could start a second instance.
         recreate = true;
       } else if (onDisk === '') {
-        if (!emptySeen) {
-          emptySeen = true; // maybe a new instance is writing it right now: look again next time
+        if (emptySince === null) emptySince = now();
+        if (now() - emptySince < WRITING_MS) return; // maybe a new instance is writing it right now: look again later
+        onDisk = readRaw(); // just before restoring: it may have been filled meanwhile
+        if (onDisk !== '') {
+          emptySince = null;
+          if (onDisk !== null && onDisk !== content) warnReplaced();
           return;
         }
         restoreEmpty = true;
@@ -364,23 +377,39 @@ export async function acquireInstanceLock(dataDir, options = {}) {
     const temp = unique('tmp');
     try {
       writeFile(temp, text);
-      if (recreate) link(temp, file);
-      else rename(temp, file);
+      if (recreate) {
+        try {
+          link(temp, file);
+        } catch (linkError) {
+          if (linkError.code === 'EEXIST') throw linkError;
+          createExclusive(file, text); // no hard links on this file system: an exclusive create is portable
+        }
+      } else {
+        rename(temp, file);
+      }
     } catch (error) {
       discard(temp);
+      if (restoreEmpty) emptySince = null; // wait the whole grace again before the next attempt
       if (recreate && error.code === 'EEXIST') {
         warnReplaced(); // a new instance created the lock in the meantime
         return;
       }
-      if (!warned) {
+      if (recreate) {
+        if (!recreateFailWarned) {
+          recreateFailWarned = true;
+          log.warn(`No se ha podido recrear el archivo data\\learnish.lock y sigue sin existir: ${error.message}`);
+        }
+      } else if (!warned) {
         warned = true;
         log.warn(`No he podido actualizar el archivo data\\learnish.lock: ${error.message}`);
       }
       return; // the lock still holds as it was; only the hint is missing
     }
-    if (recreate) discard(temp); // the link made the lock; the temp name is no longer needed
+    discard(temp); // after a link (or the fallback) the temp name is no longer needed
     state = next;
     content = text;
+    emptySince = null;
+    recreateFailWarned = false;
     // Said only now that it is true.
     if (recreate && !missingWarned) {
       missingWarned = true;
@@ -388,7 +417,6 @@ export async function acquireInstanceLock(dataDir, options = {}) {
     }
     if (restoreEmpty && !emptyWarned) {
       emptyWarned = true;
-      emptySeen = false;
       log.warn('El archivo data\\learnish.lock estaba vacío y LEARNISH lo ha restaurado.');
     }
   };
