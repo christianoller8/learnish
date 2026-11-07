@@ -5,6 +5,7 @@ import { dirname, join, win32 } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { SHUTDOWN_SIGNALS, installShutdown } from '../../src/shutdown.js';
+import { safePort } from '../safe-port.js';
 import { EventEmitter } from 'node:events';
 import { DEFAULT_PORT, MESSAGES, launcherLog, appWindowCommand, browserCommand, checkNodeVersion, findEdge, openLearnish, portFromEnv, isLearnishRunning, needsBuild, needsInstall, newestMtime } from '../../../scripts/launch.mjs';
 
@@ -130,10 +131,13 @@ describe('newestMtime', () => {
 });
 
 describe('isLearnishRunning', () => {
-  const serve = (handler) => new Promise((resolve) => {
-    const server = createServer(handler);
-    server.listen(0, '127.0.0.1', () => resolve(server));
-  });
+  const serve = async (handler) => {
+    const port = await safePort(); // not 0: fetch refuses some of the ports the OS may hand out
+    return new Promise((resolve) => {
+      const server = createServer(handler);
+      server.listen(port, '127.0.0.1', () => resolve(server));
+    });
+  };
   const closeAll = (server) => new Promise((resolve) => server.close(resolve));
 
   it('recognises LEARNISH by its health endpoint', async () => {
