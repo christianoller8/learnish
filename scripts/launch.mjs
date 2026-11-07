@@ -21,6 +21,8 @@ export const MESSAGES = {
   building: 'Preparando la app…',
   lockUnreadable: 'LEARNISH no puede leer el archivo data\\learnish.lock (puede que lo esté bloqueando un antivirus). Cierra las demás ventanas de LEARNISH e inténtalo de nuevo. Solo si no hay ninguna abierta, borra ese archivo y vuelve a abrir LEARNISH.',
   lockNotWritable: 'LEARNISH no puede escribir en la carpeta data. Revisa sus permisos, o si otro usuario de Windows tiene LEARNISH abierto.',
+  lockBusy: 'Windows o el antivirus están bloqueando el archivo data\\learnish.lock. Espera un momento y vuelve a abrir LEARNISH. Si sigue pasando, cierra las demás ventanas de LEARNISH y, solo si no hay ninguna abierta, borra ese archivo.',
+  restartsExhausted: 'LEARNISH no ha podido tomar el archivo data\\learnish.lock. Si hay una ventana de LEARNISH abierta, usa esa. Si no hay ninguna abierta, cierra todo, borra ese archivo y vuelve a abrir LEARNISH.',
   waitTimeout: 'LEARNISH lleva más de 10 minutos arrancando en otra ventana. Espera a que termine, o ciérrala e inténtalo de nuevo. No borres data\\learnish.lock mientras esa ventana siga abierta.',
   portBusy: (port) => `El puerto ${port} lo está usando otro programa. Ciérralo o arranca LEARNISH con otro puerto: abre una consola en esta carpeta y escribe \`set LEARNISH_PORT=5320\` y después \`LEARNISH.bat\`.`,
   database: (questions) => `Base de datos al día · ${questions} preguntas cargadas`,
@@ -99,24 +101,30 @@ export const MAX_WAIT_MS = 600_000;
 export const UNREADABLE_ATTEMPTS = 5;
 /** How many times the launcher starts the server again after the holder disappeared, before it stops guessing. */
 export const MAX_START_ATTEMPTS = 5;
+/** Pause before each of those restarts (growing), so a transient hold (antivirus) can clear. */
+export const RESTART_PAUSES_MS = [500, 1000, 2000, 4000];
 
 /**
  * After `LEARNISH_ALREADY_RUNNING`: look at the lock every interval instead of waiting blindly.
  * - the holder answers health: `running` (on the port it answers on);
  * - the lock is free or stale (the holder died): `free`, the launcher starts the server by itself;
- * - the holder is starting or alive: keep waiting, as long as it keeps refreshing, up to MAX_WAIT_MS (`timeout`);
+ * - the holder is starting or alive: keep waiting, as long as it keeps refreshing, until `deadline` (`timeout`; by default
+ *   MAX_WAIT_MS from now: the launcher passes ONE deadline for all its restarts);
  * - the lock cannot be read several times in a row: `unreadable`.
  * `onWaiting` is called once, the first time it has to wait.
  * @param {number} port the port to look at first; it follows the port the holder writes in its lock
- * @param {{ dataDir?: string, isRunning?: typeof isLearnishRunning, inspectLock?: () => Promise<{ state: string, port?: number }>, sleep?: (ms: number) => Promise<void>,
+ * @param {{ dataDir?: string, lockPort?: number, deadline?: number, isRunning?: typeof isLearnishRunning, inspect?: typeof inspectInstanceLock,
+ *   inspectLock?: () => Promise<{ state: string, port?: number }>, sleep?: (ms: number) => Promise<void>,
  *   now?: () => number, intervalMs?: number, maxWaitMs?: number, unreadableAttempts?: number, onWaiting?: () => void }} [options]
+ *   `lockPort` is the launcher's configured port, the one a start judges the lock with (default: `port`); `deadline` is an absolute time
  * @returns {Promise<{ outcome: 'running', port: number } | { outcome: 'free' | 'unreadable' | 'timeout' }>}
  */
 export async function waitForInstance(port, {
-  dataDir, isRunning = isLearnishRunning, inspectLock = () => inspectInstanceLock(dataDir), sleep = (ms) => new Promise((done) => setTimeout(done, ms)),
+  dataDir, lockPort = port, deadline, isRunning = isLearnishRunning, inspect = inspectInstanceLock,
+  inspectLock = () => inspect(dataDir, { port: lockPort }), sleep = (ms) => new Promise((done) => setTimeout(done, ms)),
   now = Date.now, intervalMs = 500, maxWaitMs = MAX_WAIT_MS, unreadableAttempts = UNREADABLE_ATTEMPTS, onWaiting,
 } = {}) {
-  const startedAt = now();
+  const limit = deadline ?? now() + maxWaitMs;
   let current = port;
   let announced = false;
   let unreadable = 0;
@@ -135,7 +143,7 @@ export async function waitForInstance(port, {
         onWaiting?.();
       }
     }
-    if (now() - startedAt >= maxWaitMs) return { outcome: 'timeout' };
+    if (now() >= limit) return { outcome: 'timeout' };
     await sleep(intervalMs);
   }
 }
@@ -213,11 +221,12 @@ function runNpm(args, cwd) {
  * @param {Record<string, string|undefined>} [env]
  * @param {{ isRunning?: typeof isLearnishRunning, installNeeded?: typeof needsInstall, buildNeeded?: typeof needsBuild,
  *   loadServer?: (root: string) => Promise<{ startServer: Function }>, wait?: typeof waitForInstance, open?: typeof openLearnish,
- *   shutdown?: (options: { close: () => Promise<void>, onStop: () => void }) => void }} [deps] seams for the tests
+ *   shutdown?: (options: { close: () => Promise<void>, onStop: () => void }) => void, sleep?: (ms: number) => Promise<void>, now?: () => number }} [deps] seams for the tests
  */
 export async function main(env = process.env, deps = {}) {
   const {
     isRunning = isLearnishRunning, installNeeded = needsInstall, buildNeeded = needsBuild, wait = waitForInstance, open = openLearnish, shutdown,
+    sleep = (ms) => new Promise((done) => setTimeout(done, ms)), now = Date.now,
     loadServer = (dir) => import(pathToFileURL(join(dir, 'server', 'src', 'main.js')).href),
   } = deps;
   const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -247,6 +256,7 @@ export async function main(env = process.env, deps = {}) {
   const { startServer } = await loadServer(root);
   let server;
   let waitingSaid = false;
+  let deadline; // ONE for the whole loop: each wait must not get its own ten minutes
   for (let starts = 1; !server; starts += 1) {
     try {
       server = await startServer({ port, log: launcherLog });
@@ -255,12 +265,16 @@ export async function main(env = process.env, deps = {}) {
         // A double click: the first instance is still starting. Watch its lock (and its port, which may differ from ours) until it
         // answers, dies (then we start ourselves) or stops giving signs of life.
         if (starts >= MAX_START_ATTEMPTS) {
-          console.error(MESSAGES.waitTimeout);
+          // Every restart found the lock taken but nobody behind it (it inspects as free or stale): no wait ran out, so say so.
+          console.error(MESSAGES.restartsExhausted);
           return 1;
         }
+        deadline ??= now() + MAX_WAIT_MS;
         const holderPort = error.port ?? port;
         const result = await wait(holderPort, {
           dataDir: loadConfig({}, env).dataDir,
+          lockPort: port,
+          deadline,
           onWaiting: () => {
             if (!waitingSaid) console.log(MESSAGES.waitingToStart);
             waitingSaid = true;
@@ -271,12 +285,16 @@ export async function main(env = process.env, deps = {}) {
           open(`http://127.0.0.1:${result.port}`, { env });
           return 0;
         }
-        if (result.outcome === 'free') continue; // the holder is gone: this start is a normal first start
+        if (result.outcome === 'free') {
+          await sleep(RESTART_PAUSES_MS[Math.min(starts, RESTART_PAUSES_MS.length) - 1]); // the holder is gone: a normal first start, after a short pause
+          continue;
+        }
         console.error(result.outcome === 'unreadable' ? MESSAGES.lockUnreadable : MESSAGES.waitTimeout);
         return 1;
       }
       if (error?.learnishLock) {
-        console.error(MESSAGES.lockNotWritable);
+        // EPERM/EBUSY is the usual antivirus hold on Windows; permissions (EACCES, EROFS) and anything else are the folder's.
+        console.error(error.code === 'EPERM' || error.code === 'EBUSY' ? MESSAGES.lockBusy : MESSAGES.lockNotWritable);
         return 1;
       }
       if (error?.code === 'EADDRINUSE') {

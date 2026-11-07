@@ -7,7 +7,7 @@ import { afterAll, describe, expect, it, vi } from 'vitest';
 import { SHUTDOWN_SIGNALS, installShutdown } from '../../src/shutdown.js';
 import { safePort } from '../safe-port.js';
 import { EventEmitter } from 'node:events';
-import { DEFAULT_PORT, MESSAGES, launcherLog, appWindowCommand, browserCommand, checkNodeVersion, findEdge, openLearnish, portFromEnv, isLearnishRunning, main, waitForInstance, needsBuild, needsInstall, newestMtime } from '../../../scripts/launch.mjs';
+import { DEFAULT_PORT, MAX_WAIT_MS, MESSAGES, launcherLog, appWindowCommand, browserCommand, checkNodeVersion, findEdge, openLearnish, portFromEnv, isLearnishRunning, main, waitForInstance, needsBuild, needsInstall, newestMtime } from '../../../scripts/launch.mjs';
 import { removeTempDir } from '../support/temp-dir.js';
 
 const root = mkdtempSync(join(tmpdir(), 'learnish-launcher-'));
@@ -364,6 +364,29 @@ describe('waitForInstance (lock-aware)', () => {
     expect(clock.elapsed()).toBeLessThan(610_000);
   });
 
+  it('stops at a deadline it is given instead of starting its own ten minutes (M3)', async () => {
+    const clock = fakeClock();
+    await clock.sleep(590_000);
+    const result = await waitForInstance(5317, { isRunning: async () => false, inspectLock: scripted({ state: 'alive' }), ...clock, deadline: 600_000 });
+    expect(result).toEqual({ outcome: 'timeout' });
+    expect(clock.elapsed()).toBeLessThan(601_000);
+    const late = await waitForInstance(5317, { isRunning: async () => false, inspectLock: scripted({ state: 'alive' }), ...clock, deadline: 1_000 });
+    expect(late).toEqual({ outcome: 'timeout' }); // already past: it does not wait at all
+  });
+
+  it('inspects the lock with the configured port, not the one it follows, so inspection and acquisition agree (M4)', async () => {
+    const inspect = vi.fn(async () => ({ state: 'free' }));
+    const result = await waitForInstance(6123, { dataDir: 'D', lockPort: 5400, isRunning: async () => false, inspect, ...fakeClock() });
+    expect(result).toEqual({ outcome: 'free' });
+    expect(inspect).toHaveBeenCalledWith('D', { port: 5400 });
+  });
+
+  it('inspects with the port it was given when no configured port is passed', async () => {
+    const inspect = vi.fn(async () => ({ state: 'free' }));
+    await waitForInstance(6123, { dataDir: 'D', isRunning: async () => false, inspect, ...fakeClock() });
+    expect(inspect).toHaveBeenCalledWith('D', { port: 6123 });
+  });
+
   it('gives up with unreadable after a few unreadable lock reads in a row', async () => {
     const clock = fakeClock();
     const inspectLock = scripted({ state: 'unreadable' });
@@ -404,10 +427,11 @@ describe('main() after LEARNISH_ALREADY_RUNNING', () => {
   const alreadyRunning = (port) => Object.assign(new Error('running'), { code: 'LEARNISH_ALREADY_RUNNING', ...(port ? { port } : {}) });
   const fakeServer = { url: 'http://127.0.0.1:5400', report: { counts: { questions: 3 } }, contentReport: { errorCount: 0 }, config: { dataDir: 'D' }, close: async () => {} };
   /** `starts` is what each call of startServer does: an error to throw or a server to return. `outcomes` are what each wait returns. */
-  const run = async ({ starts, outcomes = [], env = {} }) => {
+  const run = async ({ starts, outcomes = [], env = {}, clock = fakeClock(), advance = 0 }) => {
     const waits = [...outcomes];
     const wait = vi.fn(async (_port, { onWaiting } = {}) => {
       onWaiting?.();
+      if (advance > 0) await clock.sleep(advance); // time that passes while it waits
       return waits.shift();
     });
     const open = vi.fn();
@@ -423,8 +447,8 @@ describe('main() after LEARNISH_ALREADY_RUNNING', () => {
     const log = vi.spyOn(console, 'log').mockImplementation((m) => logs.push(m));
     const err = vi.spyOn(console, 'error').mockImplementation((m) => errors.push(m));
     try {
-      const code = await main(env, { isRunning: async () => false, installNeeded: () => false, buildNeeded: () => false, loadServer: async () => ({ startServer }), wait, open, shutdown });
-      return { code, wait, open, logs, errors, startServer, shutdown };
+      const code = await main(env, { isRunning: async () => false, installNeeded: () => false, buildNeeded: () => false, loadServer: async () => ({ startServer }), wait, open, shutdown, sleep: clock.sleep, now: clock.now });
+      return { code, wait, open, logs, errors, startServer, shutdown, clock };
     } finally {
       log.mockRestore();
       err.mockRestore();
@@ -459,11 +483,42 @@ describe('main() after LEARNISH_ALREADY_RUNNING', () => {
     expect(shutdown).toHaveBeenCalledTimes(1);
   });
 
-  it('does not loop forever when the lock keeps flipping between free and taken', async () => {
-    const { code, errors, startServer } = await run({ starts: Array.from({ length: 20 }, () => alreadyRunning(6123)), outcomes: Array.from({ length: 20 }, () => ({ outcome: 'free' })) });
+  it('does not loop forever when the lock keeps flipping between free and taken, and says it could not take the lock (not that it waited)', async () => {
+    const { code, errors, startServer, clock } = await run({ starts: Array.from({ length: 20 }, () => alreadyRunning(6123)), outcomes: Array.from({ length: 20 }, () => ({ outcome: 'free' })) });
     expect(code).toBe(1);
-    expect(errors).toContain(MESSAGES.waitTimeout);
-    expect(startServer.mock.calls.length).toBeLessThanOrEqual(6);
+    expect(errors).toEqual([MESSAGES.restartsExhausted]);
+    expect(errors).not.toContain(MESSAGES.waitTimeout);
+    expect(startServer).toHaveBeenCalledTimes(5);
+    expect(clock.elapsed()).toBe(7500); // growing pauses between the restarts: 0.5 + 1 + 2 + 4 seconds
+  });
+
+  it('pauses a little longer before each restart so a transient antivirus hold can clear', async () => {
+    const { clock } = await run({ starts: Array.from({ length: 5 }, () => alreadyRunning(6123)), outcomes: Array.from({ length: 5 }, () => ({ outcome: 'free' })) });
+    expect(clock.sleep.mock.calls.map(([ms]) => ms)).toEqual([500, 1000, 2000, 4000]);
+  });
+
+  it('shares ONE deadline across every wait, so the ten minutes are not granted again for each restart (M3)', async () => {
+    const { wait, clock } = await run({
+      starts: [alreadyRunning(6123), alreadyRunning(6123), alreadyRunning(6123), fakeServer],
+      outcomes: Array.from({ length: 3 }, () => ({ outcome: 'free' })),
+      advance: 200_000,
+    });
+    const deadlines = wait.mock.calls.map(([, options]) => options.deadline);
+    expect(deadlines).toHaveLength(3);
+    expect(deadlines[0]).toBe(MAX_WAIT_MS); // the clock starts at 0 on the first wait
+    expect(new Set(deadlines).size).toBe(1);
+    expect(clock.elapsed()).toBeGreaterThan(MAX_WAIT_MS); // later waits start after the deadline already passed
+  });
+
+  it('tells the user who runs out of time that they waited, once the shared deadline passed', async () => {
+    const { code, errors } = await run({ starts: [alreadyRunning(6123)], outcomes: [{ outcome: 'timeout' }] });
+    expect(code).toBe(1);
+    expect(errors).toEqual([MESSAGES.waitTimeout]);
+  });
+
+  it('gives the wait the launcher configured port to inspect the lock with (M4)', async () => {
+    const { wait } = await run({ starts: [alreadyRunning(6123)], outcomes: [{ outcome: 'running', port: 6123 }], env: { LEARNISH_PORT: '5400' } });
+    expect(wait.mock.calls[0][1].lockPort).toBe(5400);
   });
 
   it('exits 1 with its own message when the lock file cannot be read, and never tells to delete it before asking to close other windows', async () => {
@@ -492,6 +547,35 @@ describe('main() after LEARNISH_ALREADY_RUNNING', () => {
     expect(errors).toEqual([MESSAGES.lockNotWritable]);
     expect(MESSAGES.lockNotWritable).toContain('carpeta data');
     expect(MESSAGES.lockNotWritable).toContain('otro usuario de Windows');
+  });
+
+  it('maps EPERM and EBUSY on the lock (antivirus, Windows) to an antivirus-aware message, not to permissions (M2)', async () => {
+    for (const code of ['EPERM', 'EBUSY']) {
+      const held = Object.assign(new Error(code), { code, learnishLock: true });
+      const { code: exit, errors, wait } = await run({ starts: [held] });
+      expect(exit).toBe(1);
+      expect(wait).not.toHaveBeenCalled();
+      expect(errors).toEqual([MESSAGES.lockBusy]);
+    }
+    expect(MESSAGES.lockBusy).toContain('antivirus');
+    expect(MESSAGES.lockBusy).toContain('data\\learnish.lock');
+    expect(MESSAGES.lockBusy).not.toContain('permisos');
+  });
+
+  it('maps EACCES and EROFS to the permissions message, and any other lock failure too (M2)', async () => {
+    for (const code of ['EACCES', 'EROFS', 'ENOSPC']) {
+      const { errors } = await run({ starts: [Object.assign(new Error(code), { code, learnishLock: true })] });
+      expect(errors).toEqual([MESSAGES.lockNotWritable]);
+    }
+  });
+
+  it('never tells to delete the lock unless it is conditioned on no LEARNISH window being open', () => {
+    for (const text of [MESSAGES.lockBusy, MESSAGES.restartsExhausted, MESSAGES.lockUnreadable]) {
+      expect(text).toMatch(/si no hay ninguna abierta/i);
+      expect(text.indexOf('borra')).toBeGreaterThan(text.search(/si no hay ninguna/i));
+    }
+    expect(MESSAGES.restartsExhausted).toContain('data\\learnish.lock');
+    expect(MESSAGES.restartsExhausted).not.toContain('10 minutos');
   });
 
   it('keeps the other failures as they were', async () => {

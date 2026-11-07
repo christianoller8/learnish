@@ -19,7 +19,8 @@
 //
 // Writes are atomic: a refresh writes a temp file next to the lock and renames it over the lock, and a takeover first renames
 // the stale lock to a unique name (only the process whose rename succeeds removes it) before it creates its own. Readers
-// therefore never see a truncated lock and a fresh lock created meanwhile is never deleted.
+// therefore never see a truncated lock, and a fresh lock created meanwhile is very unlikely to be deleted (a renamed fresh
+// copy is put back, but that put-back is not atomic with the rename, so it is unlikely, not impossible).
 // `inspectInstanceLock` applies the same rules without touching the file (the launcher uses it while it waits).
 import { closeSync, existsSync, mkdirSync, openSync, readFileSync, renameSync, statSync, unlinkSync, writeFileSync, writeSync } from 'node:fs';
 import { uptime } from 'node:os';
@@ -149,7 +150,8 @@ const judgeDefaults = (options) => ({
 });
 
 /**
- * What an existing lock says right now, without changing anything and without waiting (the launcher polls it).
+ * What an existing lock says right now, without changing anything (the launcher polls it). It does not sleep between polls,
+ * but a holder that is past its grace is probed for health, which can take up to ~5.5 s.
  * 'free': no lock. 'stale': nobody alive behind it, the next start takes it. 'starting': its holder is alive and refreshing
  * (still booting). 'alive': its holder answers health. 'unreadable': the file cannot be read (antivirus?).
  * @param {string} dataDir
@@ -309,12 +311,22 @@ export async function acquireInstanceLock(dataDir, options = {}) {
 
   let released = false;
   let warned = false;
+  let replacedWarned = false;
   /**
    * Rewrites our lock with `patch` and a fresh refreshedAt, atomically (temp file + rename). Does nothing once released or
    * taken over by someone else. A failed write leaves the lock as it was and is reported once.
    */
   const rewrite = (patch) => {
-    if (released || readRaw() !== content) return;
+    if (released) return;
+    const onDisk = readRaw();
+    if (onDisk !== content) {
+      // Replaced by someone else (null is a read error: it may be back next time, so it is not reported).
+      if (onDisk !== null && !replacedWarned) {
+        replacedWarned = true;
+        log.warn('El archivo data\\learnish.lock ya no es el de esta ventana (otra instancia lo ha reemplazado): dejo de actualizarlo.');
+      }
+      return;
+    }
     const next = { ...state, ...patch, refreshedAt: now() };
     const text = JSON.stringify(next);
     const temp = unique('tmp');

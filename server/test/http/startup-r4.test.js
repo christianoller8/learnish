@@ -155,8 +155,13 @@ describe('one instance per data folder', () => {
     const denied = Object.assign(new Error('EACCES'), { code: 'EACCES' });
     const error = await startServer(await options('lock-denied', { acquireLock: async () => { throw denied; } })).catch((e) => e);
     expect(error).toMatchObject({ code: 'EACCES', learnishLock: true });
+    for (const code of ['EPERM', 'EBUSY', 'EROFS']) {
+      const held = Object.assign(new Error(code), { code });
+      const tagged = await startServer(await options('lock-denied', { acquireLock: async () => { throw held; } })).catch((e) => e);
+      expect(tagged).toMatchObject({ code, learnishLock: true }); // the launcher needs the original code to tell them apart
+    }
     const running = Object.assign(new Error('running'), { code: 'LEARNISH_ALREADY_RUNNING' });
-    const other = await startServer(await options('lock-denied', { acquireLock: async () => { throw running; } })).catch((e) => e);
+    const other =await startServer(await options('lock-denied', { acquireLock: async () => { throw running; } })).catch((e) => e);
     expect(other.learnishLock).toBeUndefined();
   });
 

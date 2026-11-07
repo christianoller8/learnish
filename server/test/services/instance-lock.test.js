@@ -386,6 +386,37 @@ describe('acquireInstanceLock', () => {
       lock.release();
     });
 
+    it('warns once when its lock was replaced by someone else, instead of skipping every refresh silently', async () => {
+      const dir = fresh();
+      const warn = vi.fn();
+      const lock = await acquireInstanceLock(dir, { ...alive, port: 5317, log: { warn } });
+      writeLock(dir, foreignLock({ port: 6000 }));
+      lock.refresh();
+      lock.setPort(5400);
+      lock.refresh();
+      expect(warn).toHaveBeenCalledTimes(1);
+      expect(warn.mock.calls[0][0]).toMatch(/learnish\.lock/);
+      expect(readLock(dir).pid).toBe(OTHER_PID); // the other lock is left alone
+      lock.release();
+      expect(readLock(dir).pid).toBe(OTHER_PID);
+    });
+
+    it('does not warn about a lock that merely cannot be read for a moment', async () => {
+      const dir = fresh();
+      const warn = vi.fn();
+      let broken = false;
+      const readFile = (file, encoding) => {
+        if (broken) throw Object.assign(new Error('EBUSY'), { code: 'EBUSY' });
+        return readFileSync(file, encoding);
+      };
+      const lock = await acquireInstanceLock(dir, { ...alive, port: 5317, log: { warn }, readFile });
+      broken = true;
+      lock.refresh();
+      expect(warn).not.toHaveBeenCalled();
+      broken = false;
+      lock.release();
+    });
+
     it('warns once when a refresh cannot be written, cleans its temp file and keeps the lock as it was', async () => {
       const dir = fresh();
       const warn = vi.fn();
