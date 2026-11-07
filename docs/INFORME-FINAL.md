@@ -128,7 +128,7 @@ El peor día posible, con todos los topes agotados y las reparaciones de generac
 ### Verificación
 
 - Lint: limpio.
-- Tests del servidor: 2238, también con el driver `node:sqlite`. Cobertura: 97,8 % de sentencias y 91,2 % de ramas.
+- Tests del servidor: 2269, también con el driver `node:sqlite`. Cobertura: 97,8 % de sentencias y 91,2 % de ramas.
 - Tests del cliente: 1094. Cobertura: 93,1 % de sentencias y 86,5 % de ramas.
 - Validación estricta del contenido: 0 errores (27 avisos de estilo).
 - E2E con Playwright y Edge contra el servidor real: 42/42.
@@ -136,14 +136,19 @@ El peor día posible, con todos los topes agotados y las reparaciones de generac
 - Revisión visual: bienvenida y visita guiada, menú plegable, Ajustes, evidencia de Reading, «Explícame este error», hoja inferior en móvil, pronunciación, ejercicios generados, Listening y Progreso.
 - Revisión doble ciega (Judgment Day), por separado para servidor y cliente:
   - **Cliente: aprobado.** En las rondas 1 y 2 se corrigieron todos los hallazgos confirmados por los dos jueces y los de un solo juez que resultaron reales. Algunos ejemplos: el micrófono ahora se corta de verdad al parar, ya no se pierde una toma, el consentimiento de voz se recuerda y la visita guiada es accesible. En la ronda 3 solo quedaron sugerencias.
-  - **Servidor: aprobado con un límite documentado.** Se corrigieron, entre otros:
+  - **Servidor: aprobado.** Se corrigieron, entre otros:
     - la clave descifrada con el cifrador correcto;
     - DPAPI solo cuando hace falta;
     - la contabilidad de la IA y el escapado de los prompts;
     - el bloqueo de instancia frente a cierres bruscos y PIDs reutilizados;
     - un lanzador que vigila el bloqueo mientras espera.
 
-    Tras la última iteración que pediste, los jueces dejaron un caso raro con mensaje equivocado (ver «Limitaciones conocidas de la 2.1»).
+    Después, a petición tuya, se corrigieron los mensajes del lanzador sobre el bloqueo:
+    - cada mensaje nombra solo causas posibles;
+    - el consejo de borrar `data\learnish.lock` va siempre condicionado a que no haya ninguna ventana de LEARNISH abierta;
+    - si el archivo desaparece con la app abierta, se vuelve a crear sin pisar el de otra instancia.
+
+    Dos jueces revisaron cada ronda de esos mensajes. La corrección final, que recrea el bloqueo también en discos sin enlaces duros (FAT32, exFAT, unidades de red), se verificó con tests y sin otra ronda de jueces, como acordamos. Lo que queda son casos teóricos.
 
 ### Qué es una estimación
 
