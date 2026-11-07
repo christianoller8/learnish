@@ -1,3 +1,4 @@
+/* global document -- used inside page.evaluate, which runs in the browser */
 import { expect, test } from '@playwright/test';
 import { AppPage } from './support/app.js';
 
