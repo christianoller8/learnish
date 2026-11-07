@@ -19,8 +19,14 @@ const MAX_NOTE = 500;
 const MAX_AVOID_TITLES = 30;
 const MAX_REPAIR_ISSUES = 10;
 const MAX_SHOWN_ISSUES = 5;
-/** A generation that started within this window and has not answered is still running. */
-const GENERATION_WINDOW_MS = 5 * 60_000;
+/**
+ * A generation or Speaking review that started within this window and has not answered is still running. It is the same
+ * time a pending row lives, and both are longer than the slowest call: the SDK is set to retry the long Opus calls at
+ * most once (generate: none), and each try can repeat once more without the fallback beta (adapters/anthropic/client.js).
+ */
+const GENERATION_WINDOW_MS = AI_PENDING_TIMEOUT_MS;
+/** Features whose timeouts count against the daily cap: the model may have worked (and been charged) until the cut. */
+const TIMEOUT_IS_BILLED = new Set(['generate', 'generate_repair', 'speaking']);
 const MAX_TRANSCRIPT = 5000;
 const MIN_FEEDBACK_WORDS = 20;
 const MAX_FEEDBACK_TAKES = 8;
@@ -41,7 +47,7 @@ const REFUSED_ES = {
  * @param {{ adapters: object, clock: object, ai: object, gamification: object, config: object }} deps
  */
 // eslint-disable-next-line no-unused-vars -- Speaking feedback pays no XP, so the service has no use for gamification
-export function createAiStudyService({ adapters, clock, ai, gamification, config }) {
+export function createAiStudyService({ adapters, clock, ai, gamification, config, log = { warn() {}, error() {} } }) {
   const { content, generated, attempts, aiUsage, secrets, profile, speaking } = adapters;
   const limits = config.aiLimits ?? AI_LIMITS;
   const models = config.aiModels ?? AI_MODELS;
@@ -74,37 +80,59 @@ export function createAiStudyService({ adapters, clock, ai, gamification, config
   }
 
   /**
-   * Logs the call as pending, runs it and closes the row with its tokens (or its error). A failure becomes a
-   * DomainError with the code of the AiError and a Spanish message. `refId` may be a function, read when the call
-   * ends: the number of a generated task is only known after the draft arrives.
+   * Logs the call as pending, runs it and closes the row with its tokens (or its error). A failure of the Anthropic call
+   * becomes a DomainError with the code of the AiError and a Spanish message; a failure of the local work after a paid
+   * answer never turns into an AI error: the call is recorded first and the original error is logged and rethrown.
+   * `refId` may be a function, read once the answer arrived (with the result): the number of a generated task is only
+   * known then.
    * @template T
-   * @param {{ feature: import('../types.js').AiFeature, refType: string, refId: string|(() => string|undefined), model: string, refusedEs: string }} meta
-   * @param {() => Promise<{ model: string, usage: import('../types.js').AiUsage } & T>} send
+   * @param {{ feature: import('../types.js').AiFeature, refType: string, refId: string|((result: T) => string|undefined), model: string, refusedEs: string }} meta
+   * @param {() => Promise<{ model: string, usage: import('../types.js').AiUsage } & T>} send  only the call to Claude
    * @returns {Promise<{ model: string, usage: import('../types.js').AiUsage } & T>}
    */
   async function billed({ feature, refType, refId, model, refusedEs }, send) {
     const { now, day } = stamp(clock);
     const callId = aiUsage.insertCall({ feature, refType, ...(typeof refId === 'string' ? { refId } : {}), dayKey: day, model, requestedAt: now });
+    let result;
     try {
-      const result = await send();
-      const lateRefId = typeof refId === 'function' ? refId() : undefined;
+      result = await send();
+    } catch (error) {
+      const known = error?.name === 'AiError';
+      const code = known ? error.code : 'AI_UNAVAILABLE';
+      if (!known) log.error(`Fallo inesperado en una llamada de IA (${feature}): ${error?.message ?? error}`);
+      const usage = error?.usage;
       aiUsage.finishCall(callId, {
-        status: 'ok',
-        model: result.model,
-        ...(lateRefId !== undefined ? { refId: lateRefId } : {}),
-        inputTokens: result.usage.inputTokens,
-        outputTokens: result.usage.outputTokens,
-        cacheReadTokens: result.usage.cacheReadTokens ?? 0,
-        cacheWriteTokens: result.usage.cacheWriteTokens ?? 0,
+        status: 'error',
+        errorCode: error?.timedOut === true && TIMEOUT_IS_BILLED.has(feature) ? 'AI_TIMEOUT' : code,
+        ...(usage ? { inputTokens: usage.inputTokens, outputTokens: usage.outputTokens, cacheReadTokens: usage.cacheReadTokens ?? 0, cacheWriteTokens: usage.cacheWriteTokens ?? 0 } : {}),
         finishedAt: clock.now(),
       });
-      return result;
-    } catch (error) {
-      const code = error?.name === 'AiError' ? error.code : 'AI_UNAVAILABLE';
-      aiUsage.finishCall(callId, { status: 'error', errorCode: code, finishedAt: clock.now() });
       const message = code === 'AI_REFUSED' ? refusedEs : aiErrorMessage(code);
       throw new DomainError(code, message, error?.retryAfterSeconds ? { retryAfterSeconds: error.retryAfterSeconds } : undefined);
     }
+    // The call is paid for: record it before any local work that could fail.
+    let lateRefId;
+    let localError = null;
+    if (typeof refId === 'function') {
+      try {
+        lateRefId = refId(result);
+      } catch (error) {
+        localError = error;
+        log.error(`Fallo local tras una llamada de IA ya pagada (${feature}): ${error?.message ?? error}`);
+      }
+    }
+    aiUsage.finishCall(callId, {
+      status: 'ok',
+      model: result.model,
+      ...(lateRefId !== undefined ? { refId: lateRefId } : {}),
+      inputTokens: result.usage.inputTokens,
+      outputTokens: result.usage.outputTokens,
+      cacheReadTokens: result.usage.cacheReadTokens ?? 0,
+      cacheWriteTokens: result.usage.cacheWriteTokens ?? 0,
+      finishedAt: clock.now(),
+    });
+    if (localError) throw localError;
+    return result;
   }
 
   // ---------------------------------------------------------------- R10 explain a mistake
@@ -219,13 +247,12 @@ export function createAiStudyService({ adapters, clock, ai, gamification, config
       const input = { type, difficulty, topic: cleanTopic, avoidTitles: titlesToAvoid(type), repair: null };
       const meta = { refType: 'generated_task', model: models.generate, refusedEs: REFUSED_ES.generate };
       let id;
-      const refId = () => id;
-      const first = await billed({ ...meta, feature: 'generate', refId }, async () => {
-        const result = await ai.generateTask(input, apiKey);
-        // The number is taken once a draft arrived and kept for the repair: numbers are never reused.
-        id = generatedId(type, generated.nextSequence());
-        return result;
-      });
+      // The number is taken once a draft arrived (after the call is recorded) and kept for the repair: numbers are never reused.
+      const refId = () => {
+        id ??= generatedId(type, generated.nextSequence());
+        return id;
+      };
+      const first = await billed({ ...meta, feature: 'generate', refId }, () => ai.generateTask(input, apiKey));
       let built = build(type, id, difficulty, first.draft);
       let kept = first;
       if (!built.ok) {

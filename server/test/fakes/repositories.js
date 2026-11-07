@@ -745,7 +745,7 @@ export function createRepositories(state, clock, { cipher = plainCipher } = {}) 
   };
 
   const AI_FEATURES = ['explain', 'generate', 'generate_repair', 'speaking'];
-  const isBilled = (c) => c.status === 'pending' || c.status === 'ok' || (c.status === 'error' && ['AI_REFUSED', 'AI_BAD_RESPONSE'].includes(c.errorCode));
+  const isBilled = (c) => c.status === 'pending' || c.status === 'ok' || (c.status === 'error' && ['AI_REFUSED', 'AI_BAD_RESPONSE', 'AI_TIMEOUT'].includes(c.errorCode));
   const aiUsage = {
     insertCall(c) {
       if (!AI_FEATURES.includes(c.feature)) throw new Error('CHECK constraint failed: feature');
@@ -769,7 +769,7 @@ export function createRepositories(state, clock, { cipher = plainCipher } = {}) 
     hasPending: (feature, sinceAt) => state.aiCalls.some((c) => c.feature === feature && c.status === 'pending' && c.requestedAt >= sinceAt),
     expirePending({ olderThan, finishedAt }) {
       const stale = state.aiCalls.filter((c) => c.status === 'pending' && c.requestedAt < olderThan);
-      for (const c of stale) Object.assign(c, { status: 'error', errorCode: 'AI_UNAVAILABLE', finishedAt });
+      for (const c of stale) Object.assign(c, { status: 'error', errorCode: 'AI_TIMEOUT', finishedAt });
       return stale.length;
     },
     usageForDay(day) {

@@ -50,11 +50,11 @@ describe('generateTask: request', () => {
     expect(fake.calls.beta[0].messages).toHaveLength(1);
   });
 
-  it('builds the SDK with the generation timeout of 240 s', async () => {
+  it('builds the SDK with the generation timeout of 240 s and no SDK retries (the pending window must cover the worst case)', async () => {
     const { fake, client } = setup();
     fake.queue(textMessage(DRAFT), { beta: true });
     await client.generateTask(INPUT, KEY);
-    expect(fake.calls.clients).toEqual([{ apiKey: KEY, timeoutMs: 240_000 }]);
+    expect(fake.calls.clients).toEqual([{ apiKey: KEY, timeoutMs: 240_000, maxRetries: 0 }]);
     expect(AI_TIMEOUTS_MS.generate).toBe(240_000);
   });
 
@@ -146,5 +146,33 @@ describe('generateTask: result and errors', () => {
     const { fake, client } = setup();
     fake.queue(textMessage({ title: 'x' }), { beta: true });
     expect((await client.generateTask(INPUT, KEY)).draft).toEqual({ title: 'x' });
+  });
+});
+
+describe('generateTask: what a failed call still reports', () => {
+  it('attaches the usage to a refusal, a truncation and an unusable answer', async () => {
+    for (const over of [{ stop_reason: 'refusal' }, { stop_reason: 'max_tokens' }]) {
+      const { fake, client } = setup();
+      fake.queue(textMessage(DRAFT, over), { beta: true });
+      const error = await client.generateTask(INPUT, KEY).catch((e) => e);
+      expect(error).toBeInstanceOf(AiError);
+      expect(error.usage).toEqual({ inputTokens: 1200, outputTokens: 400, cacheReadTokens: 0, cacheWriteTokens: 0 });
+    }
+    const { fake, client } = setup();
+    fake.queue(textMessage('not json'), { beta: true });
+    expect((await client.generateTask(INPUT, KEY).catch((e) => e)).usage).toMatchObject({ outputTokens: 400 });
+  });
+
+  it('flags a request timeout so the service can bill it', async () => {
+    const { fake, client } = setup();
+    fake.queue(Object.assign(new Error('Request timed out.'), { name: 'APIConnectionTimeoutError' }), { beta: true });
+    const error = await client.generateTask(INPUT, KEY).catch((e) => e);
+    expect(error).toMatchObject({ code: 'AI_OFFLINE', timedOut: true });
+  });
+
+  it('does not flag an ordinary connection failure', async () => {
+    const { fake, client } = setup();
+    fake.queue(Object.assign(new Error('Connection error.'), { name: 'APIConnectionError' }), { beta: true });
+    expect((await client.generateTask(INPUT, KEY).catch((e) => e)).timedOut).toBeUndefined();
   });
 });

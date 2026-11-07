@@ -13,6 +13,13 @@ import { SPEAKING_SYSTEM_PROMPT, buildSpeakingMessage } from './speaking-prompt.
 
 const FALLBACK_BETA = 'server-side-fallback-2026-07-01';
 const MAX_TOKENS = { writing: 16000, explain: 4000, generate: 32000, speaking: 16000 };
+/**
+ * SDK retries of the long Opus calls. Each try can take the whole timeout and `askWithFallback` may repeat it once without
+ * the beta, so with the default 2 retries a generation could run 24 minutes. Generate gets none (a repeat is one click away),
+ * Speaking one: the worst case (2 x 2 x 120 s) stays under the pending window of the service (10 minutes).
+ */
+const SDK_RETRIES = { generate: 0, speaking: 1 };
+const DEFAULT_SDK_RETRIES = 2;
 
 const ajv = new Ajv({ allErrors: false, strict: true });
 const validateFeedback = ajv.compile(FEEDBACK_SCHEMA);
@@ -26,27 +33,31 @@ const cachedSystem = (text) => [{ type: 'text', text, cache_control: { type: 'ep
 
 /**
  * Default SDK factory. `apiKey` is always explicit and `authToken: null` stops the SDK from picking up
- * credentials from the environment; the SDK retries 429/5xx/connection errors twice by itself.
- * @param {{ apiKey: string, timeoutMs: number }} options
+ * credentials from the environment; the SDK retries 429/5xx/connection errors twice by itself unless `maxRetries` says otherwise.
+ * @param {{ apiKey: string, timeoutMs: number, maxRetries?: number }} options
  */
-async function defaultCreateSdkClient({ apiKey, timeoutMs }) {
+async function defaultCreateSdkClient({ apiKey, timeoutMs, maxRetries = DEFAULT_SDK_RETRIES }) {
   const { default: Anthropic } = await import('@anthropic-ai/sdk');
-  return new Anthropic({ apiKey, authToken: null, maxRetries: 2, timeout: timeoutMs });
+  return new Anthropic({ apiKey, authToken: null, maxRetries, timeout: timeoutMs });
 }
 
 /**
  * `models`, `timeouts` have one entry per feature (writing, explain, generate, speaking).
  * @param {{ models?: Record<string, string>, timeouts?: Record<string, number>, effort?: Record<string, string>,
- *   createSdkClient?: (options: { apiKey: string, timeoutMs: number }) => any,
+ *   createSdkClient?: (options: { apiKey: string, timeoutMs: number, maxRetries?: number }) => any,
  *   AiError?: new (code: string, options?: { retryAfterSeconds?: number, message?: string }) => Error }} [options]
  * @returns {import('../../ports/ai.js').AiFeedbackClient}
  */
 export function createAnthropicClient({ models = AI_MODELS, timeouts = AI_TIMEOUTS_MS, effort = AI_EFFORT, createSdkClient = defaultCreateSdkClient, AiError = DefaultAiError } = {}) {
   const fail = (error) => {
     const { code, message, retryAfterSeconds } = classifySdkError(error);
-    return new AiError(code, { message, ...(retryAfterSeconds !== undefined ? { retryAfterSeconds } : {}) });
+    const aiError = new AiError(code, { message, ...(retryAfterSeconds !== undefined ? { retryAfterSeconds } : {}) });
+    // A timeout may have been charged for work already done: the service counts it against the cap of the long calls.
+    if (error?.status === undefined && /Timeout|timed out/i.test(`${error?.name} ${error?.message}`)) aiError.timedOut = true;
+    return aiError;
   };
-  const bad = (code) => new AiError(code, { message: AI_MESSAGES_ES[code] });
+  /** An unusable answer was still billed: its usage travels with the error so the service can record the tokens. */
+  const bad = (code, message) => Object.assign(new AiError(code, { message: AI_MESSAGES_ES[code] }), message ? { usage: usageOf(message) } : {});
 
   /** Streams a request and returns the final message. */
   const ask = (sdk, params) => sdk.messages.stream(params).finalMessage();
@@ -70,16 +81,16 @@ export function createAnthropicClient({ models = AI_MODELS, timeouts = AI_TIMEOU
    * @param {import('ajv').ValidateFunction} validate
    */
   function readJson(message, validate) {
-    if (message.stop_reason === 'refusal') throw bad('AI_REFUSED');
-    if (message.stop_reason === 'max_tokens') throw bad('AI_BAD_RESPONSE');
+    if (message.stop_reason === 'refusal') throw bad('AI_REFUSED', message);
+    if (message.stop_reason === 'max_tokens') throw bad('AI_BAD_RESPONSE', message);
     const text = message.content?.find((block) => block.type === 'text')?.text ?? '';
     let value;
     try {
       value = JSON.parse(text);
     } catch {
-      throw bad('AI_BAD_RESPONSE');
+      throw bad('AI_BAD_RESPONSE', message);
     }
-    if (!validate(value)) throw bad('AI_BAD_RESPONSE');
+    if (!validate(value)) throw bad('AI_BAD_RESPONSE', message);
     return value;
   }
 
@@ -91,8 +102,8 @@ export function createAnthropicClient({ models = AI_MODELS, timeouts = AI_TIMEOU
   });
 
   /** Runs `send` against a fresh SDK client and turns any SDK failure into an AiError. */
-  async function withSdk(apiKey, timeoutMs, send) {
-    const sdk = await createSdkClient({ apiKey, timeoutMs });
+  async function withSdk(apiKey, timeoutMs, send, maxRetries) {
+    const sdk = await createSdkClient({ apiKey, timeoutMs, ...(maxRetries !== undefined ? { maxRetries } : {}) });
     try {
       return await send(sdk);
     } catch (error) {
@@ -150,7 +161,7 @@ export function createAnthropicClient({ models = AI_MODELS, timeouts = AI_TIMEOU
           output_config: { effort: effort.generate, format: { type: 'json_schema', schema } },
         });
         return { draft: readJson(message, isPlainObject), model: message.model ?? models.generate, usage: usageOf(message) };
-      });
+      }, SDK_RETRIES.generate);
     },
     /** R19. Opus with the server-side fallback; pronunciation is not part of the schema. */
     reviewSpeaking(input, apiKey) {
@@ -163,7 +174,7 @@ export function createAnthropicClient({ models = AI_MODELS, timeouts = AI_TIMEOU
           output_config: { effort: effort.speaking, format: { type: 'json_schema', schema: SPEAKING_FEEDBACK_SCHEMA } },
         });
         return { feedback: readJson(message, validateSpeaking), model: message.model ?? models.speaking, usage: usageOf(message) };
-      });
+      }, SDK_RETRIES.speaking);
     },
 
     /**

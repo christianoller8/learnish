@@ -51,7 +51,7 @@ describe('reviewSpeaking: request', () => {
     const { fake, client } = setup();
     fake.queue(textMessage(SAMPLE_SPEAKING_FEEDBACK), { beta: true });
     await client.reviewSpeaking(INPUT, KEY);
-    expect(fake.calls.clients).toEqual([{ apiKey: KEY, timeoutMs: 120_000 }]);
+    expect(fake.calls.clients).toEqual([{ apiKey: KEY, timeoutMs: 120_000, maxRetries: 1 }]);
     expect(AI_TIMEOUTS_MS.speaking).toBe(120_000);
   });
 

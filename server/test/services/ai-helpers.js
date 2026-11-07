@@ -24,8 +24,8 @@ export const errorOf = async (fn) => {
 };
 
 /** Environment with the API key and the AI consent saved, unless told otherwise. */
-export function aiEnv({ key = true, consent = true } = {}) {
-  const env = makeEnv();
+export function aiEnv({ key = true, consent = true, log } = {}) {
+  const env = makeEnv({ log });
   const now = env.clock.now();
   if (key) env.adapters.secrets.setApiKey(KEY, now);
   if (consent) env.adapters.profile.update({ aiConsentAt: now }, now);

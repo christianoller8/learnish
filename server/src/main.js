@@ -111,6 +111,7 @@ async function boot(options, undo) {
     ai,
     config: { aiModel: AI_MODEL, aiModels: AI_MODELS, aiLimits: AI_LIMITS, aiFake: config.aiFake, version: config.version, sqliteDriver: driver },
     contentReport,
+    log,
   });
   // A protector can only be spent on a day that is already over: settle once now and again on every day change (R11).
   const settle = (day) => services.gamification.settleStreak(day);

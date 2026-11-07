@@ -156,11 +156,11 @@ describe('generate: input and requirements', () => {
     expect(env.ai.generateCalls).toHaveLength(0);
   });
 
-  it('409 AI_IN_PROGRESS while a generation started in the last 5 minutes is pending', async () => {
+  it('409 AI_IN_PROGRESS while a generation started in the last 10 minutes is pending', async () => {
     const env = aiEnv();
     env.adapters.aiUsage.insertCall({ feature: 'generate', dayKey: DAY, model: 'claude-opus-5-5', requestedAt: env.clock.now() - 60_000 });
     expect(await codeOf(() => generate(env))).toBe('AI_IN_PROGRESS');
-    env.clock.advance(5 * 60_000);
+    env.clock.advance(10 * 60_000);
     env.ai.nextGenerate(sampleDraft('rue.p2'));
     expect((await generate(env)).task.id).toBe('rue-p2-ai-0001');
   });

@@ -17,10 +17,10 @@ import { createWritingService } from './writing.js';
 
 /**
  * @param {{ adapters: object, clock: object, storage: object, errorLog: object, ai: object,
- *   config: { aiModel: string, version: string, sqliteDriver: string, aiFake?: boolean, aiModels?: object, aiLimits?: object }, contentReport?: { ok: boolean, errorCount: number } }} deps
+ *   config: { aiModel: string, version: string, sqliteDriver: string, aiFake?: boolean, aiModels?: object, aiLimits?: object }, contentReport?: { ok: boolean, errorCount: number }, log?: { warn: (m: string) => void, error: (m: string) => void } }} deps
  */
 export function createServices(deps) {
-  const { adapters, clock, storage, errorLog, ai, config, contentReport } = deps;
+  const { adapters, clock, storage, errorLog, ai, config, contentReport, log } = deps;
   const progressCore = createProgressService({ adapters, clock });
   const challenges = createChallengeService({ adapters, clock, progress: progressCore });
   const gamification = createGamificationService({ adapters, clock, challenges });
@@ -39,6 +39,6 @@ export function createServices(deps) {
   const health = createHealthService({ adapters, clock, config, contentReport });
   const migration = createMigrationService({ adapters, clock, gamification });
   const clientErrors = createClientErrorService({ clock, errorLog });
-  const aiStudy = createAiStudyService({ adapters, clock, ai, gamification, config });
+  const aiStudy = createAiStudyService({ adapters, clock, ai, gamification, config, ...(log ? { log } : {}) });
   return { gamification, challenges, practice, review, progress, plan, writing, speaking, exam, content, search, profile, settings, health, migration, clientErrors, aiStudy };
 }

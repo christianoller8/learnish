@@ -1,7 +1,10 @@
 // Common log of AI calls and the cached explanations over SQLite (MEJORAS §2.2 tables ai_call, ai_explanation).
 
-/** Failed calls that still cost money: the model answered, but the answer was refused or unusable. */
-const BILLED = "(status IN ('pending','ok') OR (status = 'error' AND error_code IN ('AI_REFUSED','AI_BAD_RESPONSE')))";
+/**
+ * Failed calls that still cost money: the model answered but the answer was refused or unusable, or the call timed out
+ * (or expired while pending) and Anthropic may have charged it. AI_TIMEOUT is only ever stored by the service.
+ */
+const BILLED = "(status IN ('pending','ok') OR (status = 'error' AND error_code IN ('AI_REFUSED','AI_BAD_RESPONSE','AI_TIMEOUT')))";
 
 /**
  * @param {import('../driver.js').Db} db
@@ -39,7 +42,7 @@ export function createAiUsageRepository(db) {
 
     expirePending({ olderThan, finishedAt }) {
       return db.prepare(
-        "UPDATE ai_call SET status = 'error', error_code = 'AI_UNAVAILABLE', finished_at = @finishedAt WHERE status = 'pending' AND requested_at < @olderThan",
+        "UPDATE ai_call SET status = 'error', error_code = 'AI_TIMEOUT', finished_at = @finishedAt WHERE status = 'pending' AND requested_at < @olderThan",
       ).run({ olderThan, finishedAt }).changes;
     },
 
