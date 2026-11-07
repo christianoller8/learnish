@@ -93,7 +93,8 @@ test.describe('Learning flows', () => {
       await page.getByRole('radiogroup', { name: `Puntuación de ${name}` }).getByRole('radio', { name: '4' }).click();
     }
     await page.getByRole('button', { name: 'Guardar autoevaluación' }).click();
-    await expect(page.getByRole('heading', { name: 'Texto modelo' })).toBeVisible();
+    // The section's h2 is always there; the h3 belongs to the model paper, which only shows once it is unlocked.
+    await expect(page.getByRole('heading', { name: 'Texto modelo', level: 3 })).toBeVisible();
     await expect(page.getByText('Por qué funciona')).toBeVisible({ timeout: 10_000 });
     await expect(page.getByText('Tu texto', { exact: true }).first()).toBeVisible();
     // Without a key saved, the AI feedback panel points to Settings.
