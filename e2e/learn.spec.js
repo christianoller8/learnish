@@ -249,7 +249,10 @@ test.describe('v2.1 learning flows', () => {
       for (const last of [false, true]) {
         await page.getByRole('button', { name: 'Empezar a grabar' }).click();
         await expect(page.getByText('Grabando…')).toBeVisible();
-        await page.waitForTimeout(600);
+        // Let the recorder run until the phase countdown has ticked (state, not a fixed wait).
+        const timer = page.getByRole('timer');
+        const before = await timer.getAttribute('aria-label');
+        await expect(timer).not.toHaveAttribute('aria-label', before ?? '');
         await page.getByRole('button', { name: 'Parar' }).click();
         await expect(page.getByText('Toma terminada')).toBeVisible();
         await page.getByRole('button', { name: last ? 'Terminar la parte' : 'Siguiente' }).click();
@@ -267,6 +270,68 @@ test.describe('v2.1 learning flows', () => {
       await expect(page.getByText('Grammar and Vocabulary').first()).toBeVisible({ timeout: 15_000 });
       await expect(page.getByRole('heading', { name: 'Pronunciation', exact: true })).toBeVisible();
       await expect(page.getByText(/^Pronunciation: no se evalúa a partir de un texto/)).toBeVisible();
+    });
+
+    test.describe('speech consent dialog with a fake SpeechRecognition', () => {
+      const profileSpeechConsent = async (request) => (await (await request.get('/api/profile')).json()).speechConsent;
+      // A recognition double that counts how many times the browser was asked to listen.
+      const installFakeRecognition = (page) =>
+        page.addInitScript(() => {
+          window.__recognitionStarts = 0;
+          class FakeRecognition {
+            start() {
+              window.__recognitionStarts += 1;
+            }
+            stop() {
+              setTimeout(() => this.onend?.(), 0);
+            }
+            abort() {}
+          }
+          window.SpeechRecognition = FakeRecognition;
+          window.webkitSpeechRecognition = FakeRecognition;
+        });
+
+      test.beforeEach(async ({ request }) => {
+        const reset = await request.patch('/api/profile', { headers: API_HEADERS, data: { speechConsent: false } });
+        expect(reset.ok()).toBeTruthy();
+      });
+      test.afterAll(async ({ request }) => {
+        await request.patch('/api/profile', { headers: API_HEADERS, data: { speechConsent: false } });
+      });
+
+      test('"Ahora no" keeps the recognition off and saves nothing', { tag: ['@v21', '@e2e', '@speaking', '@R19'] }, async ({ page, request }) => {
+        await installFakeRecognition(page);
+        const app = new AppPage(page);
+        await app.goto('/speaking/task/speaking-p2-001');
+        await page.getByRole('button', { name: 'Empezar la parte' }).click();
+        const dialog = page.getByRole('dialog', { name: '¿Transcribir lo que dices?' });
+        await expect(dialog).toBeVisible();
+        await dialog.getByRole('button', { name: 'Ahora no' }).click();
+        await expect(dialog).toHaveCount(0);
+        await expect(page.getByText(/La transcripción automática no está disponible/)).toBeVisible();
+
+        await page.getByRole('button', { name: 'Empezar a grabar' }).click();
+        await expect(page.getByText('Grabando…')).toBeVisible();
+        await page.getByRole('button', { name: 'Parar' }).click();
+        await expect(page.getByText('Toma terminada')).toBeVisible();
+        expect(await page.evaluate(() => window.__recognitionStarts)).toBe(0);
+        expect(await profileSpeechConsent(request)).toBe(false);
+      });
+
+      test('accepting stores speechConsent and starts the recognition with the take', { tag: ['@v21', '@e2e', '@speaking', '@R19'] }, async ({ page, request }) => {
+        await installFakeRecognition(page);
+        const app = new AppPage(page);
+        await app.goto('/speaking/task/speaking-p2-001');
+        await page.getByRole('button', { name: 'Empezar la parte' }).click();
+        await page.getByRole('dialog', { name: '¿Transcribir lo que dices?' }).getByRole('button', { name: 'Activar la transcripción' }).click();
+        await expect(page.getByRole('dialog')).toHaveCount(0);
+        await expect.poll(() => profileSpeechConsent(request)).toBe(true);
+
+        await page.getByRole('button', { name: 'Empezar a grabar' }).click();
+        await expect(page.getByText('Grabando…')).toBeVisible();
+        await expect.poll(() => page.evaluate(() => window.__recognitionStarts)).toBeGreaterThan(0);
+        await page.getByRole('button', { name: 'Parar' }).click();
+      });
     });
   });
 

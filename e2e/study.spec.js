@@ -151,16 +151,17 @@ test.describe('Study', () => {
       await app.goto('/practice/generated/new');
       await page.getByRole('radio', { name: /Parte 2 · Cloze abierto/ }).check();
       await page.getByRole('button', { name: 'Generar ejercicio' }).click();
-      await expect(page).toHaveURL(/#\/practice\/task\/rue-p2-ai-0001$/, { timeout: 20_000 });
+      await expect(page).toHaveURL(/#\/practice\/task\/rue-p2-ai-\d+$/, { timeout: 20_000 });
+      const taskId = new URL(page.url()).hash.split('/').pop();
+      expect(taskId).toMatch(/^rue-p2-ai-\d+$/);
 
-      // Play it through the API (the player UI belongs to another screen): it must give neither a sticker nor a first attempt.
-      const open = await request.post('/api/practice/sessions', { data: { taskId: 'rue-p2-ai-0001', mode: 'practice' }, headers: API });
-      expect(open.ok()).toBe(true);
-      const { session } = await open.json();
-      const answers = Array.from({ length: 8 }, (_, i) => ({ questionId: `rue-p2-ai-0001.${i + 1}`, response: { text: 'to' } }));
-      expect((await request.post(`/api/practice/sessions/${session.id}/answers`, { data: { answers }, headers: API })).ok()).toBe(true);
-      const done = await (await request.post(`/api/practice/sessions/${session.id}/finish`, { headers: API })).json();
-      expect(done.rewards.sticker).toBeNull();
+      // Play it in the player, like a student: it carries the unreviewed pill and must give neither a sticker nor a first attempt.
+      await expect(page.getByText('Generado por IA · sin revisar')).toBeVisible();
+      for (let gap = 1; gap <= 8; gap += 1) await page.getByLabel(`Hueco ${gap}`).fill('to');
+      await page.getByRole('button', { name: 'Comprobar' }).click();
+      await page.getByRole('button', { name: 'Ver resultados' }).click();
+      await expect(page.getByRole('heading', { name: 'Set completado' })).toBeVisible();
+      await expect(page.getByText('Los ejercicios generados no dan cromo ni cuentan para tus estadísticas.')).toBeVisible();
 
       const summaryAfter = await (await request.get('/api/progress/summary')).json();
       const albumAfter = await (await request.get('/api/album')).json();
