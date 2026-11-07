@@ -24,7 +24,7 @@ const tempMigrations = (files) => {
 };
 afterEach(() => {
   while (opened.length) opened.pop().close();
-  while (dirs.length) rmSync(dirs.pop(), { recursive: true, force: true });
+  while (dirs.length) rmSync(dirs.pop(), { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
 });
 
 const TABLES = [

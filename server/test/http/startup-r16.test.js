@@ -13,7 +13,7 @@ import { FIXTURES_DIR } from '../content/helpers.js';
 vi.setConfig({ testTimeout: 60000 });
 
 const tmp = mkdtempSync(join(tmpdir(), 'learnish-startup-'));
-afterAll(() => rmSync(tmp, { recursive: true, force: true }));
+afterAll(() => rmSync(tmp, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }));
 
 const KEY = 'sk-ant-api03-STARTUP-abcdefghijklmnopqrstuvwxyz';
 

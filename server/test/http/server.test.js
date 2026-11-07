@@ -24,7 +24,7 @@ const getWithHost = (port, path, host) => new Promise((resolve, reject) => {
 });
 
 const tmp = mkdtempSync(join(tmpdir(), 'learnish-server-'));
-afterAll(() => rmSync(tmp, { recursive: true, force: true }));
+afterAll(() => rmSync(tmp, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }));
 
 describe('the application over a real socket', () => {
   it('listens on 127.0.0.1 and answers /api/health', async () => {

@@ -15,7 +15,7 @@ const open = async (driver, filename = ':memory:') => {
 };
 afterEach(() => {
   while (opened.length) opened.pop().close();
-  while (dirs.length) rmSync(dirs.pop(), { recursive: true, force: true });
+  while (dirs.length) rmSync(dirs.pop(), { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
 });
 
 describe.each(drivers)('sqlite driver (%s)', (driver) => {

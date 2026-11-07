@@ -12,7 +12,7 @@ import { FakeClock } from '../fakes/clock.js';
 vi.setConfig({ testTimeout: 60000 });
 
 const tmp = mkdtempSync(join(tmpdir(), 'learnish-startup-'));
-afterAll(() => rmSync(tmp, { recursive: true, force: true }));
+afterAll(() => rmSync(tmp, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }));
 
 const options = (name, extra = {}) => ({ port: 0, dataDir: join(tmp, name), contentDir: FIXTURES_DIR, clientDist: join(tmp, 'no-dist'), bridge: false, ...extra });
 
@@ -42,7 +42,7 @@ describe('R4: the daily copy while the app stays open', () => {
     const errors = [];
     const server = await startServer(options('daily-error', { clock, cipher: plainCipher, log: { info() {}, warn() {}, error: (m) => errors.push(m) } }));
     try {
-      rmSync(join(tmp, 'daily-error', 'backups'), { recursive: true, force: true });
+      rmSync(join(tmp, 'daily-error', 'backups'), { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
       clock.advanceDays(1);
       writeBlocker(join(tmp, 'daily-error', 'backups'));
       await server.dayTicker.tick();

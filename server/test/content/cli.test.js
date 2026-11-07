@@ -15,7 +15,7 @@ const SCRIPT =join(REPO_ROOT, 'server', 'scripts', 'validate-content.js');
 const cli = (...args) => spawnSync(process.execPath, [SCRIPT, ...args], { encoding: 'utf8' });
 
 const tmp = mkdtempSync(join(tmpdir(), 'learnish-cli-'));
-afterAll(() => rmSync(tmp, { recursive: true, force: true }));
+afterAll(() => rmSync(tmp, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }));
 
 describe('validate-content CLI', () => {
   it('exits 0 on the fixtures and prints the count table', () => {

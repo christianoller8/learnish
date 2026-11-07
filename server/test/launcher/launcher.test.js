@@ -9,7 +9,7 @@ import { EventEmitter } from 'node:events';
 import { DEFAULT_PORT, MESSAGES, appWindowCommand, browserCommand, checkNodeVersion, findEdge, openLearnish, portFromEnv, isLearnishRunning, needsBuild, needsInstall, newestMtime } from '../../../scripts/launch.mjs';
 
 const root = mkdtempSync(join(tmpdir(), 'learnish-launcher-'));
-afterAll(() => rmSync(root, { recursive: true, force: true }));
+afterAll(() => rmSync(root, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }));
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 let counter = 0;

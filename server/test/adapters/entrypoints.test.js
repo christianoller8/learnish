@@ -19,7 +19,7 @@ const roots = [];
 const dbs = [];
 afterEach(() => {
   while (dbs.length) dbs.pop().close();
-  while (roots.length) rmSync(roots.pop(), { recursive: true, force: true });
+  while (roots.length) rmSync(roots.pop(), { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
 });
 
 describe('public entry points', () => {

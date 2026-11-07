@@ -11,7 +11,7 @@ writeFileSync(join(dist, 'index.html'), '<!doctype html><title>LEARNISH app</tit
 writeFileSync(join(dist, 'assets', 'app.abc123.js'), 'console.log(1)');
 writeFileSync(join(dist, 'favicon.svg'), '<svg xmlns="http://www.w3.org/2000/svg"/>');
 writeFileSync(join(dist, 'manifest.webmanifest'), JSON.stringify({ name: 'Learnish' }));
-afterAll(() => rmSync(dist, { recursive: true, force: true }));
+afterAll(() => rmSync(dist, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }));
 
 describe('static client', () => {
   it('serves the web app manifest with its own media type and without cache (R1)', async () => {

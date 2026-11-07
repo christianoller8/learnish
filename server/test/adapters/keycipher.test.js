@@ -12,7 +12,7 @@ let dir;
 beforeEach(() => {
   dir = mkdtempSync(join(tmpdir(), 'learnish-keycipher-'));
 });
-afterEach(() => rmSync(dir, { recursive: true, force: true }));
+afterEach(() => rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }));
 
 describe('createAesGcmCipher', () => {
   it('round-trips a key and never stores it in the clear', () => {

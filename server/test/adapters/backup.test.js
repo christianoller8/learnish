@@ -25,7 +25,7 @@ describe.each(drivers)('backupDatabase (%s)', (driver) => {
   afterEach(() => {
     db.close();
     while (opened.length) opened.pop().close();
-    rmSync(root, { recursive: true, force: true });
+    rmSync(root, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
   });
 
   const days = (n) => `2026-11-${String(n).padStart(2, '0')}`;
@@ -102,7 +102,7 @@ describe.each(drivers)('scrubBackupSecrets (%s)', (driver) => {
     dir = join(root, 'backups');
     mkdirSync(dir, { recursive: true });
   });
-  afterEach(() => rmSync(root, { recursive: true, force: true }));
+  afterEach(() => rmSync(root, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }));
 
   /** A backup written the way a v1 database looked: `app_secret` without the `cipher` column. */
   async function oldBackup(name, { withKey = true } = {}) {
