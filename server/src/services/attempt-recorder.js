@@ -38,8 +38,11 @@ export function gradeDto(question, attemptId, isFirst, grade) {
  */
 export function recordAnswer(adapters, when, { sessionId, mode, task, question, response }) {
   const { attempts, srs } = adapters;
+  // Generated tasks have keys nobody reviewed: they never count as a first attempt, so they stay out of statistics,
+  // and they do not feed the error cards either (MEJORAS R18).
+  const isGenerated = task.pool === 'generated';
   const grade = gradeAnswer(question, response, { userAccepted: attempts.listUserAcceptedAnswers(question.id) });
-  const isFirst = isFirstAttempt(attempts.hasAnyAttempt(question.id));
+  const isFirst = !isGenerated && isFirstAttempt(attempts.hasAnyAttempt(question.id));
   const attemptId = attempts.insertAttempt({
     questionId: question.id,
     sessionId,
@@ -58,10 +61,12 @@ export function recordAnswer(adapters, when, { sessionId, mode, task, question, 
 
   // Error card: a scheduled review (mode review on a due card) climbs the boxes; anything else only
   // creates or resets the card after a mistake.
-  const card = srs.get('error', question.id);
+  const card = isGenerated ? null : srs.get('error', question.id);
   let cardAfter = null;
   const scheduled = mode === 'review' && card && !card.retired && card.dueDay <= when.day;
-  if (scheduled) {
+  if (isGenerated) {
+    // No card, no review: a doubtful key must not chase the student.
+  } else if (scheduled) {
     cardAfter = scheduleErrorReview(card, grade.correct, { today: when.day, examDate: when.examDate });
     srs.insertReview({ cardId: card.id, kind: 'error', grade: grade.correct ? 'good' : 'again', boxBefore: card.box, boxAfter: cardAfter.box, reviewedAt: when.now, dayKey: when.day });
   } else if (!grade.correct) {
@@ -82,7 +87,9 @@ export function recordAnswer(adapters, when, { sessionId, mode, task, question, 
     });
   }
 
-  const xpRule = xpFor('question', { isFirstAttempt: isFirst, score: grade.score, maxScore: grade.maxScore });
+  const xpRule = isGenerated
+    ? xpFor('ai_practice', { score: grade.score, maxScore: grade.maxScore })
+    : xpFor('question', { isFirstAttempt: isFirst, score: grade.score, maxScore: grade.maxScore });
   return {
     dto: gradeDto(question, attemptId, isFirst, grade),
     isFirst,

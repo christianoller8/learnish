@@ -9,12 +9,13 @@ const PAPER_LABELS = { rue: 'Reading y Use of English', writing: 'Writing', list
 const PASS_RATIO = 0.8;
 
 export function createContentService({ adapters, clock, gamification }) {
-  const { uow, content, attempts, writing, speaking, theory } = adapters;
+  const { uow, content, generated, attempts, writing, speaking, theory } = adapters;
 
   function maxScoreOf(task) {
     if (task.type.startsWith('writing.')) return 20;
     if (task.type.startsWith('speaking.')) return 60;
-    return content.listQuestions(task.id).reduce((total, q) => total + q.marks, 0);
+    const questions = task.pool === 'generated' ? generated.listQuestions(task.id) : content.listQuestions(task.id);
+    return questions.reduce((total, q) => total + q.marks, 0);
   }
 
   /** Status and best score of a task for the user. */
@@ -92,15 +93,16 @@ export function createContentService({ adapters, clock, gamification }) {
   }
 
   function getTask(id) {
-    const task = content.getTask(id);
+    const curated = content.getTask(id);
+    const task = curated ?? generated.getTask(id);
     if (!task) throw notFound('No existe esa tarea.');
     const state = taskState(task);
     return {
       task: task.publicPayload,
       progress: { status: state.status, bestScore: state.bestScore, maxScore: maxScoreOf(task), sessions: state.sessions },
-      // R18: generated exercises answer with origin 'generated' and their own block; SRV-AI fills that in.
-      origin: 'content',
-      generated: null,
+      // R18: generated exercises answer with origin 'generated' and their own block.
+      origin: curated ? 'content' : 'generated',
+      generated: curated ? null : { status: task.status, model: task.model, createdAt: task.createdAt, topic: task.topic, flagNote: task.flagNote, warnings: task.warnings },
     };
   }
 

@@ -32,21 +32,23 @@ export function parseRange(header, size) {
   return { start, end };
 }
 
+/** What the client sees of a recording: its metadata, the URL of the audio and its transcript (R19), never the file name. */
+export const recordingView = (row) => ({
+  id: row.id,
+  taskId: row.taskId,
+  part: row.part,
+  promptIndex: row.promptIndex,
+  examSessionId: row.examSessionId,
+  mimeType: row.mimeType,
+  durationMs: row.durationMs,
+  sizeBytes: row.sizeBytes,
+  createdAt: row.createdAt,
+  url: `/api/speaking/recordings/${row.id}/audio`,
+  transcript: row.transcript === null || row.transcriptMeta === null ? null : { text: row.transcript, ...row.transcriptMeta },
+});
+
 export function createSpeakingService({ adapters, clock, storage, gamification }) {
   const { uow, content, speaking, exams } = adapters;
-
-  const recordingView = (row) => ({
-    id: row.id,
-    taskId: row.taskId,
-    part: row.part,
-    promptIndex: row.promptIndex,
-    examSessionId: row.examSessionId,
-    mimeType: row.mimeType,
-    durationMs: row.durationMs,
-    sizeBytes: row.sizeBytes,
-    createdAt: row.createdAt,
-    url: `/api/speaking/recordings/${row.id}/audio`,
-  });
 
   function speakingTask(taskId) {
     const task = content.getTask(taskId);

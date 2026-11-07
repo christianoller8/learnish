@@ -2,15 +2,6 @@
 import { describe, expect, it } from 'vitest';
 import { makeEnv } from './helpers.js';
 
-const errorOf = async (fn) => {
-  try {
-    await fn();
-  } catch (error) {
-    return error;
-  }
-  return null;
-};
-
 describe('neutral values of the v2.1 responses', () => {
   it('gamification overview starts with no protectors and no frozen days', () => {
     const env = makeEnv();
@@ -47,26 +38,9 @@ describe('neutral values of the v2.1 responses', () => {
   });
 });
 
-describe('aiStudy stub', () => {
-  const calls = [
-    ['explain', [1]],
-    ['generate', [{ type: 'rue.p2' }]],
-    ['listGenerated', [{}]],
-    ['updateGenerated', ['rue-p2-ai-0001', { status: 'flagged' }]],
-    ['removeGenerated', ['rue-p2-ai-0001']],
-    ['saveTranscript', [1, { text: 'hello' }]],
-    ['requestSpeakingFeedback', [{ taskId: 'speaking-p1-001' }]],
-    ['listSpeakingFeedback', [{ taskId: 'speaking-p1-001' }]],
-  ];
-
+describe('aiStudy service', () => {
   it('is registered with the services', () => {
     const env = makeEnv();
-    expect(Object.keys(env.services.aiStudy).sort()).toEqual(calls.map(([name]) => name).sort());
-  });
-
-  it.each(calls)('%s answers that the feature is on its way', async (name, args) => {
-    const env = makeEnv();
-    const error = await errorOf(() => env.services.aiStudy[name](...args));
-    expect(error).toMatchObject({ name: 'DomainError', code: 'NOT_FOUND', message: 'Esta función está en camino.' });
+    expect(Object.keys(env.services.aiStudy).sort()).toEqual(['explain', 'generate', 'listGenerated', 'listSpeakingFeedback', 'removeGenerated', 'requestSpeakingFeedback', 'saveTranscript', 'updateGenerated']);
   });
 });

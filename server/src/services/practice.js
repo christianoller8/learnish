@@ -10,12 +10,16 @@ import { conflict, invalid, notFound } from './common.js';
 const PASS_RATIO = 0.8;
 
 export function createPracticeService({ adapters, clock, gamification }) {
-  const { uow, content, attempts, srs, studyDays, flags, profile } = adapters;
+  const { uow, content, generated, attempts, srs, studyDays, flags, profile } = adapters;
+
+  // Generated tasks live in their own tables; the rest of the service treats them like any other task.
+  const findTask = (id) => content.getTask(id) ?? generated.getTask(id);
+  const findQuestion = (id) => content.getQuestion(id) ?? generated.getQuestion(id);
 
   const whenNow = () => ({ now: clock.now(), day: clock.today(), examDate: profile.get().examDate });
 
   function createSession({ taskId, mode }) {
-    const task = content.getTask(taskId);
+    const task = findTask(taskId);
     if (!task) throw notFound('No existe esa tarea.');
     if (task.pool === 'mock') throw invalid('Esta tarea solo se hace dentro de un simulacro.');
     if (!isObjectiveType(task.type)) throw invalid('Esta tarea no se corrige automáticamente.');
@@ -30,7 +34,7 @@ export function createPracticeService({ adapters, clock, gamification }) {
       const session = attempts.getSession(sessionId);
       if (!session) throw notFound('No existe esa sesión.');
       if (session.finishedAt !== null) throw conflict('La sesión ya está cerrada.', 'SESSION_FINISHED');
-      const task = content.getTask(session.taskId);
+      const task = findTask(session.taskId);
       const when = whenNow();
       const results = [];
       const items = [];
@@ -39,7 +43,7 @@ export function createPracticeService({ adapters, clock, gamification }) {
       let firstMax = 0;
       let reviews = 0;
       for (const { questionId, response } of answers) {
-        const question = content.getQuestion(questionId);
+        const question = findQuestion(questionId);
         if (!question || question.taskId !== session.taskId) throw invalid('Esa pregunta no es de esta tarea.');
         if (seen.has(questionId) || attempts.getSessionAttempt(sessionId, questionId)) throw conflict('Esa pregunta ya está respondida en esta sesión.', 'ALREADY_ANSWERED');
         seen.add(questionId);
@@ -61,7 +65,7 @@ export function createPracticeService({ adapters, clock, gamification }) {
       const session = attempts.getSession(sessionId);
       if (!session) throw notFound('No existe esa sesión.');
       if (session.finishedAt !== null) throw conflict('La sesión ya está cerrada.', 'SESSION_FINISHED');
-      const task = content.getTask(session.taskId);
+      const task = findTask(session.taskId);
       const when = whenNow();
       const list = attempts.listSessionAttempts(sessionId);
       const summary = summarizeAttempts(list);
@@ -72,7 +76,9 @@ export function createPracticeService({ adapters, clock, gamification }) {
       const items = [];
       const ctx = { ...when };
       if (complete) {
-        const first = previouslyCompleted === 0;
+        // A generated task is never a first completion: no sticker, and it pays the repeat amount.
+        const isGenerated = task.pool === 'generated';
+        const first = previouslyCompleted === 0 && !isGenerated;
         items.push({ ...xpFor('task_complete', { first }), refType: 'session', refId: sessionId, idempotencyKey: idempotencyKey('task_complete', sessionId) });
         ctx.tasksCompleted = 1;
         ctx.minutes = sessionMinutes(session.startedAt, when.now);
@@ -94,7 +100,7 @@ export function createPracticeService({ adapters, clock, gamification }) {
     return uow.transaction(() => {
       const attempt = attempts.getAttempt(attemptId);
       if (!attempt) throw notFound('No existe ese intento.');
-      const question = content.getQuestion(attempt.questionId);
+      const question = findQuestion(attempt.questionId);
       if (!question || question.format === 'choice') throw conflict('Solo se pueden aceptar respuestas escritas.');
       if (attempt.acceptedByUser || attempt.score >= attempt.maxScore) throw conflict('Esta respuesta ya tiene la nota completa o ya se aceptó.');
       const when = whenNow();
@@ -117,12 +123,17 @@ export function createPracticeService({ adapters, clock, gamification }) {
   }
 
   function flagContent({ taskId, questionId = null, response = null, note = '' }) {
-    if (!content.getTask(taskId)) throw notFound('No existe esa tarea.');
+    const task = findTask(taskId);
+    if (!task) throw notFound('No existe esa tarea.');
     if (questionId) {
-      const question = content.getQuestion(questionId);
+      const question = findQuestion(questionId);
       if (!question || question.taskId !== taskId) throw notFound('No existe esa pregunta.');
     }
-    return { id: flags.create({ taskId, questionId, response, note, at: clock.now() }) };
+    return uow.transaction(() => {
+      // Reporting a generated exercise also marks it, so the list shows it as doubtful (MEJORAS R18).
+      if (task.pool === 'generated') generated.setStatus(taskId, 'flagged', note.trim() === '' ? null : note.trim(), clock.now());
+      return { id: flags.create({ taskId, questionId, response, note, at: clock.now() }) };
+    });
   }
 
   return { createSession, submitAnswers, finishSession, acceptAttempt, flagContent };
