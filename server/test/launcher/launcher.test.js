@@ -7,7 +7,7 @@ import { afterAll, describe, expect, it, vi } from 'vitest';
 import { SHUTDOWN_SIGNALS, installShutdown } from '../../src/shutdown.js';
 import { safePort } from '../safe-port.js';
 import { EventEmitter } from 'node:events';
-import { DEFAULT_PORT, MESSAGES, launcherLog, appWindowCommand, browserCommand, checkNodeVersion, findEdge, openLearnish, portFromEnv, isLearnishRunning, needsBuild, needsInstall, newestMtime } from '../../../scripts/launch.mjs';
+import { DEFAULT_PORT, MESSAGES, launcherLog, appWindowCommand, browserCommand, checkNodeVersion, findEdge, openLearnish, portFromEnv, isLearnishRunning, waitForInstance, needsBuild, needsInstall, newestMtime } from '../../../scripts/launch.mjs';
 
 const root = mkdtempSync(join(tmpdir(), 'learnish-launcher-'));
 afterAll(() => rmSync(root, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }));
@@ -307,6 +307,24 @@ describe('openLearnish (R1)', () => {
     });
     openLearnish('http://x', { env: {}, platform: 'win32', existsSync: (p) => p === EDGE_PATHS[0], spawnFn, log: () => {}, edgeEnv: EDGE_ENV });
     expect(calls).toEqual([EDGE_PATHS[0], 'cmd']);
+  });
+});
+
+describe('waitForInstance', () => {
+  it('returns true as soon as the other instance answers', async () => {
+    const answers = [false, false, true];
+    const sleep = vi.fn(async () => {});
+    expect(await waitForInstance(5317, { isRunning: async () => answers.shift(), sleep })).toBe(true);
+    expect(sleep).toHaveBeenCalledTimes(2);
+  });
+
+  it('gives up with false when the holder never answers (the launcher then prints an error and exits 1)', async () => {
+    const sleep = vi.fn(async () => {});
+    const isRunning = vi.fn(async () => false);
+    expect(await waitForInstance(5317, { isRunning, sleep, attempts: 4 })).toBe(false);
+    expect(sleep).toHaveBeenCalledTimes(4);
+    expect(MESSAGES.holderSilent).toContain('data\\learnish.lock');
+    expect(MESSAGES.holderSilent).toContain('otra ventana');
   });
 });
 

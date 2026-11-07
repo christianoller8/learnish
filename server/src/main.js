@@ -26,10 +26,11 @@ import { installShutdown } from './shutdown.js';
  */
 export async function startServer(options = {}) {
   // One instance per data folder, taken before any database work (a second one fails with LEARNISH_ALREADY_RUNNING).
-  const lock = acquireInstanceLock(loadConfig(options).dataDir);
+  const config = loadConfig(options);
+  const lock = await acquireInstanceLock(config.dataDir, { port: config.port });
   const undo = [];
   try {
-    const started = await boot(options, undo);
+    const started = await boot(options, undo, lock);
     const close = started.close;
     started.close = () => close().finally(() => lock.release());
     return started;
@@ -46,8 +47,8 @@ export async function startServer(options = {}) {
   }
 }
 
-/** @param {object} options @param {Array<() => unknown>} undo cleanup steps to run if the start fails */
-async function boot(options, undo) {
+/** @param {object} options @param {Array<() => unknown>} undo cleanup steps to run if the start fails @param {{ setPort: (port: number) => void }} lock */
+async function boot(options, undo, lock) {
   const config = loadConfig(options);
   const clock = options.clock ?? systemClock;
   const log = options.log ?? { info: () => {}, warn: () => {}, error: () => {} };
@@ -131,6 +132,7 @@ async function boot(options, undo) {
   undo.push(() => app.close());
   await app.listen({ host: HOST, port: config.port });
   config.port = app.server.address().port;
+  lock.setPort(config.port); // other starts check this port to tell a live instance from a stale lock
   const url = `http://${HOST}:${config.port}`;
 
   const bridge = options.bridge === false ? null : await startLegacyBridge({ services, adapters, config, clock, logger: log, ...(options.bridge ?? {}) });
