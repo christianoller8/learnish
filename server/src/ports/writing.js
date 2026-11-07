@@ -21,8 +21,9 @@
  * @property {Function} insertAiRequest `insertAiRequest(r: NewAiRequest): number`
  * @property {Function} finishAiRequest `finishAiRequest(id: number, patch: {status: string, errorCode?: string, inputTokens?: number, outputTokens?: number, finishedAt: number}): void`
  * @property {Function} countAiRequestsForDay `countAiRequestsForDay(day: DayKey): number`
+ * @property {Function} aiTokensForDay `aiTokensForDay(day: DayKey): {inputTokens: number, outputTokens: number}` - tokens of the feedback requests that finished ok that day (cache tokens are not stored)
  * @property {Function} expirePendingAi `expirePendingAi(q: {olderThan: number, errorCode: string, finishedAt: number}): number` - turns pending AI feedback (submissions last touched before `olderThan`, and ai_request rows requested before it) into 'error'; returns the number of submissions expired
  */
 
 /** Method names every implementation of WritingRepository must provide. */
-export const writingRepositoryMethods = ["create","get","findDraft","update","listByTask","listRecent","listByExamSession","hasSubmitted","countSubmitted","submittedGenres","lastSubmittedDay","listFirstSubmissions","insertAiRequest","finishAiRequest","countAiRequestsForDay","expirePendingAi"];
+export const writingRepositoryMethods = ["create","get","findDraft","update","listByTask","listRecent","listByExamSession","hasSubmitted","countSubmitted","submittedGenres","lastSubmittedDay","listFirstSubmissions","insertAiRequest","finishAiRequest","countAiRequestsForDay","aiTokensForDay","expirePendingAi"];

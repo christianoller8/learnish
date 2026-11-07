@@ -175,5 +175,13 @@ export function createWritingRepository(db, { clock, DomainError = DefaultDomain
     countAiRequestsForDay(day) {
       return db.prepare('SELECT COUNT(*) AS n FROM ai_request WHERE day_key = @day').get({ day }).n;
     },
+
+    aiTokensForDay(day) {
+      const row = db.prepare(
+        `SELECT COALESCE(SUM(input_tokens), 0) AS input_tokens, COALESCE(SUM(output_tokens), 0) AS output_tokens
+         FROM ai_request WHERE day_key = @day AND status = 'ok'`,
+      ).get({ day });
+      return { inputTokens: row.input_tokens, outputTokens: row.output_tokens };
+    },
   };
 }

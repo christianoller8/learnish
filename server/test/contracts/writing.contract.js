@@ -200,6 +200,19 @@ export function runWritingContract(label, makeAdapters) {
         expect(writing.countAiRequestsForDay(day(2))).toBe(1);
       });
 
+      it('sums the tokens of the requests that finished ok on a day', () => {
+        const { writing } = use().adapters;
+        const sub = writing.create(draft());
+        const ask = (dayKey) => writing.insertAiRequest({ submissionId: sub.id, requestedAt: 1, dayKey, model: 'm', status: 'pending' });
+        expect(writing.aiTokensForDay(day(1))).toEqual({ inputTokens: 0, outputTokens: 0 });
+        writing.finishAiRequest(ask(day(1)), { status: 'ok', inputTokens: 2500, outputTokens: 4000, finishedAt: 2 });
+        writing.finishAiRequest(ask(day(1)), { status: 'ok', inputTokens: 500, outputTokens: 1000, finishedAt: 3 });
+        writing.finishAiRequest(ask(day(1)), { status: 'error', errorCode: 'AI_BILLING', finishedAt: 4 });
+        ask(day(1)); // still pending
+        writing.finishAiRequest(ask(day(2)), { status: 'ok', inputTokens: 9, outputTokens: 9, finishedAt: 5 });
+        expect(writing.aiTokensForDay(day(1))).toEqual({ inputTokens: 3000, outputTokens: 5000 });
+      });
+
       it('expires pending AI work older than the cutoff', () => {
         const { writing } = use().adapters;
         const old = writing.create(draft());

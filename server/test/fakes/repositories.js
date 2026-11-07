@@ -560,6 +560,10 @@ export function createRepositories(state, clock, { cipher = plainCipher } = {}) 
       return stale.length;
     },
     countAiRequestsForDay: (day) => state.aiRequests.filter((r) => r.dayKey === day).length,
+    aiTokensForDay(day) {
+      const done = state.aiRequests.filter((r) => r.dayKey === day && r.status === 'ok');
+      return { inputTokens: done.reduce((n, r) => n + (r.inputTokens ?? 0), 0), outputTokens: done.reduce((n, r) => n + (r.outputTokens ?? 0), 0) };
+    },
   };
 
   const speaking = {
