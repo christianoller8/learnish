@@ -401,6 +401,33 @@ describe('acquireInstanceLock', () => {
       expect(readLock(dir).pid).toBe(OTHER_PID);
     });
 
+    it('recreates a lock that was deleted while it runs and says so, without claiming another instance replaced it (F2)', async () => {
+      const dir = fresh();
+      const warn = vi.fn();
+      const lock = await acquireInstanceLock(dir, { ...alive, port: 5317, log: { warn } });
+      unlinkSync(lockFile(dir));
+      lock.setPort(5400);
+      expect(readLock(dir)).toMatchObject({ pid: process.pid, port: 5400, refreshedAt: expect.any(Number) });
+      lock.refresh();
+      expect(warn).toHaveBeenCalledTimes(1);
+      expect(warn.mock.calls[0][0]).toContain('data\\learnish.lock');
+      expect(warn.mock.calls[0][0]).toMatch(/desaparecido/);
+      expect(warn.mock.calls[0][0]).not.toMatch(/reemplazado/);
+      lock.release();
+      expect(existsSync(lockFile(dir))).toBe(false);
+    });
+
+    it('keeps the replaced warning for a file that exists with other content (F2)', async () => {
+      const dir = fresh();
+      const warn = vi.fn();
+      const lock = await acquireInstanceLock(dir, { ...alive, port: 5317, log: { warn } });
+      writeLock(dir, foreignLock());
+      lock.refresh();
+      expect(warn.mock.calls[0][0]).toMatch(/reemplazado/);
+      expect(warn.mock.calls[0][0]).not.toMatch(/desaparecido/);
+      lock.release();
+    });
+
     it('does not warn about a lock that merely cannot be read for a moment', async () => {
       const dir = fresh();
       const warn = vi.fn();

@@ -312,6 +312,16 @@ export async function acquireInstanceLock(dataDir, options = {}) {
   let released = false;
   let warned = false;
   let replacedWarned = false;
+  let missingWarned = false;
+  /** True only when the lock file does not exist (an empty or unreadable file is not missing). */
+  const isMissing = () => {
+    try {
+      deps.statFile(file);
+      return false;
+    } catch (error) {
+      return error.code === 'ENOENT';
+    }
+  };
   /**
    * Rewrites our lock with `patch` and a fresh refreshedAt, atomically (temp file + rename). Does nothing once released or
    * taken over by someone else. A failed write leaves the lock as it was and is reported once.
@@ -320,12 +330,21 @@ export async function acquireInstanceLock(dataDir, options = {}) {
     if (released) return;
     const onDisk = readRaw();
     if (onDisk !== content) {
-      // Replaced by someone else (null is a read error: it may be back next time, so it is not reported).
-      if (onDisk !== null && !replacedWarned) {
-        replacedWarned = true;
-        log.warn('El archivo data\\learnish.lock ya no es el de esta ventana (otra instancia lo ha reemplazado): dejo de actualizarlo.');
+      if (onDisk === '' && isMissing()) {
+        // Deleted while we run (someone followed advice to delete it, or an antivirus quarantined it): put ours back, because
+        // without the file a second launcher could start a second instance.
+        if (!missingWarned) {
+          missingWarned = true;
+          log.warn('El archivo data\\learnish.lock había desaparecido y LEARNISH lo ha vuelto a crear.');
+        }
+      } else {
+        // Replaced by someone else (null is a read error: it may be back next time, so it is not reported).
+        if (onDisk !== null && !replacedWarned) {
+          replacedWarned = true;
+          log.warn('El archivo data\\learnish.lock ya no es el de esta ventana (otra instancia lo ha reemplazado): dejo de actualizarlo.');
+        }
+        return;
       }
-      return;
     }
     const next = { ...state, ...patch, refreshedAt: now() };
     const text = JSON.stringify(next);
