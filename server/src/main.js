@@ -16,6 +16,7 @@ import { startLegacyBridge } from './legacy-bridge/index.js';
 import { createServices } from './services/index.js';
 import { createDayTicker } from './scheduler.js';
 import { acquireInstanceLock } from './instance-lock.js';
+import { sealApiKey } from './key-seal.js';
 import { installShutdown } from './shutdown.js';
 
 /**
@@ -66,16 +67,7 @@ async function boot(options, undo) {
   // are purged, and every older copy that still holds it is scrubbed BEFORE the first daily copy of this run is made.
   const cipher = options.cipher ?? createCipher({ config, log });
   const adapters = createSqliteAdapters(db, { clock, DomainError, cipher, warn: (message) => log.warn(message) });
-  try {
-    if (adapters.secrets.ensureEncrypted()) {
-      db.exec('PRAGMA wal_checkpoint(TRUNCATE)');
-      db.exec('VACUUM');
-      db.exec('PRAGMA wal_checkpoint(TRUNCATE)'); // VACUUM goes through the WAL: this writes the clean pages over the old ones
-    }
-  } catch (error) {
-    // A broken cipher (bad secret.key, PowerShell error) must not stop the app: the key stays as it is and the AI reports it.
-    log.warn(`No he podido cifrar la clave de Anthropic: ${error.message}. La IA no estará disponible hasta que vuelvas a guardarla en Ajustes.`);
-  }
+  sealApiKey({ db, adapters, log });
   await scrubBackupSecrets({
     dir: dirs.backups,
     openDatabase: ({ filename: file }) => openDatabase({ filename: file, driver: config.sqliteDriver, wal: false }), // inspect without rewriting the header of untouched copies

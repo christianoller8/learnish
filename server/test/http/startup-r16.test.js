@@ -72,6 +72,7 @@ describe('R16: the key at rest', () => {
       expect(settings).toMatchObject({ configured: true, maskedKey: 'sk-ant-…wxyz', keyStorage: 'aes-gcm', keyReadable: true });
       // The services still get the key in the clear.
       expect(server.adapters.secrets.getApiKey()).toBe(KEY);
+      expect(server.adapters.kv.get('keyPurgePending')).toBe('0'); // purged, nothing left to retry
       // The pre-migration copy and the older daily copy were scrubbed; the new daily copy holds it sealed.
       const backups = readdirSync(join(dataDir, 'backups'));
       expect(backups.some((f) => f.startsWith('pre-migration-v1-'))).toBe(true);
@@ -103,7 +104,9 @@ describe('R16: the key at rest', () => {
     const server = await startServer(await options('rest-broken', { cipher: broken, log: { info() {}, warn: (m) => warnings.push(m), error() {} } }));
     try {
       expect((await fetch(`${server.url}/api/health`)).status).toBe(200);
-      expect(warnings.some((m) => m.includes('secret.key roto'))).toBe(true);
+      expect(warnings.some((m) => m.includes('secret.key roto') && m.includes('sin cifrar'))).toBe(true);
+      expect(server.adapters.secrets.getApiKey()).toBe(KEY); // the key stays as it was and the AI keeps working
+      expect(server.adapters.kv.get('keyPurgePending')).toBeNull();
     } finally {
       await server.close();
     }
