@@ -141,6 +141,14 @@ describe.each(drivers)('scrubBackupSecrets (%s)', (driver) => {
     check.close();
   });
 
+  it('reports progress before each backup file so the caller can keep its lock alive', async () => {
+    const first = await oldBackup('pre-migration-v1-20261105T143015Z.db');
+    const second = await currentBackup('learnish-2026-11-04.db', 'plain', KEY);
+    const seen = [];
+    await scrub({ onProgress: (file) => seen.push(file) });
+    expect(seen).toEqual([first, second].sort());
+  });
+
   it('removes a key stored with cipher plain from a current backup', async () => {
     const file = await currentBackup('learnish-2026-11-04.db', 'plain', KEY);
     expect(containsKey(file)).toBe(true);

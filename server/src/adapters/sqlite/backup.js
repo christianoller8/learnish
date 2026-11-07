@@ -56,14 +56,16 @@ export function backupDatabase({ db, dir, label, today, keep = 7, now = Date.now
  * v2.1 (no `cipher` column, which includes the `pre-migration-v1-...` copy) and any row with `cipher = 'plain'`.
  * The row is deleted, the file is vacuumed and switched back to a single file (no `-wal`). Backups with an encrypted
  * key or no key are not touched (open them without the WAL switch, so their bytes stay identical). A file that cannot be opened is reported to `onError` and skipped.
- * @param {{ dir: string, openDatabase: (options: { filename: string }) => Promise<import('./driver.js').Db>, onError?: (file: string, error: Error) => void }} options
+ * `onProgress` is called with each file just before it is looked at (the caller keeps its instance lock fresh with it).
+ * @param {{ dir: string, openDatabase: (options: { filename: string }) => Promise<import('./driver.js').Db>, onError?: (file: string, error: Error) => void, onProgress?: (file: string) => void }} options
  * @returns {Promise<string[]>} the files that were scrubbed
  */
-export async function scrubBackupSecrets({ dir, openDatabase, onError = () => {} }) {
+export async function scrubBackupSecrets({ dir, openDatabase, onError = () => {}, onProgress = () => {} }) {
   if (!existsSync(dir)) return [];
   const scrubbed = [];
   for (const name of readdirSync(dir).filter((entry) => entry.endsWith('.db')).sort()) {
     const filename = join(dir, name);
+    onProgress(filename);
     let db = null;
     try {
       db = await openDatabase({ filename });
