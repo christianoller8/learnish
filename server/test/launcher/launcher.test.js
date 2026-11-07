@@ -7,7 +7,7 @@ import { afterAll, describe, expect, it, vi } from 'vitest';
 import { SHUTDOWN_SIGNALS, installShutdown } from '../../src/shutdown.js';
 import { safePort } from '../safe-port.js';
 import { EventEmitter } from 'node:events';
-import { DEFAULT_PORT, MESSAGES, launcherLog, appWindowCommand, browserCommand, checkNodeVersion, findEdge, openLearnish, portFromEnv, isLearnishRunning, waitForInstance, needsBuild, needsInstall, newestMtime } from '../../../scripts/launch.mjs';
+import { DEFAULT_PORT, MESSAGES, launcherLog, appWindowCommand, browserCommand, checkNodeVersion, findEdge, openLearnish, portFromEnv, isLearnishRunning, main, waitForInstance, needsBuild, needsInstall, newestMtime } from '../../../scripts/launch.mjs';
 
 const root = mkdtempSync(join(tmpdir(), 'learnish-launcher-'));
 afterAll(() => rmSync(root, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }));
@@ -325,6 +325,77 @@ describe('waitForInstance', () => {
     expect(sleep).toHaveBeenCalledTimes(4);
     expect(MESSAGES.holderSilent).toContain('data\\learnish.lock');
     expect(MESSAGES.holderSilent).toContain('otra ventana');
+  });
+});
+
+describe('waitForInstance while the holder starts (L4)', () => {
+  it('covers the starting grace of the lock (about three minutes) by default', async () => {
+    const sleep = vi.fn(async () => {});
+    await waitForInstance(5317, { isRunning: async () => false, sleep });
+    expect(sleep.mock.calls.length * 500).toBeGreaterThanOrEqual(170_000);
+  });
+
+  it('says once that it is waiting, only when the holder did not answer at first', async () => {
+    const onWaiting = vi.fn();
+    const answers = [false, false, true];
+    await waitForInstance(5317, { isRunning: async () => answers.shift(), sleep: async () => {}, onWaiting });
+    expect(onWaiting).toHaveBeenCalledTimes(1);
+    const quiet = vi.fn();
+    await waitForInstance(5317, { isRunning: async () => true, sleep: async () => {}, onWaiting: quiet });
+    expect(quiet).not.toHaveBeenCalled();
+  });
+});
+
+describe('main() after LEARNISH_ALREADY_RUNNING (L4)', () => {
+  const alreadyRunning = (port) => Object.assign(new Error('running'), { code: 'LEARNISH_ALREADY_RUNNING', ...(port ? { port } : {}) });
+  const run = async ({ error, answers = true, env = {} }) => {
+    const wait = vi.fn(async (_port, { onWaiting } = {}) => {
+      onWaiting?.();
+      return answers;
+    });
+    const open = vi.fn();
+    const startServer = vi.fn(async () => {
+      throw error;
+    });
+    const logs = [];
+    const errors = [];
+    const log = vi.spyOn(console, 'log').mockImplementation((m) => logs.push(m));
+    const err = vi.spyOn(console, 'error').mockImplementation((m) => errors.push(m));
+    try {
+      const code = await main(env, { isRunning: async () => false, installNeeded: () => false, buildNeeded: () => false, loadServer: async () => ({ startServer }), wait, open });
+      return { code, wait, open, logs, errors };
+    } finally {
+      log.mockRestore();
+      err.mockRestore();
+    }
+  };
+
+  it('waits on the holder port and opens that address, not its own', async () => {
+    const { code, wait, open, logs } = await run({ error: alreadyRunning(6123), env: { LEARNISH_PORT: '5400' } });
+    expect(code).toBe(0);
+    expect(wait.mock.calls[0][0]).toBe(6123);
+    expect(open).toHaveBeenCalledWith('http://127.0.0.1:6123', expect.anything());
+    expect(logs).toContain(MESSAGES.waitingToStart);
+  });
+
+  it('falls back to its own port when the holder did not record one', async () => {
+    const { code, wait, open } = await run({ error: alreadyRunning(), env: { LEARNISH_PORT: '5400' } });
+    expect(code).toBe(0);
+    expect(wait.mock.calls[0][0]).toBe(5400);
+    expect(open).toHaveBeenCalledWith('http://127.0.0.1:5400', expect.anything());
+  });
+
+  it('exits 1 with the silent-holder advice when it never answers', async () => {
+    const { code, open, errors } = await run({ error: alreadyRunning(6123), answers: false });
+    expect(code).toBe(1);
+    expect(open).not.toHaveBeenCalled();
+    expect(errors).toContain(MESSAGES.holderSilent);
+  });
+
+  it('keeps the other failures as they were', async () => {
+    const { code, errors } = await run({ error: Object.assign(new Error('busy'), { code: 'EADDRINUSE' }) });
+    expect(code).toBe(1);
+    expect(errors).toContain(MESSAGES.portBusy(5317));
   });
 });
 

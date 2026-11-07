@@ -27,7 +27,7 @@ import { installShutdown } from './shutdown.js';
 export async function startServer(options = {}) {
   // One instance per data folder, taken before any database work (a second one fails with LEARNISH_ALREADY_RUNNING).
   const config = loadConfig(options);
-  const lock = await acquireInstanceLock(config.dataDir, { port: config.port });
+  const lock = await (options.acquireLock ?? acquireInstanceLock)(config.dataDir, { port: config.port });
   const undo = [];
   try {
     const started = await boot(options, undo, lock);
@@ -47,7 +47,7 @@ export async function startServer(options = {}) {
   }
 }
 
-/** @param {object} options @param {Array<() => unknown>} undo cleanup steps to run if the start fails @param {{ setPort: (port: number) => void }} lock */
+/** @param {object} options @param {Array<() => unknown>} undo cleanup steps to run if the start fails @param {{ setPort: (port: number) => void, refresh: () => void }} lock */
 async function boot(options, undo, lock) {
   const config = loadConfig(options);
   const clock = options.clock ?? systemClock;
@@ -62,13 +62,16 @@ async function boot(options, undo, lock) {
   undo.push(() => db.close());
   const today = clock.today();
   if (existed && hasPendingMigrations(db)) backupDatabase({ db, dir: dirs.backups, label: 'pre-migration', today });
+  lock.refresh(); // each slow step tells a second start that this one is alive and still booting
   migrate(db);
+  lock.refresh();
 
   // R16: the Anthropic key is sealed with DPAPI or AES-GCM. A key still in the clear is re-sealed now, the freed pages
   // are purged, and every older copy that still holds it is scrubbed BEFORE the first daily copy of this run is made.
   const cipher = options.cipher ?? createCipher({ config, log });
   const adapters = createSqliteAdapters(db, { clock, DomainError, cipher, warn: (message) => log.warn(message) });
   sealApiKey({ db, adapters, log });
+  lock.refresh();
   await scrubBackupSecrets({
     dir: dirs.backups,
     openDatabase: ({ filename: file }) => openDatabase({ filename: file, driver: config.sqliteDriver, wal: false }), // inspect without rewriting the header of untouched copies
@@ -93,6 +96,7 @@ async function boot(options, undo, lock) {
   if (config.aiFake) log.warn('IA simulada (solo pruebas)');
 
   const report = loadContent({ contentDir: config.contentDir, adapters, clock, logger: log });
+  lock.refresh();
   const contentReport = { ok: report.ok, errorCount: report.errorCount };
   const driver = db.driverName;
 

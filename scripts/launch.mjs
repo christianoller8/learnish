@@ -13,6 +13,7 @@ export const MESSAGES = {
   header: `LEARNISH ${APP_VERSION.split('.').slice(0, 2).join('.')} · tu entrenador del B2 First`,
   nodeTooOld: (version) => `Necesitas Node 22.12 o superior (tienes ${version}).`,
   alreadyRunning: 'LEARNISH ya estaba abierto. Te lo enseño en el navegador.',
+  waitingToStart: 'LEARNISH se está abriendo en otra ventana: espero a que termine de arrancar…',
   openingApp: 'Abriendo Learnish en su propia ventana…',
   noEdge: 'No encuentro Microsoft Edge: lo abro en tu navegador.',
   installing: 'Instalando dependencias (solo la primera vez; puede tardar unos minutos)…',
@@ -89,13 +90,22 @@ export async function isLearnishRunning(port, fetchImpl = fetch, timeoutMs = 100
   }
 }
 
+/** How long to wait for an instance that is still starting: a little over the lock's starting grace (3 minutes). */
+export const WAIT_ATTEMPTS = 360;
+
 /**
- * After `LEARNISH_ALREADY_RUNNING`: the other instance may still be starting, so wait for it to answer (15 s by default).
+ * After `LEARNISH_ALREADY_RUNNING`: the other instance may still be starting (backup, migration), so wait for it to answer
+ * (about 3 minutes by default). `onWaiting` is called once, the first time it does not answer.
  * @returns {Promise<boolean>} whether it answered
  */
-export async function waitForInstance(port, { isRunning = isLearnishRunning, sleep = (ms) => new Promise((done) => setTimeout(done, ms)), attempts = 30, intervalMs = 500 } = {}) {
+export async function waitForInstance(port, { isRunning = isLearnishRunning, sleep = (ms) => new Promise((done) => setTimeout(done, ms)), attempts = WAIT_ATTEMPTS, intervalMs = 500, onWaiting } = {}) {
+  let announced = false;
   for (let i = 0; i < attempts; i += 1) {
     if (await isRunning(port)) return true;
+    if (!announced) {
+      announced = true;
+      onWaiting?.();
+    }
     await sleep(intervalMs);
   }
   return isRunning(port);
@@ -170,7 +180,16 @@ function runNpm(args, cwd) {
   if (result.status !== 0) throw new Error(`npm ${args.join(' ')} ha fallado.`);
 }
 
-export async function main(env = process.env) {
+/**
+ * @param {Record<string, string|undefined>} [env]
+ * @param {{ isRunning?: typeof isLearnishRunning, installNeeded?: typeof needsInstall, buildNeeded?: typeof needsBuild,
+ *   loadServer?: (root: string) => Promise<{ startServer: Function }>, wait?: typeof waitForInstance, open?: typeof openLearnish }} [deps] seams for the tests
+ */
+export async function main(env = process.env, deps = {}) {
+  const {
+    isRunning = isLearnishRunning, installNeeded = needsInstall, buildNeeded = needsBuild, wait = waitForInstance, open = openLearnish,
+    loadServer = (dir) => import(pathToFileURL(join(dir, 'server', 'src', 'main.js')).href),
+  } = deps;
   const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
   console.log(`\n  ${MESSAGES.header}\n`);
 
@@ -180,34 +199,35 @@ export async function main(env = process.env) {
   }
   const port = portFromEnv(env);
 
-  if (await isLearnishRunning(port)) {
+  if (await isRunning(port)) {
     console.log(MESSAGES.alreadyRunning);
-    openLearnish(`http://127.0.0.1:${port}`, { env });
+    open(`http://127.0.0.1:${port}`, { env });
     return 0;
   }
-  if (needsInstall(root)) {
+  if (installNeeded(root)) {
     console.log(MESSAGES.installing);
     runNpm(['install', '--no-audit', '--no-fund'], root);
   }
-  if (needsBuild(root)) {
+  if (buildNeeded(root)) {
     console.log(MESSAGES.building);
     runNpm(['run', 'build'], root);
     writeFileSync(join(root, 'client', 'dist', '.build-stamp'), new Date().toISOString());
   }
 
-  const { startServer } = await import(pathToFileURL(join(root, 'server', 'src', 'main.js')).href);
+  const { startServer } = await loadServer(root);
   let server;
   try {
     server = await startServer({ port, log: launcherLog });
   } catch (error) {
     if (error?.code === 'LEARNISH_ALREADY_RUNNING') {
-      // A double click: the first instance is still starting. Wait for it to answer, then show it.
+      // A double click: the first instance is still starting. Wait for it on ITS port (it may differ from ours), then show it.
+      const holderPort = error.port ?? port;
       console.log(MESSAGES.alreadyRunning);
-      if (!(await waitForInstance(port))) {
+      if (!(await wait(holderPort, { onWaiting: () => console.log(MESSAGES.waitingToStart) }))) {
         console.error(MESSAGES.holderSilent);
         return 1;
       }
-      openLearnish(`http://127.0.0.1:${port}`, { env });
+      open(`http://127.0.0.1:${holderPort}`, { env });
       return 0;
     }
     if (error?.code === 'EADDRINUSE') {

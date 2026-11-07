@@ -16,6 +16,8 @@ export function sealApiKey({ db, adapters, log }) {
     sealed = adapters.secrets.ensureEncrypted();
   } catch (error) {
     // A broken cipher (bad secret.key, PowerShell error) must not stop the app: the key stays in the clear and keeps working.
+    // A pending purge (keyPurgePending) is deliberately left for a later start: the key is still plain here, so purging now
+    // would not remove it from the file. The purge only helps once the seal has worked.
     log.warn(`No he podido cifrar la clave de Anthropic: ${error.message}. Se queda sin cifrar y la IA sigue funcionando; lo volveré a intentar en el próximo arranque.`);
     return;
   }

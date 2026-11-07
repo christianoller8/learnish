@@ -79,21 +79,25 @@ export function createProfileRepository(db, { clock }) {
   };
 }
 
+/** How long an unreadable key stays remembered as unreadable (5 minutes). */
+export const FAILED_READ_TTL_MS = 5 * 60 * 1000;
+
 /**
  * The key is sealed with `cipher` before it reaches the table (MEJORAS R16); the decrypted value lives in memory for
  * the life of the repository, so a slow cipher (DPAPI through PowerShell) is only paid for once. A stored key is opened
- * with the cipher named in its row (`cipher.forName`), whatever cipher seals new keys. Successes are cached, and so
- * is a failure (by the stored value): an unreadable key is not decrypted again on every call, only after the row changes.
+ * with the cipher named in its row (`cipher.forName`), whatever cipher seals new keys. Successes are cached for good, and
+ * so is a failure (by the stored value) but only for FAILED_READ_TTL_MS: an unreadable key is not decrypted again on every
+ * call, and a one-off DPAPI/PowerShell hiccup does not keep it unreadable until the next restart.
  * @param {import('../driver.js').Db} db
- * @param {{ cipher?: import('../../../types.js').SecretCipher, warn?: (message: string) => void }} [options]
+ * @param {{ cipher?: import('../../../types.js').SecretCipher, warn?: (message: string) => void, now?: () => number }} [options]
  * @returns {import('../../../ports/secrets.js').SecretRepository}
  */
-export function createSecretRepository(db, { cipher = plainCipher, warn = () => {} } = {}) {
+export function createSecretRepository(db, { cipher = plainCipher, warn = () => {}, now = Date.now } = {}) {
   const NAME = 'anthropic_api_key';
   const row = () => db.prepare('SELECT * FROM app_secret WHERE name = @name').get({ name: NAME });
   /** @type {{ stored: string, cipher: string, plain: string } | null} */
   let cache = null;
-  /** @type {{ stored: string, cipher: string } | null} the row that could not be opened (warned once) */
+  /** @type {{ stored: string, cipher: string, at: number } | null} the row that could not be opened (warned once per attempt) */
   let failed = null;
 
   const sealerFor = (name) => (cipher.forName ? cipher.forName(name) : cipher.name === name ? cipher : null);
@@ -101,7 +105,7 @@ export function createSecretRepository(db, { cipher = plainCipher, warn = () => 
   /** The key in the clear, or null when the stored value cannot be opened. */
   const open = (r) => {
     if (cache && cache.stored === r.value && cache.cipher === r.cipher) return cache.plain;
-    if (failed && failed.stored === r.value && failed.cipher === r.cipher) return null;
+    if (failed && failed.stored === r.value && failed.cipher === r.cipher && now() - failed.at < FAILED_READ_TTL_MS) return null;
     let plain = null;
     let reason = null;
     if (r.cipher === 'plain') plain = r.value;
@@ -115,7 +119,7 @@ export function createSecretRepository(db, { cipher = plainCipher, warn = () => 
       }
     }
     if (plain === null) {
-      failed = { stored: r.value, cipher: r.cipher };
+      failed = { stored: r.value, cipher: r.cipher, at: now() };
       warn(`No puedo abrir la clave de Anthropic guardada (${r.cipher}): ${reason}. Vuelve a pegarla en Ajustes.`);
       return null;
     }
