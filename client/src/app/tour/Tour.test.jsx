@@ -106,8 +106,87 @@ describe('TourDialog', () => {
     const heading = await screen.findByRole('heading', { name: 'Inicio', hidden: true });
     const live = heading.closest('[aria-live="polite"]');
     expect(live).not.toBeNull();
-    expect(live).toHaveTextContent('1 de 11');
     expect(live).toHaveTextContent('Tu plan de hoy, la racha y el objetivo diario.');
+  });
+
+  it('does not re-announce the step when only the total changes after a late lookup', async () => {
+    renderWithApp(<TourDialog onClose={() => {}} isElementVisible={visible} />);
+    const heading = await screen.findByRole('heading', { name: 'Inicio', hidden: true });
+    const live = heading.closest('[aria-live="polite"]');
+    await screen.findByText('1 de 11');
+    const mutations = [];
+    const observer = new MutationObserver((records) => mutations.push(...records));
+    observer.observe(live, { subtree: true, childList: true, characterData: true });
+    const late = document.createElement('div');
+    late.setAttribute('data-tour', 'home-plan');
+    document.body.appendChild(late);
+    expect(await screen.findByText('1 de 12', {}, { timeout: 3000 })).toBeInTheDocument();
+    await Promise.resolve();
+    observer.disconnect();
+    late.remove();
+    expect(mutations).toHaveLength(0);
+  });
+
+  it('marks a queued "Siguiente" as busy without disabling or moving focus, and clears it when it lands', async () => {
+    renderWithApp(<TourDialog onClose={() => {}} isElementVisible={visible} />);
+    await screen.findByText('1 de 11');
+    const next = screen.getByRole('button', { name: 'Siguiente', hidden: true });
+    expect(next).not.toHaveAttribute('aria-busy');
+    await userEvent.click(next);
+    expect(next).toHaveAttribute('aria-busy', 'true');
+    expect(next).toBeEnabled();
+    expect(next).toHaveFocus();
+    await waitFor(() => expect(screen.getByText('2 de 11')).toBeInTheDocument());
+    expect(next).not.toHaveAttribute('aria-busy');
+  });
+
+  it('finishes "Terminar" at once, even before the late lookup settled', async () => {
+    targets.innerHTML = '<a data-nav="settings">settings</a>';
+    const onClose = vi.fn();
+    renderWithApp(<TourDialog onClose={onClose} isElementVisible={visible} />);
+    const finishButton = await screen.findByRole('button', { name: 'Terminar', hidden: true });
+    await userEvent.click(finishButton);
+    expect(onClose).toHaveBeenCalledWith(true);
+    expect(finishButton).not.toHaveAttribute('aria-busy');
+  });
+
+  it('cancels the pending focus fallback when the next tour mounts', async () => {
+    const ids = [];
+    const realSet = globalThis.setTimeout;
+    const setSpy = vi.spyOn(globalThis, 'setTimeout').mockImplementation((fn, ms, ...args) => {
+      const id = realSet(fn, ms, ...args);
+      if (ms === 400) ids.push(id);
+      return id;
+    });
+    const clearSpy = vi.spyOn(globalThis, 'clearTimeout');
+    try {
+      const first = renderWithApp(<TourDialog onClose={() => {}} isElementVisible={visible} />);
+      await screen.findByRole('dialog', { hidden: true });
+      first.unmount();
+      expect(ids).toHaveLength(1);
+      const second = renderWithApp(<TourDialog onClose={() => {}} isElementVisible={visible} />);
+      await screen.findByRole('dialog', { hidden: true });
+      expect(clearSpy).toHaveBeenCalledWith(ids[0]);
+      second.unmount();
+    } finally {
+      setSpy.mockRestore();
+      clearSpy.mockRestore();
+    }
+  });
+
+  it('leaves focus alone after the tour closed if the user already moved it', async () => {
+    const opener = document.createElement('button');
+    const field = document.createElement('input');
+    document.body.append(opener, field);
+    opener.focus();
+    const view = renderWithApp(<TourDialog onClose={() => {}} isElementVisible={visible} />);
+    await screen.findByRole('dialog', { hidden: true });
+    view.unmount();
+    opener.remove();
+    field.focus();
+    await new Promise((resolve) => setTimeout(resolve, 450));
+    expect(field).toHaveFocus();
+    field.remove();
   });
 
   it('puts focus on <main> when the element that opened the tour is gone', async () => {
