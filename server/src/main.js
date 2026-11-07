@@ -4,7 +4,8 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createAnthropicClient, createFakeAnthropicClient } from './adapters/anthropic/index.js';
 import { loadContent } from './adapters/content/index.js';
-import { backupDatabase, createSqliteAdapters, hasPendingMigrations, migrate, openDatabase, plainCipher } from './adapters/sqlite/index.js';
+import { createSecretCipher } from './adapters/keycipher/index.js';
+import { backupDatabase, createSqliteAdapters, hasPendingMigrations, migrate, openDatabase } from './adapters/sqlite/index.js';
 import { scrubBackupSecrets } from './adapters/sqlite/backup.js';
 import { createClientErrorLog, createRecordingStorage } from './adapters/storage/index.js';
 import { systemClock } from './clock.js';
@@ -38,7 +39,7 @@ export async function startServer(options = {}) {
 
   // R16: the Anthropic key is sealed with DPAPI or AES-GCM. A key still in the clear is re-sealed now, the freed pages
   // are purged, and every older copy that still holds it is scrubbed BEFORE the first daily copy of this run is made.
-  const cipher = options.cipher ?? (await createCipher({ config, log }));
+  const cipher = options.cipher ?? createCipher({ config, log });
   const adapters = createSqliteAdapters(db, { clock, DomainError, cipher });
   if (adapters.secrets.ensureEncrypted()) {
     db.exec('PRAGMA wal_checkpoint(TRUNCATE)');
@@ -113,18 +114,11 @@ export async function startServer(options = {}) {
 }
 
 /**
- * The cipher of the API key (R16). `adapters/secrets` holds DPAPI and AES-GCM; if that module cannot be loaded the key
- * stays in the clear and the console says so, instead of the server failing to start.
+ * The cipher of the API key (R16): DPAPI on Windows when its self-test passes, AES-256-GCM otherwise (adapters/keycipher).
+ * The key is never stored in the clear.
  */
-async function createCipher({ config, log }) {
-  try {
-    const { createSecretCipher } = await import('./adapters/secrets/index.js');
-    return createSecretCipher({ env: { ...process.env, LEARNISH_SECRET_CIPHER: config.secretCipher === 'auto' ? undefined : config.secretCipher }, dataDir: config.dataDir, warn: (message) => log.warn(message) });
-  } catch (error) {
-    if (error?.code !== 'ERR_MODULE_NOT_FOUND') throw error;
-    log.warn('El cifrado de la clave de IA no está disponible: se guardará sin cifrar.');
-    return plainCipher;
-  }
+function createCipher({ config, log }) {
+  return createSecretCipher({ env: { ...process.env, LEARNISH_SECRET_CIPHER: config.secretCipher === 'auto' ? undefined : config.secretCipher }, dataDir: config.dataDir, warn: (message) => log.warn(message) });
 }
 
 const invokedDirectly = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;

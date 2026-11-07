@@ -588,7 +588,7 @@ UPDATE app_secret SET last4 = substr(value, -4) WHERE last4 IS NULL;
   - La clave viaja **solo por stdin**, nunca en argumentos ni en variables de entorno.
   - Se usa `powershell.exe` (5.1, siempre presente en Windows 11), no `pwsh`.
 - **Resto, o si DPAPI falla su autoprueba**: AES-256-GCM con `node:crypto`. Clave de 32 bytes aleatorios en `data/secret.key` (creada con `flag: 'wx'` y `mode: 0o600`); IV de 12 bytes; formato `v1.<iv>.<tag>.<texto cifrado>` en base64url.
-- Selección (`adapters/secrets/index.js`, `createSecretCipher({ platform, env, dataDir })`): `LEARNISH_SECRET_CIPHER=dpapi|aes-gcm` fuerza uno; sin variable, `win32` prueba DPAPI con una autoprueba de cifrar y descifrar y, si falla, usa AES con un aviso en consola; otros sistemas, AES.
+- Selección (`adapters/keycipher/index.js`, `createSecretCipher({ platform, env, dataDir })`): `LEARNISH_SECRET_CIPHER=dpapi|aes-gcm` fuerza uno; sin variable, `win32` prueba DPAPI con una autoprueba de cifrar y descifrar y, si falla, usa AES con un aviso en consola; otros sistemas, AES.
 - Caché en memoria de la clave descifrada durante la vida del proceso: DPAPI bloquea unos 0,5 s solo la primera vez.
 - Si no se puede descifrar (otro usuario de Windows, falta `secret.key`): `getApiKey()` → `null` y `getApiKeyMeta().readable = false`. Ajustes avisa: «No puedo leer la clave guardada. Vuelve a pegarla.»
 - `last4` evita descifrar para enmascarar.
@@ -1322,7 +1322,7 @@ Normas comunes: las de ARCHITECTURE §13 (worktree propio, `git merge main` al e
 |---|---|
 | `server/src/adapters/sqlite/migrations/**`, `server/src/ports/**`, `server/src/types.js`, `server/src/adapters/sqlite/index.js`, `server/src/adapters/sqlite/repositories/**`, `server/test/fakes/**`, `server/test/contracts/**`, `server/test/adapters/{migrate,sqlite.contracts}.test.js` | CONTRACTS (antes de la ola). En la ola: **nadie**; un fallo encontrado va en PETICIONES al orquestador, que lo arregla en `main` |
 | `client/src/lib/api/**`, `client/src/lib/query/keys.js` | CONTRACTS antes; en la ola, **nadie** (congelados) |
-| Todo lo demás de `server/src/**`, `server/scripts/**` y `server/test/**` (dominio, servicios, HTTP, `main.js`, `config.js`, `scheduler.js`, `adapters/secrets/**`, `adapters/sqlite/{driver,backup}.js`, `content-schema/**` salvo `generation.js`, y sus tests), más `scripts/launch.mjs` y `LEARNISH.bat` | SRV-CORE |
+| Todo lo demás de `server/src/**`, `server/scripts/**` y `server/test/**` (dominio, servicios, HTTP, `main.js`, `config.js`, `scheduler.js`, `adapters/keycipher/**`, `adapters/sqlite/{driver,backup}.js`, `content-schema/**` salvo `generation.js`, y sus tests), más `scripts/launch.mjs` y `LEARNISH.bat` | SRV-CORE |
 | `server/src/services/{ai-study,practice,attempt-recorder,content,speaking}.js`, `server/src/http/routes/ai.js`, `server/src/adapters/anthropic/**`, `server/src/content-schema/generation.js`, `server/src/domain/{generation,explain}.js`, `server/test/services/{practice,speaking}.test.js`, `server/test/services/ai-*.test.js`, `server/test/http/ai-*.test.js`, `server/test/adapters/anthropic*.test.js`, `server/test/content/generation*.test.js` | SRV-AI |
 | Ayudantes de test compartidos (`server/test/http/helpers.js`, `server/test/services/helpers.js`) | SRV-CORE; SRV-AI los usa sin cambiarlos y, si necesita otro, lo crea en su propio fichero |
 | `client/index.html`, `client/public/**`, `client/scripts/**`, `client/src/app/**`, `client/src/design/**`, `client/src/lib/**` (salvo `api/` y `query/keys.js`), `client/src/features/{settings,sandbox,migration,search}/**`, `client/README.md`, `playwright.config.js`, `e2e/support/**`, `e2e/foundation.spec.js` | CLI-SHELL |
@@ -1347,7 +1347,7 @@ Lo que no aparece aquí sigue con su dueño de WORKPLAN §1 traducido así: BE �
 
 **Tareas.**
 1. **R16:**
-   - `adapters/secrets/{dpapi,aes-gcm,index}.js` con TDD;
+   - `adapters/keycipher/{dpapi,aes-gcm,index}.js` con TDD;
    - `PRAGMA secure_delete = ON` en `driver.js`;
    - `scrubBackupSecrets` en `backup.js`;
    - el orden de arranque de R16 en `main.js`;
