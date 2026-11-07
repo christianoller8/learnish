@@ -177,8 +177,10 @@ export function createRepositories(state, clock, { cipher = plainCipher } = {}) 
 
   // Same behaviour as the SQLite repository: the key is sealed with the cipher and opened once per "process".
   let secretCache = null;
+  let secretFailed = null;
   const openSecret = (row) => {
     if (secretCache && secretCache.stored === row.value && secretCache.cipher === row.cipher) return secretCache.plain;
+    if (secretFailed && secretFailed.stored === row.value && secretFailed.cipher === row.cipher) return null;
     let plain = null;
     if (row.cipher === 'plain') plain = row.value;
     else {
@@ -189,7 +191,10 @@ export function createRepositories(state, clock, { cipher = plainCipher } = {}) 
         plain = null;
       }
     }
-    if (plain === null) return null; // only successes are cached
+    if (plain === null) {
+      secretFailed = { stored: row.value, cipher: row.cipher }; // a failure is remembered until the row changes
+      return null;
+    }
     secretCache = { stored: row.value, cipher: row.cipher, plain };
     return plain;
   };
@@ -199,10 +204,12 @@ export function createRepositories(state, clock, { cipher = plainCipher } = {}) 
       const stored = cipher.encrypt(key);
       state.secret = { value: stored, cipher: cipher.name, last4: key.slice(-4), updatedAt: at, lastTestedAt: null, lastTestOk: null };
       secretCache = { stored, cipher: cipher.name, plain: key };
+      secretFailed = null;
     },
     clearApiKey() {
       state.secret = null;
       secretCache = null;
+      secretFailed = null;
     },
     ensureEncrypted() {
       if (!state.secret || state.secret.cipher !== 'plain' || cipher.name === 'plain') return false;

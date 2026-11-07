@@ -119,15 +119,21 @@ export function runSecretsContract(label, makeAdapters) {
         expect(flipped.secrets.getApiKeyMeta()).toMatchObject({ cipher: 'dpapi', readable: true });
       });
 
-      it('does not cache a failed read', () => {
+      it('does not retry a failed read until the stored value changes', () => {
         const cipher = createTestCipher();
         const { adapters, reopen } = use({ cipher });
         adapters.secrets.setApiKey(KEY, 100);
         const fresh = reopen({ cipher });
         cipher.failDecrypt = true;
+        cipher.calls.decrypt = 0;
         expect(fresh.secrets.getApiKey()).toBeNull();
+        expect(fresh.secrets.getApiKeyMeta().readable).toBe(false);
+        expect(fresh.secrets.getApiKey()).toBeNull();
+        expect(cipher.calls.decrypt).toBe(1); // a slow cipher (PowerShell) is not paid for again on every call
         cipher.failDecrypt = false;
-        expect(fresh.secrets.getApiKey()).toBe(KEY);
+        expect(fresh.secrets.getApiKey()).toBeNull(); // still the remembered failure: the row did not change
+        fresh.secrets.setApiKey('sk-ant-api03-newkey5678', 200); // a new key replaces the row
+        expect(fresh.secrets.getApiKey()).toBe('sk-ant-api03-newkey5678');
         expect(fresh.secrets.getApiKeyMeta().readable).toBe(true);
       });
 
