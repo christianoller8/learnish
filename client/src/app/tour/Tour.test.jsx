@@ -57,7 +57,7 @@ describe('TourDialog', () => {
     renderWithApp(<TourDialog onClose={() => {}} isElementVisible={visible} />);
     await screen.findByText('1 de 11');
     await userEvent.click(screen.getByRole('button', { name: 'Siguiente', hidden: true }));
-    expect(screen.getByText('2 de 11')).toBeInTheDocument();
+    expect(await screen.findByText('2 de 11')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Teoría', hidden: true })).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Anterior', hidden: true }));
     expect(screen.getByText('1 de 11')).toBeInTheDocument();
@@ -67,7 +67,9 @@ describe('TourDialog', () => {
     const onClose = vi.fn();
     renderWithApp(<TourDialog onClose={onClose} isElementVisible={visible} />);
     await screen.findByText('1 de 11');
-    for (let i = 0; i < 10; i += 1) await userEvent.click(screen.getByRole('button', { name: 'Siguiente', hidden: true }));
+    await userEvent.click(screen.getByRole('button', { name: 'Siguiente', hidden: true }));
+    await screen.findByText('2 de 11');
+    for (let i = 0; i < 9; i += 1) await userEvent.click(screen.getByRole('button', { name: 'Siguiente', hidden: true }));
     expect(screen.getByText('11 de 11')).toBeInTheDocument();
     expect(screen.getByText('Tamaño del texto, sonidos, recordatorio y tu clave de IA.')).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Terminar', hidden: true }));
@@ -99,6 +101,26 @@ describe('TourDialog', () => {
     document.body.appendChild(late);
     expect(await screen.findByText('1 de 12', {}, { timeout: 3000 })).toBeInTheDocument();
     late.remove();
+  });
+
+  it('lands on the first Home step when "Siguiente" is pressed before the late targets exist', async () => {
+    renderWithApp(<TourDialog onClose={() => {}} isElementVisible={visible} />);
+    await screen.findByText('1 de 11');
+    await userEvent.click(screen.getByRole('button', { name: 'Siguiente', hidden: true }));
+    // Still on step 1: the sequence may yet grow, so the press waits.
+    expect(screen.getByRole('heading', { name: 'Inicio', hidden: true })).toBeInTheDocument();
+    const plan = document.createElement('div');
+    plan.setAttribute('data-tour', 'home-plan');
+    const challenges = document.createElement('div');
+    challenges.setAttribute('data-tour', 'home-challenges');
+    document.body.append(plan, challenges);
+    expect(await screen.findByRole('heading', { name: 'Tu plan de hoy', hidden: true })).toBeInTheDocument();
+    expect(screen.getByText('2 de 13')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Siguiente', hidden: true }));
+    expect(screen.getByRole('heading', { name: 'Retos de la semana', hidden: true })).toBeInTheDocument();
+    expect(screen.getByText('3 de 13')).toBeInTheDocument();
+    plan.remove();
+    challenges.remove();
   });
 });
 

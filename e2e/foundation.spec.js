@@ -245,11 +245,8 @@ test.describe('Foundation v2.1', () => {
     const tour = page.getByRole('dialog');
     await expect(tour).toBeVisible();
     await expect(tour.getByRole('heading', { name: 'Inicio' })).toBeVisible();
-    // The Home steps (plan, challenges) are picked up shortly after the tour opens; wait for the full list (13
-    // steps) so "Siguiente" cannot race that late lookup and land on a later step.
-    await expect(tour.getByText('1 de 13', { exact: true })).toBeVisible();
+    // An early "Siguiente" waits for the late Home lookup, so it always lands on the plan step (no wait for a total).
     await tour.getByRole('button', { name: 'Siguiente' }).click();
-    await expect(tour.getByText('2 de 13', { exact: true })).toBeVisible();
     await expect(tour.getByRole('heading', { name: 'Tu plan de hoy' })).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(tour).toBeHidden();
