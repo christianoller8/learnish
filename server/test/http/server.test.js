@@ -1,5 +1,5 @@
 import { request } from 'node:http';
-import { copyFileSync, mkdirSync, mkdtempSync, readdirSync, rmSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,6 +10,7 @@ import { FIXTURES_DIR } from '../content/helpers.js';
 import { safePort } from '../safe-port.js';
 import { makeEnv } from '../services/helpers.js';
 import { startServer } from '../../src/main.js';
+import { removeTempDir } from '../support/temp-dir.js';
 
 // These tests start a real server (database, migrations, content load); under CPU load they can take far
 // longer than the global 30 s, as the content suites do.
@@ -25,7 +26,7 @@ const getWithHost = (port, path, host) => new Promise((resolve, reject) => {
 });
 
 const tmp = mkdtempSync(join(tmpdir(), 'learnish-server-'));
-afterAll(() => rmSync(tmp, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }));
+afterAll(() => removeTempDir(tmp));
 
 describe('the application over a real socket', () => {
   it('listens on 127.0.0.1 and answers /api/health', async () => {

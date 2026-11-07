@@ -10,11 +10,12 @@ import { startServer } from '../../src/main.js';
 import { FIXTURES_DIR } from '../content/helpers.js';
 import { safePort } from '../safe-port.js';
 import { FakeClock } from '../fakes/clock.js';
+import { removeTempDir } from '../support/temp-dir.js';
 
 vi.setConfig({ testTimeout: 60000 });
 
 const tmp = mkdtempSync(join(tmpdir(), 'learnish-startup-'));
-afterAll(() => rmSync(tmp, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }));
+afterAll(() => removeTempDir(tmp));
 
 const options = async (name, extra = {}) => ({ port: await safePort(), dataDir: join(tmp, name), contentDir: FIXTURES_DIR, clientDist: join(tmp, 'no-dist'), bridge: false, ...extra });
 
@@ -95,12 +96,68 @@ describe('one instance per data folder', () => {
     };
     const server = await startServer(await options('lock-refresh', { cipher: plainCipher, acquireLock }));
     try {
-      // pre-migration backup, migrate, seal key, content load: then the port is known
-      expect(events).toEqual(['refresh', 'refresh', 'refresh', 'refresh', 'setPort']);
+      // pre-migration backup, migrate, seal key, scrub, daily copy, expire pending, content load: then the port is known
+      expect(events).toEqual([...Array(7).fill('refresh'), 'setPort']);
       expect(JSON.parse(readFileSync(lockPath('lock-refresh'), 'utf8'))).toHaveProperty('refreshedAt');
     } finally {
       await server.close();
     }
+  });
+
+  it('refreshes the lock once per backup file while it scrubs the old copies', async () => {
+    const events = [];
+    const backups = join(tmp, 'lock-scrub', 'backups');
+    mkdirSync(backups, { recursive: true });
+    for (const name of ['learnish-2026-01-01.db', 'learnish-2026-01-02.db']) writeFileSync(join(backups, name), 'not a database'); // unreadable copies are only reported
+    const acquireLock = async (dir, lockOptions) => {
+      const lock = await acquireInstanceLock(dir, lockOptions);
+      return { refresh: () => { events.push('refresh'); lock.refresh(); }, setPort: (p) => lock.setPort(p), release: () => lock.release() };
+    };
+    const server = await startServer(await options('lock-scrub', { cipher: plainCipher, acquireLock, log: { info() {}, warn() {}, error() {} } }));
+    try {
+      expect(events).toHaveLength(9); // seven steps plus one per backup file
+    } finally {
+      await server.close();
+    }
+  });
+
+  it('keeps refreshing the lock while it listens, and stops when it closes (W3)', async () => {
+    const refreshes = [];
+    const acquireLock = async (dir, lockOptions) => {
+      const lock = await acquireInstanceLock(dir, lockOptions);
+      return { refresh: () => { refreshes.push(Date.now()); lock.refresh(); }, setPort: (p) => lock.setPort(p), release: () => lock.release() };
+    };
+    const server = await startServer(await options('lock-alive', { cipher: plainCipher, acquireLock, lockRefreshMs: 20 }));
+    const atListen = refreshes.length;
+    await vi.waitFor(() => expect(refreshes.length).toBeGreaterThanOrEqual(atListen + 3));
+    expect(JSON.parse(readFileSync(lockPath('lock-alive'), 'utf8'))).toHaveProperty('refreshedAt');
+    await server.close();
+    const afterClose = refreshes.length;
+    await new Promise((done) => setTimeout(done, 100));
+    expect(refreshes.length).toBe(afterClose);
+  });
+
+  it('does not let the refresh interval keep the process alive', async () => {
+    const spy = vi.spyOn(globalThis, 'setInterval');
+    let server;
+    try {
+      server = await startServer(await options('lock-unref', { cipher: plainCipher, lockRefreshMs: 5000 }));
+      const timers = spy.mock.results.map((r) => r.value).filter((timer) => timer?.hasRef && !timer.hasRef());
+      expect(timers.length).toBeGreaterThanOrEqual(1);
+      expect(spy.mock.calls.some(([, ms]) => ms === 5000)).toBe(true);
+    } finally {
+      spy.mockRestore();
+      await server?.close();
+    }
+  });
+
+  it('marks a lock that cannot be used (permissions) apart from an instance that is already running (W5)', async () => {
+    const denied = Object.assign(new Error('EACCES'), { code: 'EACCES' });
+    const error = await startServer(await options('lock-denied', { acquireLock: async () => { throw denied; } })).catch((e) => e);
+    expect(error).toMatchObject({ code: 'EACCES', learnishLock: true });
+    const running = Object.assign(new Error('running'), { code: 'LEARNISH_ALREADY_RUNNING' });
+    const other = await startServer(await options('lock-denied', { acquireLock: async () => { throw running; } })).catch((e) => e);
+    expect(other.learnishLock).toBeUndefined();
   });
 
   it('frees the lock when the start fails', async () => {

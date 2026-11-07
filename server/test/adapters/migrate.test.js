@@ -1,4 +1,4 @@
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -6,6 +6,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { openDatabase } from '../../src/adapters/sqlite/driver.js';
 import { hasPendingMigrations, latestMigrationVersion, migrate, schemaVersion } from '../../src/adapters/sqlite/migrate.js';
 import { availableDrivers } from './drivers.js';
+import { removeTempDir } from '../support/temp-dir.js';
 
 const MIGRATIONS_DIR = fileURLToPath(new URL('../../src/adapters/sqlite/migrations/', import.meta.url));
 const drivers = await availableDrivers();
@@ -24,7 +25,7 @@ const tempMigrations = (files) => {
 };
 afterEach(() => {
   while (opened.length) opened.pop().close();
-  while (dirs.length) rmSync(dirs.pop(), { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+  while (dirs.length) removeTempDir(dirs.pop());
 });
 
 const TABLES = [

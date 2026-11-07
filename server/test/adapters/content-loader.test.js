@@ -9,6 +9,7 @@ import { migrate } from '../../src/adapters/sqlite/migrate.js';
 import { FIXTURE_CONTENT_DIR, fixtureBundle } from '../contracts/support.js';
 import { availableDrivers } from './drivers.js';
 import { createTestClock } from './harness.js';
+import { removeTempDir } from '../support/temp-dir.js';
 
 // Validating the fixtures compiles every JSON Schema the first time: allow for a cold, busy machine.
 vi.setConfig({ testTimeout: 30_000 });
@@ -42,7 +43,7 @@ describe.each(drivers)('loadContent (%s)', (driverName) => {
   });
   afterEach(() => {
     db.close();
-    rmSync(root, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+    removeTempDir(root);
   });
 
   const load = () => loadContent({ contentDir, adapters, clock, logger });

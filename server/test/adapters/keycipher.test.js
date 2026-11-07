@@ -1,10 +1,11 @@
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createAesGcmCipher } from '../../src/adapters/keycipher/aes-gcm.js';
 import { createDpapiCipher, dpapiScripts } from '../../src/adapters/keycipher/dpapi.js';
 import { createSecretCipher } from '../../src/adapters/keycipher/index.js';
+import { removeTempDir } from '../support/temp-dir.js';
 
 const KEY = 'sk-ant-api03-abcdefghijklmnopqrstuvwxyz-1234';
 
@@ -12,7 +13,7 @@ let dir;
 beforeEach(() => {
   dir = mkdtempSync(join(tmpdir(), 'learnish-keycipher-'));
 });
-afterEach(() => rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }));
+afterEach(() => removeTempDir(dir));
 
 describe('createAesGcmCipher', () => {
   it('round-trips a key and never stores it in the clear', () => {

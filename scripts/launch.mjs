@@ -4,7 +4,8 @@ import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve, win32 } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { APP_VERSION } from '../server/src/config.js';
+import { APP_VERSION, loadConfig } from '../server/src/config.js';
+import { inspectInstanceLock } from '../server/src/instance-lock.js';
 
 export const MIN_NODE = [22, 12];
 export const DEFAULT_PORT = 5317;
@@ -18,7 +19,9 @@ export const MESSAGES = {
   noEdge: 'No encuentro Microsoft Edge: lo abro en tu navegador.',
   installing: 'Instalando dependencias (solo la primera vez; puede tardar unos minutos)…',
   building: 'Preparando la app…',
-  holderSilent: 'LEARNISH parece estar abierto con estos datos, pero no responde. Puede que haya otra ventana de LEARNISH abierta: ciérrala e inténtalo de nuevo. Si no hay ninguna, borra el archivo data\\learnish.lock y vuelve a abrir LEARNISH.',
+  lockUnreadable: 'LEARNISH no puede leer el archivo data\\learnish.lock (puede que lo esté bloqueando un antivirus). Cierra las demás ventanas de LEARNISH e inténtalo de nuevo. Solo si no hay ninguna abierta, borra ese archivo y vuelve a abrir LEARNISH.',
+  lockNotWritable: 'LEARNISH no puede escribir en la carpeta data. Revisa sus permisos, o si otro usuario de Windows tiene LEARNISH abierto.',
+  waitTimeout: 'LEARNISH lleva más de 10 minutos arrancando en otra ventana. Espera a que termine, o ciérrala e inténtalo de nuevo. No borres data\\learnish.lock mientras esa ventana siga abierta.',
   portBusy: (port) => `El puerto ${port} lo está usando otro programa. Ciérralo o arranca LEARNISH con otro puerto: abre una consola en esta carpeta y escribe \`set LEARNISH_PORT=5320\` y después \`LEARNISH.bat\`.`,
   database: (questions) => `Base de datos al día · ${questions} preguntas cargadas`,
   contentWarning: (count) => `Aviso: ${count} problemas en el contenido. Revisa Ajustes o ejecuta npm run validate:content.`,
@@ -90,25 +93,51 @@ export async function isLearnishRunning(port, fetchImpl = fetch, timeoutMs = 100
   }
 }
 
-/** How long to wait for an instance that is still starting: a little over the lock's starting grace (3 minutes). */
-export const WAIT_ATTEMPTS = 360;
+/** Hard cap of the wait for an instance that is still starting (a first boot with a big backup or migration can be slow). */
+export const MAX_WAIT_MS = 600_000;
+/** Consecutive unreadable lock reads (500 ms apart) before the launcher stops and says so. */
+export const UNREADABLE_ATTEMPTS = 5;
+/** How many times the launcher starts the server again after the holder disappeared, before it stops guessing. */
+export const MAX_START_ATTEMPTS = 5;
 
 /**
- * After `LEARNISH_ALREADY_RUNNING`: the other instance may still be starting (backup, migration), so wait for it to answer
- * (about 3 minutes by default). `onWaiting` is called once, the first time it does not answer.
- * @returns {Promise<boolean>} whether it answered
+ * After `LEARNISH_ALREADY_RUNNING`: look at the lock every interval instead of waiting blindly.
+ * - the holder answers health: `running` (on the port it answers on);
+ * - the lock is free or stale (the holder died): `free`, the launcher starts the server by itself;
+ * - the holder is starting or alive: keep waiting, as long as it keeps refreshing, up to MAX_WAIT_MS (`timeout`);
+ * - the lock cannot be read several times in a row: `unreadable`.
+ * `onWaiting` is called once, the first time it has to wait.
+ * @param {number} port the port to look at first; it follows the port the holder writes in its lock
+ * @param {{ dataDir?: string, isRunning?: typeof isLearnishRunning, inspectLock?: () => Promise<{ state: string, port?: number }>, sleep?: (ms: number) => Promise<void>,
+ *   now?: () => number, intervalMs?: number, maxWaitMs?: number, unreadableAttempts?: number, onWaiting?: () => void }} [options]
+ * @returns {Promise<{ outcome: 'running', port: number } | { outcome: 'free' | 'unreadable' | 'timeout' }>}
  */
-export async function waitForInstance(port, { isRunning = isLearnishRunning, sleep = (ms) => new Promise((done) => setTimeout(done, ms)), attempts = WAIT_ATTEMPTS, intervalMs = 500, onWaiting } = {}) {
+export async function waitForInstance(port, {
+  dataDir, isRunning = isLearnishRunning, inspectLock = () => inspectInstanceLock(dataDir), sleep = (ms) => new Promise((done) => setTimeout(done, ms)),
+  now = Date.now, intervalMs = 500, maxWaitMs = MAX_WAIT_MS, unreadableAttempts = UNREADABLE_ATTEMPTS, onWaiting,
+} = {}) {
+  const startedAt = now();
+  let current = port;
   let announced = false;
-  for (let i = 0; i < attempts; i += 1) {
-    if (await isRunning(port)) return true;
-    if (!announced) {
-      announced = true;
-      onWaiting?.();
+  let unreadable = 0;
+  for (;;) {
+    if (await isRunning(current)) return { outcome: 'running', port: current };
+    const lock = await inspectLock();
+    if (lock.state === 'free' || lock.state === 'stale') return { outcome: 'free' };
+    if (lock.state === 'unreadable') {
+      unreadable += 1;
+      if (unreadable >= unreadableAttempts) return { outcome: 'unreadable' };
+    } else {
+      unreadable = 0;
+      if (Number.isInteger(lock.port) && lock.port > 0) current = lock.port; // the holder may have moved to another port after its boot
+      if (!announced) {
+        announced = true;
+        onWaiting?.();
+      }
     }
+    if (now() - startedAt >= maxWaitMs) return { outcome: 'timeout' };
     await sleep(intervalMs);
   }
-  return isRunning(port);
 }
 
 /** Command that opens a URL in the default browser. */
@@ -183,11 +212,12 @@ function runNpm(args, cwd) {
 /**
  * @param {Record<string, string|undefined>} [env]
  * @param {{ isRunning?: typeof isLearnishRunning, installNeeded?: typeof needsInstall, buildNeeded?: typeof needsBuild,
- *   loadServer?: (root: string) => Promise<{ startServer: Function }>, wait?: typeof waitForInstance, open?: typeof openLearnish }} [deps] seams for the tests
+ *   loadServer?: (root: string) => Promise<{ startServer: Function }>, wait?: typeof waitForInstance, open?: typeof openLearnish,
+ *   shutdown?: (options: { close: () => Promise<void>, onStop: () => void }) => void }} [deps] seams for the tests
  */
 export async function main(env = process.env, deps = {}) {
   const {
-    isRunning = isLearnishRunning, installNeeded = needsInstall, buildNeeded = needsBuild, wait = waitForInstance, open = openLearnish,
+    isRunning = isLearnishRunning, installNeeded = needsInstall, buildNeeded = needsBuild, wait = waitForInstance, open = openLearnish, shutdown,
     loadServer = (dir) => import(pathToFileURL(join(dir, 'server', 'src', 'main.js')).href),
   } = deps;
   const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -216,35 +246,55 @@ export async function main(env = process.env, deps = {}) {
 
   const { startServer } = await loadServer(root);
   let server;
-  try {
-    server = await startServer({ port, log: launcherLog });
-  } catch (error) {
-    if (error?.code === 'LEARNISH_ALREADY_RUNNING') {
-      // A double click: the first instance is still starting. Wait for it on ITS port (it may differ from ours), then show it.
-      const holderPort = error.port ?? port;
-      console.log(MESSAGES.alreadyRunning);
-      if (!(await wait(holderPort, { onWaiting: () => console.log(MESSAGES.waitingToStart) }))) {
-        console.error(MESSAGES.holderSilent);
+  let waitingSaid = false;
+  for (let starts = 1; !server; starts += 1) {
+    try {
+      server = await startServer({ port, log: launcherLog });
+    } catch (error) {
+      if (error?.code === 'LEARNISH_ALREADY_RUNNING') {
+        // A double click: the first instance is still starting. Watch its lock (and its port, which may differ from ours) until it
+        // answers, dies (then we start ourselves) or stops giving signs of life.
+        if (starts >= MAX_START_ATTEMPTS) {
+          console.error(MESSAGES.waitTimeout);
+          return 1;
+        }
+        const holderPort = error.port ?? port;
+        const result = await wait(holderPort, {
+          dataDir: loadConfig({}, env).dataDir,
+          onWaiting: () => {
+            if (!waitingSaid) console.log(MESSAGES.waitingToStart);
+            waitingSaid = true;
+          },
+        });
+        if (result.outcome === 'running') {
+          console.log(MESSAGES.alreadyRunning);
+          open(`http://127.0.0.1:${result.port}`, { env });
+          return 0;
+        }
+        if (result.outcome === 'free') continue; // the holder is gone: this start is a normal first start
+        console.error(result.outcome === 'unreadable' ? MESSAGES.lockUnreadable : MESSAGES.waitTimeout);
         return 1;
       }
-      open(`http://127.0.0.1:${holderPort}`, { env });
-      return 0;
+      if (error?.learnishLock) {
+        console.error(MESSAGES.lockNotWritable);
+        return 1;
+      }
+      if (error?.code === 'EADDRINUSE') {
+        console.error(MESSAGES.portBusy(port));
+        return 1;
+      }
+      throw error;
     }
-    if (error?.code === 'EADDRINUSE') {
-      console.error(MESSAGES.portBusy(port));
-      return 1;
-    }
-    throw error;
   }
   console.log(MESSAGES.database(server.report.counts?.questions ?? 0));
   if (server.contentReport.errorCount > 0) console.log(MESSAGES.contentWarning(server.contentReport.errorCount));
 
   const url = server.bridge?.url ?? server.url;
-  openLearnish(url, { env });
+  open(url, { env });
   console.log(`\n${MESSAGES.ready(server.url, server.config.dataDir)}\n`);
 
-  const { installShutdown } = await import(pathToFileURL(join(root, 'server', 'src', 'shutdown.js')).href);
-  installShutdown({ close: () => server.close(), onStop: () => console.log(`\n${MESSAGES.bye}`) });
+  const install = shutdown ?? (await import(pathToFileURL(join(root, 'server', 'src', 'shutdown.js')).href)).installShutdown;
+  install({ close: () => server.close(), onStop: () => console.log(`\n${MESSAGES.bye}`) });
   return null;
 }
 

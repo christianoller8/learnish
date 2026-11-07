@@ -1,5 +1,5 @@
 // The factories that main.js imports (ARCHITECTURE §3.1), wired together as the composition root does.
-import { existsSync, mkdtempSync, readdirSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -10,6 +10,7 @@ import { createClientErrorLog, createRecordingStorage } from '../../src/adapters
 import { FIXTURE_CONTENT_DIR, fixtureBundle } from '../contracts/support.js';
 import { availableDrivers } from './drivers.js';
 import { createTestClock } from './harness.js';
+import { removeTempDir } from '../support/temp-dir.js';
 
 vi.setConfig({ testTimeout: 30_000 });
 fixtureBundle();
@@ -19,7 +20,7 @@ const roots = [];
 const dbs = [];
 afterEach(() => {
   while (dbs.length) dbs.pop().close();
-  while (roots.length) rmSync(roots.pop(), { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+  while (roots.length) removeTempDir(roots.pop());
 });
 
 describe('public entry points', () => {

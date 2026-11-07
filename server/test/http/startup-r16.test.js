@@ -1,7 +1,7 @@
 // Startup of the real server: the key at rest (R16).
 // The cipher is injected (a real AES-256-GCM one built here), so these tests never touch user data nor PowerShell.
 import { createCipheriv, createDecipheriv, randomBytes } from 'node:crypto';
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,11 +10,12 @@ import { migrate, openDatabase } from '../../src/adapters/sqlite/index.js';
 import { startServer } from '../../src/main.js';
 import { FIXTURES_DIR } from '../content/helpers.js';
 import { safePort } from '../safe-port.js';
+import { removeTempDir } from '../support/temp-dir.js';
 
 vi.setConfig({ testTimeout: 60000 });
 
 const tmp = mkdtempSync(join(tmpdir(), 'learnish-startup-'));
-afterAll(() => rmSync(tmp, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }));
+afterAll(() => removeTempDir(tmp));
 
 const KEY = 'sk-ant-api03-STARTUP-abcdefghijklmnopqrstuvwxyz';
 

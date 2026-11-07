@@ -15,19 +15,27 @@ import { buildApp, loggerOptions } from './http/app.js';
 import { startLegacyBridge } from './legacy-bridge/index.js';
 import { createServices } from './services/index.js';
 import { createDayTicker } from './scheduler.js';
-import { acquireInstanceLock } from './instance-lock.js';
+import { LIVE_REFRESH_MS, acquireInstanceLock } from './instance-lock.js';
 import { sealApiKey } from './key-seal.js';
 import { installShutdown } from './shutdown.js';
 
 /**
  * Starts LEARNISH: database, content, services, HTTP server and (when it applies) the migration bridge.
- * @param {Parameters<typeof loadConfig>[0] & { clock?: object, logger?: object|boolean, bridge?: object|false, cipher?: import('./types.js').SecretCipher, tickIntervalMs?: number }} [options]
+ * @param {Parameters<typeof loadConfig>[0] & { clock?: object, logger?: object|boolean, bridge?: object|false, cipher?: import('./types.js').SecretCipher, tickIntervalMs?: number, lockRefreshMs?: number }} [options]
  * @returns {Promise<{ app: import('fastify').FastifyInstance, url: string, port: number, config: object, contentReport: object, bridge: object|null, driver: string, adapters: object, dayTicker: ReturnType<typeof createDayTicker>, close: () => Promise<void> }>}
  */
 export async function startServer(options = {}) {
   // One instance per data folder, taken before any database work (a second one fails with LEARNISH_ALREADY_RUNNING).
   const config = loadConfig(options);
-  const lock = await (options.acquireLock ?? acquireInstanceLock)(config.dataDir, { port: config.port });
+  let lock;
+  try {
+    lock = await (options.acquireLock ?? acquireInstanceLock)(config.dataDir, { port: config.port, log: options.log });
+  } catch (error) {
+    // Anything but "a live instance holds it" means the lock itself cannot be used (permissions, read-only folder): the launcher
+    // tells the user that apart from a raw error.
+    if (error?.code !== 'LEARNISH_ALREADY_RUNNING') error.learnishLock = true;
+    throw error;
+  }
   const undo = [];
   try {
     const started = await boot(options, undo, lock);
@@ -76,7 +84,9 @@ async function boot(options, undo, lock) {
     dir: dirs.backups,
     openDatabase: ({ filename: file }) => openDatabase({ filename: file, driver: config.sqliteDriver, wal: false }), // inspect without rewriting the header of untouched copies
     onError: (file, error) => log.warn(`No he podido revisar la copia ${file}: ${error.message}`),
+    onProgress: () => lock.refresh(), // one refresh per backup file: many large copies can take minutes
   });
+  lock.refresh();
   // A failed daily copy (antivirus lock, full disk) is a warning: only the pre-migration copy blocks the start.
   const dailyBackup = (day) => {
     try {
@@ -86,10 +96,12 @@ async function boot(options, undo, lock) {
     }
   };
   dailyBackup(today);
+  lock.refresh();
 
   // No AI call survives a restart: anything still pending would otherwise block retries forever.
   adapters.writing.expirePendingAi({ olderThan: Number.MAX_SAFE_INTEGER, errorCode: 'AI_UNAVAILABLE', finishedAt: clock.now() });
   adapters.aiUsage.expirePending({ olderThan: Number.MAX_SAFE_INTEGER, finishedAt: clock.now() });
+  lock.refresh();
   const storage = createRecordingStorage({ dir: dirs.recordings });
   const errorLog = createClientErrorLog({ dir: dirs.logs });
   const ai = config.aiFake ? createFakeAnthropicClient({ AiError }) : createAnthropicClient({ models: AI_MODELS, timeouts: AI_TIMEOUTS_MS, AiError });
@@ -137,6 +149,11 @@ async function boot(options, undo, lock) {
   await app.listen({ host: HOST, port: config.port });
   config.port = app.server.address().port;
   lock.setPort(config.port); // other starts check this port to tell a live instance from a stale lock
+  // Once listening nothing else would refresh the lock: keep it fresh so a blocked event loop (midnight backup, VACUUM, DPAPI)
+  // does not make a live instance look abandoned. unref'd, so it never keeps the process alive.
+  const keepLockFresh = setInterval(() => lock.refresh(), options.lockRefreshMs ?? LIVE_REFRESH_MS);
+  keepLockFresh.unref();
+  undo.push(() => clearInterval(keepLockFresh));
   const url = `http://${HOST}:${config.port}`;
 
   const bridge = options.bridge === false ? null : await startLegacyBridge({ services, adapters, config, clock, logger: log, ...(options.bridge ?? {}) });
@@ -146,6 +163,7 @@ async function boot(options, undo, lock) {
   let closing = null;
   const close = () => {
     closing ??= (async () => {
+      clearInterval(keepLockFresh);
       dayTicker.stop();
       await bridge?.close();
       await app.close();
