@@ -1,5 +1,7 @@
 # Learnish v2: informe final
 
+Este informe cubre la v2 y, al final, la **[Versión 2.1](#versión-21)**. Las cifras de la v2 son las de su cierre; las vigentes están en la sección 2.1.
+
 La app está terminada y en la rama `main`. Tiene servidor local con base de datos, la identidad visual «El álbum» con animaciones y gamificación, contenido original del B2 First revisado pregunta a pregunta, y todas las funciones que pediste en el cuestionario. La verifican 1.816 tests automáticos, una prueba del lanzador de punta a punta, una revisión visual en el navegador y una revisión doble ciega en tres rondas.
 
 ## Cómo empezar
@@ -59,9 +61,9 @@ Deja abierta la ventana negra mientras estudias. Para salir, ciérrala: la app s
 
 | Tema | Detalle |
 |---|---|
-| Clave de Anthropic | Se guarda en texto plano en `data/learnish.db` y en sus copias de seguridad de `data/backups`. Nunca viaja al navegador, pero no compartas ni sincronices la carpeta `data/`. |
+| Clave de Anthropic | En la v2 se guardaba en texto plano. Desde la 2.1 se guarda cifrada (ver «Versión 2.1»). |
 | Pruebas con hardware real | El micrófono se probó con simulaciones. La corrección con IA se probó con tests, sin una clave real porque tiene coste. Conviene que hagas una prueba manual de ambas. |
-| Copias de seguridad | La copia diaria se hace al arrancar la app, no a medianoche. |
+| Copias de seguridad | En la v2 la copia diaria se hacía solo al arrancar. Desde la 2.1 también se hace con la app abierta al cambiar de día. |
 | Límite de tiempo del simulacro | Lo controla la app en el navegador; el servidor no lo impone. Para una app personal es suficiente. |
 | Detalles menores | Hay algunos casos teóricos que no se pueden alcanzar desde la interfaz, como repasar una tarjeta varias veces por la API o validar el formato real del audio subido. Están documentados en la revisión. |
 
@@ -72,6 +74,97 @@ Deja abierta la ventana negra mientras estudias. Para salir, ciérrala: la app s
 3. Si quieres, borra a mano `project/` y `app/`.
 4. Para ampliar el contenido, añade JSON en `content/` y valida con `npm run validate:content -- --strict`.
 
+## Versión 2.1
+
+La 2.1 añade 21 mejoras (R0 a R20) sin tocar lo que ya funcionaba. La especificación completa está en `docs/plan/MEJORAS.md`.
+
+### Qué se construyó
+
+| Mejora | Qué hace |
+|---|---|
+| R0 Menú plegable | Botón o tecla `[` desde 1280 px; se recuerda la elección. |
+| R1 Ventana propia | `LEARNISH.bat` abre Edge sin barra de direcciones; instalable como aplicación. Sin service worker. |
+| R2 Pronunciación | Altavoz en tarjetas de vocabulario y en ejemplos de teoría. |
+| R3 Tamaño del texto en inglés | Pequeño, normal, grande o muy grande. |
+| R4 Copia diaria con la app abierta | Se hace al cambiar de día, con un retraso máximo de 15 minutos. |
+| R5 Accesibilidad | Contraste alto (automático o manual) y dos fallos de teclado y movimiento corregidos. |
+| R6 Historial de Writing | Todas las entregas de cada tarea con la evolución de la nota. |
+| R7 Tendencia de la escala | Nota estimada de cada simulacro sobre la escala Cambridge. |
+| R8 Evidencia en Reading | Tras corregir Part 5 y 7, se subraya la frase que justifica la respuesta. |
+| R9 Progreso en el tiempo | Cinco componentes por semana, tira de respuestas y estimación «¿Llegas al B2?». |
+| R10 «Explícame este error» | Explicación breve con IA, con caché por pregunta y respuesta. |
+| R11 Racha | Protectores (1 cada 7 días, máximo 2) y resumen de la semana anterior. |
+| R12 Listening | Resalta la frase que suena y «Repetir frase». Solo en práctica. |
+| R13 Hoja inferior | Los huecos del cloze se responden en una hoja en pantallas de menos de 768 px. |
+| R14 Sonidos | Sintetizados, apagados por defecto. |
+| R15 Recordatorio | Aviso a la hora elegida si falta el objetivo del día; funciona con la app abierta. |
+| R16 Clave cifrada | DPAPI de Windows o, si no está disponible, AES-256-GCM. |
+| R17 Más contenido | 35 tareas nuevas de Reading & Use of English: 8 por parte. |
+| R18 Ejercicios generados | Con IA, sin revisar, fuera de estadísticas, cromos e insignias de acierto. |
+| R19 Speaking con IA | Transcripción del navegador y feedback con IA. La pronunciación no se evalúa. |
+| R20 Visita, retos y búsqueda | Visita guiada, 3 retos semanales y búsqueda que tolera erratas. |
+
+### IA: opcional y con coste
+
+Sin clave todo funciona. Con ella, cada función tiene su modelo y su tope diario:
+
+| Función | Modelo | Tope al día | Coste por uso |
+|---|---|---|---|
+| Corrección de Writing | Claude Opus 5.5 | 20 | 0,07–0,17 US$ |
+| Explicación de errores | Claude Haiku 5.5 | 30 | menos de 0,01 US$ |
+| Ejercicios generados | Claude Opus 5.5 | 5 | 0,05–0,30 US$ |
+| Feedback de Speaking | Claude Opus 5.5 | 10 | 0,05–0,15 US$ |
+
+El peor día posible, con todos los topes agotados y las reparaciones de generación incluidas, ronda los 8 US$. El «Gasto estimado hoy» de Ajustes es una estimación calculada con los tokens y los precios por millón del código; la cifra real es la de tu cuenta de Anthropic.
+
+### Privacidad y clave
+
+- **Qué se envía:** solo lo que pides a la IA, y solo con el interruptor de consentimiento activado.
+- **Transcripción de voz:** el navegador usa su servicio en línea (Microsoft en Edge, Google en Chrome), solo tras un consentimiento propio. Learnish no envía el audio a ningún otro sitio y guarda solo el texto.
+- **Clave en disco:** cifrada con DPAPI para tu usuario de Windows; si DPAPI no está disponible, con AES-256-GCM y la clave local `data/secret.key`.
+- **Migración:** en el primer arranque se cifra la clave y se quitan las copias en claro de las copias de seguridad antiguas. Restaurar una copia anterior a la 2.1 exige pegar la clave de nuevo.
+- **Otro PC u otro usuario:** con AES, `data/secret.key` debe ir junto a la base de datos. Sin él, o con otro usuario de Windows, hay que pegar la clave otra vez.
+
+### Verificación
+
+Lista editable: el orquestador refresca estas cifras al cierre.
+
+- Lint: limpio.
+- Tests del servidor: 2119.
+- Tests del cliente: 1074.
+- Validación estricta del contenido: 0 errores.
+- E2E: 40/40.
+- Revisión doble ciega: en curso.
+
+### Qué es una estimación
+
+- **Escala Cambridge de los simulacros y de la práctica:** estimada a partir de tus respuestas; no es una nota oficial.
+- **«¿Llegas al B2?»:** mezcla tu último simulacro (60 %) y tu práctica de los últimos 30 días (40 %), y proyecta la tendencia hasta el examen. Se muestra siempre como «Estimación orientativa» y necesita datos de al menos tres componentes o un simulacro.
+- **Gasto de IA:** estimado, como se explica arriba.
+- **Feedback de IA:** orientativo. No cambia tus estadísticas ni tu XP.
+
+### Limitaciones conocidas de la 2.1
+
+| Tema | Detalle |
+|---|---|
+| Ejercicios generados | Sus claves no están revisadas. Por eso no cuentan en estadísticas, cromos ni insignias de acierto; puedes marcarlos como erróneos o borrarlos. |
+| Transcripción | Depende del servicio en línea del navegador y no está garantizada. Siempre puedes escribir tú el texto. |
+| Pronunciación | No se evalúa: el feedback de Speaking se basa solo en el texto. |
+| Recordatorio | Solo funciona con Learnish abierto; Windows puede silenciar las notificaciones. |
+| Otro puerto | Con `LEARNISH_PORT` el origen cambia, y los ajustes locales del navegador (menú plegado, avisos vistos) no se trasladan. |
+| Sin service worker | La app instalada necesita el servidor local en marcha. |
+
+### Pruebas manuales pendientes
+
+No se pueden automatizar sin tu clave ni tu hardware:
+
+1. Una explicación de error con tu clave real.
+2. Una generación de ejercicio con tu clave real.
+3. Un feedback de Speaking con tu clave real.
+4. Micrófono y transcripción en Edge.
+
+Tras ellas, el coste aparece en Ajustes.
+
 ## Documentos de referencia
 
 | Documento | Para qué |
@@ -81,3 +174,4 @@ Deja abierta la ventana negra mientras estudias. Para salir, ciérrala: la app s
 | `docs/plan/ARCHITECTURE.md` | Arquitectura, base de datos, reglas y API |
 | `docs/plan/DESIGN.md`, `docs/plan/design-preview.html` | Sistema visual y de animación |
 | `docs/plan/WORKPLAN.md` | Reparto del trabajo entre agentes |
+| `docs/plan/MEJORAS.md` | Especificación de la versión 2.1 |
