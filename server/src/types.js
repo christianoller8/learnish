@@ -82,7 +82,7 @@
  * What Claude gets to review a Speaking attempt (R19).
  * @typedef {{ taskType: TaskType, part: 1|2|3|4,
  *   task: { title: string, examinerPrompt?: string, questions?: string[], question?: string, followUp?: string,
- *     scenes?: { caption: string, description: string }[], centralQuestion?: string, prompts?: string[], decisionQuestion?: string },
+ *     scenes?: { caption: string, description: string }[], centralQuestion?: string, prompts?: string[], decisionQuestion?: string, partnerLines?: string[] },
  *   takes: { recordingId: number, promptIndex: number, promptText: string|null, transcript: string, wordCount: number,
  *     durationMs: number, wordsPerMinute: number, engine: 'web-speech'|'manual', edited: boolean }[] }} SpeakingReviewInput
  */
