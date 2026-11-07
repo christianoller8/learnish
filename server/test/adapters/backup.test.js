@@ -180,6 +180,32 @@ describe.each(drivers)('scrubBackupSecrets (%s)', (driver) => {
     expect(readFileSync(join(dir, 'notes.txt'), 'utf8')).toBe(KEY);
   });
 
+  it('reports a sidecar that cannot be removed instead of throwing', async () => {
+    const file = await oldBackup('learnish-2026-11-03.db');
+    const errors = [];
+    // After the scrub switched the file out of WAL, put a non-empty folder where the -shm file would be: rmSync without
+    // recursive throws on it, the way a file locked by another process does on Windows.
+    const openThenBlock = async (options) => {
+      const db = await open(options);
+      const exec = db.exec.bind(db);
+      db.exec = (sql) => {
+        const result = exec(sql);
+        if (/journal_mode/i.test(sql)) {
+          mkdirSync(`${file}-shm`, { recursive: true });
+          writeFileSync(join(`${file}-shm`, 'locked'), 'x');
+        }
+        return result;
+      };
+      return db;
+    };
+    const result = await scrub({ openDatabase: openThenBlock, onError: (target, error) => errors.push([target, error]) });
+    expect(result).toEqual([file]);
+    expect(containsKey(file)).toBe(false);
+    expect(errors).toHaveLength(1);
+    expect(errors[0][0]).toBe(`${file}-shm`);
+    expect(errors[0][1]).toBeInstanceOf(Error);
+  });
+
   it('does nothing when the folder does not exist', async () => {
     expect(await scrubBackupSecrets({ dir: join(root, 'missing'), openDatabase: open })).toEqual([]);
   });

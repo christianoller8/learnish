@@ -82,7 +82,16 @@ export async function scrubBackupSecrets({ dir, openDatabase, onError = () => {}
     } finally {
       db?.close();
     }
-    if (scrubbed.at(-1) === filename) for (const suffix of ['-wal', '-shm']) rmSync(`${filename}${suffix}`, { force: true });
+    if (scrubbed.at(-1) === filename) {
+      // A locked sidecar (Windows) must not abort startup; the row is already gone from the main file.
+      for (const suffix of ['-wal', '-shm']) {
+        try {
+          rmSync(`${filename}${suffix}`, { force: true });
+        } catch (error) {
+          onError(`${filename}${suffix}`, error);
+        }
+      }
+    }
   }
   return scrubbed;
 }
