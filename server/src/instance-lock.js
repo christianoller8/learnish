@@ -22,7 +22,7 @@
 // therefore never see a truncated lock, and a fresh lock created meanwhile is very unlikely to be deleted (a renamed fresh
 // copy is put back, but that put-back is not atomic with the rename, so it is unlikely, not impossible).
 // `inspectInstanceLock` applies the same rules without touching the file (the launcher uses it while it waits).
-import { closeSync, existsSync, mkdirSync, openSync, readFileSync, renameSync, statSync, unlinkSync, writeFileSync, writeSync } from 'node:fs';
+import { closeSync, existsSync, linkSync, mkdirSync, openSync, readFileSync, renameSync, statSync, unlinkSync, writeFileSync, writeSync } from 'node:fs';
 import { uptime } from 'node:os';
 import { join } from 'node:path';
 
@@ -186,14 +186,14 @@ export async function inspectInstanceLock(dataDir, options = {}) {
  * @param {{ port?: number, isAlive?: (pid: number) => boolean, checkHealth?: (port: number) => Promise<boolean>, pid?: number,
  *   now?: () => number, uptimeSeconds?: () => number, sleep?: (ms: number) => Promise<void>, afterTakeover?: () => void,
  *   readFile?: (file: string, encoding: 'utf8') => string, statFile?: (file: string) => { mtimeMs: number },
- *   unlink?: (file: string) => void, rename?: (from: string, to: string) => void, writeFile?: (file: string, text: string) => void,
+ *   unlink?: (file: string) => void, rename?: (from: string, to: string) => void, link?: (existing: string, created: string) => void, writeFile?: (file: string, text: string) => void,
  *   log?: { warn: (message: string) => void } }} [options]
  * @returns {Promise<{ release: () => void, setPort: (port: number) => void, refresh: () => void }>}
  */
 export async function acquireInstanceLock(dataDir, options = {}) {
   const deps = judgeDefaults(options);
   const { port, pid, now, sleep, readFile } = deps;
-  const { afterTakeover, unlink = unlinkSync, rename = renameSync, writeFile = writeFileSync, log = { warn: () => {} } } = options;
+  const { afterTakeover, unlink = unlinkSync, rename = renameSync, link = linkSync, writeFile = writeFileSync, log = { warn: () => {} } } = options;
   mkdirSync(dataDir, { recursive: true });
   const file = join(dataDir, FILE);
   let state = { pid, port, startedAt: now() };
@@ -313,6 +313,8 @@ export async function acquireInstanceLock(dataDir, options = {}) {
   let warned = false;
   let replacedWarned = false;
   let missingWarned = false;
+  let emptyWarned = false;
+  let emptySeen = false; // the previous refresh already found the lock file empty
   /** True only when the lock file does not exist (an empty or unreadable file is not missing). */
   const isMissing = () => {
     try {
@@ -322,27 +324,38 @@ export async function acquireInstanceLock(dataDir, options = {}) {
       return error.code === 'ENOENT';
     }
   };
+  const warnReplaced = () => {
+    if (replacedWarned) return;
+    replacedWarned = true;
+    log.warn('El archivo data\\learnish.lock ya no es el de esta ventana (otra instancia lo ha reemplazado): dejo de actualizarlo.');
+  };
   /**
    * Rewrites our lock with `patch` and a fresh refreshedAt, atomically (temp file + rename). Does nothing once released or
    * taken over by someone else. A failed write leaves the lock as it was and is reported once.
+   * A deleted lock is recreated exclusively (temp file + link, which fails if the file exists), so a lock that a new instance
+   * created meanwhile is never overwritten. An empty lock may be a new instance between its create and its write, so it is
+   * left alone once and restored only if it is still empty at the next refresh.
    */
   const rewrite = (patch) => {
     if (released) return;
     const onDisk = readRaw();
+    let recreate = false;
+    let restoreEmpty = false;
+    if (onDisk !== '') emptySeen = false;
     if (onDisk !== content) {
       if (onDisk === '' && isMissing()) {
         // Deleted while we run (someone followed advice to delete it, or an antivirus quarantined it): put ours back, because
         // without the file a second launcher could start a second instance.
-        if (!missingWarned) {
-          missingWarned = true;
-          log.warn('El archivo data\\learnish.lock había desaparecido y LEARNISH lo ha vuelto a crear.');
+        recreate = true;
+      } else if (onDisk === '') {
+        if (!emptySeen) {
+          emptySeen = true; // maybe a new instance is writing it right now: look again next time
+          return;
         }
+        restoreEmpty = true;
       } else {
         // Replaced by someone else (null is a read error: it may be back next time, so it is not reported).
-        if (onDisk !== null && !replacedWarned) {
-          replacedWarned = true;
-          log.warn('El archivo data\\learnish.lock ya no es el de esta ventana (otra instancia lo ha reemplazado): dejo de actualizarlo.');
-        }
+        if (onDisk !== null) warnReplaced();
         return;
       }
     }
@@ -351,17 +364,33 @@ export async function acquireInstanceLock(dataDir, options = {}) {
     const temp = unique('tmp');
     try {
       writeFile(temp, text);
-      rename(temp, file);
+      if (recreate) link(temp, file);
+      else rename(temp, file);
     } catch (error) {
       discard(temp);
+      if (recreate && error.code === 'EEXIST') {
+        warnReplaced(); // a new instance created the lock in the meantime
+        return;
+      }
       if (!warned) {
         warned = true;
         log.warn(`No he podido actualizar el archivo data\\learnish.lock: ${error.message}`);
       }
       return; // the lock still holds as it was; only the hint is missing
     }
+    if (recreate) discard(temp); // the link made the lock; the temp name is no longer needed
     state = next;
     content = text;
+    // Said only now that it is true.
+    if (recreate && !missingWarned) {
+      missingWarned = true;
+      log.warn('El archivo data\\learnish.lock había desaparecido y LEARNISH lo ha vuelto a crear.');
+    }
+    if (restoreEmpty && !emptyWarned) {
+      emptyWarned = true;
+      emptySeen = false;
+      log.warn('El archivo data\\learnish.lock estaba vacío y LEARNISH lo ha restaurado.');
+    }
   };
 
   return {
