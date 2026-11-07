@@ -10,9 +10,9 @@ import { buildExplainInput, keyHash, responseKey, trimToSentence } from '../doma
 import { assembleTask, generatedId, generatedPath } from '../domain/generation.js';
 import { gradeAnswer } from '../domain/grading.js';
 import { conflict, invalid, notFound, stamp } from './common.js';
+import { recordingView } from './speaking.js';
 import { aiErrorMessage, AI_PENDING_TIMEOUT_MS } from './writing.js';
 
-const COMING_SOON = 'Esta función está en camino.';
 const MAX_EXPLANATION_FIELD = 600;
 const MAX_TOPIC = 60;
 const MAX_NOTE = 500;
@@ -21,25 +21,30 @@ const MAX_REPAIR_ISSUES = 10;
 const MAX_SHOWN_ISSUES = 5;
 /** A generation that started within this window and has not answered is still running. */
 const GENERATION_WINDOW_MS = 5 * 60_000;
+const MAX_TRANSCRIPT = 5000;
+const MIN_FEEDBACK_WORDS = 20;
+const MAX_FEEDBACK_TAKES = 8;
+const MAX_CORRECTIONS = 8;
+const MAX_USEFUL_PHRASES = 6;
+
+/** The record of an AI feedback as the client sees it: the day key is only for the server. */
+const withoutDay = (record) => Object.fromEntries(Object.entries(record).filter(([key]) => key !== 'dayKey'));
 
 /** Messages of the AI codes that name the feature; every other code uses the general text of Writing. */
 const REFUSED_ES = {
   explain: 'Claude no ha podido explicar este error.',
   generate: 'Claude no ha podido generar este ejercicio.',
+  speaking: 'Claude no ha podido evaluar esta transcripción.',
 };
 
 /**
  * @param {{ adapters: object, clock: object, ai: object, gamification: object, config: object }} deps
  */
-// eslint-disable-next-line no-unused-vars -- gamification is used by the features that follow
+// eslint-disable-next-line no-unused-vars -- Speaking feedback pays no XP, so the service has no use for gamification
 export function createAiStudyService({ adapters, clock, ai, gamification, config }) {
-  const { content, generated, attempts, aiUsage, secrets, profile } = adapters;
+  const { content, generated, attempts, aiUsage, secrets, profile, speaking } = adapters;
   const limits = config.aiLimits ?? AI_LIMITS;
   const models = config.aiModels ?? AI_MODELS;
-  const comingSoon = () => {
-    throw notFound(COMING_SOON);
-  };
-
   /** Keys of the calls running right now, so a double click does not pay twice. */
   const inFlight = new Set();
 
@@ -275,6 +280,117 @@ export function createAiStudyService({ adapters, clock, ai, gamification, config
     if (!generated.remove(id)) throw notFound('No existe ese ejercicio generado.');
   }
 
+  // ---------------------------------------------------------------- R19 Speaking transcripts and feedback
+
+  const countWords = (text) => text.split(/\s+/).filter(Boolean).length;
+
+  function saveTranscript(recordingId, { text, lang, engine, edited = false, confidence = null }) {
+    const row = speaking.getRecording(recordingId);
+    if (!row) throw notFound('No existe esa grabación.');
+    const clean = typeof text === 'string' ? text.trim() : '';
+    if (clean === '' || clean.length > MAX_TRANSCRIPT) throw invalid(`La transcripción debe tener entre 1 y ${MAX_TRANSCRIPT} caracteres.`);
+    if (engine === 'web-speech' && !profile.get().speechConsentAt) {
+      throw conflict('Activa la transcripción por voz en Ajustes para guardar el texto que reconoce el navegador.', 'SPEECH_CONSENT_REQUIRED');
+    }
+    const meta = { lang, engine, edited: edited === true, confidence: typeof confidence === 'number' ? confidence : null, wordCount: countWords(clean), savedAt: clock.now() };
+    return { recording: recordingView(speaking.saveTranscript(recordingId, { text: clean, meta })) };
+  }
+
+  /** Part-specific fields of the task that the examiner prompt needs. */
+  function describeSpeakingTask(task) {
+    const p = task.publicPayload;
+    const scenes = p.scenes?.map(({ caption, description }) => ({ caption, description }));
+    return Object.fromEntries(
+      Object.entries({
+        title: task.title,
+        examinerPrompt: p.examinerPrompt,
+        questions: p.questions,
+        question: p.question,
+        followUp: p.followUp,
+        scenes,
+        centralQuestion: p.centralQuestion,
+        prompts: p.prompts,
+        decisionQuestion: p.decisionQuestion,
+        partnerLines: p.partnerLines,
+      }).filter(([, value]) => value !== undefined),
+    );
+  }
+
+  /** The prompt a take answered, as far as the task says (null when the index points at nothing). */
+  function promptTextOf(task, index) {
+    const p = task.publicPayload;
+    const list = {
+      'speaking.p1': p.questions,
+      'speaking.p2': [p.question, p.followUp],
+      'speaking.p3': [p.centralQuestion, p.decisionQuestion],
+      'speaking.p4': p.questions,
+    }[task.type];
+    return list?.[index] ?? null;
+  }
+
+  let reviewingSpeaking = false;
+
+  async function requestSpeakingFeedback({ taskId, recordingIds }) {
+    expireStale();
+    const task = content.getTask(taskId);
+    if (!task || !task.type.startsWith('speaking.')) throw notFound('No existe esa tarea de Speaking.');
+    const ids = [...new Set(recordingIds ?? [])];
+    if (ids.length < 1 || ids.length > MAX_FEEDBACK_TAKES) throw invalid(`Elige entre 1 y ${MAX_FEEDBACK_TAKES} tomas.`);
+    const rows = ids.map((id) => {
+      const row = speaking.getRecording(id);
+      if (!row || row.taskId !== taskId) throw notFound('Una de las grabaciones no existe o no es de esta tarea.');
+      return row;
+    });
+    if (rows.some((row) => row.transcript === null || row.transcriptMeta === null)) throw conflict('Todas las tomas que envíes necesitan transcripción.', 'TRANSCRIPT_MISSING');
+    const totalWords = rows.reduce((total, row) => total + row.transcriptMeta.wordCount, 0);
+    if (totalWords < MIN_FEEDBACK_WORDS) throw conflict(`Hacen falta al menos ${MIN_FEEDBACK_WORDS} palabras entre todas las tomas para pedir feedback.`, 'TRANSCRIPT_TOO_SHORT');
+    const apiKey = requireKey('Para pedir feedback de Speaking con IA, añade tu clave en Ajustes.');
+    requireConsent('Se envían a Anthropic las transcripciones de tus tomas (no el audio). Dalo por bueno en Ajustes.');
+    if (reviewingSpeaking || aiUsage.hasPending('speaking', clock.now() - GENERATION_WINDOW_MS)) throw conflict('Ya hay un feedback de Speaking en curso. Espera a que termine.', 'AI_IN_PROGRESS');
+    requireBudget('speaking', `Has llegado al límite de ${limits.speaking} feedbacks de Speaking al día.`);
+
+    const ordered = [...rows].sort((a, b) => a.promptIndex - b.promptIndex || a.id - b.id);
+    const takes = ordered.map((row) => ({
+      recordingId: row.id,
+      promptIndex: row.promptIndex,
+      promptText: promptTextOf(task, row.promptIndex),
+      transcript: row.transcript,
+      wordCount: row.transcriptMeta.wordCount,
+      durationMs: row.durationMs,
+      wordsPerMinute: row.durationMs > 0 ? Math.round(row.transcriptMeta.wordCount / (row.durationMs / 60_000)) : 0,
+      engine: row.transcriptMeta.engine,
+      edited: row.transcriptMeta.edited,
+    }));
+    const input = { taskType: task.type, part: task.part, task: describeSpeakingTask(task), takes };
+
+    reviewingSpeaking = true;
+    try {
+      const result = await billed({ feature: 'speaking', refType: 'speaking_task', refId: taskId, model: models.speaking, refusedEs: REFUSED_ES.speaking }, () => ai.reviewSpeaking(input, apiKey));
+      const feedback = {
+        ...result.feedback,
+        corrections: result.feedback.corrections.slice(0, MAX_CORRECTIONS),
+        usefulLanguage: result.feedback.usefulLanguage.slice(0, MAX_USEFUL_PHRASES),
+      };
+      const { now, day } = stamp(clock);
+      const record = speaking.insertAiFeedback({
+        taskId,
+        recordingIds: ids,
+        transcripts: takes.map(({ recordingId, promptIndex, transcript, wordCount }) => ({ recordingId, promptIndex, text: transcript, wordCount })),
+        feedback,
+        model: result.model,
+        createdAt: now,
+        dayKey: day,
+      });
+      return { feedback: withoutDay(record) };
+    } finally {
+      reviewingSpeaking = false;
+    }
+  }
+
+  function listSpeakingFeedback({ taskId }) {
+    return { items: speaking.listAiFeedback({ taskId }).map(withoutDay) };
+  }
+
   return {
     /** R10: explains why an attempt was wrong. */
     explain,
@@ -283,9 +399,9 @@ export function createAiStudyService({ adapters, clock, ai, gamification, config
     listGenerated,
     updateGenerated,
     removeGenerated,
-    /** R19: stores the transcript of a recording. */
-    saveTranscript: comingSoon,
-    requestSpeakingFeedback: comingSoon,
-    listSpeakingFeedback: comingSoon,
+    /** R19: stores the transcript of a recording and reviews it with Claude. */
+    saveTranscript,
+    requestSpeakingFeedback,
+    listSpeakingFeedback,
   };
 }

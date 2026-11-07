@@ -8,14 +8,16 @@ import { EXPLAIN_SYSTEM_PROMPT, buildExplainMessage } from './explain-prompt.js'
 import { GENERATE_SYSTEM_PROMPT, buildGenerateMessage } from './generate-prompt.js';
 import { AI_MESSAGES_ES, classifySdkError } from './map-error.js';
 import { buildUserMessage, SYSTEM_PROMPT } from './prompt.js';
-import { EXPLAIN_SCHEMA, FEEDBACK_SCHEMA } from './schema.js';
+import { EXPLAIN_SCHEMA, FEEDBACK_SCHEMA, SPEAKING_FEEDBACK_SCHEMA } from './schema.js';
+import { SPEAKING_SYSTEM_PROMPT, buildSpeakingMessage } from './speaking-prompt.js';
 
 const FALLBACK_BETA = 'server-side-fallback-2026-07-01';
-const MAX_TOKENS = { writing: 16000, explain: 4000, generate: 32000 };
+const MAX_TOKENS = { writing: 16000, explain: 4000, generate: 32000, speaking: 16000 };
 
 const ajv = new Ajv({ allErrors: false, strict: true });
 const validateFeedback = ajv.compile(FEEDBACK_SCHEMA);
 const validateExplanation = ajv.compile(EXPLAIN_SCHEMA);
+const validateSpeaking = ajv.compile(SPEAKING_FEEDBACK_SCHEMA);
 /** The content validator judges a generated draft; the adapter only needs a JSON object. */
 const isPlainObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
 
@@ -40,11 +42,6 @@ async function defaultCreateSdkClient({ apiKey, timeoutMs }) {
  * @returns {import('../../ports/ai.js').AiFeedbackClient}
  */
 export function createAnthropicClient({ models = AI_MODELS, timeouts = AI_TIMEOUTS_MS, effort = AI_EFFORT, createSdkClient = defaultCreateSdkClient, AiError = DefaultAiError } = {}) {
-  // The Speaking review arrives with its own work unit.
-  const notYet = async () => {
-    throw new AiError('AI_UNAVAILABLE', { message: 'Esta función de IA todavía no está disponible.' });
-  };
-
   const fail = (error) => {
     const { code, message, retryAfterSeconds } = classifySdkError(error);
     return new AiError(code, { message, ...(retryAfterSeconds !== undefined ? { retryAfterSeconds } : {}) });
@@ -155,7 +152,19 @@ export function createAnthropicClient({ models = AI_MODELS, timeouts = AI_TIMEOU
         return { draft: readJson(message, isPlainObject), model: message.model ?? models.generate, usage: usageOf(message) };
       });
     },
-    reviewSpeaking: notYet,
+    /** R19. Opus with the server-side fallback; pronunciation is not part of the schema. */
+    reviewSpeaking(input, apiKey) {
+      return withSdk(apiKey, timeouts.speaking, async (sdk) => {
+        const message = await askWithFallback(sdk, {
+          model: models.speaking,
+          max_tokens: MAX_TOKENS.speaking,
+          system: cachedSystem(SPEAKING_SYSTEM_PROMPT),
+          messages: [{ role: 'user', content: buildSpeakingMessage(input) }],
+          output_config: { effort: effort.speaking, format: { type: 'json_schema', schema: SPEAKING_FEEDBACK_SCHEMA } },
+        });
+        return { feedback: readJson(message, validateSpeaking), model: message.model ?? models.speaking, usage: usageOf(message) };
+      });
+    },
 
     /**
      * Checks every distinct model of the configuration with the free `models.retrieve`. Only the Writing model

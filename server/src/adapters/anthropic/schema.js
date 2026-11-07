@@ -67,3 +67,52 @@ export const EXPLAIN_SCHEMA = {
     tipEs: { type: 'string' },
   },
 };
+
+/** R19: Speaking feedback from a transcript. Pronunciation is not a criterion: it cannot be judged from text. */
+export const SPEAKING_FEEDBACK_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['scores', 'overallEs', 'strengthsEs', 'improvementsEs', 'corrections', 'usefulLanguage', 'taskAchievementEs', 'transcriptCaveatEs'],
+  properties: {
+    scores: {
+      type: 'object',
+      additionalProperties: false,
+      required: ['grammarVocabulary', 'discourseManagement', 'interactiveCommunication', 'globalAchievement'],
+      properties: {
+        grammarVocabulary: { $ref: '#/$defs/criterion' },
+        discourseManagement: { $ref: '#/$defs/criterion' },
+        interactiveCommunication: { $ref: '#/$defs/criterion' },
+        globalAchievement: { $ref: '#/$defs/criterion' },
+      },
+    },
+    overallEs: { type: 'string' },
+    strengthsEs: { type: 'array', items: { type: 'string' } },
+    improvementsEs: { type: 'array', items: { type: 'string' } },
+    corrections: {
+      type: 'array',
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['original', 'corrected', 'explanationEs', 'category'],
+        properties: {
+          original: { type: 'string' },
+          corrected: { type: 'string' },
+          explanationEs: { type: 'string' },
+          category: { type: 'string', enum: ['grammar', 'vocabulary', 'word-choice', 'cohesion', 'register'] },
+        },
+      },
+    },
+    usefulLanguage: {
+      type: 'array',
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['phrase', 'whenEs'],
+        properties: { phrase: { type: 'string' }, whenEs: { type: 'string' } },
+      },
+    },
+    taskAchievementEs: { type: 'string' },
+    transcriptCaveatEs: { type: 'string' },
+  },
+  $defs: { criterion },
+};

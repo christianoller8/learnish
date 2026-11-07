@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { AI_MODELS, AI_TIMEOUTS_MS } from '../../src/config.js';
 import { createAnthropicClient } from '../../src/adapters/anthropic/index.js';
 import { createFakeAnthropicClient, SAMPLE_FEEDBACK } from '../../src/adapters/anthropic/fake.js';
-import { EXPLAIN_SCHEMA, FEEDBACK_SCHEMA } from '../../src/adapters/anthropic/schema.js';
+import { EXPLAIN_SCHEMA, FEEDBACK_SCHEMA, SPEAKING_FEEDBACK_SCHEMA } from '../../src/adapters/anthropic/schema.js';
 import { AiError } from '../../src/adapters/errors.js';
 import { GENERATION_TYPES, toGenerationSchema } from '../../src/content-schema/generation.js';
 import { KEY, createFakeSdk, sdkError } from './anthropic-fake-sdk.js';
@@ -39,15 +39,6 @@ describe('createAnthropicClient: v2.1 signature', () => {
     const client = createAnthropicClient({ createSdkClient: () => ({ models: { retrieve } }) });
     expect(await client.testKey(KEY)).toEqual({ ok: true, unavailableModels: [] });
     expect(retrieve).toHaveBeenCalledWith(AI_MODELS.writing);
-  });
-
-  it.each([
-    ['reviewSpeaking', { part: 1 }],
-  ])('%s is a stub that answers AI_UNAVAILABLE without calling Claude', async (method, input) => {
-    const createSdkClient = vi.fn();
-    const client = createAnthropicClient({ createSdkClient, AiError });
-    await expect(client[method](input, KEY)).rejects.toMatchObject({ name: 'AiError', code: 'AI_UNAVAILABLE' });
-    expect(createSdkClient).not.toHaveBeenCalled();
   });
 
   it('throws the error class it was given', async () => {
@@ -103,11 +94,14 @@ describe('createFakeAnthropicClient (LEARNISH_AI_FAKE=1)', () => {
     await expect(client.generateTask({ type: 'rue.p6' }, '')).rejects.toMatchObject({ code: 'AI_UNAVAILABLE' });
   });
 
-  it('answers AI_UNAVAILABLE for the features that are not ready', async () => {
+  it('returns a sample Speaking feedback that fits the schema and has no pronunciation score', async () => {
     const client = createFakeAnthropicClient({ AiError });
-    for (const method of ['reviewSpeaking']) {
-      await expect(client[method]({}, KEY), method).rejects.toMatchObject({ name: 'AiError', code: 'AI_UNAVAILABLE' });
-    }
+    const result = await client.reviewSpeaking({}, '');
+    expect(result.model).toBe(AI_MODELS.speaking);
+    expect(result.usage).toEqual({ inputTokens: expect.any(Number), outputTokens: expect.any(Number), cacheReadTokens: 0, cacheWriteTokens: 0 });
+    expect(new Ajv({ strict: true }).validate(SPEAKING_FEEDBACK_SCHEMA, result.feedback)).toBe(true);
+    expect(result.feedback.scores).not.toHaveProperty('pronunciation');
+    expect(result.feedback.transcriptCaveatEs).toMatch(/pronunciación/);
   });
 
   it('accepts any key in testKey', async () => {

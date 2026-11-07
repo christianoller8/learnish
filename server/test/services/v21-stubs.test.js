@@ -2,15 +2,6 @@
 import { describe, expect, it } from 'vitest';
 import { makeEnv } from './helpers.js';
 
-const errorOf = async (fn) => {
-  try {
-    await fn();
-  } catch (error) {
-    return error;
-  }
-  return null;
-};
-
 describe('neutral values of the v2.1 responses', () => {
   it('gamification overview has no freezes and no frozen days', () => {
     const env = makeEnv();
@@ -48,22 +39,8 @@ describe('neutral values of the v2.1 responses', () => {
 });
 
 describe('aiStudy service', () => {
-  const methods = ['explain', 'generate', 'listGenerated', 'updateGenerated', 'removeGenerated', 'saveTranscript', 'requestSpeakingFeedback', 'listSpeakingFeedback'];
-  // Methods whose work unit has not landed yet still answer that the feature is on its way.
-  const stubs = [
-    ['saveTranscript', [1, { text: 'hello' }]],
-    ['requestSpeakingFeedback', [{ taskId: 'speaking-p1-001' }]],
-    ['listSpeakingFeedback', [{ taskId: 'speaking-p1-001' }]],
-  ];
-
   it('is registered with the services', () => {
     const env = makeEnv();
-    expect(Object.keys(env.services.aiStudy).sort()).toEqual([...methods].sort());
-  });
-
-  it.each(stubs)('%s answers that the feature is on its way', async (name, args) => {
-    const env = makeEnv();
-    const error = await errorOf(() => env.services.aiStudy[name](...args));
-    expect(error).toMatchObject({ name: 'DomainError', code: 'NOT_FOUND', message: 'Esta función está en camino.' });
+    expect(Object.keys(env.services.aiStudy).sort()).toEqual(['explain', 'generate', 'listGenerated', 'listSpeakingFeedback', 'removeGenerated', 'requestSpeakingFeedback', 'saveTranscript', 'updateGenerated']);
   });
 });
