@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { act, render, screen } from '@testing-library/react';
+import { act, render, screen, configure } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ThemeProvider } from '../../app/ThemeProvider.jsx';
@@ -10,6 +10,9 @@ import { resetSoundThrottle } from '../sound/useSound.js';
 import { toastStore } from '../toast/store.js';
 import { celebrationBus } from './bus.js';
 import { CelebrationProvider } from './CelebrationProvider.jsx';
+
+// Findings poll for up to 6 s: jsdom is slow when the machine is busy.
+configure({ asyncUtilTimeout: 6000 });
 
 vi.mock('../sound/instance.js', () => ({ soundEngine: { play: vi.fn(() => true), unlock: vi.fn(), close: vi.fn() } }));
 

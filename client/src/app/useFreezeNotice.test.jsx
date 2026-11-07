@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, configure } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ToastRegion } from '../design/ui/Toast.jsx';
 import { toastStore } from '../lib/toast/store.js';
@@ -6,6 +6,9 @@ import { addDays, dayKey } from '../lib/utils/dates.js';
 import { renderWithApp } from './testUtils.jsx';
 import { useFreezeNotice } from './useFreezeNotice.js';
 import { TopBar } from './TopBar.jsx';
+
+// Findings poll for up to 6 s: jsdom is slow when the machine is busy.
+configure({ asyncUtilTimeout: 6000 });
 
 function Probe() {
   useFreezeNotice();

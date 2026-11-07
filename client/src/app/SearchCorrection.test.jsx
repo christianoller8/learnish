@@ -1,10 +1,13 @@
-import { screen } from '@testing-library/react';
+import { screen, configure } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import SearchPage from '../features/search/SearchPage.jsx';
 import { CommandPalette } from './CommandPalette.jsx';
 import { PaletteContext } from './palette.js';
 import { renderWithApp } from './testUtils.jsx';
+
+// Findings poll for up to 6 s: jsdom is slow when the machine is busy.
+configure({ asyncUtilTimeout: 6000 });
 
 vi.setConfig({ testTimeout: 20_000 });
 

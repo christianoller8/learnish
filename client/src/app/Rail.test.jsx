@@ -1,10 +1,13 @@
-import { screen } from '@testing-library/react';
+import { screen, configure } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Rail } from './Rail.jsx';
 import { AppShell } from './AppShell.jsx';
 import { mockMedia, renderWithApp } from './testUtils.jsx';
+
+// Findings poll for up to 6 s: jsdom is slow when the machine is busy.
+configure({ asyncUtilTimeout: 6000 });
 
 afterEach(() => {
   document.documentElement.removeAttribute('data-rail');

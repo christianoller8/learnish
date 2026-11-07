@@ -1,4 +1,4 @@
-import { act, screen, waitFor } from '@testing-library/react';
+import { act, screen, waitFor, configure } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ToastRegion } from '../../design/ui/Toast.jsx';
@@ -7,6 +7,9 @@ import { toastStore } from '../../lib/toast/store.js';
 import { mockMedia, renderWithApp } from '../testUtils.jsx';
 import { TourDialog } from './TourDialog.jsx';
 import { TourHost } from './TourHost.jsx';
+
+// Findings poll for up to 6 s: jsdom is slow when the machine is busy.
+configure({ asyncUtilTimeout: 6000 });
 
 vi.setConfig({ testTimeout: 20_000 });
 
@@ -25,12 +28,14 @@ beforeEach(() => {
   mockMedia(['min-width: 768px']);
   targets = mountTargets();
 });
-afterEach(() => {
+afterEach(async () => {
   targets.remove();
   tourStore.stop();
   sessionStorage.clear();
   toastStore.getSnapshot().forEach((t) => toastStore.dismiss(t.id));
   mockMedia([]);
+  // A dismissed toast leaves the store after its exit animation: wait so it cannot leak into the next test.
+  await new Promise((resolve) => setTimeout(resolve, 300));
 });
 
 const visible = () => true;

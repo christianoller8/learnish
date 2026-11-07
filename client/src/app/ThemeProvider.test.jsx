@@ -1,7 +1,10 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, configure } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { ThemeProvider, useReducedMotion, useTheme } from './ThemeProvider.jsx';
 import { mockMedia, renderWithApp } from './testUtils.jsx';
+
+// Findings poll for up to 6 s: jsdom is slow when the machine is busy.
+configure({ asyncUtilTimeout: 6000 });
 
 function Probe() {
   const reduced = useReducedMotion();

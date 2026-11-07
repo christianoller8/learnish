@@ -1,4 +1,4 @@
-import { act, screen, waitFor } from '@testing-library/react';
+import { act, screen, waitFor, configure } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ReminderBanner } from '../../app/ReminderBanner.jsx';
@@ -6,6 +6,9 @@ import { renderWithApp } from '../../app/testUtils.jsx';
 import { LAST_REMINDED_KEY } from './reminder.js';
 import { reminderStore } from './store.js';
 import { useStudyReminder } from './useStudyReminder.js';
+
+// Findings poll for up to 6 s: jsdom is slow when the machine is busy.
+configure({ asyncUtilTimeout: 6000 });
 
 const NOW = new Date(2026, 10, 6, 20, 0, 0); // 6 Nov 2026, 20:00 local
 

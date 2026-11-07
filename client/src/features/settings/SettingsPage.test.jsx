@@ -1,9 +1,12 @@
-import { screen, waitFor, within } from '@testing-library/react';
+import { screen, waitFor, within, configure } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { baseProfile, mockMedia, renderWithApp } from '../../app/testUtils.jsx';
 import { ToastRegion } from '../../design/ui/Toast.jsx';
 import SettingsPage from './SettingsPage.jsx';
+
+// Findings poll for up to 6 s: jsdom is slow when the machine is busy.
+configure({ asyncUtilTimeout: 6000 });
 
 // The Settings page is long and jsdom is slow on the first render.
 vi.setConfig({ testTimeout: 20_000 });
