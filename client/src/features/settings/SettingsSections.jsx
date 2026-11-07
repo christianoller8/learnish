@@ -114,6 +114,20 @@ export function ProfileSection({ profile }) {
         error={goalError || undefined}
         hint="Un múltiplo de 10 entre 10 y 200. Con 50 XP basta una tarea al día."
       />
+      <div className={styles.row}>
+        <span className={styles.label}>Nota que quieres alcanzar</span>
+        <SegmentedControl
+          label="Nota que quieres alcanzar"
+          value={String(profile.targetScale ?? 160)}
+          onChange={(value) => update.mutate({ targetScale: Number(value) })}
+          options={[
+            { value: '160', label: 'B2 (160)' },
+            { value: '173', label: 'B2 grado B (173)' },
+            { value: '180', label: 'C1 (180)' },
+          ]}
+        />
+        <p className={styles.hint}>Progreso compara tu nota estimada con esta escala Cambridge.</p>
+      </div>
     </Section>
   );
 }
@@ -302,6 +316,68 @@ export function ListeningSection() {
   );
 }
 
+/** How the key is stored at rest, in words (MEJORAS R16). */
+export function keyStorageLabel(storage) {
+  if (storage === 'dpapi') return 'Guardada cifrada con tu usuario de Windows.';
+  if (storage === 'aes-gcm') return 'Guardada cifrada con una clave local.';
+  if (storage === 'plain') return 'Guardada sin cifrar: se cifrará la próxima vez que arranque Learnish.';
+  return 'Guardada en el servidor.';
+}
+
+const MODEL_NAMES = { 'claude-opus-5-5': 'Claude Opus 5.5', 'claude-haiku-5-5': 'Claude Haiku 5.5' };
+
+const usd = (value) => new Intl.NumberFormat('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 4 }).format(value ?? 0);
+
+/** One row per AI feature: model, uses today against the daily limit, and the cost of one use. */
+export function AiUsageTable({ features, spentTodayUsd }) {
+  return (
+    <div className={styles.usage}>
+      <table className={styles.usageTable}>
+        <caption className={styles.label}>Uso de hoy por función</caption>
+        <thead>
+          <tr>
+            <th scope="col">Función</th>
+            <th scope="col">Modelo</th>
+            <th scope="col">Hoy</th>
+            <th scope="col">Coste por uso</th>
+          </tr>
+        </thead>
+        <tbody>
+          {features.map((feature) => (
+            <tr key={feature.id}>
+              <th scope="row">{feature.labelEs}</th>
+              <td>{MODEL_NAMES[feature.model] ?? feature.model}</td>
+              <td className="t-num">
+                {formatNumber(feature.usedToday)} de {formatNumber(feature.dailyLimit)}
+              </td>
+              <td className="t-num">{feature.costEstimateUsd} US$</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className={styles.hint}>Gasto estimado hoy: {usd(spentTodayUsd)} US$. Es orientativo; la cifra real la ve Anthropic en tu cuenta.</p>
+    </div>
+  );
+}
+
+/** Browser speech recognition consent (R19): the same switch as the one the Speaking page asks for the first time. */
+export function SpeechSection({ profile }) {
+  const update = useUpdateProfile();
+  return (
+    <Section id="settings-speech" title="Transcripción de voz" lead="Opcional. Para pedir feedback de Speaking hace falta el texto de lo que has dicho.">
+      <div className={styles.switchRow}>
+        <div>
+          <span className={styles.label}>Transcribir lo que digo en Speaking</span>
+          <p className={styles.hint}>
+            Para transcribir lo que dices, el navegador envía el audio a su servicio de reconocimiento de voz en línea (Microsoft en Edge, Google en Chrome). Learnish no envía el audio a ningún otro sitio y solo guarda el texto en tu PC.
+          </p>
+        </div>
+        <Switch label="Transcripción de voz" checked={Boolean(profile.speechConsent)} onChange={(checked) => update.mutate({ speechConsent: checked })} disabled={update.isPending} />
+      </div>
+    </Section>
+  );
+}
+
 /** Anthropic key: write-only masked field, save / change / test / remove, consent and today's usage. */
 export function AiSection({ profile }) {
   const api = useApi();
@@ -364,7 +440,7 @@ export function AiSection({ profile }) {
   const keyError = save.isError ? (save.error?.code === 'VALIDATION_ERROR' ? 'La clave no funciona. Revisa que la has copiado entera.' : errorMessage(save.error)) : undefined;
 
   return (
-    <Section id="settings-ai" title="Feedback con IA" lead="Opcional. Claude corrige tus redacciones de Writing con las cuatro subescalas del examen.">
+    <Section id="settings-ai" title="Feedback con IA" lead="Opcional. Claude corrige tus redacciones, te explica los errores, crea ejercicios nuevos y da feedback de Speaking.">
       <form onSubmit={onSubmit} className={styles.keyForm} noValidate>
         {showInput ? (
           <TextField
@@ -408,10 +484,28 @@ export function AiSection({ profile }) {
                 </Button>
               </div>
             </div>
-            <p className={styles.hint}>Guardada en el servidor. Solo se muestran los últimos 4 caracteres.</p>
+            <p className={styles.hint}>
+              {keyStorageLabel(data?.keyStorage)} Solo se muestran los últimos 4 caracteres.
+            </p>
           </div>
         )}
       </form>
+
+      {configured && data?.keyReadable === false ? (
+        <Banner
+          kind="warning"
+          title="No puedo leer la clave guardada"
+          action={
+            !editing ? (
+              <Button size="sm" variant="secondary" onClick={() => setEditing(true)}>
+                Pegar la clave
+              </Button>
+            ) : null
+          }
+        >
+          Vuelve a pegarla. Pasa si cambia el usuario de Windows o falta el fichero <code>data/secret.key</code>.
+        </Banner>
+      ) : null}
 
       {testResult ? (
         testResult.ok ? (
@@ -427,18 +521,16 @@ export function AiSection({ profile }) {
       <div className={styles.switchRow}>
         <div>
           <span className={styles.label} id="ai-consent-label">
-            Enviar mi redacción a Anthropic
+            Enviar a Anthropic lo que pida a la IA
           </span>
-          <p className={styles.hint}>Tu redacción se envía a Anthropic para generar el feedback. No se envía nada más.</p>
+          <p className={styles.hint}>
+            Lo que pidas a la IA se envía a Anthropic: tus redacciones, las respuestas que quieras que te explique, las transcripciones de Speaking y las peticiones de ejercicios nuevos. No se envía nada más.
+          </p>
         </div>
         <Switch label="Consentimiento para el feedback con IA" checked={Boolean(profile.aiConsent)} onChange={(checked) => consent.mutate(checked)} disabled={update.isPending || consent.isPending} />
       </div>
 
-      {data ? (
-        <p className={styles.hint}>
-          Hoy: {formatNumber(data.usedToday)} de {formatNumber(data.dailyLimit)} correcciones. Coste estimado por corrección: {data.costEstimateUsd} US$.
-        </p>
-      ) : null}
+      {data?.features?.length ? <AiUsageTable features={data.features} spentTodayUsd={data.spentTodayUsd} /> : null}
 
       <ConfirmDialog
         open={confirmRemove}
@@ -486,6 +578,18 @@ export function ShortcutsSection() {
   );
 }
 
+/**
+ * "hoy", "ayer", a long date or "Aún no hay copia" for the last daily backup (R4).
+ * @param {string|null|undefined} day
+ * @param {string} today
+ */
+export function lastBackupText(day, today) {
+  if (!day) return 'Aún no hay copia.';
+  if (day === today) return 'Hoy';
+  if (day === addDays(today, -1)) return 'Ayer';
+  return formatLongDate(day, { year: true });
+}
+
 export function AboutSection() {
   const api = useApi();
   const health = useQuery({ queryKey: qk.health, queryFn: ({ signal }) => api.getHealth({ signal }) });
@@ -515,6 +619,10 @@ export function AboutSection() {
             <dd>
               Carpeta <code>data</code> dentro de la carpeta de LEARNISH. La copia diaria (7 días) está en <code>data/backups</code>.
             </dd>
+          </div>
+          <div>
+            <dt>Última copia</dt>
+            <dd>{lastBackupText(h.lastBackupDay, h.today)}</dd>
           </div>
           <div>
             <dt>Versión anterior</dt>
