@@ -449,7 +449,7 @@ describe('validateContent: strict mode', () => {
     const result = run(fixtureFiles(), 'strict');
     expect(result.errors.length).toBeGreaterThan(10);
     expect(result.errors.every((e) => e.code === 'volume' && e.file === '')).toBe(true);
-    expect(result.errors.map((e) => e.message)).toContain('practice rue.p1: 1 of 3 required');
+    expect(result.errors.map((e) => e.message)).toContain('practice rue.p1: 1 of 8 required');
     expect(result.errors.map((e) => e.message)).toContain('cards in deck phrasal-verbs: 5 of 40 required');
   });
 
