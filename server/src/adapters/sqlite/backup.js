@@ -55,7 +55,7 @@ export function backupDatabase({ db, dir, label, today, keep = 7, now = Date.now
  * Removes the Anthropic key from every backup that still holds it in the clear (MEJORAS R16): copies made before
  * v2.1 (no `cipher` column, which includes the `pre-migration-v1-...` copy) and any row with `cipher = 'plain'`.
  * The row is deleted, the file is vacuumed and switched back to a single file (no `-wal`). Backups with an encrypted
- * key or no key are not touched. A file that cannot be opened is reported to `onError` and skipped.
+ * key or no key are not touched (open them without the WAL switch, so their bytes stay identical). A file that cannot be opened is reported to `onError` and skipped.
  * @param {{ dir: string, openDatabase: (options: { filename: string }) => Promise<import('./driver.js').Db>, onError?: (file: string, error: Error) => void }} options
  * @returns {Promise<string[]>} the files that were scrubbed
  */

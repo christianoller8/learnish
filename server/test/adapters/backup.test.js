@@ -154,6 +154,33 @@ describe.each(drivers)('scrubBackupSecrets (%s)', (driver) => {
     expect(readFileSync(file).equals(before)).toBe(true);
   });
 
+  /** A backup the way the app writes it: VACUUM INTO of a live database, which leaves a DELETE-journal file. */
+  async function vacuumedBackup(name, cipher, value) {
+    const live = await open({ filename: join(root, 'live.db') });
+    migrate(live);
+    live.prepare("INSERT INTO app_secret (name, value, cipher, last4, updated_at) VALUES ('anthropic_api_key', @value, @cipher, 'mnop', 1)").run({ value, cipher });
+    const file = join(dir, name);
+    live.prepare('VACUUM INTO @file').run({ file });
+    live.close();
+    return file;
+  }
+  const inspect = ({ filename }) => openDatabase({ filename, driver, wal: false });
+
+  it('keeps the bytes of a DELETE-journal backup with an encrypted key identical and creates no sidecar', async () => {
+    const file = await vacuumedBackup('learnish-2026-11-04.db', 'aes-gcm', 'v1.AAAA.BBBB.CCCC');
+    const before = readFileSync(file);
+    expect(await scrub({ openDatabase: inspect })).toEqual([]);
+    expect(readFileSync(file).equals(before)).toBe(true);
+    expect(readdirSync(dir)).toEqual(['learnish-2026-11-04.db']);
+  });
+
+  it('still scrubs a plaintext key from a DELETE-journal backup when it is opened without WAL', async () => {
+    const file = await vacuumedBackup('learnish-2026-11-04.db', 'plain', KEY);
+    expect(await scrub({ openDatabase: inspect })).toEqual([file]);
+    expect(containsKey(file)).toBe(false);
+    expect(readdirSync(dir)).toEqual(['learnish-2026-11-04.db']);
+  });
+
   it('leaves a backup without any key untouched', async () => {
     const file = await oldBackup('learnish-2026-11-03.db', { withKey: false });
     const before = readFileSync(file);

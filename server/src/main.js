@@ -78,7 +78,7 @@ async function boot(options, undo) {
   }
   await scrubBackupSecrets({
     dir: dirs.backups,
-    openDatabase: ({ filename: file }) => openDatabase({ filename: file, driver: config.sqliteDriver }),
+    openDatabase: ({ filename: file }) => openDatabase({ filename: file, driver: config.sqliteDriver, wal: false }), // inspect without rewriting the header of untouched copies
     onError: (file, error) => log.warn(`No he podido revisar la copia ${file}: ${error.message}`),
   });
   // A failed daily copy (antivirus lock, full disk) is a warning: only the pre-migration copy blocks the start.
