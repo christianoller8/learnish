@@ -8,6 +8,8 @@ export function progressRoutes(app, services) {
   app.get('/api/progress/history', {
     schema: { querystring: query({ days: { type: 'integer', minimum: 1, maximum: 365, default: 30 } }) },
   }, async (request) => progress.history(request.query.days));
+  // R11: summary of a finished week (Monday of the week; the last finished one by default).
+  app.get('/api/progress/weekly', { schema: { querystring: query({ week: { ...day } }) } }, async (request) => progress.weekly(request.query.week));
   app.get('/api/gamification', async () => gamification.overview());
   app.get('/api/album', async () => gamification.album());
   app.post('/api/album/seen', async () => gamification.markAlbumSeen());

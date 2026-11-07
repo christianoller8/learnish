@@ -7,6 +7,7 @@ import { createPlanService } from './plan.js';
 import { createPracticeService } from './practice.js';
 import { createProfileService, createSettingsService } from './profile.js';
 import { createProgressService } from './progress.js';
+import { createWeeklyService } from './weekly.js';
 import { createReviewService } from './review.js';
 import { createSearchService } from './search.js';
 import { createSpeakingService } from './speaking.js';
@@ -19,10 +20,12 @@ import { createWritingService } from './writing.js';
  */
 export function createServices(deps) {
   const { adapters, clock, storage, errorLog, ai, config, contentReport } = deps;
+  const progressCore = createProgressService({ adapters, clock });
   const gamification = createGamificationService({ adapters, clock });
+  // The weekly summary needs the album, which GamificationService builds; the rest of ProgressService does not.
+  const progress = { ...progressCore, ...createWeeklyService({ adapters, clock, gamification }) };
   const practice = createPracticeService({ adapters, clock, gamification });
   const review = createReviewService({ adapters, clock, gamification });
-  const progress = createProgressService({ adapters, clock });
   const plan = createPlanService({ adapters, clock, review, progress, gamification });
   const writing = createWritingService({ adapters, clock, ai, gamification });
   const speaking = createSpeakingService({ adapters, clock, storage, gamification });

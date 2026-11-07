@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { addDays } from '../../src/domain/dates.js';
 import { makeEnv } from './helpers.js';
 
 const apply = (env, items, ctx = {}) => env.services.gamification.apply(ctx, items);
@@ -103,7 +104,7 @@ describe('GamificationService views', () => {
     expect(view.levels).toHaveLength(20);
     expect(view.badges).toHaveLength(25);
     expect(view.badges.find((b) => b.id === 'answers-100')).toMatchObject({ unlockedAt: null, progress: { current: 0, target: 100 } });
-    expect(view.streak).toEqual({ current: 1, longest: 1, studiedToday: true, freezes: { available: 0, max: 2, nextAtStreak: null, frozenDays: [], lastUsedDay: null } });
+    expect(view.streak).toEqual({ current: 1, longest: 1, studiedToday: true, freezes: { available: 0, max: 2, nextAtStreak: 7, frozenDays: [], lastUsedDay: null } });
     expect(view.dailyGoal).toEqual({ goalXp: 50, todayXp: 5, met: false, bonusXp: 15 });
     expect(view.week.from).toBe('2026-11-02');
     expect(view.week.days[3]).toEqual({ date: '2026-11-05', studied: true, goalMet: false, frozen: false });
@@ -133,5 +134,79 @@ describe('GamificationService views', () => {
     const env = makeEnv();
     apply(env, [item('theory_read', 5, 'a')]);
     expect(env.services.gamification.listXpEvents(10).items[0]).toMatchObject({ source: 'theory_read', labelEs: 'Ficha de teoría leída', amount: 5 });
+  });
+});
+
+describe('streak protectors (R11)', () => {
+  /** Day n of the scenario: 1 is Wed 2026-10-28, so the 8th is Wed 2026-11-04 and the 9th is Thu 2026-11-05 (same week). */
+  const d = (n) => addDays('2026-10-27', n);
+  /** Studies on a day: moves the clock there and earns a little XP. */
+  const studyOn = (env, day) => {
+    env.clock.set(`${day}T10:00:00`);
+    return env.adapters.uow.transaction(() => apply(env, [item('theory_read', 5, `theory_read:${day}`)]));
+  };
+  const idleTo = (env, day) => env.clock.set(`${day}T10:00:00`);
+
+  it('wins a protector at 7 days and another at 14, and stops at 2', () => {
+    const env = makeEnv();
+    const results = [];
+    for (let n = 1; n <= 21; n += 1) results.push(studyOn(env, d(n)));
+    expect(results[5].streak).toMatchObject({ current: 6, freezeEarned: false, freezes: 0 });
+    expect(results[6].streak).toMatchObject({ current: 7, freezeEarned: true, freezes: 1 });
+    expect(results[7].streak).toMatchObject({ current: 8, freezeEarned: false, freezes: 1 });
+    expect(results[13].streak).toMatchObject({ current: 14, freezeEarned: true, freezes: 2 });
+    expect(results[20].streak).toMatchObject({ current: 21, freezeEarned: false, freezes: 2 });
+    expect(env.adapters.streakFreezes.listEarnedDays()).toHaveLength(2);
+  });
+
+  it('earns at most one protector per day even if the day is applied again', () => {
+    const env = makeEnv();
+    for (let n = 1; n <= 7; n += 1) studyOn(env, d(n));
+    const again = env.adapters.uow.transaction(() => apply(env, [item('theory_read', 5, 'more')]));
+    expect(again.streak).toMatchObject({ extendedToday: false, freezeEarned: false, freezes: 1 });
+  });
+
+  it('a protector covers one missed day when the app opens and the streak goes on', () => {
+    const env = makeEnv();
+    for (let n = 1; n <= 7; n += 1) studyOn(env, d(n));
+    idleTo(env, d(9)); // the 8th was skipped
+    const view = env.services.gamification.overview();
+    expect(view.streak).toMatchObject({ current: 7, studiedToday: false });
+    expect(view.streak.freezes).toEqual({ available: 0, max: 2, nextAtStreak: 14, frozenDays: [d(8)], lastUsedDay: d(8) });
+    expect(view.week.days.find((day) => day.date === d(8))).toMatchObject({ studied: false, frozen: true });
+    expect(view.week.days.find((day) => day.date === d(7))).toMatchObject({ studied: true, frozen: false });
+    expect(env.services.gamification.overview().streak.freezes.available).toBe(0); // idempotent
+  });
+
+  it('a protected day does not add to the streak and the streak continues after it', () => {
+    const env = makeEnv();
+    for (let n = 1; n <= 7; n += 1) studyOn(env, d(n));
+    const today = studyOn(env, d(9));
+    expect(today.streak).toMatchObject({ current: 8, longest: 8, extendedToday: true, freezes: 0 });
+    expect(env.adapters.studyDays.get(d(8))).toBeNull();
+  });
+
+  it('a gap bigger than the balance breaks the streak and keeps the protector', () => {
+    const env = makeEnv();
+    for (let n = 1; n <= 7; n += 1) studyOn(env, d(n));
+    idleTo(env, d(10)); // 8th and 9th skipped, one protector
+    const view = env.services.gamification.overview();
+    expect(view.streak).toMatchObject({ current: 0 });
+    expect(view.streak.freezes).toMatchObject({ available: 1, frozenDays: [], lastUsedDay: null });
+    expect(env.adapters.streakFreezes.listUsedDays()).toEqual([]);
+  });
+
+  it('settleStreak reports the days it protected, once', () => {
+    const env = makeEnv();
+    for (let n = 1; n <= 7; n += 1) studyOn(env, d(n));
+    expect(env.services.gamification.settleStreak(d(9))).toEqual({ used: [d(8)] });
+    expect(env.services.gamification.settleStreak(d(9))).toEqual({ used: [] });
+  });
+
+  it('streak badges use the protected streak', () => {
+    const env = makeEnv();
+    for (let n = 1; n <= 7; n += 1) studyOn(env, d(n));
+    const nextDay = studyOn(env, d(9));
+    expect(nextDay.streak.current).toBe(8);
   });
 });
