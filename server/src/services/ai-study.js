@@ -1,6 +1,6 @@
 // AiStudyService: explanations of mistakes, generated exercises and Speaking feedback (MEJORAS R10, R18, R19).
-// Every call to Claude goes through `billed()`: it checks nothing itself, but it writes the common `ai_call` log,
-// so the daily caps, the cost shown in Settings and the "in progress" guard all read the same rows.
+// Every call to Claude goes through `billed()`, which writes the common `ai_call` log: the daily caps, the cost shown
+// in Settings and the "in progress" guard all read the same rows. Each feature checks its own requirements first.
 import { AI_LIMITS, AI_MODELS } from '../config.js';
 import { GENERATION_TYPES } from '../content-schema/generation.js';
 import { projectContent } from '../content-schema/project.js';
@@ -75,9 +75,9 @@ export function createAiStudyService({ adapters, clock, ai, gamification, config
 
   /**
    * Logs the call as pending, runs it and closes the row with its tokens (or its error). A failure becomes a
-   * DomainError with the code of the AiError and a Spanish message.
+   * DomainError with the code of the AiError and a Spanish message. `refId` may be a function, read when the call
+   * ends: the number of a generated task is only known after the draft arrives.
    * @template T
-   * `refId` may be a function, read when the call ends: the number of a generated task is only known after the draft arrives.
    * @param {{ feature: import('../types.js').AiFeature, refType: string, refId: string|(() => string|undefined), model: string, refusedEs: string }} meta
    * @param {() => Promise<{ model: string, usage: import('../types.js').AiUsage } & T>} send
    * @returns {Promise<{ model: string, usage: import('../types.js').AiUsage } & T>}

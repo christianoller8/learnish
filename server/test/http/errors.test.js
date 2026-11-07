@@ -28,10 +28,23 @@ describe('error codes of the v2.1 contract (MEJORAS §2.6)', () => {
 });
 
 describe('aiRoutes', () => {
-  it('is an empty registration that SRV-AI fills in', () => {
+  it('registers the routes of the AI study features, each with a schema', () => {
     const registered = [];
-    const app = new Proxy({}, { get: (_, method) => (...args) => registered.push([method, ...args]) });
-    aiRoutes(app, {});
-    expect(registered).toEqual([]);
+    const app = new Proxy({}, { get: (_, method) => (url, options) => registered.push({ method, url, schema: options.schema }) });
+    aiRoutes(app, { aiStudy: {} });
+    expect(registered.map(({ method, url }) => `${method} ${url}`)).toEqual([
+      'post /api/practice/attempts/:attemptId/explanation',
+      'post /api/generated',
+      'get /api/generated',
+      'patch /api/generated/:id',
+      'delete /api/generated/:id',
+      'put /api/speaking/recordings/:id/transcript',
+      'post /api/speaking/feedback',
+      'get /api/speaking/feedback',
+    ]);
+    for (const { schema, url } of registered) {
+      expect(schema, url).toBeDefined();
+      for (const part of ['body', 'querystring', 'params']) if (schema[part]) expect(schema[part].additionalProperties, `${url} ${part}`).toBe(false);
+    }
   });
 });
