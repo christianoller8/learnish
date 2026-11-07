@@ -311,92 +311,194 @@ describe('openLearnish (R1)', () => {
   });
 });
 
-describe('waitForInstance', () => {
-  it('returns true as soon as the other instance answers', async () => {
+/** A fake clock: `sleep` moves time forward, so no test waits for real. */
+const fakeClock = () => {
+  let time = 0;
+  return { now: () => time, sleep: vi.fn(async (ms) => { time += ms; }), elapsed: () => time };
+};
+const scripted = (...states) => {
+  const queue = [...states];
+  return vi.fn(async () => (queue.length > 1 ? queue.shift() : queue[0]));
+};
+
+describe('waitForInstance (lock-aware)', () => {
+  it('returns running as soon as the other instance answers, on the port it answers on', async () => {
+    const clock = fakeClock();
     const answers = [false, false, true];
-    const sleep = vi.fn(async () => {});
-    expect(await waitForInstance(5317, { isRunning: async () => answers.shift(), sleep })).toBe(true);
-    expect(sleep).toHaveBeenCalledTimes(2);
+    const isRunning = vi.fn(async () => answers.shift());
+    const result = await waitForInstance(5317, { isRunning, inspectLock: scripted({ state: 'starting' }), ...clock });
+    expect(result).toEqual({ outcome: 'running', port: 5317 });
+    expect(clock.sleep).toHaveBeenCalledTimes(2);
   });
 
-  it('gives up with false when the holder never answers (the launcher then prints an error and exits 1)', async () => {
-    const sleep = vi.fn(async () => {});
-    const isRunning = vi.fn(async () => false);
-    expect(await waitForInstance(5317, { isRunning, sleep, attempts: 4 })).toBe(false);
-    expect(sleep).toHaveBeenCalledTimes(4);
-    expect(MESSAGES.holderSilent).toContain('data\\learnish.lock');
-    expect(MESSAGES.holderSilent).toContain('otra ventana');
+  it('follows the port the holder records in its lock while it boots', async () => {
+    const clock = fakeClock();
+    const isRunning = vi.fn(async (port) => port === 6200);
+    const result = await waitForInstance(5317, { isRunning, inspectLock: scripted({ state: 'starting' }, { state: 'starting', port: 6200 }), ...clock });
+    expect(result).toEqual({ outcome: 'running', port: 6200 });
+    expect(isRunning.mock.calls.map(([port]) => port)).toEqual([5317, 5317, 6200]);
   });
-});
 
-describe('waitForInstance while the holder starts (L4)', () => {
-  it('covers the starting grace of the lock (about three minutes) by default', async () => {
-    const sleep = vi.fn(async () => {});
-    await waitForInstance(5317, { isRunning: async () => false, sleep });
-    expect(sleep.mock.calls.length * 500).toBeGreaterThanOrEqual(170_000);
+  it('when the holder dies mid-wait (the lock is free or stale) it returns free so the launcher starts by itself', async () => {
+    for (const gone of ['free', 'stale']) {
+      const clock = fakeClock();
+      const result = await waitForInstance(5317, { isRunning: async () => false, inspectLock: scripted({ state: 'starting' }, { state: 'starting' }, { state: gone }), ...clock });
+      expect(result).toEqual({ outcome: 'free' });
+      expect(clock.sleep).toHaveBeenCalledTimes(2);
+    }
+  });
+
+  it('keeps waiting beyond three minutes while the holder keeps refreshing (fake clock)', async () => {
+    const clock = fakeClock();
+    const isRunning = vi.fn(async () => clock.elapsed() >= 5 * 60_000); // it finishes booting after five minutes
+    const result = await waitForInstance(5317, { isRunning, inspectLock: scripted({ state: 'starting' }), ...clock });
+    expect(result.outcome).toBe('running');
+    expect(clock.elapsed()).toBeGreaterThanOrEqual(5 * 60_000);
+  });
+
+  it('stops at a hard cap of about ten minutes with the timeout outcome', async () => {
+    const clock = fakeClock();
+    const result = await waitForInstance(5317, { isRunning: async () => false, inspectLock: scripted({ state: 'alive' }), ...clock });
+    expect(result).toEqual({ outcome: 'timeout' });
+    expect(clock.elapsed()).toBeGreaterThanOrEqual(600_000);
+    expect(clock.elapsed()).toBeLessThan(610_000);
+  });
+
+  it('gives up with unreadable after a few unreadable lock reads in a row', async () => {
+    const clock = fakeClock();
+    const inspectLock = scripted({ state: 'unreadable' });
+    const result = await waitForInstance(5317, { isRunning: async () => false, inspectLock, ...clock });
+    expect(result).toEqual({ outcome: 'unreadable' });
+    expect(inspectLock.mock.calls.length).toBeGreaterThanOrEqual(3);
+    expect(inspectLock.mock.calls.length).toBeLessThanOrEqual(10);
+  });
+
+  it('an unreadable read that goes away resets the count', async () => {
+    const clock = fakeClock();
+    const unreadable = { state: 'unreadable' };
+    const inspectLock = scripted(unreadable, unreadable, unreadable, { state: 'starting' }, unreadable, unreadable, unreadable, { state: 'free' });
+    expect(await waitForInstance(5317, { isRunning: async () => false, inspectLock, ...clock })).toEqual({ outcome: 'free' });
   });
 
   it('says once that it is waiting, only when the holder did not answer at first', async () => {
     const onWaiting = vi.fn();
     const answers = [false, false, true];
-    await waitForInstance(5317, { isRunning: async () => answers.shift(), sleep: async () => {}, onWaiting });
+    await waitForInstance(5317, { isRunning: async () => answers.shift(), inspectLock: scripted({ state: 'starting' }), ...fakeClock(), onWaiting });
     expect(onWaiting).toHaveBeenCalledTimes(1);
     const quiet = vi.fn();
-    await waitForInstance(5317, { isRunning: async () => true, sleep: async () => {}, onWaiting: quiet });
+    await waitForInstance(5317, { isRunning: async () => true, inspectLock: scripted({ state: 'starting' }), ...fakeClock(), onWaiting: quiet });
     expect(quiet).not.toHaveBeenCalled();
+  });
+
+  it('inspects the lock of the data folder it is given by default', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'learnish-wait-'));
+    try {
+      expect(await waitForInstance(5317, { dataDir: dir, isRunning: async () => false, ...fakeClock() })).toEqual({ outcome: 'free' }); // no lock file
+    } finally {
+      removeTempDir(dir);
+    }
   });
 });
 
-describe('main() after LEARNISH_ALREADY_RUNNING (L4)', () => {
+describe('main() after LEARNISH_ALREADY_RUNNING', () => {
   const alreadyRunning = (port) => Object.assign(new Error('running'), { code: 'LEARNISH_ALREADY_RUNNING', ...(port ? { port } : {}) });
-  const run = async ({ error, answers = true, env = {} }) => {
+  const fakeServer = { url: 'http://127.0.0.1:5400', report: { counts: { questions: 3 } }, contentReport: { errorCount: 0 }, config: { dataDir: 'D' }, close: async () => {} };
+  /** `starts` is what each call of startServer does: an error to throw or a server to return. `outcomes` are what each wait returns. */
+  const run = async ({ starts, outcomes = [], env = {} }) => {
+    const waits = [...outcomes];
     const wait = vi.fn(async (_port, { onWaiting } = {}) => {
       onWaiting?.();
-      return answers;
+      return waits.shift();
     });
     const open = vi.fn();
+    const shutdown = vi.fn();
+    const queue = [...starts];
     const startServer = vi.fn(async () => {
-      throw error;
+      const next = queue.shift();
+      if (next instanceof Error) throw next;
+      return next;
     });
     const logs = [];
     const errors = [];
     const log = vi.spyOn(console, 'log').mockImplementation((m) => logs.push(m));
     const err = vi.spyOn(console, 'error').mockImplementation((m) => errors.push(m));
     try {
-      const code = await main(env, { isRunning: async () => false, installNeeded: () => false, buildNeeded: () => false, loadServer: async () => ({ startServer }), wait, open });
-      return { code, wait, open, logs, errors };
+      const code = await main(env, { isRunning: async () => false, installNeeded: () => false, buildNeeded: () => false, loadServer: async () => ({ startServer }), wait, open, shutdown });
+      return { code, wait, open, logs, errors, startServer, shutdown };
     } finally {
       log.mockRestore();
       err.mockRestore();
     }
   };
 
-  it('waits on the holder port and opens that address, not its own', async () => {
-    const { code, wait, open, logs } = await run({ error: alreadyRunning(6123), env: { LEARNISH_PORT: '5400' } });
+  it('waits on the holder port, opens the address it answers on and only then says it was already open', async () => {
+    const { code, wait, open, logs } = await run({ starts: [alreadyRunning(6123)], outcomes: [{ outcome: 'running', port: 6123 }], env: { LEARNISH_PORT: '5400' } });
     expect(code).toBe(0);
     expect(wait.mock.calls[0][0]).toBe(6123);
+    expect(wait.mock.calls[0][1].dataDir).toEqual(expect.any(String));
     expect(open).toHaveBeenCalledWith('http://127.0.0.1:6123', expect.anything());
     expect(logs).toContain(MESSAGES.waitingToStart);
+    expect(logs).toContain(MESSAGES.alreadyRunning);
   });
 
   it('falls back to its own port when the holder did not record one', async () => {
-    const { code, wait, open } = await run({ error: alreadyRunning(), env: { LEARNISH_PORT: '5400' } });
+    const { code, wait, open } = await run({ starts: [alreadyRunning()], outcomes: [{ outcome: 'running', port: 5400 }], env: { LEARNISH_PORT: '5400' } });
     expect(code).toBe(0);
     expect(wait.mock.calls[0][0]).toBe(5400);
     expect(open).toHaveBeenCalledWith('http://127.0.0.1:5400', expect.anything());
   });
 
-  it('exits 1 with the silent-holder advice when it never answers', async () => {
-    const { code, open, errors } = await run({ error: alreadyRunning(6123), answers: false });
+  it('starts by itself when the holder died while it waited, without telling the user it was already open', async () => {
+    const { code, startServer, open, logs, errors, shutdown } = await run({ starts: [alreadyRunning(6123), fakeServer], outcomes: [{ outcome: 'free' }] });
+    expect(code).toBeNull(); // a normal first start: the server keeps running
+    expect(startServer).toHaveBeenCalledTimes(2);
+    expect(logs).not.toContain(MESSAGES.alreadyRunning);
+    expect(logs.some((line) => line.includes(MESSAGES.ready('http://127.0.0.1:5400', 'D')))).toBe(true);
+    expect(open).toHaveBeenCalledWith('http://127.0.0.1:5400', expect.anything());
+    expect(errors).toEqual([]);
+    expect(shutdown).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not loop forever when the lock keeps flipping between free and taken', async () => {
+    const { code, errors, startServer } = await run({ starts: Array.from({ length: 20 }, () => alreadyRunning(6123)), outcomes: Array.from({ length: 20 }, () => ({ outcome: 'free' })) });
+    expect(code).toBe(1);
+    expect(errors).toContain(MESSAGES.waitTimeout);
+    expect(startServer.mock.calls.length).toBeLessThanOrEqual(6);
+  });
+
+  it('exits 1 with its own message when the lock file cannot be read, and never tells to delete it before asking to close other windows', async () => {
+    const { code, open, errors } = await run({ starts: [alreadyRunning(6123)], outcomes: [{ outcome: 'unreadable' }] });
     expect(code).toBe(1);
     expect(open).not.toHaveBeenCalled();
-    expect(errors).toContain(MESSAGES.holderSilent);
+    expect(errors).toEqual([MESSAGES.lockUnreadable]);
+    expect(MESSAGES.lockUnreadable).toContain('data\\learnish.lock');
+    expect(MESSAGES.lockUnreadable.indexOf('Cierra')).toBeLessThan(MESSAGES.lockUnreadable.indexOf('borra'));
+  });
+
+  it('exits 1 with an honest timeout message that does not tell to delete the lock', async () => {
+    const { code, open, errors } = await run({ starts: [alreadyRunning(6123)], outcomes: [{ outcome: 'timeout' }] });
+    expect(code).toBe(1);
+    expect(open).not.toHaveBeenCalled();
+    expect(errors).toEqual([MESSAGES.waitTimeout]);
+    expect(MESSAGES.waitTimeout).not.toMatch(/\bborra\b/);
+    expect(MESSAGES.waitTimeout).toContain('No borres');
+  });
+
+  it('maps a lock that cannot be written (permissions, read-only folder) to a clear message and exit 1 (W5)', async () => {
+    const denied = Object.assign(new Error('EACCES: permission denied'), { code: 'EACCES', learnishLock: true });
+    const { code, errors, wait } = await run({ starts: [denied] });
+    expect(code).toBe(1);
+    expect(wait).not.toHaveBeenCalled();
+    expect(errors).toEqual([MESSAGES.lockNotWritable]);
+    expect(MESSAGES.lockNotWritable).toContain('carpeta data');
+    expect(MESSAGES.lockNotWritable).toContain('otro usuario de Windows');
   });
 
   it('keeps the other failures as they were', async () => {
-    const { code, errors } = await run({ error: Object.assign(new Error('busy'), { code: 'EADDRINUSE' }) });
+    const { code, errors } = await run({ starts: [Object.assign(new Error('busy'), { code: 'EADDRINUSE' })] });
     expect(code).toBe(1);
     expect(errors).toContain(MESSAGES.portBusy(5317));
+    await expect(run({ starts: [new Error('boom')] })).rejects.toThrow('boom');
   });
 });
 
@@ -411,6 +513,13 @@ describe('messages', () => {
     expect(MESSAGES.building).toBe('Preparando la app…');
     expect(MESSAGES.database(412)).toBe('Base de datos al día · 412 preguntas cargadas');
     expect(MESSAGES.bye).toBe('Hasta pronto. Tu progreso está guardado.');
+  });
+
+  it('has distinct Spanish messages for an unreadable lock, a lock that cannot be written and a wait that ran out', () => {
+    expect(MESSAGES.lockUnreadable).toContain('antivirus');
+    expect(MESSAGES.lockNotWritable).toContain('Revisa sus permisos');
+    expect(MESSAGES.waitTimeout).toContain('10 minutos');
+    expect(MESSAGES).not.toHaveProperty('holderSilent');
   });
 
   it('explains how to change the port when it is busy', () => {
