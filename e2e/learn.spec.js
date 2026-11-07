@@ -1,3 +1,4 @@
+/* global window -- used inside page.addInitScript, which runs in the browser */
 import { expect, test } from '@playwright/test';
 import { AppPage } from './support/app.js';
 
