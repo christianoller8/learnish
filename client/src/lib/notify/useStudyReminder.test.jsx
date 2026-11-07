@@ -120,10 +120,14 @@ describe('useStudyReminder (R15)', () => {
   it('with the window hidden and no permission, waits and shows the banner when the user returns', async () => {
     setVisibility('hidden');
     const Ctor = makeNotification('default');
-    renderWithApp(<Harness Ctor={Ctor} />, { profile: enabledProfile, api: { getGamification: async () => gamification(false) } });
+    const getGamification = vi.fn(async () => gamification(false));
+    renderWithApp(<Harness Ctor={Ctor} />, { profile: enabledProfile, api: { getGamification } });
     await act(async () => {
       await new Promise((resolve) => setTimeout(resolve, 150));
     });
+    // Nothing could be shown, so the hidden tab never polls the goal.
+    const callsWhileHidden = getGamification.mock.calls.length;
+    expect(callsWhileHidden).toBeLessThanOrEqual(1); // only the shell's own load
     expect(Ctor.shown).toHaveLength(0);
     expect(screen.queryByText(/Te faltan/)).not.toBeInTheDocument();
     expect(localStorage.getItem(LAST_REMINDED_KEY)).toBeNull();
@@ -131,6 +135,7 @@ describe('useStudyReminder (R15)', () => {
     await act(async () => {
       document.dispatchEvent(new Event('visibilitychange'));
     });
+    expect(getGamification.mock.calls.length).toBeGreaterThan(callsWhileHidden);
     expect(await screen.findByText('Te faltan 35 XP para tu objetivo de hoy.')).toBeInTheDocument();
   });
 
