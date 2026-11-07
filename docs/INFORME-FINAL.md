@@ -127,14 +127,23 @@ El peor día posible, con todos los topes agotados y las reparaciones de generac
 
 ### Verificación
 
-Lista editable: el orquestador refresca estas cifras al cierre.
-
 - Lint: limpio.
-- Tests del servidor: 2119.
-- Tests del cliente: 1074.
-- Validación estricta del contenido: 0 errores.
-- E2E: 40/40.
-- Revisión doble ciega: en curso.
+- Tests del servidor: 2238, también con el driver `node:sqlite`. Cobertura: 97,8 % de sentencias y 91,2 % de ramas.
+- Tests del cliente: 1094. Cobertura: 93,1 % de sentencias y 86,5 % de ramas.
+- Validación estricta del contenido: 0 errores (27 avisos de estilo).
+- E2E con Playwright y Edge contra el servidor real: 42/42.
+- `LEARNISH.bat` real: abre la ventana propia de Edge; en un arranque sobre una base v1 la clave quedó cifrada con DPAPI y no quedó ningún `sk-ant-` en la base ni en las copias.
+- Revisión visual: bienvenida y visita guiada, menú plegable, Ajustes, evidencia de Reading, «Explícame este error», hoja inferior en móvil, pronunciación, ejercicios generados, Listening y Progreso.
+- Revisión doble ciega (Judgment Day), por separado para servidor y cliente:
+  - **Cliente: aprobado.** En las rondas 1 y 2 se corrigieron todos los hallazgos confirmados por los dos jueces y los de un solo juez que resultaron reales. Algunos ejemplos: el micrófono ahora se corta de verdad al parar, ya no se pierde una toma, el consentimiento de voz se recuerda y la visita guiada es accesible. En la ronda 3 solo quedaron sugerencias.
+  - **Servidor: aprobado con un límite documentado.** Se corrigieron, entre otros:
+    - la clave descifrada con el cifrador correcto;
+    - DPAPI solo cuando hace falta;
+    - la contabilidad de la IA y el escapado de los prompts;
+    - el bloqueo de instancia frente a cierres bruscos y PIDs reutilizados;
+    - un lanzador que vigila el bloqueo mientras espera.
+
+    Tras la última iteración que pediste, los jueces dejaron un caso raro con mensaje equivocado (ver «Limitaciones conocidas de la 2.1»).
 
 ### Qué es una estimación
 
@@ -153,6 +162,7 @@ Lista editable: el orquestador refresca estas cifras al cierre.
 | Recordatorio | Solo funciona con Learnish abierto; Windows puede silenciar las notificaciones. |
 | Otro puerto | Con `LEARNISH_PORT` el origen cambia, y los ajustes locales del navegador (menú plegado, avisos vistos) no se trasladan. |
 | Sin service worker | La app instalada necesita el servidor local en marcha. |
+| Bloqueo de instancia (`data/learnish.lock`) | Evita que un doble clic arranque dos veces. En un caso muy raro el mensaje no es exacto: si el antivirus retiene un bloqueo antiguo y no deja tomarlo, el lanzador puede decir que LEARNISH lleva más de 10 minutos arrancando en otra ventana. Si ves ese mensaje y no tienes ninguna ventana de LEARNISH abierta, borra `data\learnish.lock` y vuelve a abrir. |
 
 ### Pruebas manuales pendientes
 
