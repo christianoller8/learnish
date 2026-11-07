@@ -217,19 +217,23 @@ test.describe('Foundation v2.1', () => {
   });
 
   test('the study reminder shows once after the hour and "Ahora no" hides it', { tag: ['@v21', '@high', '@e2e', '@foundation'] }, async ({ page, request }) => {
-    // Other specs earn XP on the shared database: a huge daily goal keeps "goal unmet" true, and the precondition is asserted.
-    const { dailyGoalXp } = await (await request.get('/api/profile')).json();
-    await patchProfile(request, { reminderEnabled: true, reminderTime: '19:00', dailyGoalXp: 200 });
+    // The daily goal is latched on the shared database by whichever spec earned XP first, so this test does not read
+    // it: the gamification response is stubbed for this page only, with the goal unmet and a known XP left.
+    await page.route('**/api/gamification', async (route) => {
+      const response = await route.fetch();
+      const body = await response.json();
+      await route.fulfill({ response, json: { ...body, dailyGoal: { ...body.dailyGoal, goalXp: 50, todayXp: 20, met: false, justMet: false } } });
+    });
+    const { reminderEnabled, reminderTime } = await (await request.get('/api/profile')).json();
+    await patchProfile(request, { reminderEnabled: true, reminderTime: '19:00' });
     try {
-      const { dailyGoal } = await (await request.get('/api/gamification')).json();
-      expect(dailyGoal.met, 'the daily goal must be unmet for the reminder to be due').toBe(false);
       await page.clock.install({ time: new Date('2026-11-06T18:00:00') });
       const app = new AppPage(page);
       await app.goto('/');
       await expect(page.getByText(reminderText)).toHaveCount(0);
 
       await page.clock.fastForward('02:00:00'); // 20:00: the check runs every minute
-      const banner = page.getByText(reminderText);
+      const banner = page.getByText(/Te faltan 30 XP para tu objetivo de hoy/); // the stubbed 50 - 20
       await expect(banner).toBeVisible();
       await page.getByRole('button', { name: 'Ahora no' }).click();
       await expect(banner).toBeHidden();
@@ -237,7 +241,7 @@ test.describe('Foundation v2.1', () => {
       await page.clock.fastForward('01:00:00');
       await expect(banner).toBeHidden();
     } finally {
-      await patchProfile(request, { reminderEnabled: false, dailyGoalXp });
+      await patchProfile(request, { reminderEnabled, reminderTime });
     }
   });
 
