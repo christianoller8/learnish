@@ -5,7 +5,7 @@ import { useGamification, useProfile } from '../query/hooks.js';
 import { qk } from '../query/keys.js';
 import { navigate } from '../router/hashLocation.js';
 import { dayKey } from '../utils/dates.js';
-import { showNotification } from './notifications.js';
+import { permissionState, showNotification } from './notifications.js';
 import { readLastRemindedDay, reminderDue, reminderMessage, remainingXp, writeLastRemindedDay } from './reminder.js';
 import { reminderStore } from './store.js';
 
@@ -42,6 +42,8 @@ export function useStudyReminder({ NotificationCtor, intervalMs = CHECK_EVERY_MS
       return reminderDue({ now, today: dayKey(now), reminderTime: p.reminderTime, enabled: p.reminderEnabled, goalMet: Boolean(goalMet), lastRemindedDay: readLastRemindedDay() });
     };
     if (!evaluate(latest.current.goalMet)) return;
+    // Hidden tab without permission: nothing can be shown, so do not poll the server; the visibility handler checks on return.
+    if (typeof document !== 'undefined' && document.visibilityState === 'hidden' && permissionState(NotificationCtor) !== 'granted') return;
     busy.current = true;
     try {
       // The goal may have been met on another window or after the last fetch: read it again before nagging.

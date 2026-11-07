@@ -33,6 +33,31 @@ function Harness() {
 }
 
 describe('ExplainButton', () => {
+  it('forgets the failure of one attempt when it is rendered for another one', async () => {
+    const api = makeApi({
+      explainAttempt: vi.fn(async () => {
+        throw new ApiError(502, 'AI_UNAVAILABLE', 'caído');
+      }),
+    });
+    function Questions() {
+      const [attempt, setAttempt] = useState(7);
+      return (
+        <>
+          <button type="button" onClick={() => setAttempt(8)}>
+            siguiente pregunta
+          </button>
+          <ExplainButton attemptId={attempt} />
+        </>
+      );
+    }
+    renderWithApp(<Questions />, { api });
+    await userEvent.click(await screen.findByRole('button', { name: 'Explícame este error' }));
+    expect(await screen.findByRole('button', { name: 'Reintentar' })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'siguiente pregunta' }));
+    expect(screen.queryByRole('button', { name: 'Reintentar' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Explícame este error' })).toBeInTheDocument();
+  });
+
   it('shows the three parts and the AI footer, and does not ask again for the same attempt', async () => {
     const api = makeApi();
     renderWithApp(<Harness />, { api });

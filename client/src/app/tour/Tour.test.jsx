@@ -1,4 +1,4 @@
-import { act, screen, waitFor, configure } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor, configure } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ToastRegion } from '../../design/ui/Toast.jsx';
@@ -82,9 +82,47 @@ describe('TourDialog', () => {
     await screen.findByText('1 de 11');
     await userEvent.keyboard('{Escape}');
     expect(onClose).toHaveBeenCalledWith(true);
-    onClose.mockClear();
+  });
+
+  it('"Saltar visita" skips the tour', async () => {
+    const onClose = vi.fn();
+    renderWithApp(<TourDialog onClose={onClose} isElementVisible={visible} />);
+    await screen.findByText('1 de 11');
     await userEvent.click(screen.getByRole('button', { name: 'Saltar visita', hidden: true }));
     expect(onClose).toHaveBeenCalledWith(true);
+  });
+
+  it('closes once when Esc raises both the cancel and the keydown event', async () => {
+    const onClose = vi.fn();
+    renderWithApp(<TourDialog onClose={onClose} isElementVisible={visible} />);
+    const dialog = await screen.findByRole('dialog', { hidden: true });
+    fireEvent(dialog, new Event('cancel', { cancelable: true }));
+    fireEvent.keyDown(dialog, { key: 'Escape' });
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it('announces the title and text of each step in a live region, not only the counter', async () => {
+    renderWithApp(<TourDialog onClose={() => {}} isElementVisible={visible} />);
+    const heading = await screen.findByRole('heading', { name: 'Inicio', hidden: true });
+    const live = heading.closest('[aria-live="polite"]');
+    expect(live).not.toBeNull();
+    expect(live).toHaveTextContent('1 de 11');
+    expect(live).toHaveTextContent('Tu plan de hoy, la racha y el objetivo diario.');
+  });
+
+  it('puts focus on <main> when the element that opened the tour is gone', async () => {
+    const main = document.createElement('main');
+    main.id = 'main-content';
+    main.tabIndex = -1;
+    const opener = document.createElement('button');
+    document.body.append(main, opener);
+    opener.focus();
+    const view = renderWithApp(<TourDialog onClose={() => {}} isElementVisible={visible} />);
+    await screen.findByRole('dialog', { hidden: true });
+    opener.remove();
+    view.unmount();
+    expect(main).toHaveFocus();
+    main.remove();
   });
 
   it('skips steps whose target is missing', async () => {

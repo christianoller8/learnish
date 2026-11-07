@@ -26,6 +26,23 @@ import styles from './SpeakingTaskPage.module.css';
 
 const partOf = (type) => Number(type.split('.p')[1]);
 
+const DECLINED_KEY = 'learnish.speech.declined';
+/** "Ahora no" is remembered for the browser session, so the dialog does not come back on every visit. */
+function readDeclined() {
+  try {
+    return globalThis.sessionStorage?.getItem(DECLINED_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+function rememberDeclined() {
+  try {
+    globalThis.sessionStorage?.setItem(DECLINED_KEY, '1');
+  } catch {
+    /* storage unavailable: it will ask again next time */
+  }
+}
+
 /** Said when the browser cannot transcribe (no API, no consent or an error): the learner can type the text instead. */
 function ManualNotice() {
   return (
@@ -74,7 +91,7 @@ function Session({ task }) {
   const recognition = useRecognition();
   const profile = useProfile();
   const consent = profile.data?.speechConsent === true;
-  const [declined, setDeclined] = useState(false);
+  const [declined, setDeclined] = useState(readDeclined);
   const [consentOpen, setConsentOpen] = useState(false);
   const [consenting, setConsenting] = useState(false);
   // Automatic transcription needs the browser API, the learner's own consent and a recorded take.
@@ -138,7 +155,7 @@ function Session({ task }) {
   };
   // The first take with transcription asks for its own consent (it is not the AI consent).
   const start = () => {
-    if (recognition.supported && !consent && !declined && !noRecording) setConsentOpen(true);
+    if (recognition.supported && profile.isSuccess && !consent && !declined && !noRecording) setConsentOpen(true);
     else begin();
   };
   const acceptConsent = async () => {
@@ -156,6 +173,7 @@ function Session({ task }) {
   };
   const declineConsent = () => {
     setDeclined(true);
+    rememberDeclined();
     setConsentOpen(false);
     begin();
   };

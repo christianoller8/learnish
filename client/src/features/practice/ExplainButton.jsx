@@ -55,9 +55,15 @@ export function ExplanationCard({ explanation }) {
  * "Explícame este error" (R10): asks Claude for a short Spanish explanation of a wrong or partial attempt.
  * Without a key or consent it says what is missing and links to Settings; the explanation stays cached
  * in the query client so moving between questions never asks twice.
+ * Keyed by attempt: a body that shows one feedback for several questions (Cloze, Gapped) never carries the
+ * failure, the pending request or the first-time note of one question over to the next.
  * @param {{ attemptId: number }} props
  */
 export function ExplainButton({ attemptId }) {
+  return <ExplainAttempt key={attemptId} attemptId={attemptId} />;
+}
+
+function ExplainAttempt({ attemptId }) {
   const api = useApi();
   const queryClient = useQueryClient();
   const settings = useAiSettings();

@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react';
+import { memo, useCallback, useId, useMemo, useRef, useState } from 'react';
 import { Button } from '../../design/ui/Button.jsx';
 import { EmptyState } from '../../design/ui/Feedback.jsx';
 import { ComponentChip } from '../../design/ui/Tags.jsx';
@@ -10,6 +10,15 @@ import styles from './AnswerStrip.module.css';
 
 export const STRIP_COMPONENTS = ['reading', 'use-of-english', 'listening'];
 
+/** One stripe; memoised so a hover only re-renders the two stripes whose state changes. */
+const Stripe = memo(function Stripe({ bar, index, on, onEnter }) {
+  return (
+    <span className={cx(styles.cell, on && styles.cellOn)} onMouseEnter={(e) => onEnter(index, e.currentTarget)}>
+      <i className={cx(styles.bar, styles[bar.kind])} style={{ height: bar.height }} />
+    </span>
+  );
+});
+
 /**
  * One stripe per first-attempt answer of the objective components, oldest first. A correct answer is a tall
  * ink stripe (18 px), a miss or a partial one is short and red (12 px): the height says it without the colour.
@@ -17,18 +26,30 @@ export const STRIP_COMPONENTS = ['reading', 'use-of-english', 'listening'];
  * @param {{ items: import('../../lib/api/types.js').AnswerStripItem[], component: string|null, onComponent: (id: string|null) => void }} props
  */
 export function AnswerStrip({ items, component, onComponent }) {
-  const bars = answerStripBars(items);
+  const bars = useMemo(() => answerStripBars(items), [items]);
   const correct = bars.filter((b) => b.kind === 'correct').length;
   const [active, setActive] = useState(null);
   const [tip, setTip] = useState(null);
+  const [announce, setAnnounce] = useState(false); // the live region speaks on keyboard navigation only, not on every hover
   const [table, setTable] = useState(false);
   const stripRef = useRef(null);
   const tableId = useId();
   const tooltip = active != null && bars[active] ? answerStripTooltip(bars[active].item) : '';
 
-  const show = (index, el) => {
+  const show = useCallback((index, el) => {
     setActive(index);
     setTip(el ? { left: el.offsetLeft + el.offsetWidth / 2, top: el.offsetTop } : null);
+  }, []);
+  const hover = useCallback(
+    (index, el) => {
+      setAnnounce(false);
+      show(index, el);
+    },
+    [show],
+  );
+  const keyboardShow = (index, el) => {
+    setAnnounce(true);
+    show(index, el);
   };
   const onKeyDown = (event) => {
     if (!bars.length) return;
@@ -41,7 +62,7 @@ export function AnswerStrip({ items, component, onComponent }) {
     }[event.key];
     if (next === undefined) return;
     event.preventDefault();
-    show(next, stripRef.current?.children[next]);
+    keyboardShow(next, stripRef.current?.children[next]);
   };
 
   return (
@@ -76,13 +97,11 @@ export function AnswerStrip({ items, component, onComponent }) {
               tabIndex={0}
               aria-label={`Tira de ${plural(bars.length, 'respuesta', 'respuestas')} en primer intento. Usa las flechas para recorrerla.`}
               onKeyDown={onKeyDown}
-              onFocus={() => active == null && show(bars.length - 1, stripRef.current?.lastElementChild)}
+              onFocus={() => active == null && keyboardShow(bars.length - 1, stripRef.current?.lastElementChild)}
               onBlur={() => show(null, null)}
             >
               {bars.map((b, i) => (
-                <span key={b.id} className={cx(styles.cell, active === i && styles.cellOn)} onMouseEnter={(e) => show(i, e.currentTarget)}>
-                  <i className={cx(styles.bar, styles[b.kind])} style={{ height: b.height }} />
-                </span>
+                <Stripe key={b.id} bar={b} index={i} on={active === i} onEnter={hover} />
               ))}
             </div>
             <div className={cx(styles.tip, active != null && tip && styles.tipOn)} style={tip ? { left: tip.left, top: tip.top } : undefined} aria-hidden="true">
@@ -90,7 +109,7 @@ export function AnswerStrip({ items, component, onComponent }) {
             </div>
           </div>
           <p className="sr-only" aria-live="polite">
-            {tooltip}
+            {announce ? tooltip : ''}
           </p>
           <div className={styles.foot}>
             <Button size="sm" variant="ghost" icon={table ? 'eye-off' : 'eye'} aria-expanded={table} aria-controls={tableId} onClick={() => setTable((v) => !v)}>

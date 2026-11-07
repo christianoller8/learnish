@@ -28,6 +28,31 @@ function MarkedParagraph({ text, marks, currentId }) {
   );
 }
 
+/** The closest ancestor that scrolls vertically (the wide layout's text column), or null when the page itself scrolls. */
+function scrollParent(element) {
+  for (let node = element?.parentElement; node && node !== document.body; node = node.parentElement) {
+    if (/(auto|scroll)/.test(getComputedStyle(node).overflowY)) return node;
+  }
+  return null;
+}
+
+/**
+ * Brings the evidence into view by scrolling only the text column, centred, so the feedback and "Siguiente" never jump off
+ * screen. With no scrolling column (narrow layout) it moves the page the minimum needed.
+ */
+function revealInPane(mark, behavior) {
+  if (!mark) return;
+  const pane = scrollParent(mark);
+  if (!pane) {
+    mark.scrollIntoView?.({ block: 'nearest', behavior });
+    return;
+  }
+  const paneBox = pane.getBoundingClientRect();
+  const markBox = mark.getBoundingClientRect();
+  const top = pane.scrollTop + (markBox.top - paneBox.top) - (pane.clientHeight - markBox.height) / 2;
+  pane.scrollTo?.({ top: Math.max(0, top), behavior });
+}
+
 /** Text pane: Part 5 paragraphs or Part 7 lettered sections. `marks` are the evidence ranges by flat paragraph index. */
 function TextPane({ task, highlight, marks, currentId, paneRef }) {
   const markFor = (flat) => marks.filter((m) => m.paragraph === flat);
@@ -98,7 +123,7 @@ export function ReadingBody({ ctx }) {
   // The quote of the current question comes into view (instantly with reduced motion).
   useEffect(() => {
     if (!currentHasEvidence) return;
-    paneRef.current?.querySelector('[data-evidence-current]')?.scrollIntoView?.({ block: 'center', behavior: reduced ? 'auto' : 'smooth' });
+    revealInPane(paneRef.current?.querySelector('[data-evidence-current]'), reduced ? 'auto' : 'smooth');
   }, [currentId, currentHasEvidence, showTick, narrow, tab, reduced]);
 
   const questionsPane = (
