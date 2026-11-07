@@ -136,3 +136,129 @@ test.describe('Foundation', () => {
     await expect(down).toBeHidden();
   });
 });
+
+test.describe('Foundation v2.1', () => {
+  const headers = { 'X-Learnish-Client': '1' };
+  const patchProfile = async (request, data) => {
+    const response = await request.patch('/api/profile', { data, headers });
+    expect(response.ok()).toBe(true);
+  };
+  const reminderText = /Te faltan \d+ XP para tu objetivo de hoy|Todavía no has estudiado hoy/;
+
+  test.beforeAll(async ({ request }) => {
+    await patchProfile(request, { onboardingDone: true, readingSize: 'm', contrast: 'system', reminderEnabled: false, tourDone: true });
+  });
+
+  test('the rail folds with the button and with [, and stays folded after a reload', { tag: ['@v21', '@high', '@e2e', '@foundation'] }, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const app = new AppPage(page);
+    await app.goto('/');
+    const fold = page.getByRole('button', { name: 'Contraer menú' });
+    await expect(fold).toHaveAttribute('aria-expanded', 'true');
+    await fold.click();
+    await expect(page.getByRole('button', { name: 'Expandir menú' })).toHaveAttribute('aria-expanded', 'false');
+    await expect.poll(() => page.evaluate(() => localStorage.getItem('learnish.rail'))).toBe('collapsed');
+
+    await page.reload();
+    await expect(app.main).toBeVisible();
+    await expect(page.locator('html')).toHaveAttribute('data-rail', 'collapsed');
+    await expect(page.getByRole('button', { name: 'Expandir menú' })).toBeVisible();
+    // Folded, the rail is 76 px wide and its labels are only for screen readers.
+    expect((await app.nav.boundingBox()).width).toBeLessThan(100);
+
+    // [ unfolds it (focus is on the page, not in a field).
+    await page.locator('body').click({ position: { x: 700, y: 400 } });
+    await page.keyboard.press('[');
+    await expect(page.getByRole('button', { name: 'Contraer menú' })).toBeVisible();
+    await expect.poll(async () => (await app.nav.boundingBox()).width).toBeGreaterThan(200);
+    await expect.poll(() => page.evaluate(() => localStorage.getItem('learnish.rail'))).toBe('expanded');
+  });
+
+  test('the manifest and the icons are served and linked', { tag: ['@v21', '@medium', '@e2e', '@foundation'] }, async ({ page, request }) => {
+    const manifest = await request.get('/manifest.webmanifest');
+    expect(manifest.status()).toBe(200);
+    const body = await manifest.json();
+    expect(body.short_name).toBe('Learnish');
+    for (const icon of body.icons) expect((await request.get(icon.src)).status(), icon.src).toBe(200);
+    expect((await request.get('/icons/apple-touch-icon.png')).status()).toBe(200);
+    await page.goto('/');
+    await expect(page.locator('link[rel="manifest"]')).toHaveAttribute('href', '/manifest.webmanifest');
+  });
+
+  test('"Muy grande" sets data-reading-size before React mounts after a reload', { tag: ['@v21', '@high', '@e2e', '@foundation'] }, async ({ page }) => {
+    const app = new AppPage(page);
+    await app.goto('/settings');
+    await page.getByRole('radio', { name: 'Muy grande' }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-reading-size', 'xl');
+    await expect.poll(() => page.evaluate(() => localStorage.getItem('learnish.readingSize'))).toBe('xl');
+
+    // theme-init.js runs in <head>: the attribute is there at domcontentloaded, before the app renders.
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    expect(await page.evaluate(() => document.documentElement.getAttribute('data-reading-size'))).toBe('xl');
+    await expect(app.main).toBeVisible();
+    await expect(page.getByRole('radio', { name: 'Muy grande' })).toBeChecked();
+
+    await page.getByRole('radio', { name: 'Normal' }).click();
+    await expect(page.locator('html')).not.toHaveAttribute('data-reading-size', /.+/);
+  });
+
+  test('"Contraste alto" sets data-contrast and persists', { tag: ['@v21', '@high', '@e2e', '@foundation'] }, async ({ page }) => {
+    const app = new AppPage(page);
+    await app.goto('/settings');
+    await page.getByRole('switch', { name: 'Contraste alto' }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-contrast', 'more');
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    expect(await page.evaluate(() => document.documentElement.getAttribute('data-contrast'))).toBe('more');
+    await expect(page.getByRole('switch', { name: 'Contraste alto' })).toHaveAttribute('aria-checked', 'true');
+
+    await page.getByRole('switch', { name: 'Contraste alto' }).click();
+    await expect(page.locator('html')).not.toHaveAttribute('data-contrast', /.+/);
+  });
+
+  test('the study reminder shows once after the hour and "Ahora no" hides it', { tag: ['@v21', '@high', '@e2e', '@foundation'] }, async ({ page, request }) => {
+    await patchProfile(request, { reminderEnabled: true, reminderTime: '19:00' });
+    try {
+      await page.clock.install({ time: new Date('2026-11-06T18:00:00') });
+      const app = new AppPage(page);
+      await app.goto('/');
+      await expect(page.getByText(reminderText)).toHaveCount(0);
+
+      await page.clock.fastForward('02:00:00'); // 20:00: the check runs every minute
+      const banner = page.getByText(reminderText);
+      await expect(banner).toBeVisible();
+      await page.getByRole('button', { name: 'Ahora no' }).click();
+      await expect(banner).toBeHidden();
+
+      await page.clock.fastForward('01:00:00');
+      await expect(banner).toBeHidden();
+    } finally {
+      await patchProfile(request, { reminderEnabled: false });
+    }
+  });
+
+  test('the guided tour from Settings: next, Esc and tourDone saved', { tag: ['@v21', '@high', '@e2e', '@foundation'] }, async ({ page, request }) => {
+    await patchProfile(request, { tourDone: false });
+    const app = new AppPage(page);
+    await app.goto('/settings');
+    await page.getByRole('button', { name: 'Repetir la visita guiada' }).click();
+    const tour = page.getByRole('dialog');
+    await expect(tour).toBeVisible();
+    await expect(tour.getByRole('heading', { name: 'Inicio' })).toBeVisible();
+    await expect(tour.getByText(/^1 de \d+$/)).toBeVisible();
+    await tour.getByRole('button', { name: 'Siguiente' }).click();
+    await expect(tour.getByText(/^2 de \d+$/)).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(tour).toBeHidden();
+    await expect.poll(async () => (await (await request.get('/api/profile')).json()).tourDone).toBe(true);
+  });
+
+  test('Ctrl K with a typo opens the right theory topic and says it was corrected', { tag: ['@v21', '@high', '@e2e', '@foundation'] }, async ({ page }) => {
+    const app = new AppPage(page);
+    await app.goto('/');
+    await app.searchInPalette('condicinales');
+    await expect(page.getByText('Sin resultados para «condicinales». Mostrando resultados de «condicionales».')).toBeVisible();
+    await expect(page.getByRole('option', { name: /Conditionals/ }).first()).toBeVisible();
+    await page.keyboard.press('Enter');
+    await expect.poll(() => app.hash()).toBe('/theory/grammar-conditionals');
+  });
+});
