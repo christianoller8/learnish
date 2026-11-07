@@ -1,5 +1,6 @@
 // Composition of the services (factories receive their dependencies; no singletons).
 import { createAiStudyService } from './ai-study.js';
+import { createChallengeService } from './challenges.js';
 import { createContentService } from './content.js';
 import { createExamService } from './exam.js';
 import { createGamificationService } from './gamification.js';
@@ -21,7 +22,8 @@ import { createWritingService } from './writing.js';
 export function createServices(deps) {
   const { adapters, clock, storage, errorLog, ai, config, contentReport } = deps;
   const progressCore = createProgressService({ adapters, clock });
-  const gamification = createGamificationService({ adapters, clock });
+  const challenges = createChallengeService({ adapters, clock, progress: progressCore });
+  const gamification = createGamificationService({ adapters, clock, challenges });
   // The weekly summary needs the album, which GamificationService builds; the rest of ProgressService does not.
   const progress = { ...progressCore, ...createWeeklyService({ adapters, clock, gamification }) };
   const practice = createPracticeService({ adapters, clock, gamification });
@@ -38,5 +40,5 @@ export function createServices(deps) {
   const migration = createMigrationService({ adapters, clock, gamification });
   const clientErrors = createClientErrorService({ clock, errorLog });
   const aiStudy = createAiStudyService({ adapters, clock, ai, gamification, config });
-  return { gamification, practice, review, progress, plan, writing, speaking, exam, content, search, profile, settings, health, migration, clientErrors, aiStudy };
+  return { gamification, challenges, practice, review, progress, plan, writing, speaking, exam, content, search, profile, settings, health, migration, clientErrors, aiStudy };
 }
