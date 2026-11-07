@@ -24,7 +24,7 @@
 }
 .text {
   max-width: 64ch;
-  font: 400 18px/32px var(--font-en);
+  font: 400 calc(18px * var(--reading-scale))/calc(32px * var(--reading-scale)) var(--font-en);
   hyphens: manual;
 }
 .text p + p {
@@ -158,7 +158,7 @@
   color: var(--color-text-2);
 }
 .sentenceText {
-  font: 400 16px/24px var(--font-en);
+  font: 400 calc(16px * var(--reading-scale))/calc(24px * var(--reading-scale)) var(--font-en);
   padding-top: 3px;
 }
 .tag {

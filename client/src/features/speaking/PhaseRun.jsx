@@ -14,18 +14,23 @@ import styles from './PhaseRun.module.css';
  * phase runs the same, only without recording.
  *
  * @param {{ phase: import('./phases.js').Phase, recorder: ReturnType<typeof import('./recorder.js').useRecorder>, noRecording: boolean,
- *   onNoRecording: () => void, onTake: (take: { blob: Blob, durationMs: number, promptIndex: number }) => void,
- *   isLast: boolean, onNext: () => void }} props
+ *   onNoRecording: () => void, onTake: (take: { blob: Blob, durationMs: number, promptIndex: number, transcript: { text: string, confidence: number|null } | null }) => void,
+ *   isLast: boolean, onNext: () => void, recognition?: ReturnType<typeof import('./recognition.js').useRecognition>, transcribe?: boolean }} props
+ *   `recognition` + `transcribe`: the browser transcribes the take while it is recorded (R19); the take is handed over once the
+ *   recognition has delivered its last results.
  */
-export function PhaseRun({ phase, recorder, noRecording, onNoRecording, onTake, isLast, onNext }) {
+export function PhaseRun({ phase, recorder, noRecording, onNoRecording, onTake, isLast, onNext, recognition, transcribe = false }) {
   const [status, setStatus] = useState('ready'); // ready | running | done
   const handled = useRef(false);
   const { state, level, start, stop, reset } = recorder;
   const needsMic = phase.recordable && !noRecording;
+  const transcribing = Boolean(recognition) && transcribe && needsMic;
+  const [listened, setListened] = useState(false); // recognition was started for this phase
 
   const finish = () => {
     setStatus('done');
     if (needsMic) stop();
+    if (listened) recognition?.stop();
   };
   const { seconds } = useCountdown({ ms: phase.seconds * 1000, running: status === 'running', onDone: finish });
 
@@ -33,18 +38,21 @@ export function PhaseRun({ phase, recorder, noRecording, onNoRecording, onTake, 
     if (needsMic) {
       const ok = await start();
       if (!ok) return; // the error banner offers to go on without recording
+      if (transcribing && recognition.start()) setListened(true);
     }
     setStatus('running');
   };
 
   // The finished take goes up once.
   useEffect(() => {
-    if (state.status === 'ready' && state.blob && !handled.current && phase.promptIndex != null) {
-      handled.current = true;
-      onTake({ blob: state.blob, durationMs: state.durationMs, promptIndex: phase.promptIndex });
-      reset();
-    }
-  }, [state, phase.promptIndex, onTake, reset]);
+    if (state.status !== 'ready' || !state.blob || handled.current || phase.promptIndex == null) return;
+    // The browser sends its last results a moment after the stop: wait for them (it ends by itself within 1.5 s).
+    if (listened && recognition?.state.status === 'listening') return;
+    handled.current = true;
+    const text = listened ? recognition.text : '';
+    onTake({ blob: state.blob, durationMs: state.durationMs, promptIndex: phase.promptIndex, transcript: text ? { text, confidence: recognition.confidence } : null });
+    reset();
+  }, [state, phase.promptIndex, onTake, reset, listened, recognition]);
 
   const error = state.status === 'error' ? state.error : null;
   const recording = state.status === 'recording';
@@ -73,6 +81,11 @@ export function PhaseRun({ phase, recorder, noRecording, onNoRecording, onTake, 
               <span className={recording ? styles.dotOn : styles.dot} aria-hidden="true" />
               {recording ? 'Grabando…' : saving ? 'Guardando la toma…' : status === 'done' ? 'Toma terminada' : state.status === 'requesting' ? 'Pidiendo permiso…' : 'Listo para grabar'}
               <LevelMeter level={level} active={recording} />
+            </p>
+          )}
+          {listened && recording && (
+            <p className={styles.live} lang="en" aria-hidden="true">
+              {recognition.text || 'Te escucho…'}
             </p>
           )}
           {!phase.recordable && status === 'running' && <p className={styles.state}>Lee con calma, aún no hables.</p>}

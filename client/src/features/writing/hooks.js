@@ -8,6 +8,22 @@ export function useWritingTasks() {
   return useQuery({ queryKey: qk.writing.tasks, queryFn: ({ signal }) => api.listWritingTasks({ signal }) });
 }
 
+/** Submissions of one task, without text (`GET /api/writing/submissions?taskId=`): the source of the history. */
+export function useTaskSubmissions(taskId) {
+  const api = useApi();
+  return useQuery({
+    queryKey: qk.writing.submissions(taskId),
+    queryFn: ({ signal }) => api.listWritingSubmissions({ taskId }, { signal }),
+    enabled: Boolean(taskId),
+  });
+}
+
+/** Every submission, without text: used to count deliveries per task. */
+export function useAllSubmissions() {
+  const api = useApi();
+  return useQuery({ queryKey: qk.writing.submissions(null), queryFn: ({ signal }) => api.listWritingSubmissions(undefined, { signal }) });
+}
+
 /** One submission with its text (`GET /api/writing/submissions/:id`). */
 export function useSubmission(id, options = {}) {
   const api = useApi();

@@ -1,0 +1,16 @@
+.text {
+  margin-top: var(--space-3);
+  color: var(--color-text-2);
+}
+.note {
+  margin-top: var(--space-3);
+  font-size: 14px;
+  color: var(--color-text-3);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}

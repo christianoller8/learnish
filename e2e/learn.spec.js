@@ -1,3 +1,4 @@
+/* global window -- used inside page.addInitScript, which runs in the browser */
 import { expect, test } from '@playwright/test';
 import { AppPage } from './support/app.js';
 
@@ -131,5 +132,172 @@ test.describe('Learning flows', () => {
     await expect(page.getByText('Paper entregado')).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Reading and Use of English' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Siguiente paper: Writing' })).toBeVisible();
+  });
+});
+
+// ---------------------------------------------------------------------------------------------------------
+// v2.1 flows (@v21). The AI ones use the simulated Claude of LEARNISH_AI_FAKE=1: nothing reaches Anthropic.
+// ---------------------------------------------------------------------------------------------------------
+
+/** Saves a key and the AI consent so the simulated Claude can answer. */
+async function enableAi(request) {
+  const key = await request.put('/api/settings/ai/key', { headers: API_HEADERS, data: { apiKey: 'sk-ant-api03-e2e-simulated-key-0000000000' } });
+  expect(key.ok()).toBeTruthy();
+  const consent = await request.patch('/api/profile', { headers: API_HEADERS, data: { aiConsent: true } });
+  expect(consent.ok()).toBeTruthy();
+}
+
+/** Leaves the shared database as the other specs expect it: no key, no consent. */
+async function disableAi(request) {
+  await request.delete('/api/settings/ai/key', { headers: API_HEADERS });
+  await request.patch('/api/profile', { headers: API_HEADERS, data: { aiConsent: false } });
+}
+
+const words = (n) => Array.from({ length: n }, (_, i) => `word${i}`).join(' ');
+
+test.describe('v2.1 learning flows', () => {
+  test.afterAll(async ({ request }) => disableAi(request));
+
+  test('reading evidence: Part 5 shows no underline before answering and underlines the evidence once graded', { tag: ['@v21', '@e2e', '@evidence', '@R8'] }, async ({ page }) => {
+    const app = new AppPage(page);
+    await app.goto('/practice/task/rue-p5-001');
+    await expect(page.getByRole('heading', { name: 'From accountant to baker' })).toBeVisible();
+    await expect(page.locator('mark')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Ver en el texto' })).toHaveCount(0);
+
+    // Question 1: the right option (A) is graded at once and its sentence is underlined and highlighted.
+    await page.getByRole('radiogroup', { name: 'Opciones de la pregunta 1' }).getByRole('radio').first().click();
+    await expect(page.getByText('Correcto.')).toBeVisible();
+    await expect(page.locator('mark[data-evidence-current]')).toHaveText('She trained as an accountant');
+    await expect(page.getByRole('button', { name: 'Ver en el texto' })).toHaveCount(1);
+
+    // Question 2: its quote is added, and the highlight follows the question.
+    await page.getByRole('radiogroup', { name: 'Opciones de la pregunta 2' }).getByRole('radio').nth(1).click();
+    await expect(page.locator('mark')).toHaveCount(2);
+    await expect(page.locator('mark[data-evidence-current]')).toHaveText('it was the only part of the week she truly enjoyed');
+  });
+
+  test('explain this error: a miss gets three parts from the simulated Claude and the second time comes from the cache', { tag: ['@v21', '@e2e', '@ai', '@R10'] }, async ({ page, request }) => {
+    await enableAi(request);
+    const app = new AppPage(page);
+    await app.goto('/practice/task/rue-p5-001');
+    const calls = [];
+    page.on('request', (req) => req.url().endsWith('/explanation') && calls.push(req.url()));
+
+    // Question 3 has the answer B: pick A and miss it.
+    await page.getByRole('button', { name: /^Pregunta 3/ }).click();
+    await page.getByRole('radiogroup', { name: 'Opciones de la pregunta 3' }).getByRole('radio').first().click();
+    await expect(page.getByText('No es esa.')).toBeVisible();
+
+    const responsePromise = page.waitForResponse((r) => r.url().endsWith('/explanation') && r.request().method() === 'POST');
+    await page.getByRole('button', { name: 'Explícame este error' }).click();
+    const first = await (await responsePromise).json();
+    await expect(page.getByText('Por qué tu respuesta no encaja')).toBeVisible();
+    await expect(page.getByText('Por qué la correcta sí')).toBeVisible();
+    await expect(page.getByText('Truco para recordarlo')).toBeVisible();
+    await expect(page.getByText('Explicación generada por IA')).toBeVisible();
+    expect(first.explanation.cached).toBe(false);
+
+    // Moving to another question and back keeps it without asking again; so does asking the server once more.
+    await page.getByRole('button', { name: /^Pregunta 1/ }).click();
+    await page.getByRole('button', { name: /^Pregunta 3/ }).click();
+    await expect(page.getByText('Truco para recordarlo')).toBeVisible();
+    expect(calls).toHaveLength(1);
+    const again = await request.post(`/api/practice/attempts/${first.explanation.attemptId}/explanation`, { headers: API_HEADERS });
+    expect((await again.json()).explanation.cached).toBe(true);
+  });
+
+  test('bottom sheet: at 375 px a Part 1 gap opens a sheet and is answered from it', { tag: ['@v21', '@e2e', '@mobile', '@R13'] }, async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    const app = new AppPage(page);
+    await app.goto('/practice/task/rue-p1-001');
+    await expect(page.getByRole('complementary', { name: 'Hueco actual' })).toHaveCount(0);
+
+    await page.getByRole('button', { name: /^Hueco 1/ }).click();
+    const sheet = page.getByRole('dialog', { name: /^Hueco 1 de 8/ });
+    await expect(sheet).toBeVisible();
+    await sheet.getByRole('radio').first().click();
+    await expect(sheet.getByText('Correcto.')).toBeVisible();
+
+    await sheet.getByRole('button', { name: 'Siguiente hueco' }).click();
+    await expect(page.getByRole('dialog', { name: /^Hueco 2 de 8/ })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /^Hueco 2/ })).toBeFocused();
+  });
+
+  test.describe('Speaking with a fake microphone and no speech recognition', () => {
+    test('manual transcript and simulated feedback with the fixed Pronunciation row', { tag: ['@v21', '@e2e', '@speaking', '@ai', '@R19'] }, async ({ page, request }) => {
+      await enableAi(request);
+      // No SpeechRecognition API: the manual mode is the way to a transcript.
+      await page.addInitScript(() => {
+        Object.defineProperty(window, 'SpeechRecognition', { value: undefined, configurable: true });
+        Object.defineProperty(window, 'webkitSpeechRecognition', { value: undefined, configurable: true });
+      });
+      const app = new AppPage(page);
+      await app.goto('/speaking/task/speaking-p2-001');
+      await page.getByRole('button', { name: 'Empezar la parte' }).click();
+      await expect(page.getByRole('dialog')).toHaveCount(0);
+      await expect(page.getByText(/La transcripción automática no está disponible/)).toBeVisible();
+
+      // Two takes, each one a few moments long.
+      for (const last of [false, true]) {
+        await page.getByRole('button', { name: 'Empezar a grabar' }).click();
+        await expect(page.getByText('Grabando…')).toBeVisible();
+        await page.waitForTimeout(600);
+        await page.getByRole('button', { name: 'Parar' }).click();
+        await expect(page.getByText('Toma terminada')).toBeVisible();
+        await page.getByRole('button', { name: last ? 'Terminar la parte' : 'Siguiente' }).click();
+      }
+
+      // Review: the learner types what they said; Claude needs at least 20 words in total.
+      await expect(page.getByRole('heading', { name: 'Escúchate' })).toBeVisible();
+      const boxes = page.getByLabel('Escribe lo que has dicho');
+      await expect(boxes).toHaveCount(2);
+      await boxes.first().fill(`Both pictures show people outdoors ${words(24)}`);
+      await page.getByRole('button', { name: 'Guardar transcripción' }).first().click();
+      await expect(page.getByLabel(/^Transcripción/)).toHaveCount(1);
+
+      await page.getByRole('button', { name: 'Feedback con IA' }).click();
+      await expect(page.getByText('Grammar and Vocabulary').first()).toBeVisible({ timeout: 15_000 });
+      await expect(page.getByText('Pronunciation', { exact: true })).toBeVisible();
+      await expect(page.getByText(/no se evalúa a partir de un texto/)).toBeVisible();
+    });
+  });
+
+  test('writing history: two deliveries of the same task give two points and the difference', { tag: ['@v21', '@e2e', '@writing', '@R6'] }, async ({ page }) => {
+    test.setTimeout(120_000); // two full deliveries
+    const app = new AppPage(page);
+    const essay = Array.from({ length: 150 }, (_, i) => `word${i}`).join(' ');
+    const deliver = async (score) => {
+      await expect(page.getByLabel('Tu texto')).toBeVisible();
+      await page.getByLabel('Tu texto').fill(essay);
+      await expect(page.getByText('150 palabras, dentro del rango')).toBeVisible();
+      await page.getByRole('button', { name: 'Entregar' }).click();
+      await expect(page).toHaveURL(/#\/writing\/submission\/\d+$/);
+      await dismissLevelUp(page);
+      for (const name of ['Content', 'Communicative Achievement', 'Organisation', 'Language']) {
+        await page.getByRole('radiogroup', { name: `Puntuación de ${name}` }).getByRole('radio', { name: String(score) }).click();
+      }
+      await page.getByRole('button', { name: 'Guardar autoevaluación' }).click();
+      await expect(page.getByRole('heading', { name: 'Texto modelo', level: 2 })).toBeVisible();
+      await expect(page.getByText('Por qué funciona')).toBeVisible({ timeout: 10_000 });
+    };
+
+    await app.goto('/writing/task/writing-p2-001');
+    await deliver(3);
+    await page.getByRole('link', { name: 'Escribirlo de nuevo' }).click();
+    await deliver(5);
+
+    await page.getByRole('link', { name: 'Ver el historial de esta tarea' }).click();
+    await expect(page).toHaveURL(/#\/writing\/task\/writing-p2-001\/history$/);
+    await expect(page.getByRole('img', { name: /Evolución de la nota de 0 a 20/ })).toBeVisible();
+    await expect(page.getByText(/de 12 a 20 en 2 entregas \(\+8 desde la primera\)/).first()).toBeVisible();
+    await page.getByRole('button', { name: 'Ver como tabla' }).click();
+    await expect(page.getByRole('table', { name: 'Notas por entrega' }).getByRole('row')).toHaveCount(3);
+
+    // The task list links to it with the number of deliveries.
+    await app.goto('/writing');
+    await expect(page.getByRole('link', { name: /^Historial \(2\)/ })).toBeVisible();
   });
 });

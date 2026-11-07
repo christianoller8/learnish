@@ -49,6 +49,13 @@
   font-weight: 600;
   color: var(--color-text-2);
 }
+.live {
+  max-width: 260px;
+  max-height: 4.5em;
+  overflow: hidden;
+  font: italic 400 15px/22px var(--font-en);
+  color: var(--color-text-3);
+}
 .dot,
 .dotOn {
   width: 10px;

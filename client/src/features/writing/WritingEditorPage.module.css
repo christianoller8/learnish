@@ -34,7 +34,7 @@
   gap: var(--space-3);
 }
 .rubric {
-  font: 400 17px/27px var(--font-en);
+  font: 400 calc(17px * var(--reading-scale))/calc(27px * var(--reading-scale)) var(--font-en);
 }
 .question {
   font: 600 20px/28px var(--font-en);
@@ -46,7 +46,7 @@
 .notes {
   margin: 0;
   padding-left: var(--space-6);
-  font: 400 17px/27px var(--font-en);
+  font: 400 calc(17px * var(--reading-scale))/calc(27px * var(--reading-scale)) var(--font-en);
 }
 .chips {
   display: flex;
@@ -73,7 +73,7 @@
   border-radius: var(--radius-lg);
   border: 1.5px solid var(--color-line-strong);
   background: var(--color-surface);
-  font: 400 18px/30px var(--font-en);
+  font: 400 calc(18px * var(--reading-scale))/calc(30px * var(--reading-scale)) var(--font-en);
   color: var(--color-text);
   resize: vertical;
   hyphens: manual;

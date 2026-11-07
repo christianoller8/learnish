@@ -4,7 +4,7 @@
   max-width: 60ch;
 }
 .intro {
-  font: 500 17px/26px var(--font-en);
+  font: 500 calc(17px * var(--reading-scale))/calc(26px * var(--reading-scale)) var(--font-en);
 }
 .sticky {
   position: sticky;
@@ -12,7 +12,7 @@
   z-index: 3;
 }
 .situation {
-  font: italic 400 16px/24px var(--font-en);
+  font: italic 400 calc(16px * var(--reading-scale))/calc(24px * var(--reading-scale)) var(--font-en);
   color: var(--color-text-2);
 }
 .speaker {
@@ -35,7 +35,7 @@
   display: flex;
   align-items: baseline;
   gap: var(--space-3);
-  font: 400 17px/26px var(--font-en);
+  font: 400 calc(17px * var(--reading-scale))/calc(26px * var(--reading-scale)) var(--font-en);
 }
 .options li b {
   display: inline-grid;

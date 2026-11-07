@@ -20,6 +20,9 @@
   border-radius: var(--radius-full);
   background: var(--color-surface-2);
 }
+.generated {
+  display: inline-flex;
+}
 .progress {
   font-size: 13px;
   font-weight: 650;

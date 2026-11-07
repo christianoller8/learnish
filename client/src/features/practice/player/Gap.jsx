@@ -13,13 +13,20 @@ function gapState(result, current) {
 /**
  * Inline written gap: number disc + `<input>`; for word formation, the root word follows the field.
  * Graded: the right word turns green; a wrong one shows struck through with the fix next to it.
- * @type {import('react').ForwardRefExoticComponent<{ n: number, value: string, result?: any, current?: boolean, stem?: string, disabled?: boolean, onChange: (value: string) => void, onFocus?: () => void, onEnter?: () => void } & import('react').RefAttributes<HTMLInputElement>>}
+ * Once graded, `onOpen` turns the gap into a button (on phones it opens the sheet with its feedback).
+ * @type {import('react').ForwardRefExoticComponent<{ n: number, value: string, result?: any, current?: boolean, stem?: string, disabled?: boolean, onChange: (value: string) => void, onFocus?: () => void, onEnter?: () => void, onOpen?: () => void } & import('react').RefAttributes<HTMLInputElement>>}
  */
-export const GapInput = forwardRef(function GapInput({ n, value, result, current, stem, disabled, onChange, onFocus, onEnter }, ref) {
+export const GapInput = forwardRef(function GapInput({ n, value, result, current, stem, disabled, onChange, onFocus, onEnter, onOpen }, ref) {
   const state = gapState(result, current);
   const fix = result && !result.correct ? result.correctAnswer?.text : null;
+  const openable = Boolean(result && onOpen);
+  const Wrapper = openable ? 'button' : 'span';
   return (
-    <span className={cx(styles.gap, styles[state])} data-gap={n}>
+    <Wrapper
+      className={cx(styles.gap, openable && styles.gapButton, styles[state])}
+      data-gap={n}
+      {...(openable ? { type: 'button', onClick: onOpen, 'aria-label': `Hueco ${n}: ver la explicación` } : {})}
+    >
       <span className={styles.n} aria-hidden="true">
         {n}
       </span>
@@ -59,7 +66,7 @@ export const GapInput = forwardRef(function GapInput({ n, value, result, current
           {stem}
         </span>
       )}
-    </span>
+    </Wrapper>
   );
 });
 

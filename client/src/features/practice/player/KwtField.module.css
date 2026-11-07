@@ -4,7 +4,7 @@
   gap: var(--space-2);
 }
 .sentence {
-  font: 500 19px/28px var(--font-en);
+  font: 500 calc(19px * var(--reading-scale))/calc(28px * var(--reading-scale)) var(--font-en);
 }
 .keyword {
   width: fit-content;
@@ -19,7 +19,7 @@
   align-items: baseline;
   flex-wrap: wrap;
   gap: 8px;
-  font: 400 19px/38px var(--font-en);
+  font: 400 calc(19px * var(--reading-scale))/calc(38px * var(--reading-scale)) var(--font-en);
 }
 .input {
   flex: 1 1 16ch;
@@ -30,7 +30,7 @@
   border-radius: var(--radius-md);
   border: 1.5px solid var(--color-line-strong);
   background: var(--color-surface);
-  font: 400 18px/24px var(--font-en);
+  font: 400 calc(18px * var(--reading-scale))/calc(24px * var(--reading-scale)) var(--font-en);
   transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
 }
 .input:hover:not(:disabled) {

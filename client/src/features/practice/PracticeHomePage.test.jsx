@@ -49,6 +49,14 @@ describe('PracticeHomePage', () => {
     expect(screen.getByRole('link', { name: /Empezar 005/ })).toHaveAttribute('href', '#/practice/task/rue-p2-002');
   });
 
+  it('links to the AI generated exercises from Reading and Use of English only', async () => {
+    renderWithApp(<PracticeHomePage />, {
+      path: '/practice',
+      api: { getCatalog: async () => catalog, listTasks: async () => tasks, getAlbum: async () => album },
+    });
+    expect(await screen.findByRole('link', { name: 'Ejercicios generados por IA' })).toHaveAttribute('href', '#/practice/generated');
+  });
+
   it('reports a load failure with a retry button', async () => {
     renderWithApp(<PracticeHomePage />, {
       path: '/practice',

@@ -4,6 +4,7 @@ import { useApi } from '../../lib/api/ApiProvider.jsx';
 import { errorMessage } from '../../lib/api/errors.js';
 import { toast } from '../../lib/toast/store.js';
 import { formatClock } from '../../lib/utils/format.js';
+import { TranscriptEditor } from './TranscriptEditor.jsx';
 import styles from './RecordingList.module.css';
 
 /**
@@ -12,9 +13,10 @@ import styles from './RecordingList.module.css';
  *
  * @param {{ recordings: { id: number, promptIndex: number|null, durationMs: number, createdAt: number }[],
  *   labels?: Record<number, string>, failed?: { promptIndex: number, durationMs: number, localUrl: string, error: string }[],
- *   onRetry?: (promptIndex: number) => void, onDeleted: () => void, title?: string }} props
+ *   onRetry?: (promptIndex: number) => void, onDeleted: () => void, title?: string, onTranscriptSaved?: () => void }} props
+ *   With `onTranscriptSaved` every recording shows its transcript (R19) so it can be corrected or typed by hand.
  */
-export function RecordingList({ recordings, labels = {}, failed = [], onRetry, onDeleted, title = 'Tus grabaciones' }) {
+export function RecordingList({ recordings, labels = {}, failed = [], onRetry, onDeleted, title = 'Tus grabaciones', onTranscriptSaved }) {
   const api = useApi();
   const [confirm, setConfirm] = useState(null);
   const [deleting, setDeleting] = useState(false);
@@ -67,6 +69,7 @@ export function RecordingList({ recordings, labels = {}, failed = [], onRetry, o
           </div>
           {/* eslint-disable-next-line jsx-a11y/media-has-caption -- the learner's own voice, nothing to caption */}
           <audio controls preload="none" src={api.recordingAudioUrl(recording.id)} aria-label={`Escuchar ${labels[recording.promptIndex] ?? 'la grabación'}`} />
+          {onTranscriptSaved && <TranscriptEditor key={`${recording.id}:${recording.transcript?.savedAt ?? 0}`} recording={recording} onSaved={onTranscriptSaved} />}
         </div>
       ))}
       <ConfirmDialog

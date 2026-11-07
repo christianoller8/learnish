@@ -99,7 +99,7 @@
   margin-bottom: var(--space-3);
 }
 .text {
-  font: 400 17px/28px var(--font-en);
+  font: 400 calc(17px * var(--reading-scale))/calc(28px * var(--reading-scale)) var(--font-en);
   hyphens: manual;
 }
 .text p + p {

@@ -46,7 +46,7 @@
   transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
 }
 .text {
-  font: 400 18px/24px var(--font-en);
+  font: 400 calc(18px * var(--reading-scale))/calc(24px * var(--reading-scale)) var(--font-en);
 }
 .icon {
   opacity: 0;

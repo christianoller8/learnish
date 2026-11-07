@@ -249,6 +249,9 @@ export default function SubmissionPage() {
         <Button variant="ghost" icon="repeat" href={`/writing/task/${sub.taskId}`}>
           Escribirlo de nuevo
         </Button>
+        <Button variant="ghost" icon="chart" href={`/writing/task/${sub.taskId}/history`}>
+          Ver el historial de esta tarea
+        </Button>
       </div>
     </div>
   );
