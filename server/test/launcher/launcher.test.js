@@ -587,9 +587,12 @@ describe('main() after LEARNISH_ALREADY_RUNNING', () => {
     expect(code).toBe(1);
     expect(open).not.toHaveBeenCalled();
     expect(errors).toEqual([MESSAGES.waitTimeout]);
-    expect(MESSAGES.waitTimeout).toContain('No borres data\\learnish.lock mientras esa ventana siga abierta');
+    // a timeout cannot know the cause (a window or a hung process), so the text names neither as a fact
+    expect(MESSAGES.waitTimeout).toMatch(/^LEARNISH lleva mucho tiempo sin responder: otra ventana o un proceso de LEARNISH sigue usando data\\learnish\.lock\./);
+    expect(MESSAGES.waitTimeout).not.toContain('arrancando en otra ventana');
+    expect(MESSAGES.waitTimeout).toContain('Administrador de tareas');
     // the way out (a hung process or a reused pid) is conditioned on no LEARNISH window being open
-    expect(MESSAGES.waitTimeout).toMatch(/si no hay ninguna ventana de LEARNISH abierta, borra data\\learnish\.lock y vuelve a abrir LEARNISH/i);
+    expect(MESSAGES.waitTimeout).toMatch(/si no hay ninguna ventana de LEARNISH abierta, cierra los procesos de LEARNISH que queden \(Administrador de tareas, «Node\.js»\), borra data\\learnish\.lock y vuelve a abrir LEARNISH/i);
     expect(MESSAGES.waitTimeout.indexOf('borra data')).toBeGreaterThan(MESSAGES.waitTimeout.search(/si no hay ninguna/i));
   });
 
@@ -629,7 +632,9 @@ describe('main() after LEARNISH_ALREADY_RUNNING', () => {
       expect(errors[0]).not.toMatch(/\bborra\b/);
       expect(errors[0]).toMatch(/^No se ha podido usar data\\learnish\.lock/);
       expect(/espacio/.test(errors[0])).toBe(code === 'ENOSPC'); // the disk-space hint only for ENOSPC
+      expect(errors[0].match(/Comprueba/g)).toHaveLength(1); // one sentence of advice, never "Comprueba ... Comprueba ..."
     }
+    expect(MESSAGES.lockFailed('ENOSPC')).toContain('(ENOSPC). Comprueba que queda espacio libre en el disco y que la carpeta data es accesible, y vuelve a abrir LEARNISH.');
     expect(MESSAGES.lockFailed(undefined)).toContain('error desconocido');
     expect(MESSAGES.lockFailed(undefined)).not.toContain('espacio');
   });
@@ -674,7 +679,7 @@ describe('messages', () => {
     expect(MESSAGES.lockUnreadable).toContain('antivirus');
     expect(MESSAGES.lockNotWritable).toContain('Revisa sus permisos');
     expect(MESSAGES.waitTimeout).not.toContain('10 minutos'); // the deadline is shared: it cannot claim how long this holder took
-    expect(MESSAGES.waitTimeout).toContain('mucho tiempo');
+    expect(MESSAGES.waitTimeout).toContain('mucho tiempo sin responder');
     expect(MESSAGES).not.toHaveProperty('holderSilent');
   });
 
