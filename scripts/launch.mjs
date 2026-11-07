@@ -2,16 +2,19 @@
 // is out of date, starts the server and opens the browser. The helpers are exported for the tests.
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, statSync, writeFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join, resolve, win32 } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { APP_VERSION } from '../server/src/config.js';
 
 export const MIN_NODE = [22, 12];
 export const DEFAULT_PORT = 5317;
 
 export const MESSAGES = {
-  header: 'LEARNISH 2.0 · tu entrenador del B2 First',
+  header: `LEARNISH ${APP_VERSION.split('.').slice(0, 2).join('.')} · tu entrenador del B2 First`,
   nodeTooOld: (version) => `Necesitas Node 22.12 o superior (tienes ${version}).`,
   alreadyRunning: 'LEARNISH ya estaba abierto. Te lo enseño en el navegador.',
+  openingApp: 'Abriendo Learnish en su propia ventana…',
+  noEdge: 'No encuentro Microsoft Edge: lo abro en tu navegador.',
   installing: 'Instalando dependencias (solo la primera vez; puede tardar unos minutos)…',
   building: 'Preparando la app…',
   portBusy: (port) => `El puerto ${port} lo está usando otro programa. Ciérralo o arranca LEARNISH con otro puerto: abre una consola en esta carpeta y escribe \`set LEARNISH_PORT=5320\` y después \`LEARNISH.bat\`.`,
@@ -85,13 +88,59 @@ export function browserCommand(platform, url) {
   return { command: 'xdg-open', args: [url], options: {} };
 }
 
-function openBrowser(url) {
-  const { command, args, options } = browserCommand(process.platform, url);
+/**
+ * Microsoft Edge in its standard places, or null (R1). The order is: Program Files (x86), Program Files, local app data.
+ * @param {{ env?: Record<string, string|undefined>, existsSync?: (path: string) => boolean }} [options]
+ */
+export function findEdge({ env = process.env, existsSync: exists = existsSync } = {}) {
+  const tail = ['Microsoft', 'Edge', 'Application', 'msedge.exe'];
+  const candidates = [env['ProgramFiles(x86)'], env.ProgramFiles, env.LOCALAPPDATA].filter(Boolean).map((base) => win32.join(base, ...tail));
+  return candidates.find((candidate) => exists(candidate)) ?? null;
+}
+
+/**
+ * Command that opens Learnish: an Edge window without address bar (`--app`) on Windows when Edge is there and `mode` is
+ * not `browser`; the default browser in any other case (R1).
+ * @param {string} platform
+ * @param {string} url
+ * @param {{ edgePath?: string|null, mode?: 'app'|'browser' }} [options]
+ */
+export function appWindowCommand(platform, url, { edgePath = null, mode = 'app' } = {}) {
+  if (platform === 'win32' && edgePath && mode !== 'browser') return { command: edgePath, args: [`--app=${url}`, '--window-size=1360,900'] };
+  return browserCommand(platform, url);
+}
+
+function launch(spawnFn, { command, args, options }, onError) {
   try {
-    spawn(command, args, { ...options, stdio: 'ignore', detached: true }).unref();
-  } catch {
-    // Opening the browser is a courtesy: the URL is printed anyway.
+    const child = spawnFn(command, args, { ...(options ?? {}), stdio: 'ignore', detached: true });
+    child.on?.('error', onError);
+    child.unref?.();
+  } catch (error) {
+    onError(error);
   }
+}
+
+/**
+ * Opens Learnish in its own Edge window, or in the default browser (R1). `LEARNISH_NO_BROWSER=1` opens nothing and
+ * `LEARNISH_OPEN=browser` skips Edge. If Edge cannot be started the default browser takes over. Never throws:
+ * opening a window is a courtesy, the address is printed anyway.
+ * @returns {{ command: string, args: string[] } | null} what was tried first
+ */
+export function openLearnish(url, { env = process.env, platform = process.platform, existsSync: exists = existsSync, spawnFn = spawn, log = console.log, edgeEnv = env } = {}) {
+  if (env.LEARNISH_NO_BROWSER === '1') return null;
+  const mode = env.LEARNISH_OPEN === 'browser' ? 'browser' : 'app';
+  const edgePath = platform === 'win32' && mode === 'app' ? findEdge({ env: edgeEnv, existsSync: exists }) : null;
+  if (platform === 'win32' && mode === 'app') log(edgePath ? MESSAGES.openingApp : MESSAGES.noEdge);
+
+  const fallback = () => launch(spawnFn, browserCommand(platform, url), () => {});
+  const first = appWindowCommand(platform, url, { edgePath, mode });
+  launch(spawnFn, first, () => {
+    if (first.command === edgePath) {
+      log(MESSAGES.noEdge);
+      fallback();
+    }
+  });
+  return first;
 }
 
 function runNpm(args, cwd) {
@@ -110,11 +159,10 @@ export async function main(env = process.env) {
     return 1;
   }
   const port = portFromEnv(env);
-  const noBrowser = env.LEARNISH_NO_BROWSER === '1';
 
   if (await isLearnishRunning(port)) {
     console.log(MESSAGES.alreadyRunning);
-    if (!noBrowser) openBrowser(`http://127.0.0.1:${port}`);
+    openLearnish(`http://127.0.0.1:${port}`, { env });
     return 0;
   }
   if (needsInstall(root)) {
@@ -142,7 +190,7 @@ export async function main(env = process.env) {
   if (server.contentReport.errorCount > 0) console.log(MESSAGES.contentWarning(server.contentReport.errorCount));
 
   const url = server.bridge?.url ?? server.url;
-  if (!noBrowser) openBrowser(url);
+  openLearnish(url, { env });
   console.log(`\n${MESSAGES.ready(server.url, server.config.dataDir)}\n`);
 
   const { installShutdown } = await import(pathToFileURL(join(root, 'server', 'src', 'shutdown.js')).href);

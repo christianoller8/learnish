@@ -10,9 +10,19 @@ mkdirSync(join(dist, 'assets'));
 writeFileSync(join(dist, 'index.html'), '<!doctype html><title>LEARNISH app</title>');
 writeFileSync(join(dist, 'assets', 'app.abc123.js'), 'console.log(1)');
 writeFileSync(join(dist, 'favicon.svg'), '<svg xmlns="http://www.w3.org/2000/svg"/>');
+writeFileSync(join(dist, 'manifest.webmanifest'), JSON.stringify({ name: 'Learnish' }));
 afterAll(() => rmSync(dist, { recursive: true, force: true }));
 
 describe('static client', () => {
+  it('serves the web app manifest with its own media type and without cache (R1)', async () => {
+    const { get } = await makeApp({ config: { clientDist: dist } });
+    const response = await get('/manifest.webmanifest');
+    expect(response.statusCode).toBe(200);
+    expect(response.headers['content-type']).toMatch(/^application\/manifest\+json/);
+    expect(response.headers['cache-control']).toBe('no-cache');
+    expect(response.json()).toEqual({ name: 'Learnish' });
+  });
+
   it('serves index.html without cache', async () => {
     const { get } = await makeApp({ config: { clientDist: dist } });
     const response = await get('/');
