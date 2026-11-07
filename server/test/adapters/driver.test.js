@@ -1,9 +1,10 @@
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { openDatabase } from '../../src/adapters/sqlite/driver.js';
 import { availableDrivers } from './drivers.js';
+import { removeTempDir } from '../support/temp-dir.js';
 
 const drivers = await availableDrivers();
 const opened = [];
@@ -15,7 +16,7 @@ const open = async (driver, filename = ':memory:') => {
 };
 afterEach(() => {
   while (opened.length) opened.pop().close();
-  while (dirs.length) rmSync(dirs.pop(), { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+  while (dirs.length) removeTempDir(dirs.pop());
 });
 
 describe.each(drivers)('sqlite driver (%s)', (driver) => {

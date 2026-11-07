@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, utimesSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { dirname, join, win32 } from 'node:path';
@@ -8,9 +8,10 @@ import { SHUTDOWN_SIGNALS, installShutdown } from '../../src/shutdown.js';
 import { safePort } from '../safe-port.js';
 import { EventEmitter } from 'node:events';
 import { DEFAULT_PORT, MESSAGES, launcherLog, appWindowCommand, browserCommand, checkNodeVersion, findEdge, openLearnish, portFromEnv, isLearnishRunning, main, waitForInstance, needsBuild, needsInstall, newestMtime } from '../../../scripts/launch.mjs';
+import { removeTempDir } from '../support/temp-dir.js';
 
 const root = mkdtempSync(join(tmpdir(), 'learnish-launcher-'));
-afterAll(() => rmSync(root, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }));
+afterAll(() => removeTempDir(root));
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 let counter = 0;

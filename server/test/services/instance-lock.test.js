@@ -1,13 +1,14 @@
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir, uptime } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { STARTING_GRACE_MS, acquireInstanceLock, learnishAnswers } from '../../src/instance-lock.js';
 import { safePort } from '../safe-port.js';
+import { removeTempDir } from '../support/temp-dir.js';
 
 const tmp = mkdtempSync(join(tmpdir(), 'learnish-lock-'));
-afterAll(() => rmSync(tmp, { recursive: true, force: true }));
+afterAll(() => removeTempDir(tmp));
 let n = 0;
 const fresh = () => join(tmp, `d${(n += 1)}`);
 const lockFile = (dir) => join(dir, 'learnish.lock');

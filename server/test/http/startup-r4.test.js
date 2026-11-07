@@ -10,11 +10,12 @@ import { startServer } from '../../src/main.js';
 import { FIXTURES_DIR } from '../content/helpers.js';
 import { safePort } from '../safe-port.js';
 import { FakeClock } from '../fakes/clock.js';
+import { removeTempDir } from '../support/temp-dir.js';
 
 vi.setConfig({ testTimeout: 60000 });
 
 const tmp = mkdtempSync(join(tmpdir(), 'learnish-startup-'));
-afterAll(() => rmSync(tmp, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }));
+afterAll(() => removeTempDir(tmp));
 
 const options = async (name, extra = {}) => ({ port: await safePort(), dataDir: join(tmp, name), contentDir: FIXTURES_DIR, clientDist: join(tmp, 'no-dist'), bridge: false, ...extra });
 

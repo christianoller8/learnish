@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -6,6 +6,7 @@ import { backupDatabase, scrubBackupSecrets } from '../../src/adapters/sqlite/ba
 import { openDatabase } from '../../src/adapters/sqlite/driver.js';
 import { migrate } from '../../src/adapters/sqlite/migrate.js';
 import { availableDrivers } from './drivers.js';
+import { removeTempDir } from '../support/temp-dir.js';
 
 const drivers = await availableDrivers();
 
@@ -25,7 +26,7 @@ describe.each(drivers)('backupDatabase (%s)', (driver) => {
   afterEach(() => {
     db.close();
     while (opened.length) opened.pop().close();
-    rmSync(root, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+    removeTempDir(root);
   });
 
   const days = (n) => `2026-11-${String(n).padStart(2, '0')}`;
@@ -102,7 +103,7 @@ describe.each(drivers)('scrubBackupSecrets (%s)', (driver) => {
     dir = join(root, 'backups');
     mkdirSync(dir, { recursive: true });
   });
-  afterEach(() => rmSync(root, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }));
+  afterEach(() => removeTempDir(root));
 
   /** A backup written the way a v1 database looked: `app_secret` without the `cipher` column. */
   async function oldBackup(name, { withKey = true } = {}) {
