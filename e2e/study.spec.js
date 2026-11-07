@@ -138,34 +138,45 @@ test.describe('Study', () => {
   });
 
   test('a generated task can be written, played without a sticker or statistics, and deleted', { tag: ['@critical', '@e2e', '@generated', '@v21'] }, async ({ page, request }) => {
-    const summaryBefore = await (await request.get('/api/progress/summary')).json();
-    const albumBefore = await (await request.get('/api/album')).json();
+    // Generating needs a saved key and the AI consent, even with the simulated Claude (LEARNISH_AI_FAKE=1).
+    const key = await request.put('/api/settings/ai/key', { headers: API, data: { apiKey: 'sk-ant-api03-e2e-simulated-key-0000000000' } });
+    expect(key.ok()).toBe(true);
+    const consent = await request.patch('/api/profile', { headers: API, data: { aiConsent: true } });
+    expect(consent.ok()).toBe(true);
+    try {
+      const summaryBefore = await (await request.get('/api/progress/summary')).json();
+      const albumBefore = await (await request.get('/api/album')).json();
 
-    const app = new AppPage(page);
-    await app.goto('/practice/generated/new');
-    await page.getByRole('radio', { name: /Parte 2 · Cloze abierto/ }).check();
-    await page.getByRole('button', { name: 'Generar ejercicio' }).click();
-    await expect(page).toHaveURL(/#\/practice\/task\/rue-p2-ai-0001$/, { timeout: 20_000 });
+      const app = new AppPage(page);
+      await app.goto('/practice/generated/new');
+      await page.getByRole('radio', { name: /Parte 2 · Cloze abierto/ }).check();
+      await page.getByRole('button', { name: 'Generar ejercicio' }).click();
+      await expect(page).toHaveURL(/#\/practice\/task\/rue-p2-ai-0001$/, { timeout: 20_000 });
 
-    // Play it through the API (the player UI belongs to another screen): it must give neither a sticker nor a first attempt.
-    const open = await request.post('/api/practice/sessions', { data: { taskId: 'rue-p2-ai-0001', mode: 'practice' }, headers: API });
-    expect(open.ok()).toBe(true);
-    const { session } = await open.json();
-    const answers = Array.from({ length: 8 }, (_, i) => ({ questionId: `rue-p2-ai-0001.${i + 1}`, response: { text: 'to' } }));
-    expect((await request.post(`/api/practice/sessions/${session.id}/answers`, { data: { answers }, headers: API })).ok()).toBe(true);
-    const done = await (await request.post(`/api/practice/sessions/${session.id}/finish`, { headers: API })).json();
-    expect(done.rewards.sticker).toBeNull();
+      // Play it through the API (the player UI belongs to another screen): it must give neither a sticker nor a first attempt.
+      const open = await request.post('/api/practice/sessions', { data: { taskId: 'rue-p2-ai-0001', mode: 'practice' }, headers: API });
+      expect(open.ok()).toBe(true);
+      const { session } = await open.json();
+      const answers = Array.from({ length: 8 }, (_, i) => ({ questionId: `rue-p2-ai-0001.${i + 1}`, response: { text: 'to' } }));
+      expect((await request.post(`/api/practice/sessions/${session.id}/answers`, { data: { answers }, headers: API })).ok()).toBe(true);
+      const done = await (await request.post(`/api/practice/sessions/${session.id}/finish`, { headers: API })).json();
+      expect(done.rewards.sticker).toBeNull();
 
-    const summaryAfter = await (await request.get('/api/progress/summary')).json();
-    const albumAfter = await (await request.get('/api/album')).json();
-    expect(summaryAfter.totals.firstAttempts).toBe(summaryBefore.totals.firstAttempts);
-    expect(albumAfter.obtained).toBe(albumBefore.obtained);
+      const summaryAfter = await (await request.get('/api/progress/summary')).json();
+      const albumAfter = await (await request.get('/api/album')).json();
+      expect(summaryAfter.totals.firstAttempts).toBe(summaryBefore.totals.firstAttempts);
+      expect(albumAfter.obtained).toBe(albumBefore.obtained);
 
-    await app.goto('/practice/generated');
-    const card = page.getByRole('article').filter({ hasText: 'Generado por IA · sin revisar' }).first();
-    await expect(card).toBeVisible();
-    await card.getByRole('button', { name: /^Borrar/ }).click();
-    await page.getByRole('dialog').getByRole('button', { name: 'Borrar ejercicio' }).click();
-    await expect(page.getByText('Aún no has generado ejercicios')).toBeVisible();
+      await app.goto('/practice/generated');
+      const card = page.getByRole('article').filter({ hasText: 'Generado por IA · sin revisar' }).first();
+      await expect(card).toBeVisible();
+      await card.getByRole('button', { name: /^Borrar/ }).click();
+      await page.getByRole('dialog').getByRole('button', { name: 'Borrar ejercicio' }).click();
+      await expect(page.getByText('Aún no has generado ejercicios')).toBeVisible();
+    } finally {
+      // Leaves the shared database as the other specs expect it: no key, no consent.
+      await request.delete('/api/settings/ai/key', { headers: API });
+      await request.patch('/api/profile', { headers: API, data: { aiConsent: false } });
+    }
   });
 });
