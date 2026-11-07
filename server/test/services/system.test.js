@@ -274,6 +274,20 @@ describe('SettingsService', () => {
     expect(env.services.settings.aiSettings().spentTodayUsd).toBe(4.8);
   });
 
+  it('includes the Writing feedback tokens in the cost of the day', () => {
+    const env = makeEnv();
+    const { writing } = env.adapters;
+    const day = env.clock.today();
+    const sub = writing.create({ taskId: 'writing-p1-001', genre: 'essay', examSessionId: null, status: 'draft', text: '', createdAt: env.clock.now() });
+    const request = (over) => writing.finishAiRequest(
+      writing.insertAiRequest({ submissionId: sub.id, requestedAt: env.clock.now(), dayKey: day, model: 'pending', status: 'pending' }),
+      { finishedAt: env.clock.now(), ...over },
+    );
+    request({ status: 'ok', inputTokens: 1_000_000, outputTokens: 100_000 }); // opus: 4 + 2
+    request({ status: 'error', errorCode: 'AI_UNAVAILABLE' });
+    expect(env.services.settings.aiSettings().spentTodayUsd).toBe(6);
+  });
+
   it('reports where the key is kept and whether it can be read', () => {
     const env = makeEnv();
     env.services.settings.saveKey(KEY);

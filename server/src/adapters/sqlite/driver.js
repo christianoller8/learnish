@@ -13,7 +13,8 @@
 const DRIVERS = ['better-sqlite3', 'node:sqlite'];
 
 // `secure_delete` makes SQLite overwrite deleted content with zeros, so a removed API key does not linger in free pages (R16).
-const PRAGMAS = ['journal_mode = WAL', 'foreign_keys = ON', 'busy_timeout = 5000', 'synchronous = NORMAL', 'secure_delete = ON'];
+const WAL_PRAGMA = 'journal_mode = WAL';
+const PRAGMAS = ['foreign_keys = ON', 'busy_timeout = 5000', 'synchronous = NORMAL', 'secure_delete = ON'];
 
 const defaultLoaders = {
   'better-sqlite3': async () => {
@@ -103,13 +104,13 @@ function wrap(raw, driverName) {
 
 /**
  * Synchronous variant for callers that already hold the driver constructor (tests, tooling).
- * @param {{ driverName: 'better-sqlite3'|'node:sqlite', Ctor: Function, filename: string }} options
+ * @param {{ driverName: 'better-sqlite3'|'node:sqlite', Ctor: Function, filename: string, wal?: boolean }} options
  * @returns {Db}
  */
-export function openWithConstructor({ driverName, Ctor, filename }) {
+export function openWithConstructor({ driverName, Ctor, filename, wal = true }) {
   const raw = new Ctor(filename);
   try {
-    for (const pragma of PRAGMAS) raw.exec(`PRAGMA ${pragma}`);
+    for (const pragma of wal ? [WAL_PRAGMA, ...PRAGMAS] : PRAGMAS) raw.exec(`PRAGMA ${pragma}`);
   } catch (error) {
     // A file that is not a database fails here: do not leave its handle open (Windows would then refuse to delete it).
     raw.close();
@@ -118,25 +119,26 @@ export function openWithConstructor({ driverName, Ctor, filename }) {
   return wrap(raw, driverName);
 }
 
-async function open(name, filename, loaders) {
-  return openWithConstructor({ driverName: name, Ctor: await loaders[name](), filename });
+async function open(name, filename, loaders, wal) {
+  return openWithConstructor({ driverName: name, Ctor: await loaders[name](), filename, wal });
 }
 
 /**
  * Opens a SQLite database with the PRAGMAs of ARCHITECTURE §2.5.
  * `driver` is `auto` (better-sqlite3, falling back to node:sqlite), `better-sqlite3` or `node:sqlite`.
- * @param {{ filename: string, driver?: string, loaders?: Partial<Record<'better-sqlite3'|'node:sqlite', () => Promise<Function>>> }} options
+ * `wal: false` skips the switch to WAL (it rewrites the file header), for files that are only inspected, like backups.
+ * @param {{ filename: string, wal?: boolean, driver?: string, loaders?: Partial<Record<'better-sqlite3'|'node:sqlite', () => Promise<Function>>> }} options
  * @returns {Promise<Db>}
  */
-export async function openDatabase({ filename, driver = process.env.LEARNISH_SQLITE_DRIVER ?? 'auto', loaders = {} }) {
+export async function openDatabase({ filename, wal = true, driver = process.env.LEARNISH_SQLITE_DRIVER ?? 'auto', loaders = {} }) {
   const available = { ...defaultLoaders, ...loaders };
   if (driver !== 'auto' && !DRIVERS.includes(driver)) {
     throw new Error(`Unknown SQLite driver "${driver}"; expected auto, ${DRIVERS.join(' or ')}`);
   }
-  if (driver !== 'auto') return open(driver, filename, available);
+  if (driver !== 'auto') return open(driver, filename, available, wal);
   try {
-    return await open('better-sqlite3', filename, available);
+    return await open('better-sqlite3', filename, available, wal);
   } catch {
-    return open('node:sqlite', filename, available);
+    return open('node:sqlite', filename, available, wal);
   }
 }

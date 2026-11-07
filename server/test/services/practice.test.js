@@ -29,6 +29,17 @@ describe('PracticeService.createSession', () => {
   });
 });
 
+describe('PracticeService: a task deleted under an open session', () => {
+  it('answers NOT_FOUND instead of failing when the generated task is gone', async () => {
+    const env = makeEnv();
+    env.adapters.generated.insert({ id: 'rue-p2-ai-0001', type: 'rue.p2', title: 'T', difficulty: 2, tags: ['ai-generated'], topic: null, source: {}, publicPayload: {}, warnings: [], model: 'm', createdAt: 1 }, []);
+    const { session } = env.services.practice.createSession({ taskId: 'rue-p2-ai-0001', mode: 'practice' });
+    env.adapters.generated.remove('rue-p2-ai-0001');
+    expect(await codeOf(() => env.services.practice.submitAnswers(session.id, []))).toBe('NOT_FOUND');
+    expect(await codeOf(() => env.services.practice.finishSession(session.id))).toBe('NOT_FOUND');
+  });
+});
+
 describe('PracticeService: reading evidence', () => {
   const answerP5 = (env, choice) => {
     const session = start(env, 'rue-p5-001');

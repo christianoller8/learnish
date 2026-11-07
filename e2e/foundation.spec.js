@@ -217,8 +217,12 @@ test.describe('Foundation v2.1', () => {
   });
 
   test('the study reminder shows once after the hour and "Ahora no" hides it', { tag: ['@v21', '@high', '@e2e', '@foundation'] }, async ({ page, request }) => {
-    await patchProfile(request, { reminderEnabled: true, reminderTime: '19:00' });
+    // Other specs earn XP on the shared database: a huge daily goal keeps "goal unmet" true, and the precondition is asserted.
+    const { dailyGoalXp } = await (await request.get('/api/profile')).json();
+    await patchProfile(request, { reminderEnabled: true, reminderTime: '19:00', dailyGoalXp: 200 });
     try {
+      const { dailyGoal } = await (await request.get('/api/gamification')).json();
+      expect(dailyGoal.met, 'the daily goal must be unmet for the reminder to be due').toBe(false);
       await page.clock.install({ time: new Date('2026-11-06T18:00:00') });
       const app = new AppPage(page);
       await app.goto('/');
@@ -233,7 +237,7 @@ test.describe('Foundation v2.1', () => {
       await page.clock.fastForward('01:00:00');
       await expect(banner).toBeHidden();
     } finally {
-      await patchProfile(request, { reminderEnabled: false });
+      await patchProfile(request, { reminderEnabled: false, dailyGoalXp });
     }
   });
 
@@ -245,11 +249,8 @@ test.describe('Foundation v2.1', () => {
     const tour = page.getByRole('dialog');
     await expect(tour).toBeVisible();
     await expect(tour.getByRole('heading', { name: 'Inicio' })).toBeVisible();
-    // The Home steps (plan, challenges) are picked up shortly after the tour opens; wait for the full list (13
-    // steps) so "Siguiente" cannot race that late lookup and land on a later step.
-    await expect(tour.getByText('1 de 13', { exact: true })).toBeVisible();
+    // An early "Siguiente" waits for the late Home lookup, so it always lands on the plan step (no wait for a total).
     await tour.getByRole('button', { name: 'Siguiente' }).click();
-    await expect(tour.getByText('2 de 13', { exact: true })).toBeVisible();
     await expect(tour.getByRole('heading', { name: 'Tu plan de hoy' })).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(tour).toBeHidden();

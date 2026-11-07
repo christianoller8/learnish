@@ -59,7 +59,8 @@
 
 /**
  * Seals the API key at rest. Synchronous; `decrypt` throws when the stored text cannot be opened (MEJORAS R16).
- * @typedef {{ name: 'plain'|'dpapi'|'aes-gcm', encrypt(plain: string): string, decrypt(stored: string): string }} SecretCipher
+ * `forName` (optional) returns the cipher called `name`, so a key is opened with the cipher that sealed it.
+ * @typedef {{ name: 'plain'|'dpapi'|'aes-gcm', encrypt(plain: string): string, decrypt(stored: string): string, forName?(name: string): SecretCipher | null }} SecretCipher
  */
 
 /**
@@ -82,7 +83,7 @@
  * What Claude gets to review a Speaking attempt (R19).
  * @typedef {{ taskType: TaskType, part: 1|2|3|4,
  *   task: { title: string, examinerPrompt?: string, questions?: string[], question?: string, followUp?: string,
- *     scenes?: { caption: string, description: string }[], centralQuestion?: string, prompts?: string[], decisionQuestion?: string },
+ *     scenes?: { caption: string, description: string }[], centralQuestion?: string, prompts?: string[], decisionQuestion?: string, partnerLines?: string[] },
  *   takes: { recordingId: number, promptIndex: number, promptText: string|null, transcript: string, wordCount: number,
  *     durationMs: number, wordsPerMinute: number, engine: 'web-speech'|'manual', edited: boolean }[] }} SpeakingReviewInput
  */

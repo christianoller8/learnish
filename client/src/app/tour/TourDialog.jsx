@@ -22,7 +22,8 @@ const toBox = (rect) => ({ left: rect.left, top: rect.top, width: rect.width, he
  * closes) with a dark scrim that leaves the target visible through a `clip-path` hole, a ring around it and a
  * card with the step text. Moving between steps animates the hole, the ring and the card over 220 ms (none with
  * reduced motion). Esc skips. Steps whose target is missing are skipped; Home steps that load late are picked up
- * after a moment.
+ * after a moment. Until that lookup settles the sequence can still grow, so an early "Siguiente" is queued and
+ * applied once it has: nobody skips a step that is about to appear.
  *
  * @param {{ onClose: (completed: boolean) => void, isElementVisible?: (element: Element) => boolean }} props
  *   `completed` is true for "Terminar" and for skipping (both save `tourDone`). `isElementVisible` is injectable
@@ -37,13 +38,31 @@ export function TourDialog({ onClose, isElementVisible = isVisible }) {
   const desktop = useMediaQuery('(min-width: 768px)');
   const [currentId, setCurrentId] = useState(null);
   const [tick, setTick] = useState(0);
+  const [advanceQueued, setAdvanceQueued] = useState(false);
   const [box, setBox] = useState(null);
   const [viewport, setViewport] = useState(() => ({ width: window.innerWidth, height: window.innerHeight }));
   const [cardHeight, setCardHeight] = useState(190);
 
-  // Targets that render after the route settled (Home content) are looked up again shortly after opening.
+  // What the late lookup needs to apply a queued "Siguiente" against the settled sequence.
+  const latest = useRef({ currentId, desktop, isElementVisible });
   useEffect(() => {
-    const timers = LATE_TARGETS_MS.map((ms) => setTimeout(() => setTick((t) => t + 1), ms));
+    latest.current = { currentId, desktop, isElementVisible };
+  });
+  const queuedRef = useRef(false);
+
+  // Targets that render after the route settled (Home content) are looked up again shortly after opening. The last
+  // lookup also applies a queued "Siguiente": it lands on the first step after the current one in the settled sequence.
+  useEffect(() => {
+    const timers = LATE_TARGETS_MS.map((ms, i) => setTimeout(() => {
+      setTick((t) => t + 1);
+      if (i !== LATE_TARGETS_MS.length - 1 || !queuedRef.current) return;
+      queuedRef.current = false;
+      setAdvanceQueued(false);
+      const { currentId: from, desktop: isDesktop, isElementVisible: visibleFn } = latest.current;
+      const fresh = resolveTourSteps(TOUR_STEPS, document, { mobile: !isDesktop, isVisible: visibleFn });
+      const next = fresh[stepPosition(fresh, from).index + 1];
+      if (next) setCurrentId(next.id);
+    }, ms));
     return () => timers.forEach(clearTimeout);
   }, []);
 
@@ -53,14 +72,26 @@ export function TourDialog({ onClose, isElementVisible = isVisible }) {
   const position = stepPosition(steps, currentId);
   const step = steps[position.index];
   const element = step?.element;
+  const settled = tick >= LATE_TARGETS_MS.length;
+
 
   useLayoutEffect(() => {
     const dialog = dialogRef.current;
+    const opener = document.activeElement;
     dialog.showModal();
     // The browser focuses the first control ("Saltar visita"); the safe, forward action gets it instead.
     nextRef.current?.focus();
     return () => {
       if (dialog.open) dialog.close();
+      // `close()` returns focus to the opener; when that is gone (the toast's "Ver" button), land on <main>.
+      const toMain = () => {
+        const gone = !opener?.isConnected || opener === document.body;
+        const active = document.activeElement;
+        const lost = !active || active === document.body || dialog.contains(active);
+        if (gone && lost) document.getElementById('main-content')?.focus();
+      };
+      toMain();
+      setTimeout(toMain, 400); // the toast leaves after its exit animation, possibly after the tour closed
     };
   }, []);
 
@@ -92,10 +123,20 @@ export function TourDialog({ onClose, isElementVisible = isVisible }) {
   }, [steps.length, tick, onClose]);
 
   const go = (delta) => {
+    if (delta > 0 && !settled) {
+      queuedRef.current = true;
+      setAdvanceQueued(true);
+      return;
+    }
     const next = steps[position.index + delta];
     if (next) setCurrentId(next.id);
   };
-  const finish = () => onClose(true);
+  const finishedRef = useRef(false);
+  const finish = () => {
+    if (finishedRef.current) return; // Esc fires both `cancel` and `keydown`: save `tourDone` once
+    finishedRef.current = true;
+    onClose(true);
+  };
 
   const cardWidth = Math.min(CARD_WIDTH, viewport.width - 32);
   const place = placeCard(box, { width: cardWidth, height: cardHeight }, viewport);
@@ -136,24 +177,27 @@ export function TourDialog({ onClose, isElementVisible = isVisible }) {
         style={{ width: cardWidth, transform: `translate(${place.x}px, ${place.y}px)` }}
       >
         <div className={styles.inner}>
-          <p className={`t-small ${styles.counter}`} aria-live="polite">
-            {position.number} de {position.total}
-          </p>
-          <h2 id={titleId} className="t-h3">
-            {step?.title ?? 'Visita guiada'}
-          </h2>
-          <p id={textId} className={styles.text}>
-            {step?.text}
-          </p>
+          {/* The whole step is announced politely, so a screen-reader user hears the new title and text, not only the counter. */}
+          <div className={styles.step} aria-live="polite" aria-atomic="true">
+            <p className={`t-small ${styles.counter}`}>
+              {position.number} de {position.total}
+            </p>
+            <h2 id={titleId} className="t-h3">
+              {step?.title ?? 'Visita guiada'}
+            </h2>
+            <p id={textId} className={styles.text}>
+              {step?.text}
+            </p>
+          </div>
           <div className={styles.actions}>
             <Button variant="ghost" size="sm" onClick={finish}>
               Saltar visita
             </Button>
             <span className={styles.spacer} />
-            <Button variant="secondary" size="sm" onClick={() => go(-1)} disabled={position.isFirst}>
+            <Button variant="secondary" size="sm" onClick={() => go(-1)} disabled={position.isFirst || advanceQueued}>
               Anterior
             </Button>
-            <Button ref={nextRef} variant="primary" size="sm" data-autofocus onClick={position.isLast ? finish : () => go(1)}>
+            <Button ref={nextRef} variant="primary" size="sm" data-autofocus onClick={position.isLast && settled ? finish : () => go(1)}>
               {position.isLast ? 'Terminar' : 'Siguiente'}
             </Button>
           </div>

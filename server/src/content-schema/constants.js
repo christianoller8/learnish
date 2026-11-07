@@ -77,7 +77,7 @@ export const AMERICAN_SPELLINGS = new Set([
 /** Minimum volumes required by `--strict` (§5.16). */
 export const VOLUMES = {
   practice: {
-    'rue.p1': 3, 'rue.p2': 3, 'rue.p3': 3, 'rue.p4': 4, 'rue.p5': 3, 'rue.p6': 3, 'rue.p7': 2,
+    'rue.p1': 8, 'rue.p2': 8, 'rue.p3': 8, 'rue.p4': 8, 'rue.p5': 8, 'rue.p6': 8, 'rue.p7': 8,
     'writing.p1': 6, 'writing.p2': 14,
     'listening.p1': 3, 'listening.p2': 2, 'listening.p3': 4, 'listening.p4': 3,
     'speaking.p1': 4, 'speaking.p2': 8, 'speaking.p3': 6, 'speaking.p4': 6,

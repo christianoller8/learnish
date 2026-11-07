@@ -82,7 +82,7 @@ function installRecorder() {
 }
 
 /** `SpeechRecognition` double that remembers its instances; `stop()` ends the session like a browser does. */
-function installRecognition() {
+function installRecognition({ endsOnStop = true } = {}) {
   const instances = [];
   class FakeRecognition {
     constructor() {
@@ -90,7 +90,7 @@ function installRecognition() {
     }
     start() {}
     stop() {
-      setTimeout(() => this.onend?.(), 0);
+      if (endsOnStop) setTimeout(() => this.onend?.(), 0);
     }
     abort() {}
   }
@@ -100,6 +100,7 @@ function installRecognition() {
 const heard = (instance, text, confidence = 0.9) => instance.onresult({ resultIndex: 0, results: [Object.assign([{ transcript: text, confidence }], { isFinal: true })] });
 
 afterEach(() => {
+  sessionStorage.clear();
   vi.unstubAllGlobals();
   Object.defineProperty(navigator, 'mediaDevices', { value: undefined, configurable: true });
 });
@@ -130,6 +131,30 @@ describe('Speaking transcription: consent and recognition', () => {
     expect(screen.getByText(/La transcripción automática no está disponible/)).toBeInTheDocument();
   });
 
+  it('does not ask while the profile is still loading or failed', { timeout: 30000 }, async () => {
+    installRecognition();
+    const api = makeApi({ getProfile: vi.fn(() => new Promise(() => {})) });
+    renderWithApp(<SpeakingTaskPage />, { api, path: '/speaking/task/speaking-p2-001' });
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole('button', { name: 'Empezar la parte' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(await screen.findByRole('region', { name: 'Tu turno largo' })).toBeInTheDocument();
+  });
+
+  it('remembers "Ahora no" for the session: a second visit does not ask again', { timeout: 30000 }, async () => {
+    installRecognition();
+    const first = renderWithApp(<SpeakingTaskPage />, { api: makeApi(), path: '/speaking/task/speaking-p2-001' });
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole('button', { name: 'Empezar la parte' }));
+    await user.click(await screen.findByRole('button', { name: 'Ahora no' }));
+    expect(sessionStorage.getItem('learnish.speech.declined')).toBe('1');
+    first.unmount();
+    renderWithApp(<SpeakingTaskPage />, { api: makeApi(), path: '/speaking/task/speaking-p2-001' });
+    await user.click(await screen.findByRole('button', { name: 'Empezar la parte' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(await screen.findByRole('region', { name: 'Tu turno largo' })).toBeInTheDocument();
+  });
+
   it('does not ask again once consent is saved: it transcribes the take and stores the text with its confidence', { timeout: 30000 }, async () => {
     const instances = installRecognition();
     const api = makeApi({ getProfile: vi.fn(async () => ({ speechConsent: true, aiConsent: true })) });
@@ -146,6 +171,19 @@ describe('Speaking transcription: consent and recognition', () => {
     await waitFor(() =>
       expect(api.saveRecordingTranscript).toHaveBeenCalledWith(5, { text: 'Both pictures show people outdoors.', lang: 'en-GB', engine: 'web-speech', edited: false, confidence: 0.8 }),
     );
+  });
+
+  it('keeps "Siguiente" disabled while the recognition delivers its last words, then uploads the take', { timeout: 30000 }, async () => {
+    installRecognition({ endsOnStop: false });
+    const api = makeApi({ getProfile: vi.fn(async () => ({ speechConsent: true })) });
+    renderWithApp(<SpeakingTaskPage />, { api, path: '/speaking/task/speaking-p2-001' });
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole('button', { name: 'Empezar la parte' }));
+    await user.click(await screen.findByRole('button', { name: 'Empezar a grabar' }));
+    await user.click(await screen.findByRole('button', { name: 'Parar' }));
+    expect(await screen.findByRole('button', { name: 'Siguiente' })).toBeDisabled();
+    expect(api.uploadRecording).not.toHaveBeenCalled();
+    await waitFor(() => expect(api.uploadRecording).toHaveBeenCalledTimes(1), { timeout: 5000 });
   });
 
   it('uploads the take without a transcript when nothing was heard', { timeout: 30000 }, async () => {

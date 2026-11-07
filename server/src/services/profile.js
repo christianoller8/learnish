@@ -118,11 +118,17 @@ export function createSettingsService({ adapters, clock, ai, config }) {
   const prices = config.aiPrices ?? AI_PRICES_USD_PER_MTOK;
 
   /**
-   * Orientative spend of the day from the tokens the AI log holds. Writing is not in it: its tokens live in `ai_request`,
-   * which no port exposes yet.
+   * Orientative spend of the day: the `ai_call` log plus Writing feedback, whose tokens live in `ai_request`. That table
+   * keeps no model (it holds a placeholder) and no cache tokens, so Writing is priced at the configured writing model's
+   * input and output rates.
    */
   function spentTodayUsd(day) {
     let total = 0;
+    const writingPrice = prices[models.writing];
+    if (writingPrice) {
+      const tokens = writing.aiTokensForDay(day);
+      total += (tokens.inputTokens * writingPrice.input + tokens.outputTokens * writingPrice.output) / 1_000_000;
+    }
     for (const row of aiUsage.usageForDay(day)) {
       const price = prices[models[row.feature === 'generate_repair' ? 'generate' : row.feature]];
       if (!price) continue;

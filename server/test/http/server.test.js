@@ -7,6 +7,7 @@ import { afterAll, describe, expect, it, vi } from 'vitest';
 import { migrate, openDatabase, plainCipher } from '../../src/adapters/sqlite/index.js';
 import { buildApp } from '../../src/http/app.js';
 import { FIXTURES_DIR } from '../content/helpers.js';
+import { safePort } from '../safe-port.js';
 import { makeEnv } from '../services/helpers.js';
 import { startServer } from '../../src/main.js';
 
@@ -31,7 +32,7 @@ describe('the application over a real socket', () => {
     const env = makeEnv();
     const config = { port: 0, dev: false };
     const app = await buildApp({ services: env.services, config });
-    await app.listen({ host: '127.0.0.1', port: 0 });
+    await app.listen({ host: '127.0.0.1', port: await safePort() });
     config.port = app.server.address().port;
     try {
       expect(app.server.address().address).toBe('127.0.0.1');
@@ -46,10 +47,10 @@ describe('the application over a real socket', () => {
 });
 
 describe('startServer', () => {
-  const options = (name) => ({ port: 0, dataDir: join(tmp, name), contentDir: FIXTURES_DIR, clientDist: join(tmp, 'no-dist'), bridge: false, cipher: plainCipher });
+  const options = async (name) => ({ port: await safePort(), dataDir: join(tmp, name), contentDir: FIXTURES_DIR, clientDist: join(tmp, 'no-dist'), bridge: false, cipher: plainCipher });
 
   it('opens the database, loads the content, serves the API and closes cleanly', async () => {
-    const server = await startServer(options('first'));
+    const server = await startServer(await options('first'));
     try {
       expect(server.url).toMatch(/^http:\/\/127\.0\.0\.1:\d+$/);
       const health = await (await fetch(`${server.url}/api/health`)).json();
@@ -70,11 +71,11 @@ describe('startServer', () => {
   });
 
   it('keeps the data between runs and does not reload unchanged content', async () => {
-    const first = await startServer(options('again'));
+    const first = await startServer(await options('again'));
     await fetch(`${first.url}/api/practice/sessions`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-learnish-client': '1' }, body: JSON.stringify({ taskId: 'rue-p2-001', mode: 'practice' }) });
     expect(first.report.reloaded).toBe(true);
     await first.close();
-    const second = await startServer(options('again'));
+    const second = await startServer(await options('again'));
     try {
       expect(second.report.reloaded).toBe(false);
       const album = await (await fetch(`${second.url}/api/album`)).json();
@@ -85,13 +86,13 @@ describe('startServer', () => {
   });
 
   it('turns AI feedback left pending by a stopped server into an error on startup', async () => {
-    const first = await startServer(options('pending-ai'));
+    const first = await startServer(await options('pending-ai'));
     const { writing } = first.adapters;
     const draft = writing.create({ taskId: 'writing-p1-001', genre: 'essay', examSessionId: null, status: 'draft', text: 'some words', createdAt: Date.now() });
     writing.update(draft.id, { status: 'submitted', submittedAt: 1, submittedDay: '2026-11-05', aiStatus: 'pending' });
     const requestId = writing.insertAiRequest({ submissionId: draft.id, requestedAt: Date.now(), dayKey: '2026-11-05', model: 'pending', status: 'pending' });
     await first.close();
-    const second = await startServer(options('pending-ai'));
+    const second = await startServer(await options('pending-ai'));
     try {
       expect(second.adapters.writing.get(draft.id)).toMatchObject({ aiStatus: 'error', aiErrorCode: 'AI_UNAVAILABLE' });
       expect(requestId).toBeGreaterThan(0);
@@ -112,7 +113,7 @@ describe('startServer', () => {
     db.prepare("INSERT INTO app_secret (name, value, updated_at) VALUES ('anthropic_api_key', 'sk-ant-api03-abcdefghijklmnopqrstuvwxyz', 5)").run();
     db.close();
 
-    const server = await startServer(options('v1-upgrade'));
+    const server = await startServer(await options('v1-upgrade'));
     try {
       expect(readdirSync(join(dataDir, 'backups')).some((f) => /^pre-migration-v1-\d{8}T\d{6}Z\.db$/.test(f))).toBe(true);
       expect(await (await fetch(`${server.url}/api/profile`)).json()).toMatchObject({ name: 'Ana', theme: 'dark', readingSize: 'm', targetScale: 160 });
@@ -124,7 +125,7 @@ describe('startServer', () => {
   });
 
   it('reports the day of the daily backup and no simulated AI in /api/health', async () => {
-    const server = await startServer(options('health-v21'));
+    const server = await startServer(await options('health-v21'));
     try {
       const health = await (await fetch(`${server.url}/api/health`)).json();
       expect(health.aiFake).toBe(false);
@@ -137,7 +138,7 @@ describe('startServer', () => {
 
   it('uses the simulated AI with aiFake: the key test needs no call to Anthropic', async () => {
     const warnings = [];
-    const server = await startServer({ ...options('ai-fake'), aiFake: true, log: { info() {}, warn: (m) => warnings.push(m), error() {} } });
+    const server = await startServer({ ...(await options('ai-fake')), aiFake: true, log: { info() {}, warn: (m) => warnings.push(m), error() {} } });
     try {
       expect(warnings).toContain('IA simulada (solo pruebas)');
       expect((await (await fetch(`${server.url}/api/health`)).json()).aiFake).toBe(true);
@@ -152,7 +153,7 @@ describe('startServer', () => {
   });
 
   it('starts even when the content folder is missing and reports it in /api/health', async () => {
-    const server = await startServer({ ...options('nocontent'), contentDir: join(tmp, 'missing-content') });
+    const server = await startServer({ ...(await options('nocontent')), contentDir: join(tmp, 'missing-content') });
     try {
       const health = await (await fetch(`${server.url}/api/health`)).json();
       expect(health.content).toMatchObject({ ok: false, errorCount: 1 });
@@ -162,7 +163,7 @@ describe('startServer', () => {
   });
 
   it('only accepts its own host after listening on port 0', async () => {
-    const server = await startServer(options('host'));
+    const server = await startServer(await options('host'));
     try {
       expect(await getWithHost(server.port, '/api/health', 'localhost:80')).toBe(403);
       expect(await getWithHost(server.port, '/api/health', `localhost:${server.port}`)).toBe(200);

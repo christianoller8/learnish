@@ -81,28 +81,43 @@ export function createProfileRepository(db, { clock }) {
 
 /**
  * The key is sealed with `cipher` before it reaches the table (MEJORAS R16); the decrypted value lives in memory for
- * the life of the repository, so a slow cipher (DPAPI through PowerShell) is only paid for once.
+ * the life of the repository, so a slow cipher (DPAPI through PowerShell) is only paid for once. A stored key is opened
+ * with the cipher named in its row (`cipher.forName`), whatever cipher seals new keys. Only successes are cached.
  * @param {import('../driver.js').Db} db
- * @param {{ cipher?: import('../../../types.js').SecretCipher }} [options]
+ * @param {{ cipher?: import('../../../types.js').SecretCipher, warn?: (message: string) => void }} [options]
  * @returns {import('../../../ports/secrets.js').SecretRepository}
  */
-export function createSecretRepository(db, { cipher = plainCipher } = {}) {
+export function createSecretRepository(db, { cipher = plainCipher, warn = () => {} } = {}) {
   const NAME = 'anthropic_api_key';
   const row = () => db.prepare('SELECT * FROM app_secret WHERE name = @name').get({ name: NAME });
-  /** @type {{ stored: string, cipher: string, plain: string | null } | null} */
+  /** @type {{ stored: string, cipher: string, plain: string } | null} */
   let cache = null;
+  let lastWarned = null;
 
-  /** The key in the clear, or null when the stored value cannot be opened with the configured cipher. */
+  const sealerFor = (name) => (cipher.forName ? cipher.forName(name) : cipher.name === name ? cipher : null);
+
+  /** The key in the clear, or null when the stored value cannot be opened. */
   const open = (r) => {
     if (cache && cache.stored === r.value && cache.cipher === r.cipher) return cache.plain;
     let plain = null;
+    let reason = null;
     if (r.cipher === 'plain') plain = r.value;
-    else if (r.cipher === cipher.name) {
+    else {
       try {
-        plain = cipher.decrypt(r.value);
-      } catch {
-        plain = null;
+        const sealer = sealerFor(r.cipher);
+        if (sealer) plain = sealer.decrypt(r.value);
+        else reason = `la copia usa el cifrado ${r.cipher}, que no está disponible`;
+      } catch (error) {
+        reason = error.message;
       }
+    }
+    if (plain === null) {
+      const signature = `${r.cipher}:${r.value}`;
+      if (lastWarned !== signature) {
+        lastWarned = signature;
+        warn(`No puedo abrir la clave de Anthropic guardada (${r.cipher}): ${reason}. Vuelve a pegarla en Ajustes.`);
+      }
+      return null;
     }
     cache = { stored: r.value, cipher: r.cipher, plain };
     return plain;

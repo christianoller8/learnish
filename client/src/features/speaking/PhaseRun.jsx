@@ -46,7 +46,7 @@ export function PhaseRun({ phase, recorder, noRecording, onNoRecording, onTake, 
   // The finished take goes up once.
   useEffect(() => {
     if (state.status !== 'ready' || !state.blob || handled.current || phase.promptIndex == null) return;
-    // The browser sends its last results a moment after the stop: wait for them (it ends by itself within 1.5 s).
+    // The browser sends its last results a moment after the stop: wait for them (it ends by itself within 2 s).
     if (listened && recognition?.state.status === 'listening') return;
     handled.current = true;
     const text = listened ? recognition.text : '';
@@ -56,7 +56,8 @@ export function PhaseRun({ phase, recorder, noRecording, onNoRecording, onTake, 
 
   const error = state.status === 'error' ? state.error : null;
   const recording = state.status === 'recording';
-  const saving = status === 'done' && needsMic && (state.status === 'stopping' || state.status === 'recording');
+  const waitingForWords = listened && recognition?.state.status === 'listening';
+  const saving = status === 'done' && needsMic && (state.status === 'stopping' || state.status === 'recording' || waitingForWords);
 
   return (
     <section className={styles.phase} aria-labelledby={`phase-${phase.id}`}>

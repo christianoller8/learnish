@@ -3,6 +3,7 @@ import { createServer } from 'node:net';
 import { afterEach, describe, expect, it } from 'vitest';
 import { BRIDGE_PAGE_PATH, BRIDGE_SCRIPT_PATH, startLegacyBridge } from '../../src/legacy-bridge/index.js';
 import { makeEnv } from '../services/helpers.js';
+import { safePort } from '../safe-port.js';
 
 const open = [];
 afterEach(async () => {
@@ -15,7 +16,7 @@ async function start(extra = {}) {
     services: env.services,
     adapters: env.adapters,
     config: { dev: false, port: 5317 },
-    port: 0,
+    port: await safePort(), // not 0: the OS may hand out a port that fetch refuses ("bad port")
     hosts: ['127.0.0.1'],
     clock: env.clock,
     ...extra,

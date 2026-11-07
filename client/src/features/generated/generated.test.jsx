@@ -1,4 +1,4 @@
-import { configure, screen, waitFor, within } from '@testing-library/react';
+import { configure, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { ApiError } from '../../lib/api/errors.js';
@@ -114,11 +114,19 @@ describe('GeneratePage', () => {
     expect(screen.getByRole('button', { name: 'Generando…' })).toBeDisabled();
   });
 
+  it('limits the topic field to the same 60 characters the hint and the server use', async () => {
+    renderWithApp(<GeneratePage />, { api: api(), route: '/practice/generated/new' });
+    const field = await screen.findByLabelText('Tema (opcional)');
+    expect(field).toHaveAttribute('maxlength', '60');
+    await userEvent.type(field, 'x'.repeat(70));
+    expect(field).toHaveValue('x'.repeat(60));
+  });
+
   it('rejects a topic that is too long without calling the server', async () => {
     const a = api();
     renderWithApp(<GeneratePage />, { api: a, route: '/practice/generated/new' });
     const field = await screen.findByLabelText('Tema (opcional)');
-    await userEvent.type(field, 'x'.repeat(61));
+    fireEvent.change(field, { target: { value: 'x'.repeat(61) } }); // maxLength does not stop programmatic values
     await userEvent.click(screen.getByRole('button', { name: 'Generar ejercicio' }));
     expect(await screen.findByText('El tema admite como máximo 60 caracteres.')).toBeInTheDocument();
     expect(a.generateTask).not.toHaveBeenCalled();

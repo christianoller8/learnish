@@ -154,6 +154,33 @@ describe.each(drivers)('scrubBackupSecrets (%s)', (driver) => {
     expect(readFileSync(file).equals(before)).toBe(true);
   });
 
+  /** A backup the way the app writes it: VACUUM INTO of a live database, which leaves a DELETE-journal file. */
+  async function vacuumedBackup(name, cipher, value) {
+    const live = await open({ filename: join(root, 'live.db') });
+    migrate(live);
+    live.prepare("INSERT INTO app_secret (name, value, cipher, last4, updated_at) VALUES ('anthropic_api_key', @value, @cipher, 'mnop', 1)").run({ value, cipher });
+    const file = join(dir, name);
+    live.prepare('VACUUM INTO @file').run({ file });
+    live.close();
+    return file;
+  }
+  const inspect = ({ filename }) => openDatabase({ filename, driver, wal: false });
+
+  it('keeps the bytes of a DELETE-journal backup with an encrypted key identical and creates no sidecar', async () => {
+    const file = await vacuumedBackup('learnish-2026-11-04.db', 'aes-gcm', 'v1.AAAA.BBBB.CCCC');
+    const before = readFileSync(file);
+    expect(await scrub({ openDatabase: inspect })).toEqual([]);
+    expect(readFileSync(file).equals(before)).toBe(true);
+    expect(readdirSync(dir)).toEqual(['learnish-2026-11-04.db']);
+  });
+
+  it('still scrubs a plaintext key from a DELETE-journal backup when it is opened without WAL', async () => {
+    const file = await vacuumedBackup('learnish-2026-11-04.db', 'plain', KEY);
+    expect(await scrub({ openDatabase: inspect })).toEqual([file]);
+    expect(containsKey(file)).toBe(false);
+    expect(readdirSync(dir)).toEqual(['learnish-2026-11-04.db']);
+  });
+
   it('leaves a backup without any key untouched', async () => {
     const file = await oldBackup('learnish-2026-11-03.db', { withKey: false });
     const before = readFileSync(file);
@@ -178,6 +205,32 @@ describe.each(drivers)('scrubBackupSecrets (%s)', (driver) => {
     expect(errors).toHaveLength(1);
     expect(errors[0][0]).toBe(join(dir, 'learnish-2026-11-02.db'));
     expect(readFileSync(join(dir, 'notes.txt'), 'utf8')).toBe(KEY);
+  });
+
+  it('reports a sidecar that cannot be removed instead of throwing', async () => {
+    const file = await oldBackup('learnish-2026-11-03.db');
+    const errors = [];
+    // After the scrub switched the file out of WAL, put a non-empty folder where the -shm file would be: rmSync without
+    // recursive throws on it, the way a file locked by another process does on Windows.
+    const openThenBlock = async (options) => {
+      const db = await open(options);
+      const exec = db.exec.bind(db);
+      db.exec = (sql) => {
+        const result = exec(sql);
+        if (/journal_mode/i.test(sql)) {
+          mkdirSync(`${file}-shm`, { recursive: true });
+          writeFileSync(join(`${file}-shm`, 'locked'), 'x');
+        }
+        return result;
+      };
+      return db;
+    };
+    const result = await scrub({ openDatabase: openThenBlock, onError: (target, error) => errors.push([target, error]) });
+    expect(result).toEqual([file]);
+    expect(containsKey(file)).toBe(false);
+    expect(errors).toHaveLength(1);
+    expect(errors[0][0]).toBe(`${file}-shm`);
+    expect(errors[0][1]).toBeInstanceOf(Error);
   });
 
   it('does nothing when the folder does not exist', async () => {

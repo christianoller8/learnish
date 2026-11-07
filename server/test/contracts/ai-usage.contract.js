@@ -91,7 +91,7 @@ export function runAiUsageContract(label, makeAdapters) {
         expect(aiUsage.hasPending('explain', 0)).toBe(false);
       });
 
-      it('expires old pending calls as AI_UNAVAILABLE without touching finished or newer ones', () => {
+      it('expires old pending calls as AI_TIMEOUT without touching finished or newer ones', () => {
         const { aiUsage } = use().adapters;
         aiUsage.insertCall(call({ requestedAt: 100 }));
         aiUsage.insertCall(call({ requestedAt: 200 }));
@@ -100,8 +100,8 @@ export function runAiUsageContract(label, makeAdapters) {
         expect(aiUsage.hasPending('explain', 0)).toBe(true); // the one at 200
         expect(aiUsage.expirePending({ olderThan: Number.MAX_SAFE_INTEGER, finishedAt: 600 })).toBe(1);
         expect(aiUsage.hasPending('explain', 0)).toBe(false);
-        // expired calls are not billed (AI_UNAVAILABLE) but the finished one is
-        expect(aiUsage.countBilledForDay('explain', day(1))).toBe(1);
+        // an expired call may have been charged, so it still counts against the cap, like the finished one
+        expect(aiUsage.countBilledForDay('explain', day(1))).toBe(3);
       });
     });
 

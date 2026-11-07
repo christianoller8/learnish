@@ -137,6 +137,33 @@ describe('Part 5 evidence', () => {
     expect(ctx.setCurrent).toHaveBeenCalledWith(0);
   });
 
+  it('scrolls only the text column to the evidence, never the page', () => {
+    const results = { 'r.1': graded('r.1', 'started the night shift in March') };
+    const scrollTo = vi.fn();
+    const intoView = vi.spyOn(Element.prototype, 'scrollIntoView').mockImplementation(() => {});
+    const realStyle = window.getComputedStyle.bind(window);
+    vi.spyOn(window, 'getComputedStyle').mockImplementation((node) => (node.dataset?.column ? { overflowY: 'auto' } : realStyle(node)));
+    Element.prototype.scrollTo = scrollTo;
+    const { container } = render(
+      <div data-column="1">
+        <TaskBody ctx={ctxFor(task, { results, current: 0 })} />
+      </div>,
+    );
+    expect(container.querySelector('mark')).not.toBeNull();
+    expect(scrollTo).toHaveBeenCalled();
+    expect(intoView).not.toHaveBeenCalled();
+    delete Element.prototype.scrollTo;
+    vi.restoreAllMocks();
+  });
+
+  it('moves the page the minimum when there is no scrolling column (narrow layout)', () => {
+    const results = { 'r.1': graded('r.1', 'started the night shift in March') };
+    const intoView = vi.spyOn(Element.prototype, 'scrollIntoView').mockImplementation(() => {});
+    render(<TaskBody ctx={ctxFor(task, { results, current: 0 })} />);
+    expect(intoView).toHaveBeenCalledWith(expect.objectContaining({ block: 'nearest' }));
+    vi.restoreAllMocks();
+  });
+
   it('does not break when the quote is not in the text', () => {
     const { container } = render(<TaskBody ctx={ctxFor(task, { results: { 'r.1': graded('r.1', 'a sentence that is nowhere') } })} />);
     expect(container.querySelector('mark')).toBeNull();

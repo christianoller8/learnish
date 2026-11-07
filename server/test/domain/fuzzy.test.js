@@ -110,3 +110,13 @@ describe('correctQuery', () => {
     expect(correctQuery('   ', vocabulary)).toEqual({ query: null, changed: false });
   });
 });
+
+describe('correctToken: the vocabulary is prepared once', () => {
+  it('normalizes each term of the same array one time, however many tokens are corrected', () => {
+    let reads = 0;
+    const vocabulary = ['condicionales', 'conditionals'].map((term) => ({ get term() { reads += 1; return term; }, docs: 1 }));
+    expect(correctQuery('condicinales conditinals', vocabulary).query).toBe('condicionales conditionals');
+    expect(correctQuery('condicinalez', vocabulary).changed).toBe(true);
+    expect(reads).toBe(2);
+  });
+});

@@ -24,6 +24,13 @@ export const MESSAGES = {
   bye: 'Hasta pronto. Tu progreso está guardado.',
 };
 
+/** What the server says while it runs: problems reach the console, routine notes stay quiet. */
+export const launcherLog = Object.freeze({
+  info: () => {},
+  warn: (message) => console.warn(message),
+  error: (message) => console.error(message),
+});
+
 /** Port from LEARNISH_PORT; an empty value means the default (same rule as server/src/config.js). */
 export function portFromEnv(env) {
   return env.LEARNISH_PORT ? Number(env.LEARNISH_PORT) : DEFAULT_PORT;
@@ -178,8 +185,15 @@ export async function main(env = process.env) {
   const { startServer } = await import(pathToFileURL(join(root, 'server', 'src', 'main.js')).href);
   let server;
   try {
-    server = await startServer({ port, log: { info: () => {}, warn: () => {}, error: () => {} } });
+    server = await startServer({ port, log: launcherLog });
   } catch (error) {
+    if (error?.code === 'LEARNISH_ALREADY_RUNNING') {
+      // A double click: the first instance is still starting. Wait for it to answer, then show it.
+      console.log(MESSAGES.alreadyRunning);
+      for (let i = 0; i < 30 && !(await isLearnishRunning(port)); i += 1) await new Promise((done) => setTimeout(done, 500));
+      openLearnish(`http://127.0.0.1:${port}`, { env });
+      return 0;
+    }
     if (error?.code === 'EADDRINUSE') {
       console.error(MESSAGES.portBusy(port));
       return 1;

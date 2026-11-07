@@ -9,6 +9,7 @@ import { afterAll, describe, expect, it, vi } from 'vitest';
 import { migrate, openDatabase } from '../../src/adapters/sqlite/index.js';
 import { startServer } from '../../src/main.js';
 import { FIXTURES_DIR } from '../content/helpers.js';
+import { safePort } from '../safe-port.js';
 
 vi.setConfig({ testTimeout: 60000 });
 
@@ -37,7 +38,7 @@ function testCipher() {
   };
 }
 
-const options = (name, extra = {}) => ({ port: 0, dataDir: join(tmp, name), contentDir: FIXTURES_DIR, clientDist: join(tmp, 'no-dist'), bridge: false, ...extra });
+const options = async (name, extra = {}) => ({ port: await safePort(), dataDir: join(tmp, name), contentDir: FIXTURES_DIR, clientDist: join(tmp, 'no-dist'), bridge: false, ...extra });
 
 /** Every file under a folder, recursively. */
 function filesUnder(dir) {
@@ -65,7 +66,7 @@ describe('R16: the key at rest', () => {
   it('seals a key stored in the clear and leaves no trace of it in data/', async () => {
     const dataDir = await v1Install('rest-v1');
     expect(filesWithKey(dataDir).length).toBeGreaterThanOrEqual(2); // the live database and the old copy
-    const server = await startServer(options('rest-v1', { cipher: testCipher() }));
+    const server = await startServer(await options('rest-v1', { cipher: testCipher() }));
     try {
       const settings = await (await fetch(`${server.url}/api/settings/ai`)).json();
       expect(settings).toMatchObject({ configured: true, maskedKey: 'sk-ant-…wxyz', keyStorage: 'aes-gcm', keyReadable: true });
@@ -83,9 +84,9 @@ describe('R16: the key at rest', () => {
 
   it('a second start keeps the key readable and still finds nothing in the clear', async () => {
     const dataDir = await v1Install('rest-again');
-    await (await startServer(options('rest-again', { cipher: testCipher() }))).close();
+    await (await startServer(await options('rest-again', { cipher: testCipher() }))).close();
     // A new cipher instance has a new key, so the stored key is unreadable: Settings says so instead of failing.
-    const server = await startServer(options('rest-again', { cipher: testCipher() }));
+    const server = await startServer(await options('rest-again', { cipher: testCipher() }));
     try {
       const settings = await (await fetch(`${server.url}/api/settings/ai`)).json();
       expect(settings).toMatchObject({ configured: true, keyStorage: 'aes-gcm', keyReadable: false });
@@ -93,5 +94,33 @@ describe('R16: the key at rest', () => {
       await server.close();
     }
     expect(filesWithKey(dataDir)).toEqual([]);
+  });
+
+  it('starts with a warning when the cipher cannot seal the key', async () => {
+    const dataDir = await v1Install('rest-broken');
+    const warnings = [];
+    const broken = { ...testCipher(), encrypt() { throw new Error('secret.key roto'); } };
+    const server = await startServer(await options('rest-broken', { cipher: broken, log: { info() {}, warn: (m) => warnings.push(m), error() {} } }));
+    try {
+      expect((await fetch(`${server.url}/api/health`)).status).toBe(200);
+      expect(warnings.some((m) => m.includes('secret.key roto'))).toBe(true);
+    } finally {
+      await server.close();
+    }
+    expect(dataDir).toBeTruthy();
+  });
+
+  it('warns once when a stored key cannot be opened', async () => {
+    await v1Install('rest-warn');
+    await (await startServer(await options('rest-warn', { cipher: testCipher() }))).close();
+    const warnings = [];
+    const server = await startServer(await options('rest-warn', { cipher: testCipher(), log: { info() {}, warn: (m) => warnings.push(m), error() {} } }));
+    try {
+      await fetch(`${server.url}/api/settings/ai`);
+      await fetch(`${server.url}/api/settings/ai`);
+      expect(warnings.filter((m) => m.includes('No puedo abrir la clave'))).toHaveLength(1);
+    } finally {
+      await server.close();
+    }
   });
 });

@@ -34,9 +34,24 @@ export const maxDistanceFor = (letters) => (letters >= 6 ? 2 : 1);
 
 const MIN_LETTERS = 4;
 
+/** Normalized candidates per vocabulary array: the service keeps one array per content hash, so each is prepared once. */
+const prepared = new WeakMap();
+function candidatesOf(vocabulary) {
+  let candidates = prepared.get(vocabulary);
+  if (!candidates) {
+    candidates = vocabulary.map(({ term, docs }) => {
+      const normalized = normalizeToken(term);
+      return { term: normalized, docs, letters: [...normalized].length };
+    });
+    prepared.set(vocabulary, candidates);
+  }
+  return candidates;
+}
+
 /**
  * The closest vocabulary term for a token, or the token itself (normalized) when it needs no fix or has no candidate.
- * Smaller distance wins; then more documents; then alphabetical order.
+ * Smaller distance wins; then more documents; then alphabetical order. The vocabulary array is normalized once and
+ * remembered by identity, so pass the same array for every query.
  * @param {string} token
  * @param {{ term: string, docs: number }[]} vocabulary
  */
@@ -45,13 +60,13 @@ export function correctToken(token, vocabulary) {
   const letters = [...word].length;
   if (letters < MIN_LETTERS || !/^\p{L}+$/u.test(word)) return word;
 
-  const candidates = vocabulary.map(({ term, docs }) => ({ term: normalizeToken(term), docs }));
+  const candidates = candidatesOf(vocabulary);
   if (candidates.some((c) => c.term.startsWith(word))) return word;
 
   const max = maxDistanceFor(letters);
   let best = null;
   for (const candidate of candidates) {
-    if (Math.abs([...candidate.term].length - letters) > max) continue;
+    if (Math.abs(candidate.letters - letters) > max) continue;
     const distance = osaDistance(word, candidate.term);
     if (distance > max) continue;
     if (
@@ -59,7 +74,7 @@ export function correctToken(token, vocabulary) {
       || distance < best.distance
       || (distance === best.distance && (candidate.docs > best.docs || (candidate.docs === best.docs && candidate.term < best.term)))
     ) {
-      best = { ...candidate, distance };
+      best = { term: candidate.term, docs: candidate.docs, distance };
     }
   }
   return best ? best.term : word;

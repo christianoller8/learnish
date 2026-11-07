@@ -35,6 +35,7 @@ export function createPracticeService({ adapters, clock, gamification }) {
       if (!session) throw notFound('No existe esa sesión.');
       if (session.finishedAt !== null) throw conflict('La sesión ya está cerrada.', 'SESSION_FINISHED');
       const task = findTask(session.taskId);
+      if (!task) throw notFound('Esa tarea ya no existe (se borró mientras la hacías).');
       const when = whenNow();
       const results = [];
       const items = [];
@@ -66,6 +67,7 @@ export function createPracticeService({ adapters, clock, gamification }) {
       if (!session) throw notFound('No existe esa sesión.');
       if (session.finishedAt !== null) throw conflict('La sesión ya está cerrada.', 'SESSION_FINISHED');
       const task = findTask(session.taskId);
+      if (!task) throw notFound('Esa tarea ya no existe (se borró mientras la hacías).');
       const when = whenNow();
       const list = attempts.listSessionAttempts(sessionId);
       const summary = summarizeAttempts(list);

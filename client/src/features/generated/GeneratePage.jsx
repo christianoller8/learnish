@@ -84,7 +84,7 @@ export default function GeneratePage() {
             label="Tema (opcional)"
             fieldClassName={styles.topic}
             value={topic}
-            maxLength={80}
+            maxLength={60}
             disabled={busy}
             placeholder="Por ejemplo, viajes en tren"
             hint={`${topic.trim().length} de 60 caracteres`}
