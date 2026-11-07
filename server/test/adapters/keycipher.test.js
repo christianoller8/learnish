@@ -183,8 +183,7 @@ describe('createSecretCipher', () => {
   });
 
   it('is lazy: no self-test until something is sealed or the name is read', () => {
-    const execFileSync = vi.fn((file, args, options) => `${options.input.trim()}
-`);
+    const execFileSync = vi.fn((file, args, options) => `${options.input.trim()}\n`);
     const cipher = createSecretCipher({ platform: 'win32', env: {}, dataDir: dir, execFileSync });
     expect(cipher.forName('dpapi').name).toBe('dpapi');
     expect(execFileSync).not.toHaveBeenCalled();
@@ -199,8 +198,7 @@ describe('createSecretCipher', () => {
     const execFileSync = (file, args, options) => {
       calls.push(1);
       if (fail) throw new Error('slow powershell');
-      return `${options.input.trim()}
-`;
+      return `${options.input.trim()}\n`;
     };
     const cipher = createSecretCipher({ platform: 'win32', env: {}, dataDir: dir, execFileSync, warn: () => {} });
     expect(cipher.name).toBe('aes-gcm');
