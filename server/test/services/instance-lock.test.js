@@ -1,9 +1,9 @@
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, unlinkSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir, uptime } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { afterAll, describe, expect, it, vi } from 'vitest';
-import { STARTING_GRACE_MS, acquireInstanceLock, learnishAnswers } from '../../src/instance-lock.js';
+import { STARTING_GRACE_MS, acquireInstanceLock, inspectInstanceLock, learnishAnswers } from '../../src/instance-lock.js';
 import { safePort } from '../safe-port.js';
 import { removeTempDir } from '../support/temp-dir.js';
 
@@ -311,28 +311,29 @@ describe('acquireInstanceLock', () => {
       (await acquireInstanceLock(dir, { ...alive, readFile, ...noWait })).release();
     });
 
-    it('retries an unlink that antivirus holds (EPERM) a few times before taking over', async () => {
+    it('retries a rename that antivirus holds (EPERM) a few times before taking over', async () => {
       const dir = fresh();
       writeLock(dir, foreignLock());
       let failures = 2;
-      const unlink = vi.fn((file) => {
+      const rename = vi.fn((from, to) => {
         if (failures-- > 0) throw denied('EPERM');
-        unlinkSync(file);
+        renameSync(from, to);
       });
-      const lock = await acquireInstanceLock(dir, { ...alive, checkHealth: async () => false, unlink, ...noWait });
-      expect(unlink).toHaveBeenCalledTimes(3);
+      const lock = await acquireInstanceLock(dir, { ...alive, checkHealth: async () => false, rename, ...noWait });
+      expect(rename).toHaveBeenCalledTimes(3);
       expect(readLock(dir).pid).toBe(process.pid);
       lock.release();
     });
 
-    it('gives up as already running when the unlink keeps failing', async () => {
+    it('gives up as already running when the rename keeps failing', async () => {
       const dir = fresh();
       writeLock(dir, foreignLock());
-      const unlink = vi.fn(() => {
+      const rename = vi.fn(() => {
         throw denied('EBUSY');
       });
-      await expect(acquireInstanceLock(dir, { ...alive, checkHealth: async () => false, unlink, ...noWait })).rejects.toMatchObject({ code: 'LEARNISH_ALREADY_RUNNING' });
-      expect(unlink.mock.calls.length).toBeGreaterThan(1);
+      await expect(acquireInstanceLock(dir, { ...alive, checkHealth: async () => false, rename, ...noWait })).rejects.toMatchObject({ code: 'LEARNISH_ALREADY_RUNNING' });
+      expect(rename.mock.calls.length).toBeGreaterThan(1);
+      expect(readLock(dir).pid).toBe(OTHER_PID);
     });
   });
 
@@ -349,6 +350,154 @@ describe('acquireInstanceLock', () => {
       const error = await acquireInstanceLock(dir, { ...alive, ...noWait }).catch((e) => e);
       expect(error.code).toBe('LEARNISH_ALREADY_RUNNING');
       expect(error.port).toBeUndefined();
+    });
+  });
+
+  describe('atomic writes and rename-based takeover (W4)', () => {
+    const leftovers = (dir) => readdirSync(dir).filter((name) => name !== 'learnish.lock');
+
+    it('refresh replaces the lock with a rename of a temp file from the same folder and leaves nothing behind', async () => {
+      const dir = fresh();
+      const rename = vi.fn(renameSync);
+      const lock = await acquireInstanceLock(dir, { ...alive, port: 5317, rename });
+      lock.refresh();
+      expect(rename).toHaveBeenCalledTimes(1);
+      const [from, to] = rename.mock.calls[0];
+      expect(to).toBe(lockFile(dir));
+      expect(dirname(from)).toBe(dir);
+      expect(from).not.toBe(to);
+      expect(leftovers(dir)).toEqual([]);
+      expect(readLock(dir)).toMatchObject({ pid: process.pid, refreshedAt: expect.any(Number) });
+      lock.release();
+    });
+
+    it('never truncates the lock in place: the content is complete at the moment it is replaced', async () => {
+      const dir = fresh();
+      const seen = [];
+      const rename = vi.fn((from, to) => {
+        seen.push([JSON.parse(readFileSync(from, 'utf8')), readLock(dir)]); // the temp file is whole, the lock is still the old one
+        renameSync(from, to);
+      });
+      const lock = await acquireInstanceLock(dir, { ...alive, port: 5317, now: () => 5000, rename });
+      lock.setPort(6000);
+      expect(seen).toHaveLength(1);
+      expect(seen[0][0]).toMatchObject({ port: 6000, refreshedAt: 5000 });
+      expect(seen[0][1]).toEqual({ pid: process.pid, port: 5317, startedAt: 5000 });
+      lock.release();
+    });
+
+    it('warns once when a refresh cannot be written, cleans its temp file and keeps the lock as it was', async () => {
+      const dir = fresh();
+      const warn = vi.fn();
+      const rename = vi.fn(() => {
+        throw Object.assign(new Error('EPERM'), { code: 'EPERM' });
+      });
+      const lock = await acquireInstanceLock(dir, { ...alive, port: 5317, log: { warn }, rename });
+      lock.refresh();
+      lock.refresh();
+      expect(warn).toHaveBeenCalledTimes(1);
+      expect(warn.mock.calls[0][0]).toMatch(/learnish\.lock/);
+      expect(leftovers(dir)).toEqual([]);
+      expect(readLock(dir)).toMatchObject({ pid: process.pid, port: 5317 });
+      lock.release();
+      expect(existsSync(lockFile(dir))).toBe(false); // it still owns the lock it created
+    });
+
+    it('takes over a stale lock by renaming it to a unique name first, never by unlinking the lock path', async () => {
+      const dir = fresh();
+      writeLock(dir, foreignLock());
+      const rename = vi.fn(renameSync);
+      const unlink = vi.fn(unlinkSync);
+      const lock = await acquireInstanceLock(dir, { ...alive, checkHealth: async () => false, rename, unlink, ...noWait });
+      expect(rename).toHaveBeenCalledTimes(1);
+      const [from, to] = rename.mock.calls[0];
+      expect(from).toBe(lockFile(dir));
+      expect(dirname(to)).toBe(dir);
+      expect(to).not.toBe(from);
+      expect(unlink.mock.calls.map(([file]) => file)).not.toContain(lockFile(dir));
+      expect(leftovers(dir)).toEqual([]); // the renamed copy is removed
+      expect(readLock(dir).pid).toBe(process.pid);
+      lock.release();
+    });
+
+    it('puts back a fresh lock that appeared between the stale check and the rename, and reports already running', async () => {
+      const dir = fresh();
+      writeLock(dir, foreignLock());
+      const fresher = foreignLock({ pid: OTHER_PID + 1, startedAt: Date.now() });
+      let raced = false;
+      const rename = vi.fn((from, to) => {
+        if (!raced) {
+          raced = true;
+          writeLock(dir, fresher); // another process replaced the stale lock just before our rename
+        }
+        renameSync(from, to);
+      });
+      await expect(acquireInstanceLock(dir, { ...alive, checkHealth: async () => false, rename, ...noWait })).rejects.toMatchObject({ code: 'LEARNISH_ALREADY_RUNNING' });
+      expect(readLock(dir)).toEqual(fresher);
+      expect(leftovers(dir)).toEqual([]);
+    });
+  });
+
+  describe('inspectInstanceLock (W1)', () => {
+    const inspect = (dir, options = {}) => inspectInstanceLock(dir, { ...alive, checkHealth: async () => false, ...noWait, ...options });
+
+    it('is free when there is no lock', async () => {
+      expect(await inspect(fresh())).toEqual({ state: 'free' });
+    });
+
+    it('is stale for a dead pid and for our own pid', async () => {
+      const dir = fresh();
+      writeLock(dir, foreignLock());
+      expect(await inspect(dir, { isAlive: () => false })).toMatchObject({ state: 'stale' });
+      writeLock(dir, foreignLock({ pid: process.pid }));
+      expect(await inspect(dir)).toMatchObject({ state: 'stale' });
+    });
+
+    it('is starting while the holder refreshes inside the grace, with the port it wrote, and does not probe', async () => {
+      const dir = fresh();
+      const now = Date.now();
+      writeLock(dir, foreignLock({ port: 6123, startedAt: now - 10 * 60_000, refreshedAt: now - 5000 }));
+      const checkHealth = vi.fn(async () => false);
+      expect(await inspect(dir, { checkHealth, uptimeSeconds: () => 30 * 24 * 3600 })).toEqual({ state: 'starting', port: 6123 });
+      expect(checkHealth).not.toHaveBeenCalled();
+    });
+
+    it('is alive when a holder past its grace answers health, and stale when it does not', async () => {
+      const dir = fresh();
+      writeLock(dir, foreignLock({ port: 6123 }));
+      expect(await inspect(dir, { checkHealth: async () => true })).toEqual({ state: 'alive', port: 6123 });
+      const checkHealth = vi.fn(async () => false);
+      expect(await inspect(dir, { checkHealth })).toMatchObject({ state: 'stale' });
+      expect(checkHealth).toHaveBeenCalledTimes(3);
+    });
+
+    it('is unreadable when the file cannot be read, without retrying', async () => {
+      const dir = fresh();
+      writeLock(dir, foreignLock());
+      const readFile = vi.fn(() => {
+        throw Object.assign(new Error('EPERM'), { code: 'EPERM' });
+      });
+      expect(await inspect(dir, { readFile })).toEqual({ state: 'unreadable' });
+      expect(readFile).toHaveBeenCalledTimes(1);
+    });
+
+    it('is starting for a lock that is being written (empty and brand new) and stale once an empty or garbage file is old', async () => {
+      const dir = fresh();
+      writeLock(dir, '');
+      expect(await inspect(dir)).toMatchObject({ state: 'starting' });
+      expect(await inspect(dir, { now: () => Date.now() + 3_600_000 })).toMatchObject({ state: 'stale' });
+      writeLock(dir, 'garbage');
+      expect(await inspect(dir, { now: () => Date.now() + 3_600_000 })).toMatchObject({ state: 'stale' });
+    });
+
+    it('changes nothing on disk', async () => {
+      const dir = fresh();
+      writeLock(dir, foreignLock());
+      const before = readFileSync(lockFile(dir), 'utf8');
+      await inspect(dir, { isAlive: () => false });
+      await inspect(dir);
+      expect(readFileSync(lockFile(dir), 'utf8')).toBe(before);
+      expect(readdirSync(dir)).toEqual(['learnish.lock']);
     });
   });
 
