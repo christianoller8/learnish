@@ -162,7 +162,7 @@ El peor día posible, con todos los topes agotados y las reparaciones de generac
 | Recordatorio | Solo funciona con Learnish abierto; Windows puede silenciar las notificaciones. |
 | Otro puerto | Con `LEARNISH_PORT` el origen cambia, y los ajustes locales del navegador (menú plegado, avisos vistos) no se trasladan. |
 | Sin service worker | La app instalada necesita el servidor local en marcha. |
-| Bloqueo de instancia (`data/learnish.lock`) | Evita que un doble clic arranque dos veces. En un caso muy raro el mensaje no es exacto: si el antivirus retiene un bloqueo antiguo y no deja tomarlo, el lanzador puede decir que LEARNISH lleva más de 10 minutos arrancando en otra ventana. Si ves ese mensaje y no tienes ninguna ventana de LEARNISH abierta, borra `data\learnish.lock` y vuelve a abrir. |
+| Bloqueo de instancia (`data/learnish.lock`) | Evita que un doble clic arranque dos veces. Si algún mensaje te pide borrar `data\learnish.lock`, hazlo solo cuando no haya ninguna ventana de LEARNISH abierta. |
 
 ### Pruebas manuales pendientes
 
