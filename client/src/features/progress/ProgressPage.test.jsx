@@ -115,6 +115,19 @@ describe('ProgressPage', () => {
     expect(live.textContent).toBe('');
   });
 
+  it('does not announce a stripe when the strip is focused by a pointer click, and resets on blur', async () => {
+    renderWithApp(<ProgressPage />, { api: makeApi(), route: '/progress' });
+    const strip = await screen.findByRole('application', { name: /^Tira de 3 respuestas/ });
+    const live = strip.parentElement.parentElement.querySelector('[aria-live="polite"]');
+    await userEvent.click(strip);
+    expect(strip).toHaveFocus();
+    expect(live.textContent).toBe('');
+    await userEvent.keyboard('{ArrowLeft}');
+    expect(live.textContent).not.toBe('');
+    await userEvent.tab();
+    expect(live.textContent).toBe('');
+  });
+
   it('shows the readiness card with its status, the label of estimate and the weakest component', async () => {
     renderWithApp(<ProgressPage />, { api: makeApi(), route: '/progress' });
     expect(await screen.findByText('Estás cerca')).toBeInTheDocument();

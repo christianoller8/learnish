@@ -33,6 +33,7 @@ export function AnswerStrip({ items, component, onComponent }) {
   const [announce, setAnnounce] = useState(false); // the live region speaks on keyboard navigation only, not on every hover
   const [table, setTable] = useState(false);
   const stripRef = useRef(null);
+  const pointerRef = useRef(false); // a pointer press focuses the strip: that is not keyboard navigation
   const tableId = useId();
   const tooltip = active != null && bars[active] ? answerStripTooltip(bars[active].item) : '';
 
@@ -97,8 +98,19 @@ export function AnswerStrip({ items, component, onComponent }) {
               tabIndex={0}
               aria-label={`Tira de ${plural(bars.length, 'respuesta', 'respuestas')} en primer intento. Usa las flechas para recorrerla.`}
               onKeyDown={onKeyDown}
-              onFocus={() => active == null && keyboardShow(bars.length - 1, stripRef.current?.lastElementChild)}
-              onBlur={() => show(null, null)}
+              onPointerDown={() => {
+                pointerRef.current = true;
+              }}
+              onFocus={() => {
+                const byPointer = pointerRef.current;
+                pointerRef.current = false;
+                if (!byPointer && active == null) keyboardShow(bars.length - 1, stripRef.current?.lastElementChild);
+              }}
+              onBlur={() => {
+                pointerRef.current = false;
+                setAnnounce(false);
+                show(null, null);
+              }}
             >
               {bars.map((b, i) => (
                 <Stripe key={b.id} bar={b} index={i} on={active === i} onEnter={hover} />

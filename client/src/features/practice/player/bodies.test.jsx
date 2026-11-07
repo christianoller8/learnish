@@ -144,16 +144,20 @@ describe('Part 5 evidence', () => {
     const realStyle = window.getComputedStyle.bind(window);
     vi.spyOn(window, 'getComputedStyle').mockImplementation((node) => (node.dataset?.column ? { overflowY: 'auto' } : realStyle(node)));
     Element.prototype.scrollTo = scrollTo;
-    const { container } = render(
-      <div data-column="1">
-        <TaskBody ctx={ctxFor(task, { results, current: 0 })} />
-      </div>,
-    );
-    expect(container.querySelector('mark')).not.toBeNull();
-    expect(scrollTo).toHaveBeenCalled();
-    expect(intoView).not.toHaveBeenCalled();
-    delete Element.prototype.scrollTo;
-    vi.restoreAllMocks();
+    try {
+      const { container } = render(
+        <div data-column="1">
+          <TaskBody ctx={ctxFor(task, { results, current: 0 })} />
+        </div>,
+      );
+      expect(container.querySelector('mark')).not.toBeNull();
+      expect(scrollTo).toHaveBeenCalled();
+      expect(intoView).not.toHaveBeenCalled();
+    } finally {
+      // A failing assertion must not leak the patched prototype or the spies into the next test.
+      delete Element.prototype.scrollTo;
+      vi.restoreAllMocks();
+    }
   });
 
   it('moves the page the minimum when there is no scrolling column (narrow layout)', () => {

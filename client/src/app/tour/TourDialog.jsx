@@ -10,6 +10,10 @@ const PADDING = 6;
 const CARD_WIDTH = 340;
 const LATE_TARGETS_MS = [350, 900];
 
+// The focus fallback after closing outlives the dialog on purpose (the toast that opened the tour leaves later), so
+// it is tracked here and cancelled when another tour mounts: it must never pull focus away from it.
+let focusFallbackTimer = 0;
+
 const isVisible = (element) => {
   const rect = element.getBoundingClientRect();
   return rect.width > 0 && rect.height > 0;
@@ -78,6 +82,7 @@ export function TourDialog({ onClose, isElementVisible = isVisible }) {
   useLayoutEffect(() => {
     const dialog = dialogRef.current;
     const opener = document.activeElement;
+    clearTimeout(focusFallbackTimer);
     dialog.showModal();
     // The browser focuses the first control ("Saltar visita"); the safe, forward action gets it instead.
     nextRef.current?.focus();
@@ -91,7 +96,7 @@ export function TourDialog({ onClose, isElementVisible = isVisible }) {
         if (gone && lost) document.getElementById('main-content')?.focus();
       };
       toMain();
-      setTimeout(toMain, 400); // the toast leaves after its exit animation, possibly after the tour closed
+      focusFallbackTimer = setTimeout(toMain, 400); // the toast leaves after its exit animation, possibly after the tour closed
     };
   }, []);
 
@@ -123,7 +128,7 @@ export function TourDialog({ onClose, isElementVisible = isVisible }) {
   }, [steps.length, tick, onClose]);
 
   const go = (delta) => {
-    if (delta > 0 && !settled) {
+    if (delta > 0 && !settled && !position.isLast) {
       queuedRef.current = true;
       setAdvanceQueued(true);
       return;
@@ -177,11 +182,12 @@ export function TourDialog({ onClose, isElementVisible = isVisible }) {
         style={{ width: cardWidth, transform: `translate(${place.x}px, ${place.y}px)` }}
       >
         <div className={styles.inner}>
-          {/* The whole step is announced politely, so a screen-reader user hears the new title and text, not only the counter. */}
+          {/* The counter sits outside the live region: a late lookup that only changes the total must not re-read the step. */}
+          <p className={`t-small ${styles.counter}`}>
+            {position.number} de {position.total}
+          </p>
+          {/* The title and text are announced politely when the step changes. */}
           <div className={styles.step} aria-live="polite" aria-atomic="true">
-            <p className={`t-small ${styles.counter}`}>
-              {position.number} de {position.total}
-            </p>
             <h2 id={titleId} className="t-h3">
               {step?.title ?? 'Visita guiada'}
             </h2>
@@ -197,7 +203,7 @@ export function TourDialog({ onClose, isElementVisible = isVisible }) {
             <Button variant="secondary" size="sm" onClick={() => go(-1)} disabled={position.isFirst || advanceQueued}>
               Anterior
             </Button>
-            <Button ref={nextRef} variant="primary" size="sm" data-autofocus onClick={position.isLast && settled ? finish : () => go(1)}>
+            <Button ref={nextRef} variant="primary" size="sm" data-autofocus onClick={position.isLast ? finish : () => go(1)} aria-busy={advanceQueued || undefined} className={advanceQueued ? styles.pending : undefined}>
               {position.isLast ? 'Terminar' : 'Siguiente'}
             </Button>
           </div>
