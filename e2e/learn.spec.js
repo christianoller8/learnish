@@ -274,18 +274,23 @@ test.describe('v2.1 learning flows', () => {
 
     test.describe('speech consent dialog with a fake SpeechRecognition', () => {
       const profileSpeechConsent = async (request) => (await (await request.get('/api/profile')).json()).speechConsent;
-      // A recognition double that counts how many times the browser was asked to listen.
+      // A recognition double that counts how many times the browser was asked to listen and to stop.
+      const isRecordingUpload = (response) => response.url().includes('/api/speaking/recordings') && response.request().method() === 'POST';
       const installFakeRecognition = (page) =>
         page.addInitScript(() => {
           window.__recognitionStarts = 0;
+          window.__recognitionStops = 0;
           class FakeRecognition {
             start() {
               window.__recognitionStarts += 1;
             }
             stop() {
+              window.__recognitionStops += 1;
               setTimeout(() => this.onend?.(), 0);
             }
-            abort() {}
+            abort() {
+              window.__recognitionStops += 1;
+            }
           }
           window.SpeechRecognition = FakeRecognition;
           window.webkitSpeechRecognition = FakeRecognition;
@@ -299,7 +304,7 @@ test.describe('v2.1 learning flows', () => {
         await request.patch('/api/profile', { headers: API_HEADERS, data: { speechConsent: false } });
       });
 
-      test('"Ahora no" keeps the recognition off and saves nothing', { tag: ['@v21', '@e2e', '@speaking', '@R19'] }, async ({ page, request }) => {
+      test('"Ahora no" keeps the recognition off and does not store speechConsent', { tag: ['@v21', '@e2e', '@speaking', '@R19'] }, async ({ page, request }) => {
         await installFakeRecognition(page);
         const app = new AppPage(page);
         await app.goto('/speaking/task/speaking-p2-001');
@@ -312,8 +317,10 @@ test.describe('v2.1 learning flows', () => {
 
         await page.getByRole('button', { name: 'Empezar a grabar' }).click();
         await expect(page.getByText('Grabando…')).toBeVisible();
+        const upload = page.waitForResponse(isRecordingUpload);
         await page.getByRole('button', { name: 'Parar' }).click();
         await expect(page.getByText('Toma terminada')).toBeVisible();
+        expect((await upload).ok()).toBeTruthy(); // nothing may still be in flight when the test ends
         expect(await page.evaluate(() => window.__recognitionStarts)).toBe(0);
         expect(await profileSpeechConsent(request)).toBe(false);
       });
@@ -330,7 +337,11 @@ test.describe('v2.1 learning flows', () => {
         await page.getByRole('button', { name: 'Empezar a grabar' }).click();
         await expect(page.getByText('Grabando…')).toBeVisible();
         await expect.poll(() => page.evaluate(() => window.__recognitionStarts)).toBeGreaterThan(0);
+        const upload = page.waitForResponse(isRecordingUpload);
         await page.getByRole('button', { name: 'Parar' }).click();
+        await expect(page.getByText('Toma terminada')).toBeVisible();
+        expect((await upload).ok()).toBeTruthy(); // nothing may still be in flight when the test ends
+        expect(await page.evaluate(() => window.__recognitionStops)).toBeGreaterThan(0);
       });
     });
   });
