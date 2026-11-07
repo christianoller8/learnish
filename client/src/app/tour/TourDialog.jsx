@@ -77,11 +77,21 @@ export function TourDialog({ onClose, isElementVisible = isVisible }) {
 
   useLayoutEffect(() => {
     const dialog = dialogRef.current;
+    const opener = document.activeElement;
     dialog.showModal();
     // The browser focuses the first control ("Saltar visita"); the safe, forward action gets it instead.
     nextRef.current?.focus();
     return () => {
       if (dialog.open) dialog.close();
+      // `close()` returns focus to the opener; when that is gone (the toast's "Ver" button), land on <main>.
+      const toMain = () => {
+        const gone = !opener?.isConnected || opener === document.body;
+        const active = document.activeElement;
+        const lost = !active || active === document.body || dialog.contains(active);
+        if (gone && lost) document.getElementById('main-content')?.focus();
+      };
+      toMain();
+      setTimeout(toMain, 400); // the toast leaves after its exit animation, possibly after the tour closed
     };
   }, []);
 
@@ -121,7 +131,12 @@ export function TourDialog({ onClose, isElementVisible = isVisible }) {
     const next = steps[position.index + delta];
     if (next) setCurrentId(next.id);
   };
-  const finish = () => onClose(true);
+  const finishedRef = useRef(false);
+  const finish = () => {
+    if (finishedRef.current) return; // Esc fires both `cancel` and `keydown`: save `tourDone` once
+    finishedRef.current = true;
+    onClose(true);
+  };
 
   const cardWidth = Math.min(CARD_WIDTH, viewport.width - 32);
   const place = placeCard(box, { width: cardWidth, height: cardHeight }, viewport);
@@ -162,15 +177,18 @@ export function TourDialog({ onClose, isElementVisible = isVisible }) {
         style={{ width: cardWidth, transform: `translate(${place.x}px, ${place.y}px)` }}
       >
         <div className={styles.inner}>
-          <p className={`t-small ${styles.counter}`} aria-live="polite">
-            {position.number} de {position.total}
-          </p>
-          <h2 id={titleId} className="t-h3">
-            {step?.title ?? 'Visita guiada'}
-          </h2>
-          <p id={textId} className={styles.text}>
-            {step?.text}
-          </p>
+          {/* The whole step is announced politely, so a screen-reader user hears the new title and text, not only the counter. */}
+          <div className={styles.step} aria-live="polite" aria-atomic="true">
+            <p className={`t-small ${styles.counter}`}>
+              {position.number} de {position.total}
+            </p>
+            <h2 id={titleId} className="t-h3">
+              {step?.title ?? 'Visita guiada'}
+            </h2>
+            <p id={textId} className={styles.text}>
+              {step?.text}
+            </p>
+          </div>
           <div className={styles.actions}>
             <Button variant="ghost" size="sm" onClick={finish}>
               Saltar visita
