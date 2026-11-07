@@ -10,6 +10,7 @@ import { useApi } from '../../lib/api/ApiProvider.jsx';
 import { errorMessage } from '../../lib/api/errors.js';
 import { qk } from '../../lib/query/keys.js';
 import { useQueryParams } from '../../lib/router/useQueryParams.js';
+import { correctionNotice } from '../../lib/search/search.js';
 import { formatStickerNumber } from '../../lib/utils/format.js';
 import { plural } from '../../lib/utils/plural.js';
 import { useDebouncedValue } from '../../lib/utils/useDebouncedValue.js';
@@ -74,6 +75,11 @@ export default function SearchPage() {
           <EmptyState icon="search" title={`Sin resultados para «${q.trim()}»`} text="Prueba con un tema de gramática o un número de cromo, como #012." />
         ) : data ? (
           <>
+            {correctionNotice(q, data.correctedQuery) ? (
+              <p className={styles.notice} role="status">
+                {correctionNotice(q, data.correctedQuery)}
+              </p>
+            ) : null}
             <p className={styles.count}>{plural(data.total, 'resultado', 'resultados')}</p>
             {data.groups.map((group) => (
               <section key={group.kind} className={styles.group} aria-label={group.labelEs}>

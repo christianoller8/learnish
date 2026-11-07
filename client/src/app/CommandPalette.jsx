@@ -6,7 +6,7 @@ import { Skeleton } from '../design/ui/Feedback.jsx';
 import { useApi } from '../lib/api/ApiProvider.jsx';
 import { qk } from '../lib/query/keys.js';
 import { buildHref, navigate } from '../lib/router/hashLocation.js';
-import { filterGoTo, findSticker, flattenGroups, parseStickerQuery, routeForSticker, splitHighlights } from '../lib/search/search.js';
+import { correctionNotice, filterGoTo, findSticker, flattenGroups, parseStickerQuery, routeForSticker, splitHighlights } from '../lib/search/search.js';
 import { cx } from '../lib/utils/cx.js';
 import { formatStickerNumber } from '../lib/utils/format.js';
 import { useDebouncedValue } from '../lib/utils/useDebouncedValue.js';
@@ -98,6 +98,7 @@ function PaletteDialog({ onClose }) {
   const flat = useMemo(() => flattenGroups(groups), [groups]);
   const active = Math.min(activeIndex, Math.max(0, flat.length - 1));
   const total = remote.data?.query === query ? remote.data.total : 0;
+  const notice = remote.data?.query === query && stickerQuery === null ? correctionNotice(input, remote.data.correctedQuery) : null;
   const hasQuery = input.trim().length >= 2;
   const noResults = hasQuery && !pending && flat.length === 0;
 
@@ -168,6 +169,11 @@ function PaletteDialog({ onClose }) {
                 <Skeleton key={i} height={40} />
               ))}
             </div>
+          ) : null}
+          {notice ? (
+            <p className={styles.notice} role="status">
+              {notice}
+            </p>
           ) : null}
           {flat.map((item, index) => {
             const header = index === 0 || flat[index - 1].group !== item.group ? groups.find((g) => g.key === item.group)?.label : null;

@@ -13,6 +13,7 @@ import { useAiSettings } from '../../lib/query/hooks.js';
 import { qk } from '../../lib/query/keys.js';
 import { soundEngine } from '../../lib/sound/instance.js';
 import { isReducedMotion } from '../../lib/theme/preferences.js';
+import { startGuidedTour } from '../../lib/tour/launch.js';
 import { toast } from '../../lib/toast/store.js';
 import { dayKey, addDays, formatLongDate, isValidDayKey } from '../../lib/utils/dates.js';
 import { formatNumber } from '../../lib/utils/format.js';
@@ -449,6 +450,19 @@ export function AiSection({ profile }) {
         onConfirm={() => remove.mutate()}
         onCancel={() => setConfirmRemove(false)}
       />
+    </Section>
+  );
+}
+
+/** Replays the guided tour (R20), even when it was already done. */
+export function TourSection() {
+  return (
+    <Section id="settings-tour" title="Visita guiada" lead="Un repaso de 30 segundos por las secciones de Learnish.">
+      <div>
+        <Button variant="secondary" icon="sparkles" onClick={startGuidedTour}>
+          Repetir la visita guiada
+        </Button>
+      </div>
     </Section>
   );
 }

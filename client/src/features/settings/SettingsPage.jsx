@@ -3,7 +3,7 @@ import { Button } from '../../design/ui/Button.jsx';
 import { useProfile } from '../../lib/query/hooks.js';
 import { errorMessage } from '../../lib/api/errors.js';
 import { useSkeletonGate } from '../../lib/utils/useSkeletonGate.js';
-import { AboutSection, AiSection, AppearanceSection, ListeningSection, ProfileSection, ShortcutsSection } from './SettingsSections.jsx';
+import { AboutSection, AiSection, AppearanceSection, ListeningSection, ProfileSection, ShortcutsSection, TourSection } from './SettingsSections.jsx';
 import { ReminderSection } from './ReminderSection.jsx';
 import styles from './SettingsPage.module.css';
 
@@ -36,6 +36,7 @@ export default function SettingsPage() {
           <ReminderSection profile={profile.data} />
           <ListeningSection />
           <AiSection profile={profile.data} />
+          <TourSection />
           <ShortcutsSection />
           <AboutSection />
         </>

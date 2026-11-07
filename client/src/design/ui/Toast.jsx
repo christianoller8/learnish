@@ -53,6 +53,18 @@ function ToastItem({ toast: item }) {
           {item.action.label}
         </Button>
       ) : null}
+      {item.secondaryAction ? (
+        <Button
+          size="sm"
+          variant="ghost"
+          onClick={() => {
+            item.secondaryAction.onClick();
+            toastStore.dismiss(item.id);
+          }}
+        >
+          {item.secondaryAction.label}
+        </Button>
+      ) : null}
       <Button size="sm" variant="ghost" icon="x" label="Cerrar aviso" className={styles.close} onClick={() => toastStore.dismiss(item.id)} />
     </div>
   );

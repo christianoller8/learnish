@@ -13,6 +13,7 @@ export const TOAST_MAX = 4;
  * @property {string} title
  * @property {string} [body]
  * @property {{ label: string, onClick: () => void }} [action]  e.g. "Reintentar"
+ * @property {{ label: string, onClick: () => void }} [secondaryAction]  quieter second button, e.g. "Ahora no"
  * @property {number|null} [duration]  ms visible; null = sticky. Default 4200
  * @property {string} [key]  a toast with the same key replaces the previous one
  * @property {any} [leading]  custom leading node (React element) instead of the kind icon

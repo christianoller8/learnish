@@ -17,6 +17,7 @@ import { PaletteContext, isEditable } from './palette.js';
 import { shouldHandleRailShortcut } from './railShortcut.js';
 import { useReducedMotion } from './ThemeProvider.jsx';
 import { ReminderBanner } from './ReminderBanner.jsx';
+import { TourHost } from './tour/TourHost.jsx';
 import { useFreezeNotice } from './useFreezeNotice.js';
 import styles from './AppShell.module.css';
 
@@ -157,6 +158,7 @@ export function AppShell({ layout = 'default', title, palette, children }) {
       <ToastRegion />
       {palette}
       <ShortcutsDialog open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />
+      <TourHost layout={layout} />
     </PaletteContext.Provider>
   );
 }

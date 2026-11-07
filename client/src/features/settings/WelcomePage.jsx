@@ -9,6 +9,7 @@ import { errorMessage } from '../../lib/api/errors.js';
 import { useProfile } from '../../lib/query/hooks.js';
 import { qk } from '../../lib/query/keys.js';
 import { navigate } from '../../lib/router/hashLocation.js';
+import { markNoveltyShown, markTourPending } from '../../lib/tour/store.js';
 import { addDays, dayKey, isValidDayKey } from '../../lib/utils/dates.js';
 import { useUpdateProfile } from './useUpdateProfile.js';
 import styles from './WelcomePage.module.css';
@@ -43,7 +44,14 @@ export default function WelcomePage() {
   const finish = () => {
     const patch = { name: currentName.trim(), dailyGoalXp: Number(goal), onboardingDone: true };
     if (isValidDayKey(currentDate) && currentDate > today) patch.examDate = currentDate;
-    update.mutate(patch, { onSuccess: () => navigate('/', { replace: true }) });
+    update.mutate(patch, {
+      onSuccess: () => {
+        // The tour starts by itself only from here (the shell picks the flag up once Home is back).
+        markTourPending();
+        markNoveltyShown();
+        navigate('/', { replace: true });
+      },
+    });
   };
 
   const nextFromDate = () => {

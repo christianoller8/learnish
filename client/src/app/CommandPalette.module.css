@@ -119,6 +119,15 @@
 .empty b {
   color: var(--color-text);
 }
+.notice {
+  margin: 0;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--color-text-2);
+  background: var(--color-surface-2);
+  border-radius: var(--radius-sm);
+}
 .foot {
   display: flex;
   gap: 16px;

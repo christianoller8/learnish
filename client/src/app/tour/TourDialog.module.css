@@ -1,0 +1,95 @@
+/* The tour covers the whole screen. Everything inside moves with transform / clip-path over 220 ms (--dur-base,
+   --ease-out); with reduced motion nothing animates. The native ::backdrop is transparent: the scrim draws it. */
+.root {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  overflow: hidden;
+}
+.root::backdrop {
+  background: transparent;
+}
+.scrim {
+  position: fixed;
+  inset: 0;
+  background: rgb(8 10 30 / 0.66);
+  transition: clip-path var(--dur-base) var(--ease-out);
+  animation: scrim-in var(--dur-base) ease both;
+}
+.ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  border-radius: var(--radius-md);
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 4px rgb(255 255 255 / 0.18);
+  pointer-events: none;
+  transition: transform var(--dur-base) var(--ease-out), width var(--dur-base) var(--ease-out), height var(--dur-base) var(--ease-out);
+}
+.card {
+  position: fixed;
+  left: 0;
+  top: 0;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-modal);
+  animation: card-in var(--dur-base) var(--ease-out) both;
+}
+.counter {
+  color: var(--color-text-3);
+  font-variant-numeric: tabular-nums;
+}
+.text {
+  color: var(--color-text-2);
+  font-size: 15px;
+  line-height: 22px;
+  margin: 0 0 var(--space-3);
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.spacer {
+  flex: 1;
+}
+@keyframes scrim-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+:global(.rm) .scrim,
+:global(.rm) .ring,
+:global(.rm) .card {
+  transition: none;
+}
+:global(.rm) .scrim,
+:global(.rm) .inner {
+  animation: none;
+}
+@media (max-width: 420px) {
+  .actions {
+    flex-wrap: wrap;
+  }
+}
