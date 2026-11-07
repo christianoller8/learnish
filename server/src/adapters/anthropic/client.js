@@ -2,18 +2,22 @@
 // Each method builds one request with the exact parameters its feature needs and maps every outcome to an AiError.
 import Ajv from 'ajv';
 import { AI_EFFORT, AI_MODELS, AI_TIMEOUTS_MS } from '../../config.js';
+import { toGenerationSchema } from '../../content-schema/generation.js';
 import { AiError as DefaultAiError } from '../errors.js';
 import { EXPLAIN_SYSTEM_PROMPT, buildExplainMessage } from './explain-prompt.js';
+import { GENERATE_SYSTEM_PROMPT, buildGenerateMessage } from './generate-prompt.js';
 import { AI_MESSAGES_ES, classifySdkError } from './map-error.js';
 import { buildUserMessage, SYSTEM_PROMPT } from './prompt.js';
 import { EXPLAIN_SCHEMA, FEEDBACK_SCHEMA } from './schema.js';
 
 const FALLBACK_BETA = 'server-side-fallback-2026-07-01';
-const MAX_TOKENS = { writing: 16000, explain: 4000 };
+const MAX_TOKENS = { writing: 16000, explain: 4000, generate: 32000 };
 
 const ajv = new Ajv({ allErrors: false, strict: true });
 const validateFeedback = ajv.compile(FEEDBACK_SCHEMA);
 const validateExplanation = ajv.compile(EXPLAIN_SCHEMA);
+/** The content validator judges a generated draft; the adapter only needs a JSON object. */
+const isPlainObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
 
 /** System prompt as a cached block: the prefix is identical on every call, so later calls read it from the cache. */
 const cachedSystem = (text) => [{ type: 'text', text, cache_control: { type: 'ephemeral' } }];
@@ -36,7 +40,7 @@ async function defaultCreateSdkClient({ apiKey, timeoutMs }) {
  * @returns {import('../../ports/ai.js').AiFeedbackClient}
  */
 export function createAnthropicClient({ models = AI_MODELS, timeouts = AI_TIMEOUTS_MS, effort = AI_EFFORT, createSdkClient = defaultCreateSdkClient, AiError = DefaultAiError } = {}) {
-  // The prompts and requests of the generation and Speaking features arrive with their own work units.
+  // The Speaking review arrives with its own work unit.
   const notYet = async () => {
     throw new AiError('AI_UNAVAILABLE', { message: 'Esta función de IA todavía no está disponible.' });
   };
@@ -49,6 +53,19 @@ export function createAnthropicClient({ models = AI_MODELS, timeouts = AI_TIMEOU
 
   /** Streams a request and returns the final message. */
   const ask = (sdk, params) => sdk.messages.stream(params).finalMessage();
+
+  /**
+   * Opus requests ask for the server-side fallback. An account without access to that beta answers 400: try once
+   * more without it, unless the 400 is about the balance (retrying would not help).
+   */
+  async function askWithFallback(sdk, base) {
+    try {
+      return await sdk.beta.messages.stream({ ...base, betas: [FALLBACK_BETA], fallbacks: 'default' }).finalMessage();
+    } catch (error) {
+      if (error?.status !== 400 || classifySdkError(error).code === 'AI_BILLING') throw error;
+      return sdk.beta.messages.stream(base).finalMessage();
+    }
+  }
 
   /**
    * Refusal, truncation, missing or invalid JSON all become an AiError; returns the parsed object.
@@ -98,14 +115,7 @@ export function createAnthropicClient({ models = AI_MODELS, timeouts = AI_TIMEOU
       };
       let message;
       try {
-        try {
-          message = await sdk.beta.messages.stream({ ...base, betas: [FALLBACK_BETA], fallbacks: 'default' }).finalMessage();
-        } catch (error) {
-          // An account without access to the fallback beta answers 400: try once more without it,
-          // unless the 400 is about the balance (retrying would not help).
-          if (error?.status !== 400 || classifySdkError(error).code === 'AI_BILLING') throw error;
-          message = await sdk.beta.messages.stream(base).finalMessage();
-        }
+        message = await askWithFallback(sdk, base);
       } catch (error) {
         throw fail(error);
       }
@@ -131,7 +141,20 @@ export function createAnthropicClient({ models = AI_MODELS, timeouts = AI_TIMEOU
         return { explanation: readJson(message, validateExplanation), model: message.model ?? models.explain, usage: usageOf(message) };
       });
     },
-    generateTask: notYet,
+    /** R18. Opus, with the server-side fallback; the schema is the content schema of the type. */
+    async generateTask(input, apiKey) {
+      const schema = toGenerationSchema(input.type);
+      return withSdk(apiKey, timeouts.generate, async (sdk) => {
+        const message = await askWithFallback(sdk, {
+          model: models.generate,
+          max_tokens: MAX_TOKENS.generate,
+          system: cachedSystem(GENERATE_SYSTEM_PROMPT),
+          messages: [{ role: 'user', content: buildGenerateMessage(input) }],
+          output_config: { effort: effort.generate, format: { type: 'json_schema', schema } },
+        });
+        return { draft: readJson(message, isPlainObject), model: message.model ?? models.generate, usage: usageOf(message) };
+      });
+    },
     reviewSpeaking: notYet,
 
     /**

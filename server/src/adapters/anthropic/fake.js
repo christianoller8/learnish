@@ -1,7 +1,11 @@
 // Simulated Claude client for end-to-end tests (`LEARNISH_AI_FAKE=1`, MEJORAS §2.7): it never reaches the network.
-// Every feature answers with a fixed, valid output and plausible token usage; Speaking and generation arrive later.
+// Every feature answers with a fixed, valid output and plausible token usage; Speaking arrives later.
 import { AI_MODELS } from '../../config.js';
+import { GENERATION_TYPES } from '../../content-schema/generation.js';
 import { AiError as DefaultAiError } from '../errors.js';
+import { sampleDraft } from './fake-drafts.js';
+
+export { sampleDraft } from './fake-drafts.js';
 
 /** Sample Writing feedback; it satisfies FEEDBACK_SCHEMA. */
 export const SAMPLE_FEEDBACK = Object.freeze({
@@ -43,7 +47,10 @@ export function createFakeAnthropicClient({ AiError = DefaultAiError } = {}) {
     async explainMistake() {
       return { explanation: structuredClone(SAMPLE_EXPLANATION), model: AI_MODELS.explain, usage: { inputTokens: 1200, outputTokens: 600, cacheReadTokens: 0, cacheWriteTokens: 0 } };
     },
-    generateTask: unavailable,
+    async generateTask(input) {
+      if (!GENERATION_TYPES.includes(input?.type)) throw new AiError('AI_UNAVAILABLE', { message: 'La IA simulada no sabe generar este tipo de ejercicio.' });
+      return { draft: sampleDraft(input.type), model: AI_MODELS.generate, usage: { inputTokens: 3000, outputTokens: 7000, cacheReadTokens: 0, cacheWriteTokens: 0 } };
+    },
     reviewSpeaking: unavailable,
     async testKey() {
       return { ok: true, unavailableModels: [] };

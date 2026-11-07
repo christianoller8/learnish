@@ -6,8 +6,9 @@ import { createAnthropicClient } from '../../src/adapters/anthropic/index.js';
 import { createFakeAnthropicClient, SAMPLE_FEEDBACK } from '../../src/adapters/anthropic/fake.js';
 import { EXPLAIN_SCHEMA, FEEDBACK_SCHEMA } from '../../src/adapters/anthropic/schema.js';
 import { AiError } from '../../src/adapters/errors.js';
+import { GENERATION_TYPES, toGenerationSchema } from '../../src/content-schema/generation.js';
+import { KEY, createFakeSdk, sdkError } from './anthropic-fake-sdk.js';
 
-const KEY = 'sk-ant-test-0000';
 
 describe('createAnthropicClient: v2.1 signature', () => {
   it('exposes every method of the AI port', () => {
@@ -41,7 +42,6 @@ describe('createAnthropicClient: v2.1 signature', () => {
   });
 
   it.each([
-    ['generateTask', { type: 'rue.p2' }],
     ['reviewSpeaking', { part: 1 }],
   ])('%s is a stub that answers AI_UNAVAILABLE without calling Claude', async (method, input) => {
     const createSdkClient = vi.fn();
@@ -57,8 +57,10 @@ describe('createAnthropicClient: v2.1 signature', () => {
         this.code = code;
       }
     }
-    const client = createAnthropicClient({ AiError: Mine });
-    await expect(client.generateTask({}, KEY)).rejects.toBeInstanceOf(Mine);
+    const fake = createFakeSdk();
+    fake.queue(sdkError(401));
+    const client = createAnthropicClient({ AiError: Mine, createSdkClient: fake.createSdkClient });
+    await expect(client.explainMistake({ taskType: 'rue.p2', context: {}, question: { n: 1 }, responseText: '', correctAnswers: [], explanationEs: 'x', instructions: '' }, KEY)).rejects.toBeInstanceOf(Mine);
   });
 });
 
@@ -91,9 +93,19 @@ describe('createFakeAnthropicClient (LEARNISH_AI_FAKE=1)', () => {
     expect(new Ajv({ strict: true }).validate(EXPLAIN_SCHEMA, result.explanation)).toBe(true);
   });
 
+  it('returns a valid draft for every type it can generate, and refuses the others', async () => {
+    const client = createFakeAnthropicClient({ AiError });
+    for (const type of GENERATION_TYPES) {
+      const result = await client.generateTask({ type }, '');
+      expect(result.model).toBe(AI_MODELS.generate);
+      expect(new Ajv({ strict: true }).validate(toGenerationSchema(type), result.draft), type).toBe(true);
+    }
+    await expect(client.generateTask({ type: 'rue.p6' }, '')).rejects.toMatchObject({ code: 'AI_UNAVAILABLE' });
+  });
+
   it('answers AI_UNAVAILABLE for the features that are not ready', async () => {
     const client = createFakeAnthropicClient({ AiError });
-    for (const method of ['generateTask', 'reviewSpeaking']) {
+    for (const method of ['reviewSpeaking']) {
       await expect(client[method]({}, KEY), method).rejects.toMatchObject({ name: 'AiError', code: 'AI_UNAVAILABLE' });
     }
   });

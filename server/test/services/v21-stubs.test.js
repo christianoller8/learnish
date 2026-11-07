@@ -51,10 +51,6 @@ describe('aiStudy service', () => {
   const methods = ['explain', 'generate', 'listGenerated', 'updateGenerated', 'removeGenerated', 'saveTranscript', 'requestSpeakingFeedback', 'listSpeakingFeedback'];
   // Methods whose work unit has not landed yet still answer that the feature is on its way.
   const stubs = [
-    ['generate', [{ type: 'rue.p2' }]],
-    ['listGenerated', [{}]],
-    ['updateGenerated', ['rue-p2-ai-0001', { status: 'flagged' }]],
-    ['removeGenerated', ['rue-p2-ai-0001']],
     ['saveTranscript', [1, { text: 'hello' }]],
     ['requestSpeakingFeedback', [{ taskId: 'speaking-p1-001' }]],
     ['listSpeakingFeedback', [{ taskId: 'speaking-p1-001' }]],
