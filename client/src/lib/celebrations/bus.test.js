@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { createCelebrationBus, mergeEvents, translateRewards } from './bus.js';
+import { EVENT_ORDER, createCelebrationBus, mergeEvents, translateRewards } from './bus.js';
 
 /** A full Rewards object with sensible defaults; override per test. */
 function rewards(overrides = {}) {
@@ -43,6 +43,35 @@ describe('translateRewards', () => {
     expect(events[6]).toMatchObject({ level: 4, previousLevel: 3, title: 'Voz segura', xpTotal: 100 });
   });
 
+  it('adds challenge events after perfect and before goal, and a freeze event after streak (R11, R20)', () => {
+    const events = translateRewards(
+      rewards({
+        xpGained: 60,
+        sticker: sticker(2),
+        challengesCompleted: [
+          { weekStart: '2026-11-02', slot: 1, kind: 'answers', titleEs: 'Responde 60 preguntas', xp: 60 },
+          { weekStart: '2026-11-02', slot: 3, kind: 'goal_days', titleEs: 'Cumple el objetivo diario 4 días', xp: 60 },
+        ],
+        dailyGoal: { goalXp: 50, todayXp: 55, met: true, justMet: true },
+        streak: { current: 7, longest: 7, extendedToday: true, freezes: 1, freezeEarned: true },
+        level: { level: 4, title: 'Voz segura', xpIntoLevel: 5, xpForNextLevel: 300, progress: 0.01, leveledUp: true, previousLevel: 3 },
+      }),
+      { perfect: true },
+    );
+    expect(events.map((e) => e.type)).toEqual(['xp', 'sticker', 'perfect', 'challenge', 'challenge', 'goal', 'streak', 'freeze', 'level-up']);
+    expect(events[3].challenge).toMatchObject({ slot: 1, titleEs: 'Responde 60 preguntas', xp: 60 });
+    expect(events[7]).toMatchObject({ type: 'freeze', freezes: 1 });
+  });
+
+  it('gives no freeze event when a protector was not earned', () => {
+    const events = translateRewards(rewards({ streak: { current: 7, longest: 7, extendedToday: true, freezes: 1, freezeEarned: false } }));
+    expect(events.map((e) => e.type)).toEqual(['streak']);
+  });
+
+  it('exports the fixed event order', () => {
+    expect(EVENT_ORDER).toEqual(['xp', 'sticker', 'badge', 'perfect', 'challenge', 'goal', 'streak', 'freeze', 'level-up']);
+  });
+
   it('skips xp when nothing was gained and goal when it was not just met', () => {
     const events = translateRewards(rewards({ xpGained: 0, dailyGoal: { goalXp: 50, todayXp: 60, met: true, justMet: false } }));
     expect(events).toEqual([]);
@@ -74,6 +103,17 @@ describe('mergeEvents (held celebrations)', () => {
     expect(merged.filter((e) => e.type === 'badge').map((e) => e.badge.id)).toEqual(['b1', 'b2']);
     expect(merged.filter((e) => e.type === 'goal')).toHaveLength(1);
     expect(merged.find((e) => e.type === 'streak').streak.current).toBe(2);
+  });
+
+  it('keeps each challenge once and the latest freeze when merging', () => {
+    const challenge = { weekStart: '2026-11-02', slot: 2, kind: 'minutes', titleEs: 'Estudia 60 minutos', xp: 60 };
+    const a = translateRewards(rewards({ challengesCompleted: [challenge], streak: { current: 7, longest: 7, extendedToday: true, freezes: 1, freezeEarned: true } }));
+    const b = translateRewards(rewards({ challengesCompleted: [challenge, { ...challenge, slot: 3 }], streak: { current: 14, longest: 14, extendedToday: true, freezes: 2, freezeEarned: true } }));
+    const merged = mergeEvents([...a, ...b]);
+    expect(merged.filter((e) => e.type === 'challenge').map((e) => e.challenge.slot)).toEqual([2, 3]);
+    expect(merged.filter((e) => e.type === 'freeze')).toHaveLength(1);
+    expect(merged.find((e) => e.type === 'freeze').freezes).toBe(2);
+    expect(merged.map((e) => e.type)).toEqual(['challenge', 'challenge', 'streak', 'freeze']);
   });
 
   it('collapses several level-ups into one from the first previous level to the last level', () => {

@@ -3,7 +3,8 @@ import { Button } from '../../design/ui/Button.jsx';
 import { useProfile } from '../../lib/query/hooks.js';
 import { errorMessage } from '../../lib/api/errors.js';
 import { useSkeletonGate } from '../../lib/utils/useSkeletonGate.js';
-import { AboutSection, AiSection, AppearanceSection, ListeningSection, ProfileSection, ShortcutsSection } from './SettingsSections.jsx';
+import { AboutSection, AiSection, AppearanceSection, ListeningSection, ProfileSection, ShortcutsSection, SpeechSection, TourSection } from './SettingsSections.jsx';
+import { ReminderSection } from './ReminderSection.jsx';
 import styles from './SettingsPage.module.css';
 
 /** `/settings`: profile, appearance, listening voice, AI key, shortcuts and about. Each change saves at once. */
@@ -32,8 +33,11 @@ export default function SettingsPage() {
         <>
           <ProfileSection profile={profile.data} />
           <AppearanceSection profile={profile.data} />
+          <ReminderSection profile={profile.data} />
           <ListeningSection />
           <AiSection profile={profile.data} />
+          <SpeechSection profile={profile.data} />
+          <TourSection />
           <ShortcutsSection />
           <AboutSection />
         </>

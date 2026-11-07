@@ -173,3 +173,73 @@
 .dateRow > :last-child {
   margin-top: 25px;
 }
+
+.usage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.usageTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.usageTable caption {
+  text-align: left;
+  padding-bottom: var(--space-2);
+}
+.usageTable th,
+.usageTable td {
+  text-align: left;
+  padding: 8px 12px 8px 0;
+  border-bottom: 1px solid var(--color-line);
+  font-weight: 400;
+  color: var(--color-text-2);
+}
+.usageTable thead th {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-3);
+}
+.usageTable tbody th {
+  color: var(--color-text);
+  font-weight: 600;
+}
+@media (max-width: 520px) {
+  .usageTable thead {
+    display: none;
+  }
+  .usageTable tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0 var(--space-3);
+    padding: 8px 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .usageTable th,
+  .usageTable td {
+    border: 0;
+    padding: 2px 0;
+  }
+  .usageTable tbody th {
+    grid-column: 1 / -1;
+  }
+}
+.timeRow {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+.timeField {
+  width: 160px;
+}
+.testSound {
+  margin-top: var(--space-2);
+}
+.sample {
+  margin: var(--space-1) 0 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-2);
+  max-width: 52ch;
+}

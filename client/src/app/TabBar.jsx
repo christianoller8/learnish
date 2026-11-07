@@ -33,13 +33,14 @@ export function TabBar() {
             </>
           );
           return item.href ? (
-            <Link key={item.id} href={item.href} className={cx(styles.tab, active && styles.active)} aria-current={active ? 'page' : undefined}>
+            <Link key={item.id} href={item.href} data-tab={item.id} className={cx(styles.tab, active && styles.active)} aria-current={active ? 'page' : undefined}>
               {content}
             </Link>
           ) : (
             <button
               key={item.id}
               type="button"
+              data-tab={item.id}
               className={cx(styles.tab, active && styles.active)}
               aria-current={active ? 'page' : undefined}
               aria-haspopup="dialog"

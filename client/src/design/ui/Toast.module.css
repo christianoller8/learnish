@@ -65,6 +65,14 @@
   background: var(--color-xp-tint);
   color: var(--color-xp-ink);
 }
+.challenge .icon {
+  background: var(--color-xp-tint);
+  color: var(--color-xp-ink);
+}
+.freeze .icon {
+  background: var(--skill-listening-tint);
+  color: var(--skill-listening);
+}
 .streak .icon {
   background: var(--color-xp-tint);
 }

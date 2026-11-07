@@ -9,10 +9,11 @@ export const TOAST_MAX = 4;
 
 /**
  * @typedef {object} ToastInput
- * @property {'success'|'error'|'info'|'badge'|'streak'|'goal'} [kind]  default "info"
+ * @property {'success'|'error'|'info'|'badge'|'streak'|'goal'|'challenge'|'freeze'} [kind]  default "info"
  * @property {string} title
  * @property {string} [body]
  * @property {{ label: string, onClick: () => void }} [action]  e.g. "Reintentar"
+ * @property {{ label: string, onClick: () => void }} [secondaryAction]  quieter second button, e.g. "Ahora no"
  * @property {number|null} [duration]  ms visible; null = sticky. Default 4200
  * @property {string} [key]  a toast with the same key replaces the previous one
  * @property {any} [leading]  custom leading node (React element) instead of the kind icon

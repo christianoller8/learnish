@@ -96,3 +96,13 @@ export function flattenGroups(groups) {
   let index = 0;
   return groups.flatMap((group) => group.items.map((item) => ({ ...item, group: group.key, optionId: `palette-opt-${index++}` })));
 }
+
+/**
+ * Hint shown when the server fixed a typo to find results (`correctedQuery`), or null.
+ * @param {string} typed  what the user wrote
+ * @param {string|null|undefined} corrected
+ */
+export function correctionNotice(typed, corrected) {
+  if (!corrected) return null;
+  return `Sin resultados para «${typed.trim()}». Mostrando resultados de «${corrected}».`;
+}

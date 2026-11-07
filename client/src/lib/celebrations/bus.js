@@ -2,7 +2,8 @@
  * Celebration bus: turns `Rewards` (ARCHITECTURE §3.3) into an ordered list of events and delivers them
  * to the `CelebrationProvider`, which plays them one after another (§8.7).
  *
- * Event order is fixed: xp, sticker, badge (one per badge), perfect, goal, streak, level-up.
+ * Event order is fixed: xp, sticker, badge (one per badge), perfect, challenge (one per challenge), goal, streak,
+ * freeze, level-up.
  *
  * `holdCelebrations()` / `releaseCelebrations()` (ARCHITECTURE §0.2): FE-LEARN holds celebrations while a
  * mock exam is in progress and releases them when the final report opens. The held batches are merged:
@@ -14,12 +15,14 @@
  *   | { type: 'sticker', sticker: import('../api/types.js').Rewards['sticker'] }
  *   | { type: 'badge', badge: import('../api/types.js').BadgeUnlocked }
  *   | { type: 'perfect' }
+ *   | { type: 'challenge', challenge: { weekStart: string, slot: number, kind: string, titleEs: string, xp: number } }
  *   | { type: 'goal', goal: import('../api/types.js').Rewards['dailyGoal'] }
  *   | { type: 'streak', streak: import('../api/types.js').Rewards['streak'] }
+ *   | { type: 'freeze', freezes: number, streak: import('../api/types.js').Rewards['streak'] }
  *   | { type: 'level-up', level: number, previousLevel: number, title: string, xpTotal: number, xpForNextLevel: number|null, xpIntoLevel: number }} CelebrationEvent
  */
 
-export const EVENT_ORDER = ['xp', 'sticker', 'badge', 'perfect', 'goal', 'streak', 'level-up'];
+export const EVENT_ORDER = ['xp', 'sticker', 'badge', 'perfect', 'challenge', 'goal', 'streak', 'freeze', 'level-up'];
 
 /**
  * Pure translation of a `Rewards` object into events.
@@ -37,8 +40,10 @@ export function translateRewards(rewards, { perfect = false, origin } = {}) {
   if (rewards.sticker) events.push({ type: 'sticker', sticker: rewards.sticker });
   for (const badge of rewards.badgesUnlocked ?? []) events.push({ type: 'badge', badge });
   if (perfect) events.push({ type: 'perfect' });
+  for (const challenge of rewards.challengesCompleted ?? []) events.push({ type: 'challenge', challenge });
   if (rewards.dailyGoal?.justMet) events.push({ type: 'goal', goal: rewards.dailyGoal });
   if (rewards.streak?.extendedToday) events.push({ type: 'streak', streak: rewards.streak });
+  if (rewards.streak?.freezeEarned) events.push({ type: 'freeze', freezes: rewards.streak.freezes ?? 0, streak: rewards.streak });
   if (rewards.level?.leveledUp) {
     events.push({
       type: 'level-up',
@@ -63,9 +68,11 @@ export function mergeEvents(events) {
   let xp = null;
   const stickers = new Map();
   const badges = new Map();
+  const challenges = new Map();
   let perfect = null;
   let goal = null;
   let streak = null;
+  let freeze = null;
   /** @type {any} */
   let levelUp = null;
 
@@ -83,11 +90,17 @@ export function mergeEvents(events) {
       case 'perfect':
         perfect = event;
         break;
+      case 'challenge':
+        challenges.set(`${event.challenge.weekStart}:${event.challenge.slot}`, event);
+        break;
       case 'goal':
         goal ??= event;
         break;
       case 'streak':
         streak = event;
+        break;
+      case 'freeze':
+        freeze = event;
         break;
       case 'level-up':
         levelUp = levelUp
@@ -99,7 +112,7 @@ export function mergeEvents(events) {
         break;
     }
   }
-  return [xp, ...stickers.values(), ...badges.values(), perfect, goal, streak, levelUp].filter(Boolean);
+  return [xp, ...stickers.values(), ...badges.values(), perfect, ...challenges.values(), goal, streak, freeze, levelUp].filter(Boolean);
 }
 
 /** Creates an independent bus (tests); the app uses the shared instance below. */

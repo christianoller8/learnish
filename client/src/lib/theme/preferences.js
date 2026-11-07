@@ -52,6 +52,16 @@ export function isReducedMotion() {
 }
 
 /**
+ * Reduced-motion answer for components rendered outside `ThemeProvider` (isolated tests, error screens):
+ * the `html.rm` class, else a stored "full" preference means no, else the system setting.
+ */
+export function reducedMotionFallback() {
+  if (isReducedMotion()) return true;
+  if (readStoredPreference(MOTION_KEY, MOTION_VALUES) === 'full') return false;
+  return typeof window !== 'undefined' && Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
+}
+
+/**
  * @param {string} key
  * @param {readonly string[]} allowed
  * @param {string} [fallback]
@@ -75,4 +85,57 @@ export function writeStoredPreference(key, value) {
   } catch {
     /* storage blocked: the profile on the server remains the source of truth */
   }
+}
+
+export const READING_SIZE_KEY = 'learnish.readingSize';
+export const CONTRAST_KEY = 'learnish.contrast';
+
+/** @typedef {'s'|'m'|'l'|'xl'} ReadingSize */
+/** @typedef {'system'|'more'} ContrastPreference */
+
+export const READING_SIZE_VALUES = /** @type {const} */ (['s', 'm', 'l', 'xl']);
+export const CONTRAST_VALUES = /** @type {const} */ (['system', 'more']);
+
+/**
+ * Size of the long English texts: `data-reading-size` on the root (`--reading-scale` in tokens.css).
+ * The default size "m" sets no attribute.
+ * @param {ReadingSize|string} size
+ * @param {HTMLElement} [root]
+ */
+export function applyReadingSize(size, root = document.documentElement) {
+  if (size === 's' || size === 'l' || size === 'xl') root.setAttribute('data-reading-size', size);
+  else root.removeAttribute('data-reading-size');
+}
+
+/**
+ * Forces high contrast with `data-contrast="more"`; "system" leaves it to `prefers-contrast: more`.
+ * @param {ContrastPreference|string} contrast
+ * @param {HTMLElement} [root]
+ */
+export function applyContrast(contrast, root = document.documentElement) {
+  if (contrast === 'more') root.setAttribute('data-contrast', 'more');
+  else root.removeAttribute('data-contrast');
+}
+
+export const RAIL_KEY = 'learnish.rail';
+
+/** Whether the user folded the rail to icons (a window preference: it lives only in localStorage). */
+export function readRailCollapsed() {
+  return readStoredPreference(RAIL_KEY, ['collapsed', 'expanded'], 'expanded') === 'collapsed';
+}
+
+/** @param {boolean} collapsed */
+export function writeRailCollapsed(collapsed) {
+  writeStoredPreference(RAIL_KEY, collapsed ? 'collapsed' : 'expanded');
+}
+
+/**
+ * Mirrors the rail state on `<html data-rail="collapsed">` (nothing when expanded) so the shell CSS can
+ * match the first paint; `public/theme-init.js` sets it before React mounts.
+ * @param {boolean} collapsed
+ * @param {HTMLElement} [root]
+ */
+export function applyRail(collapsed, root = document.documentElement) {
+  if (collapsed) root.setAttribute('data-rail', 'collapsed');
+  else root.removeAttribute('data-rail');
 }

@@ -80,6 +80,30 @@ describe('controls', () => {
     await userEvent.keyboard('{ArrowRight}');
     expect(screen.getByRole('radio', { name: 'B' })).toBeChecked();
   });
+  it.each([
+    ['empty', ''],
+    ['unknown', 'zzz'],
+  ])('SegmentedControl with a %s value still has one tab stop and answers to the arrows (R5)', async (_name, value) => {
+    const onChange = vi.fn();
+    const options = [
+      { value: 'a', label: 'A' },
+      { value: 'b', label: 'B' },
+      { value: 'c', label: 'C' },
+    ];
+    render(<SegmentedControl label="Tema" value={value} onChange={onChange} options={options} />);
+    const radios = screen.getAllByRole('radio');
+    expect(radios.filter((r) => r.tabIndex === 0)).toEqual([radios[0]]);
+    await userEvent.tab();
+    expect(radios[0]).toHaveFocus();
+    await userEvent.keyboard('{ArrowRight}');
+    expect(onChange).toHaveBeenLastCalledWith('a');
+    await userEvent.keyboard('{ArrowLeft}');
+    expect(onChange).toHaveBeenLastCalledWith('c');
+    await userEvent.keyboard('{End}');
+    expect(onChange).toHaveBeenLastCalledWith('c');
+    await userEvent.keyboard('{Home}');
+    expect(onChange).toHaveBeenLastCalledWith('a');
+  });
   it('TextField links its error with aria-describedby and marks the input invalid', () => {
     render(<TextField label="Nombre" error="Obligatorio" />);
     const input = screen.getByLabelText('Nombre');

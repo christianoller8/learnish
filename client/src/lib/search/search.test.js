@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { filterGoTo, findSticker, flattenGroups, parseStickerQuery, routeForSticker, splitHighlights } from './search.js';
+import { correctionNotice, filterGoTo, findSticker, flattenGroups, parseStickerQuery, routeForSticker, splitHighlights } from './search.js';
 
 describe('parseStickerQuery', () => {
   it('reads #N with leading zeros and optional spaces', () => {
@@ -69,5 +69,19 @@ describe('flattenGroups', () => {
     ]);
     expect(flat.map((i) => i.optionId)).toEqual(['palette-opt-0', 'palette-opt-1', 'palette-opt-2']);
     expect(flat[2].group).toBe('b');
+  });
+});
+
+describe('correctionNotice (R20)', () => {
+  it('words the typo hint with what was typed and what is shown', () => {
+    expect(correctionNotice('condicinales', 'condicionales')).toBe('Sin resultados para «condicinales». Mostrando resultados de «condicionales».');
+  });
+  it('trims the typed text', () => {
+    expect(correctionNotice('  condicinales ', 'condicionales')).toBe('Sin resultados para «condicinales». Mostrando resultados de «condicionales».');
+  });
+  it('is null without a correction', () => {
+    expect(correctionNotice('conditionals', null)).toBeNull();
+    expect(correctionNotice('conditionals', undefined)).toBeNull();
+    expect(correctionNotice('conditionals', '')).toBeNull();
   });
 });

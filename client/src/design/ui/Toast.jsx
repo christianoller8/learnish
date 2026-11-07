@@ -12,6 +12,8 @@ const KIND_ICON = {
   badge: 'album',
   streak: 'flame',
   goal: 'target',
+  challenge: 'trophy',
+  freeze: 'shield-check',
 };
 
 function ToastItem({ toast: item }) {
@@ -49,6 +51,18 @@ function ToastItem({ toast: item }) {
           }}
         >
           {item.action.label}
+        </Button>
+      ) : null}
+      {item.secondaryAction ? (
+        <Button
+          size="sm"
+          variant="ghost"
+          onClick={() => {
+            item.secondaryAction.onClick();
+            toastStore.dismiss(item.id);
+          }}
+        >
+          {item.secondaryAction.label}
         </Button>
       ) : null}
       <Button size="sm" variant="ghost" icon="x" label="Cerrar aviso" className={styles.close} onClick={() => toastStore.dismiss(item.id)} />
