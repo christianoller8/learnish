@@ -587,8 +587,10 @@ describe('main() after LEARNISH_ALREADY_RUNNING', () => {
     expect(code).toBe(1);
     expect(open).not.toHaveBeenCalled();
     expect(errors).toEqual([MESSAGES.waitTimeout]);
-    expect(MESSAGES.waitTimeout).not.toMatch(/\bborra\b/);
-    expect(MESSAGES.waitTimeout).toContain('No borres');
+    expect(MESSAGES.waitTimeout).toContain('No borres data\\learnish.lock mientras esa ventana siga abierta');
+    // the way out (a hung process or a reused pid) is conditioned on no LEARNISH window being open
+    expect(MESSAGES.waitTimeout).toMatch(/si no hay ninguna ventana de LEARNISH abierta, borra data\\learnish\.lock y vuelve a abrir LEARNISH/i);
+    expect(MESSAGES.waitTimeout.indexOf('borra data')).toBeGreaterThan(MESSAGES.waitTimeout.search(/si no hay ninguna/i));
   });
 
   it('maps EACCES and EROFS to the permissions message (F3)', async () => {
@@ -625,12 +627,21 @@ describe('main() after LEARNISH_ALREADY_RUNNING', () => {
       expect(errors[0]).not.toContain('permisos');
       expect(errors[0]).not.toContain('otro usuario');
       expect(errors[0]).not.toMatch(/\bborra\b/);
+      expect(errors[0]).toMatch(/^No se ha podido usar data\\learnish\.lock/);
+      expect(/espacio/.test(errors[0])).toBe(code === 'ENOSPC'); // the disk-space hint only for ENOSPC
     }
     expect(MESSAGES.lockFailed(undefined)).toContain('error desconocido');
+    expect(MESSAGES.lockFailed(undefined)).not.toContain('espacio');
+  });
+
+  it('words every launcher lock message in the same voice (X5)', () => {
+    for (const text of [MESSAGES.lockUnreadable, MESSAGES.lockNotWritable, MESSAGES.lockBusy, MESSAGES.lockFailed('EIO'), MESSAGES.restartsExhausted]) {
+      expect(text).toMatch(/^No se ha podido /);
+    }
   });
 
   it('never tells to delete the lock unless it is conditioned on no LEARNISH window being open', () => {
-    for (const text of [MESSAGES.lockBusy, MESSAGES.restartsExhausted, MESSAGES.lockUnreadable]) {
+    for (const text of [MESSAGES.lockBusy, MESSAGES.restartsExhausted, MESSAGES.lockUnreadable, MESSAGES.waitTimeout]) {
       expect(text).toMatch(/si no hay ninguna (ventana de LEARNISH )?abierta/i);
       expect(text.indexOf('borra')).toBeGreaterThan(text.search(/si no hay ninguna/i));
     }
