@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { SHUTDOWN_SIGNALS, installShutdown } from '../../src/shutdown.js';
 import { EventEmitter } from 'node:events';
-import { DEFAULT_PORT, MESSAGES, appWindowCommand, browserCommand, checkNodeVersion, findEdge, openLearnish, portFromEnv, isLearnishRunning, needsBuild, needsInstall, newestMtime } from '../../../scripts/launch.mjs';
+import { DEFAULT_PORT, MESSAGES, launcherLog, appWindowCommand, browserCommand, checkNodeVersion, findEdge, openLearnish, portFromEnv, isLearnishRunning, needsBuild, needsInstall, newestMtime } from '../../../scripts/launch.mjs';
 
 const root = mkdtempSync(join(tmpdir(), 'learnish-launcher-'));
 afterAll(() => rmSync(root, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }));
@@ -358,5 +358,23 @@ describe('LEARNISH.bat', () => {
       'node --disable-warning=ExperimentalWarning scripts\\launch.mjs %*',
       'if errorlevel 1 (', '  echo.', '  echo   [LEARNISH] Algo ha fallado. Lee el mensaje de arriba.', '  pause', ')', 'endlocal', '',
     ]);
+  });
+});
+
+describe('launcherLog', () => {
+  it('prints warnings and errors and keeps info quiet', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const out = vi.spyOn(console, 'log').mockImplementation(() => {});
+    try {
+      launcherLog.warn('aviso');
+      launcherLog.error('fallo');
+      launcherLog.info('nota');
+      expect(warn).toHaveBeenCalledWith('aviso');
+      expect(error).toHaveBeenCalledWith('fallo');
+      expect(out).not.toHaveBeenCalled();
+    } finally {
+      vi.restoreAllMocks();
+    }
   });
 });
