@@ -17,6 +17,7 @@ export const MESSAGES = {
   noEdge: 'No encuentro Microsoft Edge: lo abro en tu navegador.',
   installing: 'Instalando dependencias (solo la primera vez; puede tardar unos minutos)…',
   building: 'Preparando la app…',
+  holderSilent: 'LEARNISH parece estar abierto con estos datos, pero no responde. Puede que haya otra ventana de LEARNISH abierta: ciérrala e inténtalo de nuevo. Si no hay ninguna, borra el archivo data\\learnish.lock y vuelve a abrir LEARNISH.',
   portBusy: (port) => `El puerto ${port} lo está usando otro programa. Ciérralo o arranca LEARNISH con otro puerto: abre una consola en esta carpeta y escribe \`set LEARNISH_PORT=5320\` y después \`LEARNISH.bat\`.`,
   database: (questions) => `Base de datos al día · ${questions} preguntas cargadas`,
   contentWarning: (count) => `Aviso: ${count} problemas en el contenido. Revisa Ajustes o ejecuta npm run validate:content.`,
@@ -86,6 +87,18 @@ export async function isLearnishRunning(port, fetchImpl = fetch, timeoutMs = 100
   } catch {
     return false;
   }
+}
+
+/**
+ * After `LEARNISH_ALREADY_RUNNING`: the other instance may still be starting, so wait for it to answer (15 s by default).
+ * @returns {Promise<boolean>} whether it answered
+ */
+export async function waitForInstance(port, { isRunning = isLearnishRunning, sleep = (ms) => new Promise((done) => setTimeout(done, ms)), attempts = 30, intervalMs = 500 } = {}) {
+  for (let i = 0; i < attempts; i += 1) {
+    if (await isRunning(port)) return true;
+    await sleep(intervalMs);
+  }
+  return isRunning(port);
 }
 
 /** Command that opens a URL in the default browser. */
@@ -190,7 +203,10 @@ export async function main(env = process.env) {
     if (error?.code === 'LEARNISH_ALREADY_RUNNING') {
       // A double click: the first instance is still starting. Wait for it to answer, then show it.
       console.log(MESSAGES.alreadyRunning);
-      for (let i = 0; i < 30 && !(await isLearnishRunning(port)); i += 1) await new Promise((done) => setTimeout(done, 500));
+      if (!(await waitForInstance(port))) {
+        console.error(MESSAGES.holderSilent);
+        return 1;
+      }
       openLearnish(`http://127.0.0.1:${port}`, { env });
       return 0;
     }
