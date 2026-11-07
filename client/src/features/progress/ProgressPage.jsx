@@ -18,10 +18,14 @@ import { useSkeletonGate } from '../../lib/utils/useSkeletonGate.js';
 import { ActivityChart } from '../dashboard/ActivityChart.jsx';
 import { cleanTitle } from '../achievements/albumUtils.js';
 import { AccuracyLine } from './AccuracyLine.jsx';
+import { AnswerStrip } from './AnswerStrip.jsx';
 import { Heatmap } from './Heatmap.jsx';
 import { MockScale } from './MockScale.jsx';
+import { MockTrend } from './MockTrend.jsx';
+import { ReadinessCard } from './ReadinessCard.jsx';
+import { SkillSmallMultiples } from './SkillSmallMultiples.jsx';
 import { cambridgeBand, rangeToDays, sortTypes, trendSummary } from './progressUtils.js';
-import { useProgressHistory, useProgressSummary } from './queries.js';
+import { useAnswerStrip, useComponentSeries, useProgressHistory, useProgressSummary } from './queries.js';
 import styles from './ProgressPage.module.css';
 
 const RANGES = [
@@ -159,6 +163,23 @@ function TypeTable({ summary, component, onClear }) {
   );
 }
 
+function Series({ days }) {
+  const query = useComponentSeries(days);
+  const gate = useSkeletonGate(query.isPending);
+  if (query.isError) return <ErrorBlock query={query} what="la tendencia por componente" />;
+  if (!query.data) return gate ? <Skeleton height={300} className={styles.chartSkeleton} /> : null;
+  return <SkillSmallMultiples data={query.data} />;
+}
+
+function Strip({ days }) {
+  const [component, setComponent] = useState(null);
+  const query = useAnswerStrip({ component: component ?? undefined, days, limit: component ? 200 : undefined });
+  const gate = useSkeletonGate(query.isPending);
+  if (query.isError) return <ErrorBlock query={query} what="tus respuestas" />;
+  if (!query.data) return gate ? <Skeleton height={140} className={styles.chartSkeleton} /> : null;
+  return <AnswerStrip items={query.data.items} component={component} onComponent={setComponent} />;
+}
+
 /** `/progress`: five components with estimated scale, trend, calendar, types, mock exams and totals. */
 export default function ProgressPage() {
   const [range, setRange] = useState('30');
@@ -201,6 +222,10 @@ export default function ProgressPage() {
         />
       ) : (
         <>
+          <Block id="ready-title" title="¿Llegas al examen?" meta={<small>Estimación orientativa</small>}>
+            <ReadinessCard />
+          </Block>
+
           <Block id="components-title" title="Cinco componentes" meta={<small>Escala estimada: estimación orientativa</small>}>
             {summary.isError ? (
               <ErrorBlock query={summary} what="tu progreso" />
@@ -215,6 +240,10 @@ export default function ProgressPage() {
             ) : (
               <ComponentRows summary={summary.data} selected={component} />
             )}
+          </Block>
+
+          <Block id="series-title" title="Tendencia por componente" meta={<small>Acierto semanal en el primer intento</small>}>
+            <Series days={days} />
           </Block>
 
           <div className={styles.two}>
@@ -242,6 +271,10 @@ export default function ProgressPage() {
             {history.data ? <Heatmap days={heat} today={today} /> : !history.isError ? <Skeleton height={120} className={styles.chartSkeleton} /> : null}
           </Block>
 
+          <Block id="strip-title" title="Tira de respuestas" meta={<small>Cada raya, una respuesta en primer intento</small>}>
+            <Strip days={days} />
+          </Block>
+
           <Block id="types-title" title="Dónde reforzar" meta={<small>Por tipo de tarea</small>}>
             {summary.data ? <TypeTable summary={summary.data} component={component} onClear={() => setParams({ component: null })} /> : null}
           </Block>
@@ -256,7 +289,10 @@ export default function ProgressPage() {
                   action={<Button href="/exams">Ver simulacros</Button>}
                 />
               ) : (
-                <MockScale mocks={summary.data.mocks} />
+                <>
+                  <MockTrend mocks={summary.data.mocks} />
+                  <MockScale mocks={summary.data.mocks} />
+                </>
               )
             ) : null}
           </Block>

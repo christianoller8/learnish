@@ -49,3 +49,10 @@ export function filterTopics(topics, query) {
   if (!q) return topics;
   return topics.filter((t) => fold([t.title, t.titleEs, t.summaryEs, ...(t.tags ?? [])].join(' ')).includes(q));
 }
+
+/** The text of a rich string without its `**` and `*` marks (what the synthesizer should read). */
+export function plainRich(text) {
+  return parseRich(text)
+    .map((token) => token.value)
+    .join('');
+}

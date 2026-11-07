@@ -1,0 +1,116 @@
+.card {
+  padding: var(--space-5) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  animation: cardIn 320ms var(--ease-out) both;
+}
+.top {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+.stamp {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--color-xp-tint);
+  color: var(--color-xp-ink);
+}
+.titles {
+  min-width: 0;
+}
+.headline {
+  margin: 2px 0 0;
+  font-size: 15px;
+  color: var(--color-text-2);
+}
+.numbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-8);
+}
+.big {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+.big b {
+  font-weight: 900;
+}
+.big > span:not(.delta) {
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--color-text-2);
+}
+.delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-2);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-text-2);
+}
+.delta_up {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+.delta_down {
+  background: var(--color-error-bg);
+  color: var(--color-error);
+}
+.facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.facts li {
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-2);
+  font-size: 14px;
+  font-weight: 600;
+}
+.earned {
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--color-xp-ink);
+}
+.earned :global(svg) {
+  flex: none;
+  margin-top: 2px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.err {
+  font-size: 13px;
+  color: var(--color-error);
+}
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+:global(.rm) .card {
+  animation: none;
+}

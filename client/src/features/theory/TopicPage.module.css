@@ -83,7 +83,7 @@
 .table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 16px;
+  font-size: calc(16px * var(--reading-scale, 1));
   font-family: var(--font-en);
 }
 .table th {
@@ -150,8 +150,8 @@
   align-items: center;
   gap: 8px;
   font-family: var(--font-en);
-  font-size: 18px;
-  line-height: 26px;
+  font-size: calc(18px * var(--reading-scale, 1));
+  line-height: calc(26px * var(--reading-scale, 1));
 }
 .wrong {
   color: var(--color-error);
@@ -273,4 +273,7 @@
   .toc {
     display: none;
   }
+}
+.speak {
+  margin: 2px 0 0 -8px;
 }

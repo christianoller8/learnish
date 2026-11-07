@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { barLayout, goalMetSummary, goalHint, niceMax, ringValue, streakLine, typeShort, weekDots, headline } from './dashboardUtils.js';
+import { barLayout, freezeLine, goalMetSummary, goalHint, niceMax, ringValue, streakLine, typeShort, weekDots, headline } from './dashboardUtils.js';
 
 describe('typeShort', () => {
   it('keeps the part label only', () => {
@@ -45,6 +45,29 @@ describe('weekDots', () => {
   });
   it('returns nothing without a week', () => {
     expect(weekDots(undefined, '2026-11-04')).toEqual([]);
+  });
+  it('flags a day covered by a streak freeze, which is not a studied day', () => {
+    const frozen = { days: week.days.map((d, i) => (i === 1 ? { ...d, studied: false, goalMet: false, frozen: true } : d)) };
+    const dots = weekDots(frozen, '2026-11-04');
+    expect(dots[1]).toMatchObject({ frozen: true, studied: false });
+    expect(dots[0].frozen).toBe(false);
+  });
+});
+
+describe('freezeLine', () => {
+  const f = (over) => ({ available: 1, max: 2, nextAtStreak: 14, frozenDays: [], lastUsedDay: null, ...over });
+  it('says how many are saved and when the next one arrives', () => {
+    expect(freezeLine(f())).toBe('Protectores: 1 de 2. El siguiente, al llegar a 14 días.');
+    expect(freezeLine(f({ available: 0, nextAtStreak: 7 }))).toBe('Protectores: 0 de 2. El siguiente, al llegar a 7 días.');
+  });
+  it('says so when the stock is full', () => {
+    expect(freezeLine(f({ available: 2, nextAtStreak: null }))).toBe('Protectores: 2 de 2. Tienes el máximo.');
+  });
+  it('does not promise a date it does not have', () => {
+    expect(freezeLine(f({ nextAtStreak: null }))).toBe('Protectores: 1 de 2.');
+  });
+  it('is empty without data', () => {
+    expect(freezeLine(undefined)).toBe('');
   });
 });
 

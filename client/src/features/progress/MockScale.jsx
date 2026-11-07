@@ -1,5 +1,5 @@
 import { dayKey, formatShortDate } from '../../lib/utils/dates.js';
-import { SCALE_MAX, SCALE_MIN, cambridgeBand, scalePosition } from './progressUtils.js';
+import { cambridgeBand, scalePosition } from './progressUtils.js';
 import styles from './MockScale.module.css';
 
 const BANDS = [
@@ -35,7 +35,7 @@ export function MockScale({ mocks }) {
           <li key={m.sessionId} className={styles.row} style={{ '--i': i }}>
             <span className={styles.when}>
               {formatShortDate(dayKey(new Date(m.finishedAt)))}
-              <small>{m.examId}</small>
+              <small>{m.examTitle ?? m.examId}</small>
             </span>
             <span className={styles.track} aria-hidden="true">
               <span className={styles.marker} style={{ left: `${scalePosition(m.overall) * 100}%` }} />
@@ -47,9 +47,6 @@ export function MockScale({ mocks }) {
           </li>
         ))}
       </ol>
-      <p className={styles.note}>
-        Estimación orientativa en la escala {SCALE_MIN} a {SCALE_MAX}. No es una nota oficial.
-      </p>
     </div>
   );
 }

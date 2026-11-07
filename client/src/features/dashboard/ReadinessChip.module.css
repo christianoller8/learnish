@@ -1,0 +1,68 @@
+.chip {
+  --tone: var(--color-text-3);
+  --tone-bg: var(--color-surface-2);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 12px 16px;
+  border-radius: var(--radius-lg);
+  background: var(--tone-bg);
+  text-decoration: none;
+  color: var(--color-text);
+  transition: transform var(--dur-press) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+  animation: chipIn 280ms var(--ease-out) both;
+}
+.good {
+  --tone: var(--color-success);
+  --tone-bg: var(--color-success-bg);
+}
+.warn {
+  --tone: var(--color-warning);
+  --tone-bg: var(--color-warning-bg);
+}
+.bad {
+  --tone: var(--color-error);
+  --tone-bg: var(--color-error-bg);
+}
+.icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--tone);
+  flex: none;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+  font-size: 14px;
+  line-height: 19px;
+}
+.body b {
+  font-weight: 800;
+}
+.arrow {
+  color: var(--color-text-3);
+  transition: translate var(--dur-fast) var(--ease-out);
+}
+.chip:active {
+  transform: scale(0.98);
+}
+@media (hover: hover) and (pointer: fine) {
+  .chip:hover .arrow {
+    translate: 3px 0;
+  }
+}
+@keyframes chipIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+:global(.rm) .chip {
+  animation: none;
+}

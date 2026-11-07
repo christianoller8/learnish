@@ -11,11 +11,13 @@ import { qk } from '../../lib/query/keys.js';
 import { useRewardingMutation } from '../../lib/query/useRewardingMutation.js';
 import { formatPercent } from '../../lib/utils/format.js';
 import { useSkeletonGate } from '../../lib/utils/useSkeletonGate.js';
+import { useSpeech } from '../../lib/speech/index.js';
 import { useAlbum } from '../achievements/queries.js';
 import { stickerProps } from '../achievements/albumUtils.js';
+import { SpeakButton } from '../flashcards/SpeakButton.jsx';
 import { Rich } from './Rich.jsx';
 import { useTheoryTopic } from './queries.js';
-import { examRelevanceLabel } from './richText.js';
+import { examRelevanceLabel, plainRich } from './richText.js';
 import styles from './TopicPage.module.css';
 
 function Table({ table }) {
@@ -48,7 +50,7 @@ function Table({ table }) {
   );
 }
 
-function Section({ section, index }) {
+function Section({ section, index, speech }) {
   return (
     <section className={styles.section} id={`section-${index}`} aria-labelledby={`section-title-${index}`}>
       <h2 className="t-h3" id={`section-title-${index}`}>
@@ -78,6 +80,7 @@ function Section({ section, index }) {
             <li key={i}>
               <Rich as="p" className="t-en-example" lang="en" text={ex.en} />
               <p className={styles.es}>{ex.es}</p>
+              <SpeakButton speech={speech} text={plainRich(ex.en)} label="Escuchar el ejemplo" className={styles.speak} />
               {ex.note ? <p className={styles.note}>{ex.note}</p> : null}
             </li>
           ))}
@@ -94,6 +97,7 @@ export default function TopicPage() {
   const query = useTheoryTopic(topicId);
   const album = useAlbum();
   const showSkeleton = useSkeletonGate(query.isPending);
+  const speech = useSpeech();
   const sentinel = useRef(null);
   const asked = useRef(false);
 
@@ -183,7 +187,7 @@ export default function TopicPage() {
           <p className={styles.summary}>{topic.summaryEs}</p>
 
           {topic.sections.map((section, i) => (
-            <Section key={i} section={section} index={i} />
+            <Section key={i} section={section} index={i} speech={speech} />
           ))}
 
           {topic.commonMistakes?.length ? (

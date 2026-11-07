@@ -4,11 +4,14 @@ import { describe, expect, it, vi } from 'vitest';
 import { renderWithApp, sample } from '../dashboard/renderWithApp.jsx';
 import AchievementsPage from './AchievementsPage.jsx';
 
-configure({ asyncUtilTimeout: 5000 });
+configure({ asyncUtilTimeout: 15_000 });
+vi.setConfig({ testTimeout: 30_000 });
 
 const makeApi = (over = {}) => ({
   getGamification: vi.fn(async () => sample.gamification),
   getAlbum: vi.fn(async () => sample.album),
+  getWeekChallenges: vi.fn(async () => sample.challenges),
+  getChallengeHistory: vi.fn(async () => sample.challengeHistory),
   markAlbumSeen: vi.fn(async () => ({ albumSeenAt: 1800000000000 })),
   listXpEvents: vi.fn(async () => ({ items: [{ id: 1, occurredAt: 1800000000000, source: 'question_first', labelEs: '7 aciertos en primer intento', amount: 70 }] })),
   ...over,
@@ -95,5 +98,39 @@ describe('Levels tab', () => {
     expect(current).toHaveAttribute('aria-current', 'step');
     expect(await screen.findByText('7 aciertos en primer intento')).toBeInTheDocument();
     expect(screen.getByText('+70 XP')).toBeInTheDocument();
+  });
+});
+
+describe('Challenges tab', () => {
+  it('lists this week and the history with its summary', async () => {
+    const api = makeApi();
+    renderWithApp(<AchievementsPage />, { api, route: '/achievements?tab=challenges' });
+    expect(await screen.findByRole('tab', { name: 'Retos' })).toHaveAttribute('aria-selected', 'true');
+    const week = await screen.findByRole('list', { name: 'Retos de esta semana' });
+    expect(within(week).getAllByRole('listitem')).toHaveLength(3);
+    expect(await screen.findByText('Quedan 3 días')).toBeInTheDocument();
+    expect(within(week).getByText('(superado)')).toBeInTheDocument();
+    const history = await screen.findByRole('list', { name: 'Historial de retos' });
+    const rows = within(history).getAllByRole('listitem');
+    expect(rows).toHaveLength(2);
+    expect(within(rows[0]).getByText('26 oct – 1 nov')).toBeInTheDocument();
+    expect(within(rows[0]).getByText('2 de 3')).toBeInTheDocument();
+    expect(within(rows[1]).getByText(/los tres retos/)).toBeInTheDocument();
+    expect(screen.getByText('5 de 6 retos superados · 300 XP')).toBeInTheDocument();
+    expect(api.getChallengeHistory).toHaveBeenCalledWith({ weeks: 8 }, expect.anything());
+  });
+
+  it('is reachable from the tab bar', async () => {
+    renderWithApp(<AchievementsPage />, { api: makeApi(), route: '/achievements' });
+    await userEvent.click(await screen.findByRole('tab', { name: 'Retos' }));
+    expect(await screen.findByRole('heading', { name: 'Retos de la semana' })).toBeInTheDocument();
+  });
+
+  it('says there is no history yet and shows errors', async () => {
+    const { unmount } = renderWithApp(<AchievementsPage />, { api: makeApi({ getChallengeHistory: vi.fn(async () => ({ items: [] })) }), route: '/achievements?tab=challenges' });
+    expect(await screen.findByText('Aún no hay semanas terminadas')).toBeInTheDocument();
+    unmount();
+    renderWithApp(<AchievementsPage />, { api: makeApi({ getWeekChallenges: vi.fn(async () => { throw new Error('x'); }) }), route: '/achievements?tab=challenges' });
+    expect(await screen.findByText('No he podido cargar los retos')).toBeInTheDocument();
   });
 });

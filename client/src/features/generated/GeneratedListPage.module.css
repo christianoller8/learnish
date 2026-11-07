@@ -1,0 +1,127 @@
+.page {
+  max-width: 880px;
+  margin: 0 auto;
+  padding-top: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+.lead {
+  margin: 6px 0 0;
+  color: var(--color-text-2);
+  max-width: 60ch;
+}
+.rules {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-2);
+  font-size: 14px;
+  color: var(--color-text-2);
+}
+.rules :global(svg) {
+  flex: none;
+  margin-top: 2px;
+}
+.usage {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-3);
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-4);
+}
+.typeField {
+  min-width: 260px;
+}
+.skeletons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.row {
+  animation: rowIn 280ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 40ms);
+}
+.card {
+  padding: var(--space-4) var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.title {
+  margin: 0;
+  font-family: var(--font-en);
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 600;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px var(--space-4);
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-text-2);
+}
+.note {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-warning);
+}
+.warnings {
+  font-size: 13px;
+  color: var(--color-text-2);
+}
+.warnings summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.warnings ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: 4px;
+}
+@keyframes rowIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+:global(.rm) .row {
+  animation: none;
+}
