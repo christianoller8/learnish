@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { plainCipher } from '../../src/adapters/sqlite/index.js';
+import { acquireInstanceLock } from '../../src/instance-lock.js';
 import { startServer } from '../../src/main.js';
 import { FIXTURES_DIR } from '../content/helpers.js';
 import { safePort } from '../safe-port.js';
@@ -80,6 +81,26 @@ describe('one instance per data folder', () => {
       await server.close();
     }
     expect(existsSync(lockPath('lock-stale'))).toBe(false);
+  });
+
+  it('refreshes the lock after each slow boot step, before it listens', async () => {
+    const events = [];
+    const acquireLock = async (dir, lockOptions) => {
+      const lock = await acquireInstanceLock(dir, lockOptions);
+      return {
+        refresh: () => { events.push('refresh'); lock.refresh(); },
+        setPort: (p) => { events.push('setPort'); lock.setPort(p); },
+        release: () => lock.release(),
+      };
+    };
+    const server = await startServer(await options('lock-refresh', { cipher: plainCipher, acquireLock }));
+    try {
+      // pre-migration backup, migrate, seal key, content load: then the port is known
+      expect(events).toEqual(['refresh', 'refresh', 'refresh', 'refresh', 'setPort']);
+      expect(JSON.parse(readFileSync(lockPath('lock-refresh'), 'utf8'))).toHaveProperty('refreshedAt');
+    } finally {
+      await server.close();
+    }
   });
 
   it('frees the lock when the start fails', async () => {
