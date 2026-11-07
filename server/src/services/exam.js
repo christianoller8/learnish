@@ -356,7 +356,17 @@ export function createExamService({ adapters, clock, gamification, writingServic
             const question = content.getQuestion(attempt.questionId);
             if (!question) continue;
             const grade = gradeAnswer(question, attempt.response);
-            wrong.push({ questionId: question.id, taskId: question.taskId, n: question.n, response: attempt.response, correctAnswer: grade.correctAnswer, explanationEs: question.explanationEs });
+            // `attemptId` lets the client ask for an explanation (R10); `evidence` only exists here, once the paper is handed in (R8).
+            wrong.push({
+              attemptId: attempt.id,
+              questionId: question.id,
+              taskId: question.taskId,
+              n: question.n,
+              response: attempt.response,
+              correctAnswer: grade.correctAnswer,
+              explanationEs: question.explanationEs,
+              ...(grade.evidence ? { evidence: grade.evidence } : {}),
+            });
           }
         }
       }

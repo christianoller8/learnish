@@ -81,7 +81,18 @@ export function createProgressService({ adapters, clock }) {
     return exams.listSessions({ status: 'completed' }).map((session) => {
       const components = {};
       for (const result of exams.listPaperResults(session.id)) Object.assign(components, result.components);
-      return { sessionId: session.id, examId: session.examId, finishedAt: session.finishedAt, overall: session.overallScale, components };
+      const scales = Object.values(components).map((c) => c.scale).filter((scale) => typeof scale === 'number');
+      return {
+        sessionId: session.id,
+        examId: session.examId,
+        examTitle: content.getExam(session.examId)?.title ?? session.examId,
+        finishedAt: session.finishedAt,
+        overall: session.overallScale,
+        // Mean of the components that were scored, also for a mock with a pending Writing or Speaking (R7).
+        partialScale: scales.length ? Math.round(scales.reduce((a, b) => a + b, 0) / scales.length) : null,
+        grade: session.grade ?? null,
+        components,
+      };
     });
   }
 
