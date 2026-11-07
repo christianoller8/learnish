@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Button } from '../../design/ui/Button.jsx';
 import { placeCard, spotlightPolygon } from '../../lib/tour/placement.js';
 import { resolveTourSteps, stepPosition } from '../../lib/tour/resolve.js';
@@ -64,13 +64,12 @@ export function TourDialog({ onClose, isElementVisible = isVisible }) {
     };
   }, []);
 
-  const measure = useCallback(() => {
-    setViewport({ width: window.innerWidth, height: window.innerHeight });
-    setBox(element?.isConnected ? toBox(element.getBoundingClientRect()) : null);
-    if (cardRef.current) setCardHeight(cardRef.current.offsetHeight);
-  }, [element]);
-
   useLayoutEffect(() => {
+    const measure = () => {
+      setViewport({ width: window.innerWidth, height: window.innerHeight });
+      setBox(element?.isConnected ? toBox(element.getBoundingClientRect()) : null);
+      if (cardRef.current) setCardHeight(cardRef.current.offsetHeight);
+    };
     element?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
     measure();
     let frame = 0;
@@ -85,7 +84,7 @@ export function TourDialog({ onClose, isElementVisible = isVisible }) {
       window.removeEventListener('resize', schedule);
       window.removeEventListener('scroll', schedule, true);
     };
-  }, [element, measure, step?.id]);
+  }, [element, step?.id]);
 
   // No step to show (nothing on screen): close instead of leaving an empty modal.
   useEffect(() => {
