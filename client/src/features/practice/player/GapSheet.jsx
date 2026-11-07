@@ -23,13 +23,13 @@ export function GapSheet({ open, onClose, title, children, showNext = true, hasN
 }
 
 /**
- * Hands the focus back to a gap once its sheet has closed (the native dialog already does it; this covers
- * the browsers that do not focus a button on tap).
+ * Hands the focus to the gap that was being answered once its sheet has closed. The native dialog gives it back
+ * to the gap that opened the sheet, which is not the current one after "Siguiente hueco".
  * @param {number} n  gap number
  */
 export function refocusGap(n) {
   window.setTimeout(() => {
     const gap = document.querySelector(`button[data-gap="${n}"]`);
-    if (gap && !document.querySelector('dialog[open]') && (document.activeElement === document.body || !document.activeElement)) gap.focus();
+    if (gap && !document.querySelector('dialog[open]')) gap.focus();
   }, 260);
 }
